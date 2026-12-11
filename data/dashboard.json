@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-12T00:55:43+09:00",
+    "updatedAt": "2026-12-12T01:09:14+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-11",
-      "commitsCount": 22,
+      "commitsCount": 23,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -99,8 +99,8 @@
       "liveUrl": "https://githubjoshuapark.github.io/JoshuaRun/",
       "status": "active",
       "createdAt": "2026-12-10",
-      "updatedAt": "2026-12-11",
-      "commitsCount": 14,
+      "updatedAt": "2026-12-12",
+      "commitsCount": 15,
       "title": {
         "ko": "Joshua Run",
         "en": "Joshua Run"
@@ -111,11 +111,13 @@
       },
       "highlights": {
         "ko": [
+          "장애물 z-index(18) 분리 & 토큰 자동 회피·아치 상향으로 시야 가림 0건",
           "커스텀 얼굴·이름(localStorage) 및 우쭈쭈 축하 보간",
           "7종 풍성 토큰 웨이브(이중 아치·물결·소나기) & 터보 피버 1.35×",
           "오른손 엄지 점프 버튼 & iOS Safari 모션·오디오 잠금 우회"
         ],
         "en": [
+          "Obstacle z-index(18) split & tokens auto-lifted clear of obstacles (zero sight blocking)",
           "Custom face & runner name persisted in localStorage",
           "7 rich token waves (double arc, sine ribbon, shower) & 1.35× Turbo Fever",
           "Right-thumb jump pad & iOS Safari motion/audio workarounds"
@@ -289,6 +291,20 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1212-jr-obs",
+      "date": "2026-12-12",
+      "category": "project",
+      "title": {
+        "ko": "《Joshua Run》 장애물 시야 가림 방지 — z-index 분리 + 토큰 안전 구역 자동 회피",
+        "en": "Joshua Run — Obstacle sightline fix: separate z-index & auto-avoid token safe zones"
+      },
+      "detail": {
+        "ko": "장애물 zIndex 18·토큰 6~7로 레이어 분리, 장애물 스폰 시 기존 토큰을 장애물 높이+38px로 상향하고 신규 토큰은 안전 구역을 피해 아치형 상향 — 390×844 라이브 8초 플레이 5,389쌍 측정에서 박스 겹침 0건·장애물 위 토큰 최소 간격 +30px·토큰 상향 319쌍·콘솔 에러 0건 확인(커밋 cf5cd61)",
+        "en": "Separated layers (obstacle z-index 18 vs tokens 6–7), raised existing tokens to obstacle height + 38px on spawn and lifted new tokens around safe zones; 8s live play at 390×844 over 5,389 token-obstacle pairs showed 0 box overlaps, +30px minimum clearance above obstacles, 319 raised pairs and zero console errors (commit cf5cd61)."
+      },
+      "url": "https://githubjoshuapark.github.io/JoshuaRun/"
+    },
     {
       "id": "tl-1212-dee-id",
       "date": "2026-12-12",
