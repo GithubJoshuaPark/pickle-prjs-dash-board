@@ -43,6 +43,23 @@
       --shadow: 0 8px 24px rgba(11, 143, 122, 0.08);
     }
 
+    html[data-theme="dark"] {
+      --bg: #0e1513;
+      --surface: #16211e;
+      --surface-soft: #1f2e29;
+      --ink: #eef5f2;
+      --muted: #9cb2aa;
+      --line: #273933;
+      --accent: #14b89c;
+      --accent-soft: rgba(20, 184, 156, 0.16);
+      --accent-dark: #4de0c6;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    html[data-theme="dark"] .hero-card {
+      background: linear-gradient(135deg, #0d6e5e 0%, #094d42 100%);
+    }
+
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -56,6 +73,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
       -webkit-font-smoothing: antialiased;
       touch-action: manipulation;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     button, a {
@@ -109,8 +127,62 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
+    }
+
+    /* Theme Toggle (Light / Dark) */
+    .theme-toggle {
+      position: relative;
+      width: 52px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.95);
+    }
+
+    .theme-toggle .t-ico {
+      font-size: 12px;
+      line-height: 1;
+      z-index: 1;
+      opacity: 0.55;
+      transition: opacity 0.2s ease;
+    }
+
+    .theme-toggle .t-knob {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+    }
+
+    html[data-theme="dark"] .theme-toggle .t-knob {
+      transform: translate3d(22px, 0, 0);
+    }
+
+    html:not([data-theme="dark"]) .theme-toggle .t-sun {
+      opacity: 1;
+    }
+
+    html[data-theme="dark"] .theme-toggle .t-moon {
+      opacity: 1;
     }
 
     .lang-pill {
@@ -579,6 +651,11 @@
         <div class="brand-title" id="brandTitle">Pickle Dashboard</div>
       </div>
       <div class="top-actions">
+        <button type="button" class="theme-toggle" id="btnTheme" aria-label="테마 전환 (라이트/다크)">
+          <span class="t-knob" aria-hidden="true"></span>
+          <span class="t-ico t-sun" aria-hidden="true">☀️</span>
+          <span class="t-ico t-moon" aria-hidden="true">🌙</span>
+        </button>
         <div class="lang-pill" role="group" aria-label="Language">
           <button type="button" id="btnKo" class="active">한</button>
           <button type="button" id="btnEn">En</button>
@@ -1097,8 +1174,31 @@
       location.reload();
     });
 
+    const THEME_KEY = 'pickle-dash:theme-v1';
+
+    function applyTheme(nextTheme) {
+      const theme = nextTheme === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0e1513' : '#0b8f7a');
+      try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+    }
+
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const curr = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      applyTheme(curr === 'dark' ? 'light' : 'dark');
+    });
+
     // Init
     async function init() {
+      const savedTheme = (() => { try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; } })();
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        applyTheme(savedTheme);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        applyTheme('dark');
+      } else {
+        applyTheme('light');
+      }
       const params = new URLSearchParams(location.search);
       const qLang = params.get('lang');
       const savedLang = (() => { try { return localStorage.getItem(LANG_KEY); } catch (_) { return null; } })();
