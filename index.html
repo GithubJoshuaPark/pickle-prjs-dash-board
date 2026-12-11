@@ -127,8 +127,12 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
+    }
+
+    @media (max-width: 400px) {
+      .brand-title { font-size: 14.5px; }
     }
 
     /* Theme Toggle (Light / Dark) */
@@ -1398,6 +1402,18 @@
     }
 
     init();
+  </script>
+  <script src="assets/font-size-toggle.js"></script>
+  <script>
+    if (window.PickleFontSize) {
+      window.pklFontSizeCtrl = window.PickleFontSize.mount('.top-actions', {
+        insertBefore: '#btnTheme',
+        compact: true,
+        storageKey: 'pickle-dash:font-size-step',
+        exclude: ['.top-bar', '.tab-bar', '.btn-sync', '.btn-key-mini'],
+        getLang: function () { return typeof lang !== 'undefined' ? lang : 'ko'; }
+      });
+    }
   </script>
 </body>
 </html>
