@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-11T22:37:00+09:00",
+    "updatedAt": "2026-12-11T22:52:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-11",
-      "commitsCount": 14,
+      "commitsCount": 15,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -57,24 +57,24 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-11",
-      "commitsCount": 31,
+      "commitsCount": 33,
       "title": {
         "ko": "Daily English Express",
         "en": "Daily English Express"
       },
       "summary": {
-        "ko": "일상 영어 표현 플래시카드 · 퀴즈 · 신경망 원어민 MP3 96개 · IndexedDB/localStorage 캐시",
-        "en": "Everyday English idioms flashcards, quiz, 96 neural MP3s, and offline-ready caching"
+        "ko": "일상 영어 표현 플래시카드 · 퀴즈 · 신경망 원어민 MP3 116개 · IndexedDB/localStorage 캐시",
+        "en": "Everyday English idioms flashcards, quiz, 116 neural MP3s, and offline-ready caching"
       },
       "highlights": {
         "ko": [
-          "data/expressions.json 외부 분리 + localStorage 캐시",
-          "96개 신경망 원어민 MP3 + IndexedDB 영구 캐시",
+          "data/expressions.json(58개) 외부 분리 + localStorage 캐시",
+          "116개 신경망 원어민 MP3 + IndexedDB 영구 캐시",
           "풀-하이트 바텀 시트 · 전용 찾아보기 · 말랑한 PWA 아이콘"
         ],
         "en": [
-          "Externalized data/expressions.json + localStorage cache",
-          "96 neural native MP3s + IndexedDB persistent cache",
+          "Externalized data/expressions.json (58 idioms) + localStorage cache",
+          "116 neural native MP3s + IndexedDB persistent cache",
           "Tall bottom sheet, dedicated browse view & cute PWA icons"
         ]
       },
@@ -230,12 +230,12 @@
       "date": "2026-12-11",
       "type": "english",
       "title": {
-        "ko": "일상 영어 표현 48개 + 원어민 신경망 음성 학습",
-        "en": "48 Everyday English Idioms + Neural Native Audio"
+        "ko": "일상 영어 표현 58개 + 원어민 신경망 음성 학습",
+        "en": "58 Everyday English Idioms + Neural Native Audio"
       },
       "detail": {
-        "ko": "기존 38개 표현에 페이스북 릴스 10개 표현 추가, 96개 원어민 MP3 및 IndexedDB 오프라인 캐시 구축",
-        "en": "Expanded to 48 idioms with 96 neural MP3 tracks and IndexedDB offline audio cache."
+        "ko": "기존 48개 표현에 릴스 10개 표현 추가(58개), 116개 원어민 MP3 및 IndexedDB 오프라인 캐시 구축",
+        "en": "Expanded to 58 idioms with 116 neural MP3 tracks and IndexedDB offline audio cache."
       }
     },
     {
@@ -306,12 +306,12 @@
       "date": "2026-12-11",
       "category": "project",
       "title": {
-        "ko": "《Daily English Express》 개발 및 고도화 (48개 + 96 MP3)",
-        "en": "Built & Upgraded Daily English Express (48 Idioms + 96 MP3)"
+        "ko": "《Daily English Express》 개발 및 고도화 (58개 + 116 MP3)",
+        "en": "Built & Upgraded Daily English Express (58 Idioms + 116 MP3)"
       },
       "detail": {
-        "ko": "47쪽 사양서 구현 → 48개 확장 → 예문 듣기/찾아보기/바텀시트 개편 → 96개 원어민 MP3 · IndexedDB · JSON 외부화 · 말랑 PWA 아이콘",
-        "en": "Shipped 48 idioms app with external JSON, 96 neural MP3s, IndexedDB cache & squishy PWA icons."
+        "ko": "47쪽 사양서 구현 → 48개 확장 → 예문 듣기/찾아보기/바텀시트 개편 → 96개 원어민 MP3 · IndexedDB · JSON 외부화 · 말랑 PWA 아이콘 → 49~58번 표현·MP3 20개 추가 배포(58개 · 116 MP3)",
+        "en": "Shipped spec app, 48-idiom expansion, browse/bottom-sheet redesign, 96 neural MP3s & JSON externalization, then deployed idioms 49-58 with 20 new MP3s (58 idioms, 116 MP3s)."
       },
       "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
     },
