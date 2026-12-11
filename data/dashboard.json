@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-12T01:09:14+09:00",
+    "updatedAt": "2026-12-12T01:45:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -17,8 +17,8 @@
       "liveUrl": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/",
       "status": "active",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-11",
-      "commitsCount": 23,
+      "updatedAt": "2026-12-12",
+      "commitsCount": 24,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -100,7 +100,7 @@
       "status": "active",
       "createdAt": "2026-12-10",
       "updatedAt": "2026-12-12",
-      "commitsCount": 15,
+      "commitsCount": 16,
       "title": {
         "ko": "Joshua Run",
         "en": "Joshua Run"
@@ -111,12 +111,14 @@
       },
       "highlights": {
         "ko": [
+          "가로 모드(844×390) 2열 적응형 설정 화면 · 충돌/축하 카드 가려짐 0건",
           "장애물 z-index(18) 분리 & 토큰 자동 회피·아치 상향으로 시야 가림 0건",
           "커스텀 얼굴·이름(localStorage) 및 우쭈쭈 축하 보간",
           "7종 풍성 토큰 웨이브(이중 아치·물결·소나기) & 터보 피버 1.35×",
           "오른손 엄지 점프 버튼 & iOS Safari 모션·오디오 잠금 우회"
         ],
         "en": [
+          "Landscape (844×390) 2-column setup grid & fitted crash/celebration cards",
           "Obstacle z-index(18) split & tokens auto-lifted clear of obstacles (zero sight blocking)",
           "Custom face & runner name persisted in localStorage",
           "7 rich token waves (double arc, sine ribbon, shower) & 1.35× Turbo Fever",
@@ -291,6 +293,20 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1212-jrun",
+      "date": "2026-12-12",
+      "category": "project",
+      "title": {
+        "ko": "《Joshua Run》 가로 모드(844×390) 적응형 UI 배포·검증",
+        "en": "Joshua Run Landscape (844×390) Adaptive UI Shipped & Verified"
+      },
+      "detail": {
+        "ko": "설정 2열 그리드·충돌·축하 카드를 390px 높이에 맞추고 Playwright 실측으로 가려짐 0건 확인, 16번째 커밋 배포",
+        "en": "Fitted 2-column setup grid plus crash & celebration cards to 390px height; verified with Playwright (zero clipping), 16th commit deployed."
+      },
+      "url": "https://githubjoshuapark.github.io/JoshuaRun/"
+    },
     {
       "id": "tl-1212-jr-obs",
       "date": "2026-12-12",
