@@ -605,7 +605,7 @@
     .btn-primary {
       display: block;
       width: 100%;
-      margin-top: 16px;
+      margin-top: 10px;
       border: 0;
       background: var(--accent);
       color: #ffffff;
@@ -616,6 +616,44 @@
       padding: 13px 16px;
       border-radius: 14px;
       cursor: pointer;
+    }
+
+    .btn-secondary {
+      display: block;
+      width: 100%;
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 800;
+      text-align: center;
+      padding: 11px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .row-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-key-mini {
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1;
+      padding: 6px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-key-mini:active {
+      transform: scale(0.94);
     }
 
     .menu-btn {
@@ -766,6 +804,7 @@
         <div class="sheet-label" id="detailNextLabel">다음 고도화 포인트</div>
         <ul class="sheet-ul" id="detailNextList"></ul>
       </div>
+      <button type="button" class="btn-secondary" id="detailCopyKeyBtn">📋 식별자 키 복사 (Pickle 대화용)</button>
       <a class="btn-primary" id="detailOpenBtn" href="#" target="_blank" rel="noopener noreferrer">공개 페이지 열기 →</a>
     </div>
   </div>
@@ -825,6 +864,8 @@
         detailHigh: '핵심 구현',
         detailNext: '다음 고도화 포인트',
         detailOpen: '공개 페이지 열기 →',
+        detailCopyKey: '📋 식별자 키 복사 (Pickle 대화용)',
+        keyCopiedToast: '키를 복사했어요! 채팅창에 붙여넣어 이어가세요 💚',
         moreTitle: '더보기',
         menuShare: '🔗 대시보드 공유하기 (링크 복사)',
         menuRefresh: '🔄 GitHub 실시간 커밋 다시 불러오기',
@@ -858,6 +899,8 @@
         detailHigh: 'Key Highlights',
         detailNext: 'Next Upgrades',
         detailOpen: 'Open Live Page →',
+        detailCopyKey: '📋 Copy Pickle Key (For Chat)',
+        keyCopiedToast: 'Copied key! Paste in chat to continue 💚',
         moreTitle: 'More',
         menuShare: '🔗 Share Dashboard (Copy Link)',
         menuRefresh: '🔄 Refresh GitHub Live Commits',
@@ -952,6 +995,7 @@
       document.getElementById('detailHighLabel').textContent = t('detailHigh');
       document.getElementById('detailNextLabel').textContent = t('detailNext');
       document.getElementById('detailOpenBtn').textContent = t('detailOpen');
+      document.getElementById('detailCopyKeyBtn').textContent = t('detailCopyKey');
       document.getElementById('moreTitle').textContent = t('moreTitle');
       document.getElementById('menuShare').textContent = t('menuShare');
       document.getElementById('menuRefresh').textContent = t('menuRefresh');
@@ -998,10 +1042,15 @@
       (dashData.learning || []).forEach((item) => {
         const el = document.createElement('div');
         el.className = 'simple-item';
+        const titleTxt = pick(item.title);
         el.innerHTML = `
-          <div class="simple-title">📘 ${pick(item.title)}</div>
-          <div class="simple-desc">${pick(item.detail)}</div>
+          <div class="row-head">
+            <div class="simple-title">📘 ${escapeHtml(titleTxt)}</div>
+            <button type="button" class="btn-key-mini" aria-label="Copy Key" title="Copy Key">📋</button>
+          </div>
+          <div class="simple-desc">${escapeHtml(pick(item.detail))}</div>
         `;
+        el.querySelector('.btn-key-mini').addEventListener('click', () => copyPickleKey('LRN', item.id, titleTxt));
         learnList.appendChild(el);
       });
 
@@ -1012,7 +1061,14 @@
         const el = document.createElement('div');
         el.className = 'simple-item';
         const icon = (I18N[lang].taskIcon && I18N[lang].taskIcon[tk.status]) || '•';
-        el.innerHTML = `<div class="simple-title">${icon} ${pick(tk.title)}</div>`;
+        const titleTxt = pick(tk.title);
+        el.innerHTML = `
+          <div class="row-head">
+            <div class="simple-title">${icon} ${escapeHtml(titleTxt)}</div>
+            <button type="button" class="btn-key-mini" aria-label="Copy Key" title="Copy Key">📋</button>
+          </div>
+        `;
+        el.querySelector('.btn-key-mini').addEventListener('click', () => copyPickleKey('TSK', tk.id, titleTxt));
         taskList.appendChild(el);
       });
 
@@ -1027,6 +1083,8 @@
       const merged = [];
       (dashData.timeline || []).forEach((it) => {
         merged.push({
+          id: it.id,
+          keyType: 'TL',
           date: it.date,
           category: it.category,
           title: pick(it.title),
@@ -1037,6 +1095,8 @@
 
       liveCommits.forEach((c) => {
         merged.push({
+          id: `${c.repo}@${(c.sha || '').slice(0, 7)}`,
+          keyType: 'CMT',
           date: c.date,
           category: 'commit',
           title: `[${c.repo}] ${c.message}`,
@@ -1055,11 +1115,17 @@
         const el = document.createElement('div');
         el.className = 'tl-item';
         el.innerHTML = `
-          <div class="tl-date">${item.date}</div>
-          <div class="tl-title">${escapeHtml(item.title)}</div>
+          <div class="row-head">
+            <div>
+              <div class="tl-date">${item.date}</div>
+              <div class="tl-title">${escapeHtml(item.title)}</div>
+            </div>
+            <button type="button" class="btn-key-mini" aria-label="Copy Key" title="Copy Key">📋</button>
+          </div>
           <div class="tl-detail">${escapeHtml(item.detail)}</div>
           ${item.url ? `<a class="tl-link" href="${item.url}" target="_blank" rel="noopener noreferrer">${t('detailOpen')}</a>` : ''}
         `;
+        el.querySelector('.btn-key-mini').addEventListener('click', () => copyPickleKey(item.keyType, item.id, item.title));
         wrap.appendChild(el);
       });
     }
@@ -1072,7 +1138,19 @@
         .replace(/"/g, '&quot;');
     }
 
+    async function copyPickleKey(type, id, title) {
+      const payload = `[PKL:${type}:${id}] ${title}`;
+      const ok = await copyTextSafe(payload);
+      if (ok) {
+        playChime();
+        showShareToast(t('keyCopiedToast'));
+      }
+    }
+
+    let currentDetailProject = null;
+
     function openProjectDetail(p) {
+      currentDetailProject = p;
       document.getElementById('detailTitle').textContent = pick(p.title);
       document.getElementById('detailSummary').textContent = pick(p.summary);
       const highList = document.getElementById('detailHighList');
@@ -1083,6 +1161,11 @@
       document.getElementById('detailOverlay').classList.add('open');
       animatePop(document.querySelector('#detailOverlay .sheet'));
     }
+
+    document.getElementById('detailCopyKeyBtn').addEventListener('click', () => {
+      if (!currentDetailProject) return;
+      copyPickleKey('PRJ', currentDetailProject.id, pick(currentDetailProject.title));
+    });
 
     async function syncGitHubLive(force = false) {
       const statusEl = document.getElementById('syncStatusText');
@@ -1106,6 +1189,7 @@
         const repos = await reposResp.json();
         const collected = [];
         for (const r of repos.slice(0, 5)) {
+          if (!r.size) continue;
           const cResp = await fetch(`https://api.github.com/repos/${user}/${r.name}/commits?per_page=2`);
           if (!cResp.ok) continue;
           const commits = await cResp.json();
