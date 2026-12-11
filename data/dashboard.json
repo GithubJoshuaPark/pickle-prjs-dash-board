@@ -1,0 +1,362 @@
+{
+  "version": 1,
+  "meta": {
+    "owner": "Joshua",
+    "githubUser": "GithubJoshuaPark",
+    "joinedAt": "2026-12-03",
+    "updatedAt": "2026-12-11T18:58:00+09:00",
+    "mission": {
+      "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
+      "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
+    }
+  },
+  "projects": [
+    {
+      "id": "daily-english-express",
+      "repo": "DailyEnglishExpress",
+      "liveUrl": "https://githubjoshuapark.github.io/DailyEnglishExpress/",
+      "status": "active",
+      "createdAt": "2026-12-11",
+      "updatedAt": "2026-12-11",
+      "commitsCount": 35,
+      "title": {
+        "ko": "Daily English Express",
+        "en": "Daily English Express"
+      },
+      "summary": {
+        "ko": "일상 영어 표현 플래시카드 · 퀴즈 · 신경망 원어민 MP3 96개 · IndexedDB/localStorage 캐시",
+        "en": "Everyday English idioms flashcards, quiz, 96 neural MP3s, and offline-ready caching"
+      },
+      "highlights": {
+        "ko": [
+          "data/expressions.json 외부 분리 + localStorage 캐시",
+          "96개 신경망 원어민 MP3 + IndexedDB 영구 캐시",
+          "풀-하이트 바텀 시트 · 전용 찾아보기 · 말랑한 PWA 아이콘"
+        ],
+        "en": [
+          "Externalized data/expressions.json + localStorage cache",
+          "96 neural native MP3s + IndexedDB persistent cache",
+          "Tall bottom sheet, dedicated browse view & cute PWA icons"
+        ]
+      },
+      "nextUpgrades": {
+        "ko": [
+          "knownSet·퀴즈 점수 localStorage 영구 저장",
+          "PDF 내보내기 시 긴 예문 줄바꿈·한/영 동기화",
+          "오프라인 서비스워커 및 간격 반복(Leitner) 추가"
+        ],
+        "en": [
+          "Persist knownSet & quiz scores in localStorage",
+          "Wrap long examples & sync i18n in PDF export",
+          "Add offline Service Worker & spaced repetition"
+        ]
+      }
+    },
+    {
+      "id": "joshua-run",
+      "repo": "JoshuaRun",
+      "liveUrl": "https://githubjoshuapark.github.io/JoshuaRun/",
+      "status": "active",
+      "createdAt": "2026-12-10",
+      "updatedAt": "2026-12-11",
+      "commitsCount": 11,
+      "title": {
+        "ko": "Joshua Run",
+        "en": "Joshua Run"
+      },
+      "summary": {
+        "ko": "얼굴·이름 커스텀 스티커 엔드리스 러너 · 터보·콤보·메가 축하 효과·iOS Safari 우회",
+        "en": "Custom face & name sticker endless runner with turbo, combos & mega celebration"
+      },
+      "highlights": {
+        "ko": [
+          "커스텀 얼굴·이름(localStorage) 및 우쭈쭈 축하 보간",
+          "오른손 엄지 점프 버튼(동심원·형광) 및 4종 토큰 웨이브",
+          "Web Audio 11종 효과음 & iOS Safari 모션·오디오 잠금 우회"
+        ],
+        "en": [
+          "Custom face & runner name persisted in localStorage",
+          "Right-thumb jump pad with glow & ripple effects",
+          "11 Web Audio SFX & iOS Safari motion/audio workarounds"
+        ]
+      },
+      "nextUpgrades": {
+        "ko": [
+          "배경 사진 저장 용량(quota) 초과 시 사용자 안내 토스트",
+          "앱 전환(visibilitychange) 시 자동 일시정지",
+          "오브젝트 풀링으로 프레임 안정성 향상"
+        ],
+        "en": [
+          "Toast notice on localStorage wallpaper quota error",
+          "Auto-pause on tab/app switch (visibilitychange)",
+          "DOM entity pooling for smoother frame pacing"
+        ]
+      }
+    },
+    {
+      "id": "korea-1987",
+      "repo": "popSongKorea1986",
+      "liveUrl": "https://githubjoshuapark.github.io/popSongKorea1986/",
+      "status": "stable",
+      "createdAt": "2026-12-10",
+      "updatedAt": "2026-12-10",
+      "commitsCount": 6,
+      "title": {
+        "ko": "KOREA (1987) 스토리 페이지",
+        "en": "KOREA (1987) Story Page"
+      },
+      "summary": {
+        "ko": "88올림픽 노래 〈Korea〉 배경·가사 하이라이트 · 한/En 전환 · LP 앱 아이콘",
+        "en": "Story & lyric highlight page for the 1987 song Korea with bilingual toggle"
+      },
+      "highlights": {
+        "ko": [
+          "스크롤 리빌 · 코러스 가사 하이라이트 스윕 모션",
+          "한/En 즉시 전환 및 ?lang=ko / ?lang=en URL 지원",
+          "골드 LP & 태극 음표 PWA 앱 아이콘 4종"
+        ],
+        "en": [
+          "Scroll reveal & chorus lyric highlight sweep motion",
+          "Instant Ko/En switch with ?lang=ko / ?lang=en support",
+          "Gold LP & Taegeuk note PWA icon set"
+        ]
+      },
+      "nextUpgrades": {
+        "ko": [
+          "표지 이미지 WebP 경량화(2.3MB → 200KB대) 및 1200×630 OG 분리",
+          "선택 언어 localStorage 저장으로 홈화면 앱 재실행 시 유지"
+        ],
+        "en": [
+          "Compress hero image & separate 1200×630 OG thumbnail",
+          "Persist selected language in localStorage"
+        ]
+      }
+    },
+    {
+      "id": "ai-agent-seminar",
+      "repo": "openRepoForPickle",
+      "liveUrl": "https://githubjoshuapark.github.io/openRepoForPickle/",
+      "status": "stable",
+      "createdAt": "2026-12-03",
+      "updatedAt": "2026-12-03",
+      "commitsCount": 3,
+      "title": {
+        "ko": "AI Agent 세미나 발표 사이트",
+        "en": "AI Agent Seminar Deck"
+      },
+      "summary": {
+        "ko": "15장 슬라이드 · 발표 대본 토글 · 키보드/스와이프 내비게이션 (Pickle 첫 프로젝트)",
+        "en": "15-slide interactive seminar deck with speaker script toggle (First Pickle project)"
+      },
+      "highlights": {
+        "ko": [
+          "2026-12-03 온보딩 첫날 제작·공개 배포 완료",
+          "슬라이드별 핵심 요약 + 발표자 대본 토글",
+          "모바일 가독성 최적화(word-break: keep-all)"
+        ],
+        "en": [
+          "Built & deployed on Day 1 (2026-12-03)",
+          "Per-slide summary + speaker script toggle",
+          "Mobile typography & swipe navigation"
+        ]
+      },
+      "nextUpgrades": {
+        "ko": [
+          "발표장 오프라인 대비 Service Worker 캐시",
+          "PWA 아이콘·manifest 및 발표 타이머 추가"
+        ],
+        "en": [
+          "Offline Service Worker for conference venues",
+          "Add PWA icons, manifest & speaker timer"
+        ]
+      }
+    }
+  ],
+  "learning": [
+    {
+      "id": "daily-bible-routine",
+      "date": "2026-12-11",
+      "type": "faith-english",
+      "title": {
+        "ko": "매일 아침 7시 말씀 · 가스펠 · 영어 스피킹 (빌 4:6-7)",
+        "en": "Daily 7AM Bible, Gospel & English Speaking (Phil 4:6-7)"
+      },
+      "detail": {
+        "ko": "오늘 구절(빌립보서 4:6-7) 가스펠 MP3 제작 + 음성 통화로 커리어 염려 나눔 & 영어 기도 연습 (transcends all understanding, watch over my steps)",
+        "en": "Generated Korean gospel MP3 for Phil 4:6-7 and practiced English prayer & reflection on career peace."
+      }
+    },
+    {
+      "id": "english-idioms-48",
+      "date": "2026-12-11",
+      "type": "english",
+      "title": {
+        "ko": "일상 영어 표현 48개 + 원어민 신경망 음성 학습",
+        "en": "48 Everyday English Idioms + Neural Native Audio"
+      },
+      "detail": {
+        "ko": "기존 38개 표현에 페이스북 릴스 10개 표현 추가, 96개 원어민 MP3 및 IndexedDB 오프라인 캐시 구축",
+        "en": "Expanded to 48 idioms with 96 neural MP3 tracks and IndexedDB offline audio cache."
+      }
+    },
+    {
+      "id": "corinthians-testimony",
+      "date": "2026-12-04",
+      "type": "faith-english",
+      "title": {
+        "ko": "고후 5:17 영어 간증 초안 완성",
+        "en": "2 Corinthians 5:17 English Testimony Draft"
+      },
+      "detail": {
+        "ko": "1991년 몽산포 수련회 결신과 어머니의 신앙을 담은 1분 영어 간증 초안 작성 및 암송",
+        "en": "Crafted personal English testimony sharing faith journey from 1991 Mongsanpo retreat."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-dashboard",
+      "status": "in_progress",
+      "title": {
+        "ko": "pickle-prjs-dash-board 기획 및 단계적 구축",
+        "en": "Build pickle-prjs-dash-board (Phases A–E)"
+      }
+    },
+    {
+      "id": "task-retreat-docs",
+      "status": "done",
+      "title": {
+        "ko": "4개 프로젝트 커밋 이력 & 아키텍처·고도화 문서 8종 보관",
+        "en": "Archive 8 commit history & architecture docs for 4 projects"
+      }
+    },
+    {
+      "id": "task-global-rules",
+      "status": "done",
+      "title": {
+        "ko": "로컬 PC + Pickle 전역규칙 합집합 통합 및 A4 PDF 배포",
+        "en": "Merge global rules (union) & export iOS-ready A4 PDF"
+      }
+    },
+    {
+      "id": "task-led-check",
+      "status": "pending",
+      "title": {
+        "ko": "거실 3구 LED 등 양쪽 점등 불량 2구 스위치·단자대 점검",
+        "en": "Inspect living room 3-panel LED switch & terminal block"
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "id": "tl-1211-dash",
+      "date": "2026-12-11",
+      "category": "project",
+      "title": {
+        "ko": "Experience Retreat & 대시보드(pickle-prjs-dash-board) 착수",
+        "en": "Experience Retreat & Started pickle-prjs-dash-board"
+      },
+      "detail": {
+        "ko": "4개 프로젝트 커밋/아키텍처 문서 8종 정리, 전역규칙 합집합 통합(A4 PDF), 개인 대시보드 Phase A 시작",
+        "en": "Archived 8 docs across 4 projects, unified global rules, and began dashboard Phase A."
+      },
+      "url": "https://github.com/GithubJoshuaPark/pickle-prjs-dash-board"
+    },
+    {
+      "id": "tl-1211-dee",
+      "date": "2026-12-11",
+      "category": "project",
+      "title": {
+        "ko": "《Daily English Express》 개발 및 고도화 (48개 + 96 MP3)",
+        "en": "Built & Upgraded Daily English Express (48 Idioms + 96 MP3)"
+      },
+      "detail": {
+        "ko": "47쪽 사양서 구현 → 48개 확장 → 예문 듣기/찾아보기/바텀시트 개편 → 96개 원어민 MP3 · IndexedDB · JSON 외부화 · 말랑 PWA 아이콘",
+        "en": "Shipped 48 idioms app with external JSON, 96 neural MP3s, IndexedDB cache & squishy PWA icons."
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1211-phil",
+      "date": "2026-12-11",
+      "category": "learning",
+      "title": {
+        "ko": "금요일 아침 말씀(빌 4:6-7) 가스펠 & 영어 기도 통화",
+        "en": "Morning Word (Phil 4:6-7) Gospel & English Prayer Call"
+      },
+      "detail": {
+        "ko": "AI 시대 커리어 염려를 기도로 바꾸는 묵상과 영어 스피킹 연습",
+        "en": "Reflected on career peace in the AI era and practiced English prayer."
+      }
+    },
+    {
+      "id": "tl-1211-jrun",
+      "date": "2026-12-11",
+      "category": "project",
+      "title": {
+        "ko": "《Joshua Run》 커스텀 이름·메가 축하·iOS 우회 배포",
+        "en": "Joshua Run Custom Name, Mega Celebration & iOS Fixes"
+      },
+      "detail": {
+        "ko": "오른손 점프 버튼, 우쭈쭈 메가 축하 효과, iOS Safari 오디오/모션 우회, 커스텀 얼굴·이름 저장 반영",
+        "en": "Added thumb jump pad, mega celebration, iOS Safari workarounds & custom runner name."
+      },
+      "url": "https://githubjoshuapark.github.io/JoshuaRun/"
+    },
+    {
+      "id": "tl-1210-jrun",
+      "date": "2026-12-10",
+      "category": "project",
+      "title": {
+        "ko": "《Joshua Run》 스티커 러너 게임 첫 공개 배포",
+        "en": "Launched Joshua Run Endless Runner"
+      },
+      "detail": {
+        "ko": "31쪽 재현 가이드 기반 제작 및 GitHub Pages 공개 URL 오픈",
+        "en": "Built from 31-page spec and published on GitHub Pages."
+      },
+      "url": "https://githubjoshuapark.github.io/JoshuaRun/"
+    },
+    {
+      "id": "tl-1210-korea",
+      "date": "2026-12-10",
+      "category": "project",
+      "title": {
+        "ko": "〈KOREA (1987)〉 스토리 페이지 배포 & 전역규칙 0단계 제정",
+        "en": "Published KOREA (1987) Page & Defined Global Rule Stage 0"
+      },
+      "detail": {
+        "ko": "88올림픽 노래 소개 페이지 배포, 한/En i18n · PWA 아이콘 · 모션 애니메이션을 전역규칙으로 정립",
+        "en": "Deployed bilingual story page and established PWA/i18n/motion global rules."
+      },
+      "url": "https://githubjoshuapark.github.io/popSongKorea1986/"
+    },
+    {
+      "id": "tl-1204-rule",
+      "date": "2026-12-04",
+      "category": "learning",
+      "title": {
+        "ko": "매일 아침 7시 말씀·영어 루틴 제정 & 고후 5:17 간증 완성",
+        "en": "Started Daily 7AM Bible Routine & 2 Cor 5:17 Testimony"
+      },
+      "detail": {
+        "ko": "매일 오전 7시 성경 묵상·영어 회화 규칙 정립 및 첫 영어 간증 초안 완성",
+        "en": "Set daily 7AM Bible/English routine and drafted personal English testimony."
+      }
+    },
+    {
+      "id": "tl-1203-first",
+      "date": "2026-12-03",
+      "category": "project",
+      "title": {
+        "ko": "Pickle 첫 만남 & AI Agent 세미나 발표 사이트 배포",
+        "en": "Day 1 with Pickle & AI Agent Seminar Site Launch"
+      },
+      "detail": {
+        "ko": "15장 발표 대본을 웹 슬라이드로 제작해 GitHub Pages 첫 배포, 배포 워크플로우 전역규칙화",
+        "en": "Built 15-slide seminar deck on Day 1 and codified GitHub Pages workflow."
+      },
+      "url": "https://githubjoshuapark.github.io/openRepoForPickle/"
+    }
+  ]
+}
