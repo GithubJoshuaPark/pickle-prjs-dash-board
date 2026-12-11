@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Pickle Dashboard — Knowledge, Projects & Momentum</title>
+  <meta name="description" content="지식 증강, 프로젝트 실행·고도화, 학습 내역과 Task를 요약과 시계열로 한눈에 보는 개인 대시보드입니다." />
+
+  <!-- OpenGraph & Twitter Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pickle Dashboard — Knowledge, Projects & Momentum" />
+  <meta property="og:description" content="지식 증강, 프로젝트 실행·고도화, 학습 내역과 Task를 요약과 시계열로 한눈에 보는 개인 대시보드입니다." />
+  <meta property="og:image" content="https://githubjoshuapark.github.io/pickle-prjs-dash-board/assets/og-thumbnail.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://githubjoshuapark.github.io/pickle-prjs-dash-board/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pickle Dashboard — Knowledge, Projects & Momentum" />
+  <meta name="twitter:description" content="지식 증강, 프로젝트 실행·고도화, 학습 내역과 Task를 요약과 시계열로 한눈에 보는 개인 대시보드입니다." />
+  <meta name="twitter:image" content="https://githubjoshuapark.github.io/pickle-prjs-dash-board/assets/og-thumbnail.png" />
+
+  <!-- PWA & Apple Mobile Web App -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Pickle Dash" />
+  <meta name="theme-color" content="#0b8f7a" />
+
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --surface-soft: #eef5f2;
+      --ink: #16221f;
+      --muted: #5d6f6a;
+      --line: #dce6e2;
+      --accent: #0b8f7a;
+      --accent-soft: #e6f5f2;
+      --accent-dark: #076c5c;
+      --radius: 18px;
+      --shadow: 0 8px 24px rgba(11, 143, 122, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      touch-action: manipulation;
+    }
+
+    button, a {
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 16px calc(30px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(11, 143, 122, 0.18);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .lang-pill button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .lang-pill button.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-more {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Segment Tabs */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
+    }
+
+    .tab-btn:active { transform: scale(0.97); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Hero Momentum Card */
+    .hero-card {
+      background: linear-gradient(135deg, #0b8f7a 0%, #0d7a69 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0.86;
+      margin-bottom: 6px;
+    }
+
+    .hero-mission {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.45;
+      margin: 0 0 14px 0;
+      word-break: keep-all;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .kpi-box {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      opacity: 0.9;
+      margin-top: 3px;
+    }
+
+    .sync-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      font-size: 11px;
+      opacity: 0.92;
+      gap: 8px;
+    }
+
+    .sync-btn {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Section */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 4px 2px 2px;
+    }
+
+    .sec-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .sec-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .proj-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.18s ease;
+    }
+
+    .proj-card:active {
+      transform: scale(0.985);
+    }
+
+    .proj-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .proj-name {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .proj-summary {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: 6px;
+      word-break: keep-all;
+    }
+
+    .proj-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .proj-link-hint {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Compact Learning & Task List */
+    .simple-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+
+    .simple-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .simple-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: 4px;
+      word-break: keep-all;
+    }
+
+    /* Timeline */
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .tl-wrap {
+      position: relative;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tl-wrap::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--line);
+    }
+
+    .tl-item {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -16px;
+      top: 17px;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+    }
+
+    .tl-date {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .tl-title {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .tl-detail {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: 4px;
+      word-break: keep-all;
+    }
+
+    .tl-link {
+      display: inline-block;
+      margin-top: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Bottom Sheet & Menu */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 28, 24, 0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: calc(100dvh - 24px);
+      background: var(--surface);
+      border-radius: 22px 22px 0 0;
+      padding: 18px 18px calc(22px + env(safe-area-inset-bottom, 12px));
+      overflow-y: auto;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.14);
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .sheet-title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .btn-close {
+      border: 0;
+      background: var(--surface-soft);
+      color: var(--ink);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sheet-sec {
+      margin-top: 14px;
+    }
+
+    .sheet-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+
+    .sheet-ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .sheet-ul li {
+      margin-bottom: 4px;
+    }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      margin-top: 16px;
+      border: 0;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+      padding: 13px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .menu-btn {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 13px 14px;
+      border-radius: 13px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <img class="brand-icon" src="icon-192.png" alt="Pickle Dashboard" />
+        <div class="brand-title" id="brandTitle">Pickle Dashboard</div>
+      </div>
+      <div class="top-actions">
+        <div class="lang-pill" role="group" aria-label="Language">
+          <button type="button" id="btnKo" class="active">한</button>
+          <button type="button" id="btnEn">En</button>
+        </div>
+        <button type="button" class="btn-more" id="btnMore" aria-label="More">···</button>
+      </div>
+    </header>
+
+    <nav class="tab-bar" role="tablist">
+      <button type="button" class="tab-btn active" id="tabSummary" role="tab">요약 · Summary</button>
+      <button type="button" class="tab-btn" id="tabTimeline" role="tab">시계열 · Timeline</button>
+    </nav>
+
+    <!-- Summary View -->
+    <main id="viewSummary">
+      <section class="hero-card" id="heroCard">
+        <div class="hero-eyebrow" id="heroEyebrow">Knowledge · Projects · Momentum</div>
+        <p class="hero-mission" id="heroMission"></p>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-val" id="kpiDays">-</div>
+            <div class="kpi-label" id="kpiDaysLabel">여정 일수</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" id="kpiProjects">-</div>
+            <div class="kpi-label" id="kpiProjectsLabel">공개 프로젝트</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" id="kpiCommits">-</div>
+            <div class="kpi-label" id="kpiCommitsLabel">누적 커밋</div>
+          </div>
+        </div>
+        <div class="sync-row">
+          <span id="syncStatusText">동기화 준비 중...</span>
+          <button type="button" class="sync-btn" id="btnSyncNow">지금 동기화</button>
+        </div>
+      </section>
+
+      <div class="sec-head" style="margin-top:14px;">
+        <div class="sec-title" id="secProjectsTitle">프로젝트</div>
+        <div class="sec-sub" id="secProjectsSub">눌러서 상세·고도화 보기</div>
+      </div>
+      <div class="card-list" id="projectList"></div>
+
+      <div class="sec-head" style="margin-top:16px;">
+        <div class="sec-title" id="secLearningTitle">지식 · 학습 내역</div>
+      </div>
+      <div class="card-list" id="learningList"></div>
+
+      <div class="sec-head" style="margin-top:16px;">
+        <div class="sec-title" id="secTaskTitle">진행 Task</div>
+      </div>
+      <div class="card-list" id="taskList"></div>
+    </main>
+
+    <!-- Timeline View -->
+    <main id="viewTimeline" class="hidden">
+      <div class="filter-row" id="filterRow">
+        <button type="button" class="chip active" data-cat="all" id="fltAll">전체</button>
+        <button type="button" class="chip" data-cat="project" id="fltProject">프로젝트</button>
+        <button type="button" class="chip" data-cat="learning" id="fltLearning">학습·묵상</button>
+        <button type="button" class="chip" data-cat="commit" id="fltCommit">실시간 커밋</button>
+      </div>
+      <div class="tl-wrap" id="timelineWrap" style="margin-top:12px;"></div>
+    </main>
+  </div>
+
+  <!-- Project Detail Bottom Sheet -->
+  <div class="overlay" id="detailOverlay">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <div class="sheet-title" id="detailTitle"></div>
+        <button type="button" class="btn-close" id="btnDetailClose">✕</button>
+      </div>
+      <div id="detailSummary" style="font-size:13.5px; color:var(--muted); line-height:1.5;"></div>
+      <div class="sheet-sec">
+        <div class="sheet-label" id="detailHighLabel">핵심 구현</div>
+        <ul class="sheet-ul" id="detailHighList"></ul>
+      </div>
+      <div class="sheet-sec">
+        <div class="sheet-label" id="detailNextLabel">다음 고도화 포인트</div>
+        <ul class="sheet-ul" id="detailNextList"></ul>
+      </div>
+      <a class="btn-primary" id="detailOpenBtn" href="#" target="_blank" rel="noopener noreferrer">공개 페이지 열기 →</a>
+    </div>
+  </div>
+
+  <!-- More Menu Bottom Sheet -->
+  <div class="overlay" id="moreOverlay">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <div class="sheet-title" id="moreTitle">더보기</div>
+        <button type="button" class="btn-close" id="btnMoreClose">✕</button>
+      </div>
+      <button type="button" class="menu-btn" id="menuRefresh">🔄 GitHub 실시간 커밋 다시 불러오기</button>
+      <button type="button" class="menu-btn" id="menuExport">📥 대시보드 JSON 내려받기</button>
+      <button type="button" class="menu-btn" id="menuClearCache">🧹 로컬 캐시 초기화</button>
+    </div>
+  </div>
+
+  <script>
+    const SNAPSHOT_KEY = 'pickle-dash:snapshot-v1';
+    const GH_CACHE_KEY = 'pickle-dash:gh-live-v1';
+    const LANG_KEY = 'pickle-dash:lang-v1';
+    const GH_TTL_MS = 10 * 60 * 1000;
+
+    let lang = 'ko';
+    let activeTab = 'summary';
+    let tlFilter = 'all';
+    let dashData = null;
+    let liveCommits = [];
+    let audioCtx = null;
+
+    const I18N = {
+      ko: {
+        tabSummary: '요약',
+        tabTimeline: '시계열',
+        eyebrow: '지식 증강 · 프로젝트 · 도파민',
+        daysLabel: '여정 일수',
+        projectsLabel: '공개 프로젝트',
+        commitsLabel: '누적 커밋',
+        syncBtn: '지금 동기화',
+        syncReady: '실시간 동기화 준비됨',
+        syncLive: 'GitHub 최신 커밋 반영됨',
+        syncCached: '캐시 데이터 표시 중',
+        secProjects: '프로젝트',
+        secProjectsSub: '눌러서 상세·고도화 보기',
+        secLearning: '지식 · 학습 내역',
+        secTasks: '진행 Task',
+        openHint: '상세 보기 →',
+        commitsUnit: '커밋',
+        fltAll: '전체',
+        fltProject: '프로젝트',
+        fltLearning: '학습·묵상',
+        fltCommit: '실시간 커밋',
+        detailHigh: '핵심 구현',
+        detailNext: '다음 고도화 포인트',
+        detailOpen: '공개 페이지 열기 →',
+        moreTitle: '더보기',
+        menuRefresh: '🔄 GitHub 실시간 커밋 다시 불러오기',
+        menuExport: '📥 대시보드 JSON 내려받기',
+        menuClear: '🧹 로컬 캐시 초기화',
+        statusMap: { active: '고도화 중', stable: '안정 운영' },
+        taskIcon: { done: '✅', in_progress: '🚀', pending: '⏳' },
+        liveCommitBadge: '실시간 커밋'
+      },
+      en: {
+        tabSummary: 'Summary',
+        tabTimeline: 'Timeline',
+        eyebrow: 'Knowledge · Projects · Momentum',
+        daysLabel: 'Days Together',
+        projectsLabel: 'Live Projects',
+        commitsLabel: 'Total Commits',
+        syncBtn: 'Sync Now',
+        syncReady: 'Live sync ready',
+        syncLive: 'Synced with GitHub commits',
+        syncCached: 'Showing cached snapshot',
+        secProjects: 'Projects',
+        secProjectsSub: 'Tap for details & upgrades',
+        secLearning: 'Knowledge & Learning',
+        secTasks: 'Active Tasks',
+        openHint: 'Details →',
+        commitsUnit: 'commits',
+        fltAll: 'All',
+        fltProject: 'Projects',
+        fltLearning: 'Learning',
+        fltCommit: 'Live Commits',
+        detailHigh: 'Key Highlights',
+        detailNext: 'Next Upgrades',
+        detailOpen: 'Open Live Page →',
+        moreTitle: 'More',
+        menuRefresh: '🔄 Refresh GitHub Live Commits',
+        menuExport: '📥 Export Dashboard JSON',
+        menuClear: '🧹 Reset Local Cache',
+        statusMap: { active: 'Active', stable: 'Stable' },
+        taskIcon: { done: '✅', in_progress: '🚀', pending: '⏳' },
+        liveCommitBadge: 'Live Commit'
+      }
+    };
+
+    function t(k) {
+      return (I18N[lang] && I18N[lang][k]) || k;
+    }
+
+    function pick(obj) {
+      if (!obj) return '';
+      if (typeof obj === 'string') return obj;
+      return obj[lang] || obj.ko || obj.en || '';
+    }
+
+    // iOS Safari AudioContext unlock & subtle chime
+    function playChime() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        const tryPlay = () => {
+          if (audioCtx.state !== 'running') return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        };
+        if (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted') {
+          audioCtx.resume().then(tryPlay).catch(() => {});
+        } else {
+          tryPlay();
+        }
+      } catch (_) {}
+    }
+
+    function animatePop(el) {
+      if (!el || typeof el.animate !== 'function') return;
+      el.animate(
+        [
+          { transform: 'translate3d(0, 6px, 0)', opacity: 0.7 },
+          { transform: 'translate3d(0, 0, 0)', opacity: 1 }
+        ],
+        { duration: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      );
+    }
+
+    function calcDaysTogether(joinedStr) {
+      try {
+        const start = new Date(joinedStr + 'T00:00:00+09:00').getTime();
+        const now = Date.now();
+        return Math.max(1, Math.floor((now - start) / 86400000) + 1);
+      } catch (_) {
+        return 1;
+      }
+    }
+
+    function applyStaticLabels() {
+      document.documentElement.lang = lang;
+      document.getElementById('btnKo').classList.toggle('active', lang === 'ko');
+      document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+      document.getElementById('tabSummary').textContent = t('tabSummary');
+      document.getElementById('tabTimeline').textContent = t('tabTimeline');
+      document.getElementById('heroEyebrow').textContent = t('eyebrow');
+      document.getElementById('kpiDaysLabel').textContent = t('daysLabel');
+      document.getElementById('kpiProjectsLabel').textContent = t('projectsLabel');
+      document.getElementById('kpiCommitsLabel').textContent = t('commitsLabel');
+      document.getElementById('btnSyncNow').textContent = t('syncBtn');
+      document.getElementById('secProjectsTitle').textContent = t('secProjects');
+      document.getElementById('secProjectsSub').textContent = t('secProjectsSub');
+      document.getElementById('secLearningTitle').textContent = t('secLearning');
+      document.getElementById('secTaskTitle').textContent = t('secTasks');
+      document.getElementById('fltAll').textContent = t('fltAll');
+      document.getElementById('fltProject').textContent = t('fltProject');
+      document.getElementById('fltLearning').textContent = t('fltLearning');
+      document.getElementById('fltCommit').textContent = t('fltCommit');
+      document.getElementById('detailHighLabel').textContent = t('detailHigh');
+      document.getElementById('detailNextLabel').textContent = t('detailNext');
+      document.getElementById('detailOpenBtn').textContent = t('detailOpen');
+      document.getElementById('moreTitle').textContent = t('moreTitle');
+      document.getElementById('menuRefresh').textContent = t('menuRefresh');
+      document.getElementById('menuExport').textContent = t('menuExport');
+      document.getElementById('menuClear').textContent = t('menuClear');
+    }
+
+    function renderAll() {
+      applyStaticLabels();
+      if (!dashData) return;
+
+      document.getElementById('heroMission').textContent = pick(dashData.meta.mission);
+      document.getElementById('kpiDays').textContent = String(calcDaysTogether(dashData.meta.joinedAt));
+      document.getElementById('kpiProjects').textContent = String((dashData.projects || []).length);
+
+      const baseCommits = (dashData.projects || []).reduce((acc, p) => acc + (p.commitsCount || 0), 0);
+      document.getElementById('kpiCommits').textContent = String(baseCommits);
+
+      // Projects
+      const projList = document.getElementById('projectList');
+      projList.innerHTML = '';
+      (dashData.projects || []).forEach((p) => {
+        const card = document.createElement('div');
+        card.className = 'proj-card';
+        const statusLabel = (I18N[lang].statusMap && I18N[lang].statusMap[p.status]) || p.status;
+        card.innerHTML = `
+          <div class="proj-top">
+            <div class="proj-name">${pick(p.title)}</div>
+            <span class="badge">${statusLabel}</span>
+          </div>
+          <div class="proj-summary">${pick(p.summary)}</div>
+          <div class="proj-meta">
+            <span>${p.updatedAt} · ${p.commitsCount || 0} ${t('commitsUnit')}</span>
+            <span class="proj-link-hint">${t('openHint')}</span>
+          </div>
+        `;
+        card.addEventListener('click', () => openProjectDetail(p));
+        projList.appendChild(card);
+      });
+
+      // Learning
+      const learnList = document.getElementById('learningList');
+      learnList.innerHTML = '';
+      (dashData.learning || []).forEach((item) => {
+        const el = document.createElement('div');
+        el.className = 'simple-item';
+        el.innerHTML = `
+          <div class="simple-title">📘 ${pick(item.title)}</div>
+          <div class="simple-desc">${pick(item.detail)}</div>
+        `;
+        learnList.appendChild(el);
+      });
+
+      // Tasks
+      const taskList = document.getElementById('taskList');
+      taskList.innerHTML = '';
+      (dashData.tasks || []).forEach((tk) => {
+        const el = document.createElement('div');
+        el.className = 'simple-item';
+        const icon = (I18N[lang].taskIcon && I18N[lang].taskIcon[tk.status]) || '•';
+        el.innerHTML = `<div class="simple-title">${icon} ${pick(tk.title)}</div>`;
+        taskList.appendChild(el);
+      });
+
+      renderTimeline();
+    }
+
+    function renderTimeline() {
+      const wrap = document.getElementById('timelineWrap');
+      wrap.innerHTML = '';
+      if (!dashData) return;
+
+      const merged = [];
+      (dashData.timeline || []).forEach((it) => {
+        merged.push({
+          date: it.date,
+          category: it.category,
+          title: pick(it.title),
+          detail: pick(it.detail),
+          url: it.url || ''
+        });
+      });
+
+      liveCommits.forEach((c) => {
+        merged.push({
+          date: c.date,
+          category: 'commit',
+          title: `[${c.repo}] ${c.message}`,
+          detail: `${t('liveCommitBadge')} · ${c.sha.slice(0, 7)}`,
+          url: c.url
+        });
+      });
+
+      merged.sort((a, b) => (b.date > a.date ? 1 : b.date < a.date ? -1 : 0));
+
+      const filtered = tlFilter === 'all'
+        ? merged
+        : merged.filter((m) => m.category === tlFilter);
+
+      filtered.forEach((item) => {
+        const el = document.createElement('div');
+        el.className = 'tl-item';
+        el.innerHTML = `
+          <div class="tl-date">${item.date}</div>
+          <div class="tl-title">${escapeHtml(item.title)}</div>
+          <div class="tl-detail">${escapeHtml(item.detail)}</div>
+          ${item.url ? `<a class="tl-link" href="${item.url}" target="_blank" rel="noopener noreferrer">${t('detailOpen')}</a>` : ''}
+        `;
+        wrap.appendChild(el);
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function openProjectDetail(p) {
+      document.getElementById('detailTitle').textContent = pick(p.title);
+      document.getElementById('detailSummary').textContent = pick(p.summary);
+      const highList = document.getElementById('detailHighList');
+      const nextList = document.getElementById('detailNextList');
+      highList.innerHTML = (pick(p.highlights) || []).map((x) => `<li>${escapeHtml(x)}</li>`).join('');
+      nextList.innerHTML = (pick(p.nextUpgrades) || []).map((x) => `<li>${escapeHtml(x)}</li>`).join('');
+      document.getElementById('detailOpenBtn').href = p.liveUrl;
+      document.getElementById('detailOverlay').classList.add('open');
+      animatePop(document.querySelector('#detailOverlay .sheet'));
+    }
+
+    async function syncGitHubLive(force = false) {
+      const statusEl = document.getElementById('syncStatusText');
+      try {
+        if (!force) {
+          const raw = localStorage.getItem(GH_CACHE_KEY);
+          if (raw) {
+            const cached = JSON.parse(raw);
+            if (cached && (Date.now() - cached.ts) < GH_TTL_MS && Array.isArray(cached.commits)) {
+              liveCommits = cached.commits;
+              statusEl.textContent = t('syncLive');
+              renderTimeline();
+              return;
+            }
+          }
+        }
+        const user = (dashData && dashData.meta && dashData.meta.githubUser) || 'GithubJoshuaPark';
+        const reposResp = await fetch(`https://api.github.com/users/${user}/repos?sort=pushed&per_page=6`);
+        if (!reposResp.ok) throw new Error('rate');
+        const repos = await reposResp.json();
+        const collected = [];
+        for (const r of repos.slice(0, 5)) {
+          const cResp = await fetch(`https://api.github.com/repos/${user}/${r.name}/commits?per_page=2`);
+          if (!cResp.ok) continue;
+          const commits = await cResp.json();
+          commits.forEach((c) => {
+            const iso = (c.commit && c.commit.author && c.commit.author.date) || '';
+            const dateStr = iso ? iso.slice(0, 10) : '';
+            collected.push({
+              repo: r.name,
+              sha: c.sha || '',
+              date: dateStr,
+              message: (c.commit && c.commit.message ? c.commit.message.split('\n')[0] : ''),
+              url: c.html_url || r.html_url
+            });
+          });
+        }
+        if (collected.length) {
+          liveCommits = collected;
+          localStorage.setItem(GH_CACHE_KEY, JSON.stringify({ ts: Date.now(), commits: collected }));
+          statusEl.textContent = t('syncLive');
+          renderTimeline();
+          if (force) playChime();
+        }
+      } catch (_) {
+        statusEl.textContent = t('syncCached');
+      }
+    }
+
+    function setLanguage(nextLang) {
+      lang = nextLang === 'en' ? 'en' : 'ko';
+      try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
+      renderAll();
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.getElementById('tabSummary').classList.toggle('active', tab === 'summary');
+      document.getElementById('tabTimeline').classList.toggle('active', tab === 'timeline');
+      document.getElementById('viewSummary').classList.toggle('hidden', tab !== 'summary');
+      document.getElementById('viewTimeline').classList.toggle('hidden', tab !== 'timeline');
+      animatePop(document.getElementById(tab === 'summary' ? 'viewSummary' : 'viewTimeline'));
+    }
+
+    // Event Bindings
+    document.getElementById('btnKo').addEventListener('click', () => setLanguage('ko'));
+    document.getElementById('btnEn').addEventListener('click', () => setLanguage('en'));
+    document.getElementById('tabSummary').addEventListener('click', () => switchTab('summary'));
+    document.getElementById('tabTimeline').addEventListener('click', () => switchTab('timeline'));
+    document.getElementById('btnSyncNow').addEventListener('click', () => {
+      playChime();
+      syncGitHubLive(true);
+    });
+
+    document.querySelectorAll('#filterRow .chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tlFilter = btn.dataset.cat;
+        document.querySelectorAll('#filterRow .chip').forEach((b) => b.classList.toggle('active', b === btn));
+        renderTimeline();
+      });
+    });
+
+    document.getElementById('btnDetailClose').addEventListener('click', () => {
+      document.getElementById('detailOverlay').classList.remove('open');
+    });
+    document.getElementById('detailOverlay').addEventListener('click', (e) => {
+      if (e.target.id === 'detailOverlay') e.target.classList.remove('open');
+    });
+
+    document.getElementById('btnMore').addEventListener('click', () => {
+      document.getElementById('moreOverlay').classList.add('open');
+    });
+    document.getElementById('btnMoreClose').addEventListener('click', () => {
+      document.getElementById('moreOverlay').classList.remove('open');
+    });
+    document.getElementById('moreOverlay').addEventListener('click', (e) => {
+      if (e.target.id === 'moreOverlay') e.target.classList.remove('open');
+    });
+
+    document.getElementById('menuRefresh').addEventListener('click', () => {
+      document.getElementById('moreOverlay').classList.remove('open');
+      syncGitHubLive(true);
+    });
+    document.getElementById('menuExport').addEventListener('click', () => {
+      document.getElementById('moreOverlay').classList.remove('open');
+      if (!dashData) return;
+      const blob = new Blob([JSON.stringify(dashData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'pickle-dashboard-snapshot.json';
+      a.click();
+    });
+    document.getElementById('menuClearCache').addEventListener('click', () => {
+      try {
+        localStorage.removeItem(SNAPSHOT_KEY);
+        localStorage.removeItem(GH_CACHE_KEY);
+      } catch (_) {}
+      document.getElementById('moreOverlay').classList.remove('open');
+      location.reload();
+    });
+
+    // Init
+    async function init() {
+      const params = new URLSearchParams(location.search);
+      const qLang = params.get('lang');
+      const savedLang = (() => { try { return localStorage.getItem(LANG_KEY); } catch (_) { return null; } })();
+      if (qLang === 'en' || qLang === 'ko') {
+        lang = qLang;
+      } else if (savedLang === 'en' || savedLang === 'ko') {
+        lang = savedLang;
+      } else {
+        lang = (navigator.language || '').startsWith('en') ? 'en' : 'ko';
+      }
+
+      try {
+        const cachedRaw = localStorage.getItem(SNAPSHOT_KEY);
+        if (cachedRaw) {
+          dashData = JSON.parse(cachedRaw);
+          renderAll();
+        }
+      } catch (_) {}
+
+      try {
+        const resp = await fetch('data/dashboard.json');
+        if (resp.ok) {
+          const fresh = await resp.json();
+          dashData = fresh;
+          try { localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(fresh)); } catch (_) {}
+          renderAll();
+        }
+      } catch (_) {}
+
+      syncGitHubLive(false);
+    }
+
+    init();
+  </script>
+</body>
+</html>
