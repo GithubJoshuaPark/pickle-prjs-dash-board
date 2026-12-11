@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-11T19:58:00+09:00",
+    "updatedAt": "2026-12-11T21:44:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -98,7 +98,7 @@
       "status": "active",
       "createdAt": "2026-12-10",
       "updatedAt": "2026-12-11",
-      "commitsCount": 12,
+      "commitsCount": 14,
       "title": {
         "ko": "Joshua Run",
         "en": "Joshua Run"
