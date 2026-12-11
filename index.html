@@ -691,6 +691,7 @@
     let dashData = null;
     let liveCommits = [];
     let audioCtx = null;
+    let syncMode = null;
 
     const I18N = {
       ko: {
@@ -830,6 +831,7 @@
       document.getElementById('kpiProjectsLabel').textContent = t('projectsLabel');
       document.getElementById('kpiCommitsLabel').textContent = t('commitsLabel');
       document.getElementById('btnSyncNow').textContent = t('syncBtn');
+      if (syncMode) document.getElementById('syncStatusText').textContent = t(syncMode);
       document.getElementById('secProjectsTitle').textContent = t('secProjects');
       document.getElementById('secProjectsSub').textContent = t('secProjectsSub');
       document.getElementById('secLearningTitle').textContent = t('secLearning');
@@ -981,7 +983,8 @@
             const cached = JSON.parse(raw);
             if (cached && (Date.now() - cached.ts) < GH_TTL_MS && Array.isArray(cached.commits)) {
               liveCommits = cached.commits;
-              statusEl.textContent = t('syncLive');
+              syncMode = 'syncLive';
+              statusEl.textContent = t(syncMode);
               renderTimeline();
               return;
             }
@@ -1011,12 +1014,14 @@
         if (collected.length) {
           liveCommits = collected;
           localStorage.setItem(GH_CACHE_KEY, JSON.stringify({ ts: Date.now(), commits: collected }));
-          statusEl.textContent = t('syncLive');
+          syncMode = 'syncLive';
+          statusEl.textContent = t(syncMode);
           renderTimeline();
           if (force) playChime();
         }
       } catch (_) {
-        statusEl.textContent = t('syncCached');
+        syncMode = 'syncCached';
+        statusEl.textContent = t(syncMode);
       }
     }
 
