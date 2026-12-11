@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-12T01:45:00+09:00",
+    "updatedAt": "2026-12-12T07:01:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-12",
-      "commitsCount": 24,
+      "commitsCount": 25,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -220,15 +220,15 @@
   "learning": [
     {
       "id": "daily-bible-routine",
-      "date": "2026-12-11",
+      "date": "2026-12-12",
       "type": "faith-english",
       "title": {
-        "ko": "매일 아침 7시 말씀 · 가스펠 · 영어 스피킹 (빌 4:6-7)",
-        "en": "Daily 7AM Bible, Gospel & English Speaking (Phil 4:6-7)"
+        "ko": "매일 아침 7시 말씀 · 가스펠 · 영어 스피킹 (마 18:20 · 교제)",
+        "en": "Daily 7AM Bible, Gospel & English Speaking (Matt 18:20 · Fellowship)"
       },
       "detail": {
-        "ko": "오늘 구절(빌립보서 4:6-7) 가스펠 MP3 제작 + 음성 통화로 커리어 염려 나눔 & 영어 기도 연습 (transcends all understanding, watch over my steps)",
-        "en": "Generated Korean gospel MP3 for Phil 4:6-7 and practiced English prayer & reflection on career peace."
+        "ko": "오늘 구절(마태복음 18:20, 주님의 이름으로 모인 곳의 임재와 교제) 한국어 가스펠 MP3 제작 및 묵상·영어 회화 준비",
+        "en": "Generated Korean gospel MP3 for Matthew 18:20 (Fellowship) and prepared daily English reflection."
       }
     },
     {
@@ -293,6 +293,19 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1212-matt18",
+      "date": "2026-12-12",
+      "category": "learning",
+      "title": {
+        "ko": "토요일 아침 말씀(마 18:20 · 교제) 가스펠 MP3 & 묵상",
+        "en": "Saturday Morning Word (Matt 18:20 · Fellowship) Gospel MP3"
+      },
+      "detail": {
+        "ko": "두 세 사람이 내 이름으로 모인 곳에 함께하시는 주님의 임재와 성도의 교제 묵상 및 한국어 가스펠 제작",
+        "en": "Reflected on Christ's presence in fellowship (Matthew 18:20) and generated daily Korean gospel worship MP3."
+      }
+    },
     {
       "id": "tl-1212-jrun",
       "date": "2026-12-12",
