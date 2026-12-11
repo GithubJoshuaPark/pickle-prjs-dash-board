@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-12T00:25:00+09:00",
+    "updatedAt": "2026-12-12T00:55:43+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-11",
-      "commitsCount": 21,
+      "commitsCount": 22,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -57,7 +57,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-12",
-      "commitsCount": 36,
+      "commitsCount": 37,
       "title": {
         "ko": "Daily English Express",
         "en": "Daily English Express"
@@ -71,13 +71,15 @@
           "data/expressions.json(58개) 외부 분리 + localStorage 캐시",
           "116개 신경망 원어민 MP3 + IndexedDB 영구 캐시",
           "풀-하이트 바텀 시트 · 전용 찾아보기 · 말랑한 PWA 아이콘",
-          "known·퀴즈 기록·한/En 선택 localStorage 영속화(새로고침 유지, <html lang> 동기화)"
+          "known·퀴즈 기록·한/En 선택 localStorage 영속화(새로고침 유지, <html lang> 동기화)",
+          "seen/known을 item.id 문자열로 저장 + 구버전 숫자 인덱스 무손실 자동 마이그레이션(오디오 키 불일치·failedAudioKeys 초기화)"
         ],
         "en": [
           "Externalized data/expressions.json (58 idioms) + localStorage cache",
           "116 neural native MP3s + IndexedDB persistent cache",
           "Tall bottom sheet, dedicated browse view & cute PWA icons",
-          "Known marks, quiz history & 한/En choice persist in localStorage (survives reload, <html lang> in sync)"
+          "Known marks, quiz history & 한/En choice persist in localStorage (survives reload, <html lang> in sync)",
+          "seen/known keyed by item.id string with lossless auto-migration of legacy numeric indexes; failedAudioKeys cleared so audio keys match ids"
         ]
       },
       "nextUpgrades": {
@@ -287,6 +289,20 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1212-dee-id",
+      "date": "2026-12-12",
+      "category": "project",
+      "title": {
+        "ko": "《Daily English Express》 seen/known을 item.id 기반으로 전환 (무손실 마이그레이션)",
+        "en": "Daily English Express — seen/known switched to item.id with lossless migration"
+      },
+      "detail": {
+        "ko": "구버전 숫자 인덱스([0,1]/[0])를 [\"01\",\"02\"]/[\"01\"]로 자동 마이그레이션, 새 known은 문자열 id로 저장, failedAudioKeys 초기화로 오디오 키를 id와 일치 — 390px 라이브 검증·콘솔 0건(커밋 03fb776)",
+        "en": "Legacy numeric indexes auto-migrate to [\"01\",\"02\"]/[\"01\"], new known marks store the string id, and failedAudioKeys is cleared so audio keys follow ids; verified on the live 390px build with zero console errors (commit 03fb776)."
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1212-dee-step1",
       "date": "2026-12-12",
