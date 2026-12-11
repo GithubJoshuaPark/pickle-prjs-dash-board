@@ -98,7 +98,7 @@
       "status": "active",
       "createdAt": "2026-12-10",
       "updatedAt": "2026-12-11",
-      "commitsCount": 11,
+      "commitsCount": 12,
       "title": {
         "ko": "Joshua Run",
         "en": "Joshua Run"
@@ -110,13 +110,13 @@
       "highlights": {
         "ko": [
           "커스텀 얼굴·이름(localStorage) 및 우쭈쭈 축하 보간",
-          "오른손 엄지 점프 버튼(동심원·형광) 및 4종 토큰 웨이브",
-          "Web Audio 11종 효과음 & iOS Safari 모션·오디오 잠금 우회"
+          "7종 풍성 토큰 웨이브(이중 아치·물결·소나기) & 터보 피버 1.35×",
+          "오른손 엄지 점프 버튼 & iOS Safari 모션·오디오 잠금 우회"
         ],
         "en": [
           "Custom face & runner name persisted in localStorage",
-          "Right-thumb jump pad with glow & ripple effects",
-          "11 Web Audio SFX & iOS Safari motion/audio workarounds"
+          "7 rich token waves (double arc, sine ribbon, shower) & 1.35× Turbo Fever",
+          "Right-thumb jump pad & iOS Safari motion/audio workarounds"
         ]
       },
       "nextUpgrades": {
