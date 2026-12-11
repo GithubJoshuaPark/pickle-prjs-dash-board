@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-11T18:58:00+09:00",
+    "updatedAt": "2026-12-11T19:58:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -12,13 +12,52 @@
   },
   "projects": [
     {
+      "id": "pickle-prjs-dash-board",
+      "repo": "pickle-prjs-dash-board",
+      "liveUrl": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/",
+      "status": "active",
+      "createdAt": "2026-12-11",
+      "updatedAt": "2026-12-11",
+      "commitsCount": 7,
+      "title": {
+        "ko": "Pickle Projects Dashboard",
+        "en": "Pickle Projects Dashboard"
+      },
+      "summary": {
+        "ko": "지식 증강 · 프로젝트 · 학습 내역 · 실시간 GitHub 커밋을 요약과 시계열로 보는 개인 허브",
+        "en": "Personal hub tracking knowledge growth, projects, learning & live GitHub commits"
+      },
+      "highlights": {
+        "ko": [
+          "요약 · 시계열 2탭 극단적 단순 UI & Dark/White 토글",
+          "data/dashboard.json + GitHub 라이브 커밋 2중 동기화",
+          "더보기 메뉴 공유 복사 & 말랑한 PWA 아이콘 4종"
+        ],
+        "en": [
+          "2-tab Summary & Timeline UI with Dark/White theme toggle",
+          "Dual sync: data/dashboard.json + live GitHub commits",
+          "More-menu share link copy & squishy PWA icon set"
+        ]
+      },
+      "nextUpgrades": {
+        "ko": [
+          "배포 완료 및 매일 아침 7시 말씀 루틴과 dashboard.json 자동 동기화",
+          "프로젝트별 상세 커밋 그래프 및 목표 진척 시각화"
+        ],
+        "en": [
+          "Auto-sync dashboard.json on deploys and 7AM Bible routine",
+          "Add per-project commit sparklines & goal progress"
+        ]
+      }
+    },
+    {
       "id": "daily-english-express",
       "repo": "DailyEnglishExpress",
       "liveUrl": "https://githubjoshuapark.github.io/DailyEnglishExpress/",
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-11",
-      "commitsCount": 35,
+      "commitsCount": 36,
       "title": {
         "ko": "Daily English Express",
         "en": "Daily English Express"
@@ -216,10 +255,10 @@
   "tasks": [
     {
       "id": "task-dashboard",
-      "status": "in_progress",
+      "status": "done",
       "title": {
-        "ko": "pickle-prjs-dash-board 기획 및 단계적 구축",
-        "en": "Build pickle-prjs-dash-board (Phases A–E)"
+        "ko": "pickle-prjs-dash-board 구축·배포 및 자동 갱신 규칙 연결",
+        "en": "Built pickle-prjs-dash-board & linked auto-sync rules"
       }
     },
     {
