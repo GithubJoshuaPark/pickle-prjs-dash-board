@@ -632,6 +632,33 @@
       cursor: pointer;
     }
 
+    .share-toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+      transform: translate3d(-50%, 14px, 0);
+      background: rgba(20, 32, 29, 0.94);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 120;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .share-toast.show {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+
     .hidden {
       display: none !important;
     }
@@ -750,11 +777,14 @@
         <div class="sheet-title" id="moreTitle">더보기</div>
         <button type="button" class="btn-close" id="btnMoreClose">✕</button>
       </div>
+      <button type="button" class="menu-btn" id="menuShare">🔗 대시보드 공유하기 (링크 복사)</button>
       <button type="button" class="menu-btn" id="menuRefresh">🔄 GitHub 실시간 커밋 다시 불러오기</button>
       <button type="button" class="menu-btn" id="menuExport">📥 대시보드 JSON 내려받기</button>
       <button type="button" class="menu-btn" id="menuClearCache">🧹 로컬 캐시 초기화</button>
     </div>
   </div>
+
+  <div class="share-toast" id="shareToast" role="status" aria-live="polite"></div>
 
   <script>
     const SNAPSHOT_KEY = 'pickle-dash:snapshot-v1';
@@ -796,6 +826,7 @@
         detailNext: '다음 고도화 포인트',
         detailOpen: '공개 페이지 열기 →',
         moreTitle: '더보기',
+        menuShare: '🔗 대시보드 공유하기 (링크 복사)',
         menuRefresh: '🔄 GitHub 실시간 커밋 다시 불러오기',
         menuExport: '📥 대시보드 JSON 내려받기',
         menuClear: '🧹 로컬 캐시 초기화',
@@ -828,6 +859,7 @@
         detailNext: 'Next Upgrades',
         detailOpen: 'Open Live Page →',
         moreTitle: 'More',
+        menuShare: '🔗 Share Dashboard (Copy Link)',
         menuRefresh: '🔄 Refresh GitHub Live Commits',
         menuExport: '📥 Export Dashboard JSON',
         menuClear: '🧹 Reset Local Cache',
@@ -921,6 +953,7 @@
       document.getElementById('detailNextLabel').textContent = t('detailNext');
       document.getElementById('detailOpenBtn').textContent = t('detailOpen');
       document.getElementById('moreTitle').textContent = t('moreTitle');
+      document.getElementById('menuShare').textContent = t('menuShare');
       document.getElementById('menuRefresh').textContent = t('menuRefresh');
       document.getElementById('menuExport').textContent = t('menuExport');
       document.getElementById('menuClearCache').textContent = t('menuClear');
@@ -1150,6 +1183,55 @@
     });
     document.getElementById('moreOverlay').addEventListener('click', (e) => {
       if (e.target.id === 'moreOverlay') e.target.classList.remove('open');
+    });
+
+    let toastTimer = null;
+    function showShareToast(msg) {
+      const el = document.getElementById('shareToast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    async function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {}
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    document.getElementById('menuShare').addEventListener('click', async () => {
+      document.getElementById('moreOverlay').classList.remove('open');
+      const isKo = lang !== 'en';
+      const inviteText = isKo
+        ? "나의 지식 증강과 프로젝트 여정을 한눈에 모아 둔 개인 대시보드예요 ✨\n매일의 학습과 프로젝트 고도화 기록이 차곡차곡 쌓이는 흐름을 같이 구경해 보세요!\n\nhttps://githubjoshuapark.github.io/pickle-prjs-dash-board/"
+        : "Here's my personal Pickle Dashboard tracking knowledge growth, projects, and daily momentum ✨\n\nhttps://githubjoshuapark.github.io/pickle-prjs-dash-board/";
+      const ok = await copyTextSafe(inviteText);
+      if (ok) {
+        playChime();
+        showShareToast(isKo ? '대시보드 초대 문구와 링크를 복사했어요! 💚' : 'Copied dashboard invite & link! 💚');
+      } else {
+        showShareToast(isKo ? '복사에 실패했어요. 주소를 직접 복사해 주세요.' : 'Copy failed. Please copy the URL.');
+      }
     });
 
     document.getElementById('menuRefresh').addEventListener('click', () => {
