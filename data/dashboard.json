@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-11T23:37:00+09:00",
+    "updatedAt": "2026-12-12T00:25:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-11",
-      "commitsCount": 18,
+      "commitsCount": 21,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -56,8 +56,8 @@
       "liveUrl": "https://githubjoshuapark.github.io/DailyEnglishExpress/",
       "status": "active",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-11",
-      "commitsCount": 35,
+      "updatedAt": "2026-12-12",
+      "commitsCount": 36,
       "title": {
         "ko": "Daily English Express",
         "en": "Daily English Express"
@@ -70,22 +70,22 @@
         "ko": [
           "data/expressions.json(58개) 외부 분리 + localStorage 캐시",
           "116개 신경망 원어민 MP3 + IndexedDB 영구 캐시",
-          "풀-하이트 바텀 시트 · 전용 찾아보기 · 말랑한 PWA 아이콘"
+          "풀-하이트 바텀 시트 · 전용 찾아보기 · 말랑한 PWA 아이콘",
+          "known·퀴즈 기록·한/En 선택 localStorage 영속화(새로고침 유지, <html lang> 동기화)"
         ],
         "en": [
           "Externalized data/expressions.json (58 idioms) + localStorage cache",
           "116 neural native MP3s + IndexedDB persistent cache",
-          "Tall bottom sheet, dedicated browse view & cute PWA icons"
+          "Tall bottom sheet, dedicated browse view & cute PWA icons",
+          "Known marks, quiz history & 한/En choice persist in localStorage (survives reload, <html lang> in sync)"
         ]
       },
       "nextUpgrades": {
         "ko": [
-          "knownSet·퀴즈 점수 localStorage 영구 저장",
           "PDF 내보내기 시 긴 예문 줄바꿈·한/영 동기화",
           "오프라인 서비스워커 및 간격 반복(Leitner) 추가"
         ],
         "en": [
-          "Persist knownSet & quiz scores in localStorage",
           "Wrap long examples & sync i18n in PDF export",
           "Add offline Service Worker & spaced repetition"
         ]
@@ -287,6 +287,20 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1212-dee-step1",
+      "date": "2026-12-12",
+      "category": "project",
+      "title": {
+        "ko": "《Daily English Express》 Step 1 — known·퀴즈·언어 영속화 배포",
+        "en": "Daily English Express Step 1 — Persisted Known, Quiz & Language"
+      },
+      "detail": {
+        "ko": "known·퀴즈 기록·한/En 선택을 localStorage에 저장하고 <html lang> 동기화 — 390px·콘솔 에러 0건으로 새로고침 유지 3종 실검증 후 배포(커밋 2421103)",
+        "en": "Saved known marks, quiz history and 한/En choice to localStorage with <html lang> sync; verified all three survive reload at 390px with zero console errors (commit 2421103)."
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1211-dash",
       "date": "2026-12-11",
