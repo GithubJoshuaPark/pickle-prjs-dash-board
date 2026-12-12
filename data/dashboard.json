@@ -4,7 +4,7 @@
   "owner": "Joshua",
   "githubUser": "GithubJoshuaPark",
   "joinedAt": "2026-12-03",
-  "updatedAt": "2026-12-12T23:57:31+09:00",
+  "updatedAt": "2026-12-13T00:24:13+09:00",
   "mission": {
    "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
    "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -17,8 +17,8 @@
    "liveUrl": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/",
    "status": "active",
    "createdAt": "2026-12-11",
-   "updatedAt": "2026-12-12",
-   "commitsCount": 37,
+   "updatedAt": "2026-12-13",
+   "commitsCount": 38,
    "title": {
     "ko": "Pickle Projects Dashboard",
     "en": "Pickle Projects Dashboard"
@@ -49,7 +49,7 @@
      "Add per-project commit sparklines & goal progress"
     ]
    },
-   "lastUpdated": "2026-12-12"
+   "lastUpdated": "2026-12-13"
   },
   {
    "id": "daily-english-express",
@@ -57,8 +57,8 @@
    "liveUrl": "https://githubjoshuapark.github.io/DailyEnglishExpress/",
    "status": "active",
    "createdAt": "2026-12-11",
-   "updatedAt": "2026-12-12",
-   "commitsCount": 61,
+   "updatedAt": "2026-12-13",
+   "commitsCount": 62,
    "title": {
     "ko": "Daily Express",
     "en": "Daily Express"
@@ -71,7 +71,8 @@
      "162개 영어 신경망 원어민 MP3(+ 일본어 58개) + IndexedDB 영구 캐시",
      "풀-하이트 바텀 시트 · 전용 찾아보기 · 말랑한 PWA 아이콘",
      "known·퀴즈 기록·한/En 선택 localStorage 영속화(새로고침 유지, <html lang> 동기화)",
-     "seen/known을 item.id 문자열로 저장 + 구버전 숫자 인덱스 무손실 자동 마이그레이션(오디오 키 불일치·failedAudioKeys 초기화)"
+     "seen/known을 item.id 문자열로 저장 + 구버전 숫자 인덱스 무손실 자동 마이그레이션(오디오 키 불일치·failedAudioKeys 초기화)",
+     "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
     ],
     "en": [
      "Externalized data/eng_expressions.json (81 idioms) + localStorage cache",
@@ -79,7 +80,8 @@
      "162 English neural native MP3s (+ 58 Japanese) + IndexedDB persistent cache",
      "Tall bottom sheet, dedicated browse view & cute PWA icons",
      "Known marks, quiz history & 한/En choice persist in localStorage (survives reload, <html lang> in sync)",
-     "seen/known keyed by item.id string with lossless auto-migration of legacy numeric indexes; failedAudioKeys cleared so audio keys match ids"
+     "seen/known keyed by item.id string with lossless auto-migration of legacy numeric indexes; failedAudioKeys cleared so audio keys match ids",
+     "One-tap example copy on the card back (📋) — clipboard write with ✓ feedback & toast, no card flip (ko/ja)"
     ]
    },
    "nextUpgrades": {
@@ -92,7 +94,7 @@
      "Add offline Service Worker & spaced repetition"
     ]
    },
-   "lastUpdated": "2026-12-12"
+   "lastUpdated": "2026-12-13"
   },
   {
    "id": "joshua-run",
@@ -294,6 +296,22 @@
   }
  ],
  "timeline": [
+  {
+   "id": "tl-1213-de-copy-ex",
+   "date": "2026-12-13",
+   "type": "upgrade",
+   "category": "project",
+   "projectId": "daily-english-express",
+   "title": {
+    "ko": "《Daily Express》 카드 예문 원클릭 복사 이모지 버튼 추가",
+    "en": "Daily Express — one-tap copy button for card examples (📋)"
+   },
+   "detail": {
+    "ko": "카드 뒷면 예문 박스(`.example-box`) 우측 아래에 30×30 원형 복사 버튼(`#btnCopyExample`, 📋)을 추가하고 재빌드(`build.py`, MD5 `960d7823c810e2ac7baf8937871c4a24`). 복사 시 앞뒤 큰따옴표를 제거한 순수 예문을 클립보드에 넣고 버튼이 `✓`(`.copied`, 1.4초 후 복귀)로 바뀌며 토스트(`예문을 복사했어요! 📋` / `例文をコピーしました！ 📋`)가 뜬다. `stopPropagation`으로 카드가 앞면으로 뒤집히지 않는다. 커밋 `ddfd108`(저장소 62커밋)로 `main` 배포 후 라이브 `index.html` HTTP 200·MD5 로컬 일치(이전 `86ba0a4b…` 117,104B → 120,457B). 390×844 실측: `?lang=ko`와 `?deck=ja&lang=ja`(29개) 모두 버튼이 박스 우측 아래(오른쪽 15px·아래 13px)에 자리잡고, 클릭 시 클립보드에 `You saw Minji yesterday? Okay, what's the T?` / `はじめまして、私はジョシュアです。今日からよろしくお願いします。`가 큰따옴표 없이 복사, 뒤집힘 상태(`card-flipper flipped`) 유지, 콘솔 에러 0건·pageerror 0건·4xx/5xx 0건.",
+    "en": "Added a 30×30 round copy button (`#btnCopyExample`, 📋) at the bottom-right of the example box (`.example-box`) on the card back and rebuilt (`build.py`, MD5 `960d7823c810e2ac7baf8937871c4a24`). Copying writes the bare example (outer quotes stripped) to the clipboard, flips the button to `✓` (`.copied`, back after 1.4s) and shows a toast (`예문을 복사했어요! 📋` / `例文をコピーしました！ 📋`); `stopPropagation` keeps the card from flipping to the front. Deployed to `main` as commit `ddfd108` (repo now 62 commits); live `index.html` returns 200 with the local MD5 (117,104B → 120,457B). At 390×844, both `?lang=ko` and `?deck=ja&lang=ja` (29 items) place the button at the box's bottom-right (15px right, 13px bottom); a click copies `You saw Minji yesterday? Okay, what's the T?` / `はじめまして、私はジョシュアです。今日からよろしくお願いします。` without quotes, keeps the flip state (`card-flipper flipped`), and yields 0 console errors, 0 pageerrors and 0 4xx/5xx."
+   },
+   "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+  },
   {
    "id": "tl-1212-de-pdf-wrap",
    "date": "2026-12-12",
