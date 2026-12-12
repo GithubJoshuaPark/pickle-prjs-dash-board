@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-13T02:15:00+09:00",
+    "updatedAt": "2026-12-13T07:03:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-13",
-      "commitsCount": 44,
+      "commitsCount": 45,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -227,15 +227,15 @@
   "learning": [
     {
       "id": "daily-bible-routine",
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "type": "faith-english",
       "title": {
-        "ko": "매일 아침 7시 말씀 · 가스펠 · 영어 스피킹 (마 18:20 · 교제)",
-        "en": "Daily 7AM Bible, Gospel & English Speaking (Matt 18:20 · Fellowship)"
+        "ko": "매일 아침 7시 말씀 · 가스펠 · 영어 스피킹 (히 10:24-25 · 교제)",
+        "en": "Daily 7AM Bible, Gospel & English Speaking (Heb 10:24-25 · Fellowship)"
       },
       "detail": {
-        "ko": "오늘 구절(마태복음 18:20, 주님의 이름으로 모인 곳의 임재와 교제) 한국어 가스펠 MP3 제작 및 묵상·영어 회화 준비",
-        "en": "Generated Korean gospel MP3 for Matthew 18:20 (Fellowship) and prepared daily English reflection."
+        "ko": "오늘 구절(히브리서 10:24-25, 서로 돌아보아 사랑과 선행을 격려하며 모이기를 힘쓰자) 한국어 가스펠 MP3 제작 및 묵상·영어 회화 준비",
+        "en": "Generated Korean gospel MP3 for Hebrews 10:24-25 (Fellowship) and prepared daily English reflection."
       }
     },
     {
@@ -300,6 +300,20 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1213-bible-heb10",
+      "date": "2026-12-13",
+      "type": "learning",
+      "category": "learning",
+      "title": {
+        "ko": "오늘의 말씀 · 히 10:24-25 (교제) & 가스펠 MP3",
+        "en": "Daily Word · Hebrews 10:24-25 (Fellowship) & Gospel MP3"
+      },
+      "detail": {
+        "ko": "서로 돌아보아 사랑과 선행을 격려하며 모이기를 폐하지 말고 더욱 권하자(Day 2/60 · 신앙의 항해자). 122초 한국어 가스펠 MP3 제작 및 영어 스피킹 준비 완료.",
+        "en": "Spur one another on toward love and good deeds and keep meeting together (Day 2/60 · Navigators). 122s Korean gospel MP3 & English speaking prep ready."
+      }
+    },
     {
       "id": "tl-1213-de-step3-sw",
       "date": "2026-12-13",
