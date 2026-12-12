@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-12T20:13:37+09:00",
+    "updatedAt": "2026-12-12T20:28:20+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-12",
-      "commitsCount": 30,
+      "commitsCount": 31,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -58,7 +58,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-12",
-      "commitsCount": 46,
+      "commitsCount": 48,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -292,6 +292,22 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1212-de-lang-cycle",
+      "date": "2026-12-12",
+      "type": "upgrade",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "《Daily Express》 `한/En/日` 순환 토글 공통화 · 일본어 UI 모드 배포",
+        "en": "Daily Express — shared ko/en/ja cycle toggle & Japanese UI mode shipped"
+      },
+      "detail": {
+        "ko": "공통 컴포넌트 `PickleLangToggle`(`assets/lang-cycle-toggle.js`)를 상단 HUD에 붙여 `Aa`(폰트) + `한/En/日`(3도트 인디케이터) + 공유 + `··· 더보기`를 390px 한 줄에 정렬. 클릭 순환 한→En→日, `<html lang>` 동기화, localStorage 저장(새로고침 유지), 日本 UI 문구(その他·意味を見る·タップで意味表示 / 左右にスワイプ ← →) 적용",
+        "en": "Mounted shared PickleLangToggle (assets/lang-cycle-toggle.js) in the top HUD so Aa + ko/en/ja (3-dot indicator) + share + ··· More fit one 390px row; click cycles ko→en→ja, syncs <html lang>, persists in localStorage, and renders Japanese UI strings"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1212-de-multilingual-base",
       "date": "2026-12-12",
