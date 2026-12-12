@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-12T21:11:12+09:00",
+    "updatedAt": "2026-12-12T21:45:29+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-12",
-      "commitsCount": 33,
+      "commitsCount": 34,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -58,7 +58,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-12",
-      "commitsCount": 52,
+      "commitsCount": 54,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -292,6 +292,22 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1212-de-i18n-complete",
+      "date": "2026-12-12",
+      "type": "upgrade",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "《Daily Express》 UI 전체 i18n(한/En/日) 통합 · 더보기·퀴즈·FontSize 일본어 완비",
+        "en": "Daily Express — full UI i18n (ko/en/ja): More menu, quiz & FontSize complete"
+      },
+      "detail": {
+        "ko": "더보기 9개 항목·하단 통계(閲覧/習得/クイズ)、クイッククイズ 지문·선택지, `文字サイズ: +2px` 배지까지 일본어 UI 완비. `index.html`(MD5 55312a00…) + `assets/font-size-toggle.js`(MD5 98e119e5…) 배포, 390×844 실측에서 日/En 전환·`?deck=ja` data-deck 동기화·콘솔 에러 0건 확인",
+        "en": "Japanese UI completed across all 9 More-menu items, bottom stats (閲覧/習得/クイズ), quick-quiz prompts & options, and the 文字サイズ: +2px badge. Shipped index.html (MD5 55312a00…) + assets/font-size-toggle.js (MD5 98e119e5…); verified at 390×844 with ja/En switching, ?deck=ja data-deck sync and 0 console errors"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/?deck=ja"
+    },
     {
       "id": "tl-1212-de-ja-wrap",
       "date": "2026-12-12",
