@@ -4,7 +4,7 @@
   "owner": "Joshua",
   "githubUser": "GithubJoshuaPark",
   "joinedAt": "2026-12-03",
-  "updatedAt": "2026-12-12T23:27:31+09:00",
+  "updatedAt": "2026-12-12T23:57:31+09:00",
   "mission": {
    "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
    "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
    "status": "active",
    "createdAt": "2026-12-11",
    "updatedAt": "2026-12-12",
-   "commitsCount": 36,
+   "commitsCount": 37,
    "title": {
     "ko": "Pickle Projects Dashboard",
     "en": "Pickle Projects Dashboard"
@@ -58,7 +58,7 @@
    "status": "active",
    "createdAt": "2026-12-11",
    "updatedAt": "2026-12-12",
-   "commitsCount": 59,
+   "commitsCount": 61,
    "title": {
     "ko": "Daily Express",
     "en": "Daily Express"
@@ -84,11 +84,11 @@
    },
    "nextUpgrades": {
     "ko": [
-     "PDF 내보내기 시 긴 예문 줄바꿈·한/영 동기화",
+     "PDF 표지·덱별 목차 페이지 추가",
      "오프라인 서비스워커 및 간격 반복(Leitner) 추가"
     ],
     "en": [
-     "Wrap long examples & sync i18n in PDF export",
+     "Add PDF cover & per-deck table of contents",
      "Add offline Service Worker & spaced repetition"
     ]
    },
@@ -294,6 +294,22 @@
   }
  ],
  "timeline": [
+  {
+   "id": "tl-1212-de-pdf-wrap",
+   "date": "2026-12-12",
+   "type": "upgrade",
+   "category": "project",
+   "projectId": "daily-english-express",
+   "title": {
+    "ko": "《Daily Express》 PDF 내보내기 고도화 (긴 예문·CJK 줄바꿈 & 한/영/일 동기화)",
+    "en": "Daily Express — PDF export upgrade (long-example & CJK wrapping, ko/en/ja sync)"
+   },
+   "detail": {
+    "ko": "`build.py` PDF 내보내기에 전용 `wrapText`(단어 단위 + 긴 단어·CJK 글자 단위 분할·말줄임)를 넣어 제목 2줄·예문 3줄까지 줄바꿈하고, `UI_I18N` ko/en/ja로 PDF 라벨을 동기화(`Daily Express — 81가지 영어 표현`/`日本語表現 29選`, `MEANING · 뜻`/`意味`, `EXAMPLE · 예문`/`例文`, `페이지 24 / 27`/`1 / 10 ページ`), 일본어 덱 로마자 읽기(`r`) 줄 표시, `Learn with Maxx` 문구 제거. 검증 중 PDF 버튼이 `ReferenceError: showToast is not defined`로 즉시 죽는 회귀를 발견해 `showToast` 별칭 함수를 추가(커밋 `792030d`)하고 재배포. 라이브 index.html HTTP 200·117,104 bytes·MD5 `86ba0a4b…` 로컬 일치. 390×844에서 `··· 더보기` → `↓ 자료 다운받기 (PDF)`를 실제 클릭해 `daily-express-en-81-ko.pdf`(27쪽·4,486,946 bytes) 다운로드, 24쪽(70. Supercalifragilisticexpialidocious·71·72) 렌더링에서 한글 헤더·`MEANING · 뜻`·`페이지 24 / 27` 확인. `?deck=ja&lang=ja`에서 `↓ 資料ダウンロード (PDF)` → `daily-express-ja-29-ja.pdf`(10쪽·1,612,751 bytes), 1쪽에서 일본어 줄바꿈·로마자(`Hajimemashite, watashi wa Joshua desu…`)·`日本語表現 29選`·`1 / 10 ページ` 확인. 영어 81개·일본어 29개 전 항목 레이아웃 계산으로 카드 넘침 0건·말줄임 0건, 콘솔 에러 0건·4xx/5xx 0건.",
+    "en": "Added a dedicated `wrapText` to the PDF export in `build.py` (word-aware plus character-level splitting for long words and CJK, with ellipsis), wrapping titles up to 2 lines and examples up to 3, and synced the PDF labels through `UI_I18N` for ko/en/ja (`Daily Express — 81가지 영어 표현`/`日本語表現 29選`, `MEANING · 뜻`/`意味`, `EXAMPLE · 예문`/`例文`, `페이지 24 / 27`/`1 / 10 ページ`), printed the Japanese romaji (`r`) reading line and removed the \"Learn with Maxx\" wording. During verification the PDF button died immediately with `ReferenceError: showToast is not defined`; added a `showToast` alias (commit `792030d`) and redeployed. Live index.html returns 200 at 117,104 bytes with MD5 `86ba0a4b…` matching local. At 390×844, tapping `··· 더보기` → `↓ 자료 다운받기 (PDF)` downloaded `daily-express-en-81-ko.pdf` (27 pages, 4,486,946 bytes); page 24 (70. Supercalifragilisticexpialidocious, 71, 72) shows the Korean header, `MEANING · 뜻` and `페이지 24 / 27`. With `?deck=ja&lang=ja`, `↓ 資料ダウンロード (PDF)` downloaded `daily-express-ja-29-ja.pdf` (10 pages, 1,612,751 bytes) and page 1 shows Japanese wrapping, the romaji line (`Hajimemashite, watashi wa Joshua desu…`), `日本語表現 29選` and `1 / 10 ページ`. Layout math across every item (81 English, 29 Japanese) found 0 card overflows and 0 truncated strings; 0 console errors and 0 4xx/5xx."
+   },
+   "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+  },
   {
    "id": "tl-1212-de-jap-29",
    "date": "2026-12-12",
