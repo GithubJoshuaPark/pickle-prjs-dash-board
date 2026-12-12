@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-13T00:35:03+09:00",
+    "updatedAt": "2026-12-13T00:41:52+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-13",
-      "commitsCount": 39,
+      "commitsCount": 40,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -41,11 +41,11 @@
       },
       "nextUpgrades": {
         "ko": [
-          "배포 완료 및 매일 아침 7시 말씀 루틴과 dashboard.json 자동 동기화",
+          "Apple 캘린더 연동 일정 카드 및 주간 학습 통계 시각화",
           "프로젝트별 상세 커밋 그래프 및 목표 진척 시각화"
         ],
         "en": [
-          "Auto-sync dashboard.json on deploys and 7AM Bible routine",
+          "Apple Calendar schedule card & weekly learning stats",
           "Add per-project commit sparklines & goal progress"
         ]
       },
@@ -88,10 +88,14 @@
       },
       "nextUpgrades": {
         "ko": [
+          "중국어(🇨🇳) 덱 및 병음(Pinyin) 확장 · ZH 신경망 음성",
+          "PDF 표지 생성 날짜 KST 로컬 기준 보정 및 README 81/29 최신화",
           "간격 반복(Leitner) 복습 스케줄링",
           "오프라인 서비스워커(PWA) 캐시"
         ],
         "en": [
+          "Chinese (🇨🇳) deck & Pinyin expansion with ZH neural audio",
+          "Fix PDF cover date to local KST & update README (81 EN / 29 JA)",
           "Spaced repetition (Leitner) review scheduling",
           "Offline Service Worker (PWA) cache"
         ]
