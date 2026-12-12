@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-12T20:02:00+09:00",
+    "updatedAt": "2026-12-12T20:13:37+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-12",
-      "commitsCount": 29,
+      "commitsCount": 30,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -58,7 +58,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-12",
-      "commitsCount": 45,
+      "commitsCount": 46,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -292,6 +292,22 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1212-de-multilingual-base",
+      "date": "2026-12-12",
+      "type": "upgrade",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "다국어 기반 공사 — 더보기 국기 전환(🇺🇸/🇯🇵)·저장소 분리·빈 덱 방어",
+        "en": "Multilingual Base — Deck Switcher, Key Isolation & Empty Deck Guard"
+      },
+      "detail": {
+        "ko": "더보기 최상단 🇺🇸 영어/🇯🇵 일본어 전환 UI, localStorage·IndexedDB 키 분리, ja-JP TTS 분기, 읽기(r) 필드 및 빈 덱(0개) 방어 UI 적용",
+        "en": "Added 🇺🇸/🇯🇵 deck switcher in More menu, storage/audio key isolation, ja-JP TTS, reading(r) field & empty deck guard"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1212-de-jap-empty",
       "date": "2026-12-12",
