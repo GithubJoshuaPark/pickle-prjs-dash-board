@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-12T20:55:08+09:00",
+    "updatedAt": "2026-12-12T21:11:12+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-12",
-      "commitsCount": 32,
+      "commitsCount": 33,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -58,12 +58,12 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-12",
-      "commitsCount": 51,
+      "commitsCount": 52,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
-      "summary": "61개 일상 영어 이디엄·고급 어휘 학습 앱 (신경망 원어민 MP3 122개, IndexedDB 캐시, FontSize 토글, 한/En 전환)",
+      "summary": "영어 61개 · 일본어 17개 다국어 표현 학습 앱 (신경망 원어민 MP3 156개, IndexedDB 캐시, FontSize·한/En/日 순환 토글)",
       "highlights": {
         "ko": [
           "data/eng_expressions.json(61개) 외부 분리 + localStorage 캐시",
@@ -292,6 +292,22 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1212-de-ja-wrap",
+      "date": "2026-12-12",
+      "type": "upgrade",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "《Daily Express》 일본어 줄바꿈·길이별 자동 폰트 스케일링 개선",
+        "en": "Daily Express — Japanese line breaking & length-adaptive font scaling"
+      },
+      "detail": {
+        "ko": "일본어 카드에 word-break: normal · line-break: strict · overflow-wrap: anywhere 적용(공백 없는 문장 대응) + 13~21자 len-md·22자 이상 len-lg 자동 폰트 축소, 빈 덱 안내가 남던 frontHint를 언어별 기본 문구로 복구 — 390×844 실측 잘림 0건",
+        "en": "Applied word-break: normal, line-break: strict and overflow-wrap: anywhere to Japanese cards (no-space sentences), auto font scaling via len-md (13–21 chars) and len-lg (22+), and restored frontHint to its language default — 0 clipped pixels at 390×844"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/?deck=ja"
+    },
     {
       "id": "tl-1212-de-jap-17",
       "date": "2026-12-12",
