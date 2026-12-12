@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-12T21:45:29+09:00",
+    "updatedAt": "2026-12-12T22:47:08+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-12",
-      "commitsCount": 34,
+      "commitsCount": 35,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -58,23 +58,23 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-12",
-      "commitsCount": 54,
+      "commitsCount": 57,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
-      "summary": "영어 61개 · 일본어 17개 다국어 표현 학습 앱 (신경망 원어민 MP3 156개, IndexedDB 캐시, FontSize·한/En/日 순환 토글)",
+      "summary": "영어 81개 · 일본어 17개 다국어 표현 학습 앱 (영어 신경망 MP3 162개 + 일본어 34개, IndexedDB 캐시, FontSize·한/En/日 순환 토글)",
       "highlights": {
         "ko": [
-          "data/eng_expressions.json(61개) 외부 분리 + localStorage 캐시",
-          "122개 신경망 원어민 MP3 + IndexedDB 영구 캐시",
+          "data/eng_expressions.json(81개) 외부 분리 + localStorage 캐시",
+          "162개 영어 신경망 원어민 MP3(+ 일본어 34개) + IndexedDB 영구 캐시",
           "풀-하이트 바텀 시트 · 전용 찾아보기 · 말랑한 PWA 아이콘",
           "known·퀴즈 기록·한/En 선택 localStorage 영속화(새로고침 유지, <html lang> 동기화)",
           "seen/known을 item.id 문자열로 저장 + 구버전 숫자 인덱스 무손실 자동 마이그레이션(오디오 키 불일치·failedAudioKeys 초기화)"
         ],
         "en": [
-          "Externalized data/eng_expressions.json (61 idioms) + localStorage cache",
-          "122 neural native MP3s + IndexedDB persistent cache",
+          "Externalized data/eng_expressions.json (81 idioms) + localStorage cache",
+          "162 English neural native MP3s (+ 34 Japanese) + IndexedDB persistent cache",
           "Tall bottom sheet, dedicated browse view & cute PWA icons",
           "Known marks, quiz history & 한/En choice persist in localStorage (survives reload, <html lang> in sync)",
           "seen/known keyed by item.id string with lossless auto-migration of legacy numeric indexes; failedAudioKeys cleared so audio keys match ids"
@@ -292,6 +292,22 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1212-de-eng-81",
+      "date": "2026-12-12",
+      "type": "upgrade",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "《Daily Express》 영어 어휘 20개 추가 (총 81개 · MP3 162개)",
+        "en": "Daily Express — 20 new English idioms (81 total · 162 MP3s)"
+      },
+      "detail": {
+        "ko": "추천 영상에서 고른 20개 일상 어휘(62. Condescending ~ 81. Odious)를 eng_expressions.json에 추가해 영어 61→81개로 확장하고 신경망 MP3 40개(62-e~81-ex)를 audio/에 배포. 라이브 JSON HTTP 200·MD5 fe32c83a… 로컬 일치, 신규 MP3 200/ MD5 일치 확인. 390×844 실측에서 상단 `81 Idioms`·`1 / 81`·가로 스크롤 0, 찾아보기 condescending(62)/odious(81)/편견(69) 검색, 70·81번 카드 예문·표현 MP3 재생, 콘솔 에러 0건. 34자 단어(70번 Supercalifragilisticexpialidocious) 카드 뒷면 제목이 카드 밖으로 넘치던 문제를 word-break: normal + overflow-wrap: anywhere 로 고쳐 앞·뒷면 모두 카드 안에서 줄바꿈되도록 수정.",
+        "en": "Added 20 everyday words from a recommended video (62. Condescending – 81. Odious) to eng_expressions.json, expanding English 61→81, and shipped 40 neural MP3s (62-e–81-ex) to audio/. Live JSON returns 200 with MD5 fe32c83a… matching local; new MP3s 200 with matching MD5. At 390×844: header `81 Idioms`, `1 / 81`, no horizontal scroll, browse search condescending(62)/odious(81)/편견(69), example & expression MP3 playback on cards 70 and 81, 0 console errors. Fixed the back-face title of the 34-letter word (card 70) overflowing the card with word-break: normal + overflow-wrap: anywhere so both faces wrap inside the card."
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1212-de-i18n-complete",
       "date": "2026-12-12",
