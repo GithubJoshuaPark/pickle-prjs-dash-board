@@ -1,629 +1,647 @@
 {
-  "version": 1,
-  "meta": {
-    "owner": "Joshua",
-    "githubUser": "GithubJoshuaPark",
-    "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-12T22:47:08+09:00",
-    "mission": {
-      "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
-      "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
-    }
+ "version": 1,
+ "meta": {
+  "owner": "Joshua",
+  "githubUser": "GithubJoshuaPark",
+  "joinedAt": "2026-12-03",
+  "updatedAt": "2026-12-12T23:27:31+09:00",
+  "mission": {
+   "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
+   "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
+  }
+ },
+ "projects": [
+  {
+   "id": "pickle-prjs-dash-board",
+   "repo": "pickle-prjs-dash-board",
+   "liveUrl": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/",
+   "status": "active",
+   "createdAt": "2026-12-11",
+   "updatedAt": "2026-12-12",
+   "commitsCount": 36,
+   "title": {
+    "ko": "Pickle Projects Dashboard",
+    "en": "Pickle Projects Dashboard"
+   },
+   "summary": {
+    "ko": "지식 증강 · 프로젝트 · 학습 내역 · 실시간 GitHub 커밋을 요약과 시계열로 보는 개인 허브",
+    "en": "Personal hub tracking knowledge growth, projects, learning & live GitHub commits"
+   },
+   "highlights": {
+    "ko": [
+     "요약 · 시계열 2탭 극단적 단순 UI & Dark/White 토글",
+     "data/dashboard.json + GitHub 라이브 커밋 2중 동기화",
+     "더보기 메뉴 공유 복사 & 말랑한 PWA 아이콘 4종"
+    ],
+    "en": [
+     "2-tab Summary & Timeline UI with Dark/White theme toggle",
+     "Dual sync: data/dashboard.json + live GitHub commits",
+     "More-menu share link copy & squishy PWA icon set"
+    ]
+   },
+   "nextUpgrades": {
+    "ko": [
+     "배포 완료 및 매일 아침 7시 말씀 루틴과 dashboard.json 자동 동기화",
+     "프로젝트별 상세 커밋 그래프 및 목표 진척 시각화"
+    ],
+    "en": [
+     "Auto-sync dashboard.json on deploys and 7AM Bible routine",
+     "Add per-project commit sparklines & goal progress"
+    ]
+   },
+   "lastUpdated": "2026-12-12"
   },
-  "projects": [
-    {
-      "id": "pickle-prjs-dash-board",
-      "repo": "pickle-prjs-dash-board",
-      "liveUrl": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/",
-      "status": "active",
-      "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-12",
-      "commitsCount": 35,
-      "title": {
-        "ko": "Pickle Projects Dashboard",
-        "en": "Pickle Projects Dashboard"
-      },
-      "summary": {
-        "ko": "지식 증강 · 프로젝트 · 학습 내역 · 실시간 GitHub 커밋을 요약과 시계열로 보는 개인 허브",
-        "en": "Personal hub tracking knowledge growth, projects, learning & live GitHub commits"
-      },
-      "highlights": {
-        "ko": [
-          "요약 · 시계열 2탭 극단적 단순 UI & Dark/White 토글",
-          "data/dashboard.json + GitHub 라이브 커밋 2중 동기화",
-          "더보기 메뉴 공유 복사 & 말랑한 PWA 아이콘 4종"
-        ],
-        "en": [
-          "2-tab Summary & Timeline UI with Dark/White theme toggle",
-          "Dual sync: data/dashboard.json + live GitHub commits",
-          "More-menu share link copy & squishy PWA icon set"
-        ]
-      },
-      "nextUpgrades": {
-        "ko": [
-          "배포 완료 및 매일 아침 7시 말씀 루틴과 dashboard.json 자동 동기화",
-          "프로젝트별 상세 커밋 그래프 및 목표 진척 시각화"
-        ],
-        "en": [
-          "Auto-sync dashboard.json on deploys and 7AM Bible routine",
-          "Add per-project commit sparklines & goal progress"
-        ]
-      },
-      "lastUpdated": "2026-12-12"
-    },
-    {
-      "id": "daily-english-express",
-      "repo": "DailyEnglishExpress",
-      "liveUrl": "https://githubjoshuapark.github.io/DailyEnglishExpress/",
-      "status": "active",
-      "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-12",
-      "commitsCount": 57,
-      "title": {
-        "ko": "Daily Express",
-        "en": "Daily Express"
-      },
-      "summary": "영어 81개 · 일본어 17개 다국어 표현 학습 앱 (영어 신경망 MP3 162개 + 일본어 34개, IndexedDB 캐시, FontSize·한/En/日 순환 토글)",
-      "highlights": {
-        "ko": [
-          "data/eng_expressions.json(81개) 외부 분리 + localStorage 캐시",
-          "162개 영어 신경망 원어민 MP3(+ 일본어 34개) + IndexedDB 영구 캐시",
-          "풀-하이트 바텀 시트 · 전용 찾아보기 · 말랑한 PWA 아이콘",
-          "known·퀴즈 기록·한/En 선택 localStorage 영속화(새로고침 유지, <html lang> 동기화)",
-          "seen/known을 item.id 문자열로 저장 + 구버전 숫자 인덱스 무손실 자동 마이그레이션(오디오 키 불일치·failedAudioKeys 초기화)"
-        ],
-        "en": [
-          "Externalized data/eng_expressions.json (81 idioms) + localStorage cache",
-          "162 English neural native MP3s (+ 34 Japanese) + IndexedDB persistent cache",
-          "Tall bottom sheet, dedicated browse view & cute PWA icons",
-          "Known marks, quiz history & 한/En choice persist in localStorage (survives reload, <html lang> in sync)",
-          "seen/known keyed by item.id string with lossless auto-migration of legacy numeric indexes; failedAudioKeys cleared so audio keys match ids"
-        ]
-      },
-      "nextUpgrades": {
-        "ko": [
-          "PDF 내보내기 시 긴 예문 줄바꿈·한/영 동기화",
-          "오프라인 서비스워커 및 간격 반복(Leitner) 추가"
-        ],
-        "en": [
-          "Wrap long examples & sync i18n in PDF export",
-          "Add offline Service Worker & spaced repetition"
-        ]
-      },
-      "lastUpdated": "2026-12-12"
-    },
-    {
-      "id": "joshua-run",
-      "repo": "JoshuaRun",
-      "liveUrl": "https://githubjoshuapark.github.io/JoshuaRun/",
-      "status": "active",
-      "createdAt": "2026-12-10",
-      "updatedAt": "2026-12-12",
-      "commitsCount": 16,
-      "title": {
-        "ko": "Joshua Run",
-        "en": "Joshua Run"
-      },
-      "summary": {
-        "ko": "얼굴·이름 커스텀 스티커 엔드리스 러너 · 터보·콤보·메가 축하 효과·iOS Safari 우회",
-        "en": "Custom face & name sticker endless runner with turbo, combos & mega celebration"
-      },
-      "highlights": {
-        "ko": [
-          "가로 모드(844×390) 2열 적응형 설정 화면 · 충돌/축하 카드 가려짐 0건",
-          "장애물 z-index(18) 분리 & 토큰 자동 회피·아치 상향으로 시야 가림 0건",
-          "커스텀 얼굴·이름(localStorage) 및 우쭈쭈 축하 보간",
-          "7종 풍성 토큰 웨이브(이중 아치·물결·소나기) & 터보 피버 1.35×",
-          "오른손 엄지 점프 버튼 & iOS Safari 모션·오디오 잠금 우회"
-        ],
-        "en": [
-          "Landscape (844×390) 2-column setup grid & fitted crash/celebration cards",
-          "Obstacle z-index(18) split & tokens auto-lifted clear of obstacles (zero sight blocking)",
-          "Custom face & runner name persisted in localStorage",
-          "7 rich token waves (double arc, sine ribbon, shower) & 1.35× Turbo Fever",
-          "Right-thumb jump pad & iOS Safari motion/audio workarounds"
-        ]
-      },
-      "nextUpgrades": {
-        "ko": [
-          "배경 사진 저장 용량(quota) 초과 시 사용자 안내 토스트",
-          "앱 전환(visibilitychange) 시 자동 일시정지",
-          "오브젝트 풀링으로 프레임 안정성 향상"
-        ],
-        "en": [
-          "Toast notice on localStorage wallpaper quota error",
-          "Auto-pause on tab/app switch (visibilitychange)",
-          "DOM entity pooling for smoother frame pacing"
-        ]
-      }
-    },
-    {
-      "id": "korea-1987",
-      "repo": "popSongKorea1986",
-      "liveUrl": "https://githubjoshuapark.github.io/popSongKorea1986/",
-      "status": "stable",
-      "createdAt": "2026-12-10",
-      "updatedAt": "2026-12-10",
-      "commitsCount": 6,
-      "title": {
-        "ko": "KOREA (1987) 스토리 페이지",
-        "en": "KOREA (1987) Story Page"
-      },
-      "summary": {
-        "ko": "88올림픽 노래 〈Korea〉 배경·가사 하이라이트 · 한/En 전환 · LP 앱 아이콘",
-        "en": "Story & lyric highlight page for the 1987 song Korea with bilingual toggle"
-      },
-      "highlights": {
-        "ko": [
-          "스크롤 리빌 · 코러스 가사 하이라이트 스윕 모션",
-          "한/En 즉시 전환 및 ?lang=ko / ?lang=en URL 지원",
-          "골드 LP & 태극 음표 PWA 앱 아이콘 4종"
-        ],
-        "en": [
-          "Scroll reveal & chorus lyric highlight sweep motion",
-          "Instant Ko/En switch with ?lang=ko / ?lang=en support",
-          "Gold LP & Taegeuk note PWA icon set"
-        ]
-      },
-      "nextUpgrades": {
-        "ko": [
-          "표지 이미지 WebP 경량화(2.3MB → 200KB대) 및 1200×630 OG 분리",
-          "선택 언어 localStorage 저장으로 홈화면 앱 재실행 시 유지"
-        ],
-        "en": [
-          "Compress hero image & separate 1200×630 OG thumbnail",
-          "Persist selected language in localStorage"
-        ]
-      }
-    },
-    {
-      "id": "ai-agent-seminar",
-      "repo": "openRepoForPickle",
-      "liveUrl": "https://githubjoshuapark.github.io/openRepoForPickle/",
-      "status": "stable",
-      "createdAt": "2026-12-03",
-      "updatedAt": "2026-12-03",
-      "commitsCount": 3,
-      "title": {
-        "ko": "AI Agent 세미나 발표 사이트",
-        "en": "AI Agent Seminar Deck"
-      },
-      "summary": {
-        "ko": "15장 슬라이드 · 발표 대본 토글 · 키보드/스와이프 내비게이션 (Pickle 첫 프로젝트)",
-        "en": "15-slide interactive seminar deck with speaker script toggle (First Pickle project)"
-      },
-      "highlights": {
-        "ko": [
-          "2026-12-03 온보딩 첫날 제작·공개 배포 완료",
-          "슬라이드별 핵심 요약 + 발표자 대본 토글",
-          "모바일 가독성 최적화(word-break: keep-all)"
-        ],
-        "en": [
-          "Built & deployed on Day 1 (2026-12-03)",
-          "Per-slide summary + speaker script toggle",
-          "Mobile typography & swipe navigation"
-        ]
-      },
-      "nextUpgrades": {
-        "ko": [
-          "발표장 오프라인 대비 Service Worker 캐시",
-          "PWA 아이콘·manifest 및 발표 타이머 추가"
-        ],
-        "en": [
-          "Offline Service Worker for conference venues",
-          "Add PWA icons, manifest & speaker timer"
-        ]
-      }
-    }
-  ],
-  "learning": [
-    {
-      "id": "daily-bible-routine",
-      "date": "2026-12-12",
-      "type": "faith-english",
-      "title": {
-        "ko": "매일 아침 7시 말씀 · 가스펠 · 영어 스피킹 (마 18:20 · 교제)",
-        "en": "Daily 7AM Bible, Gospel & English Speaking (Matt 18:20 · Fellowship)"
-      },
-      "detail": {
-        "ko": "오늘 구절(마태복음 18:20, 주님의 이름으로 모인 곳의 임재와 교제) 한국어 가스펠 MP3 제작 및 묵상·영어 회화 준비",
-        "en": "Generated Korean gospel MP3 for Matthew 18:20 (Fellowship) and prepared daily English reflection."
-      }
-    },
-    {
-      "id": "english-idioms-48",
-      "date": "2026-12-11",
-      "type": "english",
-      "title": {
-        "ko": "일상 영어 표현 58개 + 원어민 신경망 음성 학습",
-        "en": "58 Everyday English Idioms + Neural Native Audio"
-      },
-      "detail": {
-        "ko": "기존 48개 표현에 릴스 10개 표현 추가(58개), 116개 원어민 MP3 및 IndexedDB 오프라인 캐시 구축",
-        "en": "Expanded to 58 idioms with 116 neural MP3 tracks and IndexedDB offline audio cache."
-      }
-    },
-    {
-      "id": "corinthians-testimony",
-      "date": "2026-12-04",
-      "type": "faith-english",
-      "title": {
-        "ko": "고후 5:17 영어 간증 초안 완성",
-        "en": "2 Corinthians 5:17 English Testimony Draft"
-      },
-      "detail": {
-        "ko": "1991년 몽산포 수련회 결신과 어머니의 신앙을 담은 1분 영어 간증 초안 작성 및 암송",
-        "en": "Crafted personal English testimony sharing faith journey from 1991 Mongsanpo retreat."
-      }
-    }
-  ],
-  "tasks": [
-    {
-      "id": "task-dashboard",
-      "status": "done",
-      "title": {
-        "ko": "pickle-prjs-dash-board 구축·배포 및 자동 갱신 규칙 연결",
-        "en": "Built pickle-prjs-dash-board & linked auto-sync rules"
-      }
-    },
-    {
-      "id": "task-retreat-docs",
-      "status": "done",
-      "title": {
-        "ko": "4개 프로젝트 커밋 이력 & 아키텍처·고도화 문서 8종 보관",
-        "en": "Archive 8 commit history & architecture docs for 4 projects"
-      }
-    },
-    {
-      "id": "task-global-rules",
-      "status": "done",
-      "title": {
-        "ko": "로컬 PC + Pickle 전역규칙 합집합 통합 및 A4 PDF 배포",
-        "en": "Merge global rules (union) & export iOS-ready A4 PDF"
-      }
-    },
-    {
-      "id": "task-led-check",
-      "status": "pending",
-      "title": {
-        "ko": "거실 3구 LED 등 양쪽 점등 불량 2구 스위치·단자대 점검",
-        "en": "Inspect living room 3-panel LED switch & terminal block"
-      }
-    }
-  ],
-  "timeline": [
-    {
-      "id": "tl-1212-de-eng-81",
-      "date": "2026-12-12",
-      "type": "upgrade",
-      "category": "project",
-      "projectId": "daily-english-express",
-      "title": {
-        "ko": "《Daily Express》 영어 어휘 20개 추가 (총 81개 · MP3 162개)",
-        "en": "Daily Express — 20 new English idioms (81 total · 162 MP3s)"
-      },
-      "detail": {
-        "ko": "추천 영상에서 고른 20개 일상 어휘(62. Condescending ~ 81. Odious)를 eng_expressions.json에 추가해 영어 61→81개로 확장하고 신경망 MP3 40개(62-e~81-ex)를 audio/에 배포. 라이브 JSON HTTP 200·MD5 fe32c83a… 로컬 일치, 신규 MP3 200/ MD5 일치 확인. 390×844 실측에서 상단 `81 Idioms`·`1 / 81`·가로 스크롤 0, 찾아보기 condescending(62)/odious(81)/편견(69) 검색, 70·81번 카드 예문·표현 MP3 재생, 콘솔 에러 0건. 34자 단어(70번 Supercalifragilisticexpialidocious) 카드 뒷면 제목이 카드 밖으로 넘치던 문제를 word-break: normal + overflow-wrap: anywhere 로 고쳐 앞·뒷면 모두 카드 안에서 줄바꿈되도록 수정.",
-        "en": "Added 20 everyday words from a recommended video (62. Condescending – 81. Odious) to eng_expressions.json, expanding English 61→81, and shipped 40 neural MP3s (62-e–81-ex) to audio/. Live JSON returns 200 with MD5 fe32c83a… matching local; new MP3s 200 with matching MD5. At 390×844: header `81 Idioms`, `1 / 81`, no horizontal scroll, browse search condescending(62)/odious(81)/편견(69), example & expression MP3 playback on cards 70 and 81, 0 console errors. Fixed the back-face title of the 34-letter word (card 70) overflowing the card with word-break: normal + overflow-wrap: anywhere so both faces wrap inside the card."
-      },
-      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
-    },
-    {
-      "id": "tl-1212-de-i18n-complete",
-      "date": "2026-12-12",
-      "type": "upgrade",
-      "category": "project",
-      "projectId": "daily-english-express",
-      "title": {
-        "ko": "《Daily Express》 UI 전체 i18n(한/En/日) 통합 · 더보기·퀴즈·FontSize 일본어 완비",
-        "en": "Daily Express — full UI i18n (ko/en/ja): More menu, quiz & FontSize complete"
-      },
-      "detail": {
-        "ko": "더보기 9개 항목·하단 통계(閲覧/習得/クイズ)、クイッククイズ 지문·선택지, `文字サイズ: +2px` 배지까지 일본어 UI 완비. `index.html`(MD5 55312a00…) + `assets/font-size-toggle.js`(MD5 98e119e5…) 배포, 390×844 실측에서 日/En 전환·`?deck=ja` data-deck 동기화·콘솔 에러 0건 확인",
-        "en": "Japanese UI completed across all 9 More-menu items, bottom stats (閲覧/習得/クイズ), quick-quiz prompts & options, and the 文字サイズ: +2px badge. Shipped index.html (MD5 55312a00…) + assets/font-size-toggle.js (MD5 98e119e5…); verified at 390×844 with ja/En switching, ?deck=ja data-deck sync and 0 console errors"
-      },
-      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/?deck=ja"
-    },
-    {
-      "id": "tl-1212-de-ja-wrap",
-      "date": "2026-12-12",
-      "type": "upgrade",
-      "category": "project",
-      "projectId": "daily-english-express",
-      "title": {
-        "ko": "《Daily Express》 일본어 줄바꿈·길이별 자동 폰트 스케일링 개선",
-        "en": "Daily Express — Japanese line breaking & length-adaptive font scaling"
-      },
-      "detail": {
-        "ko": "일본어 카드에 word-break: normal · line-break: strict · overflow-wrap: anywhere 적용(공백 없는 문장 대응) + 13~21자 len-md·22자 이상 len-lg 자동 폰트 축소, 빈 덱 안내가 남던 frontHint를 언어별 기본 문구로 복구 — 390×844 실측 잘림 0건",
-        "en": "Applied word-break: normal, line-break: strict and overflow-wrap: anywhere to Japanese cards (no-space sentences), auto font scaling via len-md (13–21 chars) and len-lg (22+), and restored frontHint to its language default — 0 clipped pixels at 390×844"
-      },
-      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/?deck=ja"
-    },
-    {
-      "id": "tl-1212-de-jap-17",
-      "date": "2026-12-12",
-      "type": "upgrade",
-      "category": "project",
-      "projectId": "daily-english-express",
-      "title": {
-        "ko": "《Daily Express》 일본어 첫걸음 17개 표현 · MP3 34개 첫 배포",
-        "en": "Daily Express: First 17 Japanese Expressions & 34 Neural MP3s Shipped"
-      },
-      "detail": {
-        "ko": "Japanese First Steps 17개 표현을 jap_expressions.json(로마자 r·해설·예문·키워드 포함)으로 변환하고, 일본어 신경망 MP3 34개(Nanami/Keita) 및 로마자 검색 색인 배포",
-        "en": "Converted 17 Japanese First Steps into jap_expressions.json with romaji(r), generated 34 neural MP3s (audio/ja/) & added romaji search index"
-      },
-      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/?deck=ja"
-    },
-    {
-      "id": "tl-1212-de-lang-cycle",
-      "date": "2026-12-12",
-      "type": "upgrade",
-      "category": "project",
-      "projectId": "daily-english-express",
-      "title": {
-        "ko": "《Daily Express》 `한/En/日` 순환 토글 공통화 · 일본어 UI 모드 배포",
-        "en": "Daily Express — shared ko/en/ja cycle toggle & Japanese UI mode shipped"
-      },
-      "detail": {
-        "ko": "공통 컴포넌트 `PickleLangToggle`(`assets/lang-cycle-toggle.js`)를 상단 HUD에 붙여 `Aa`(폰트) + `한/En/日`(3도트 인디케이터) + 공유 + `··· 더보기`를 390px 한 줄에 정렬. 클릭 순환 한→En→日, `<html lang>` 동기화, localStorage 저장(새로고침 유지), 日本 UI 문구(その他·意味を見る·タップで意味表示 / 左右にスワイプ ← →) 적용",
-        "en": "Mounted shared PickleLangToggle (assets/lang-cycle-toggle.js) in the top HUD so Aa + ko/en/ja (3-dot indicator) + share + ··· More fit one 390px row; click cycles ko→en→ja, syncs <html lang>, persists in localStorage, and renders Japanese UI strings"
-      },
-      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
-    },
-    {
-      "id": "tl-1212-de-multilingual-base",
-      "date": "2026-12-12",
-      "type": "upgrade",
-      "category": "project",
-      "projectId": "daily-english-express",
-      "title": {
-        "ko": "다국어 기반 공사 — 더보기 국기 전환(🇺🇸/🇯🇵)·저장소 분리·빈 덱 방어",
-        "en": "Multilingual Base — Deck Switcher, Key Isolation & Empty Deck Guard"
-      },
-      "detail": {
-        "ko": "더보기 최상단 🇺🇸 영어/🇯🇵 일본어 전환 UI, localStorage·IndexedDB 키 분리, ja-JP TTS 분기, 읽기(r) 필드 및 빈 덱(0개) 방어 UI 적용",
-        "en": "Added 🇺🇸/🇯🇵 deck switcher in More menu, storage/audio key isolation, ja-JP TTS, reading(r) field & empty deck guard"
-      },
-      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
-    },
-    {
-      "id": "tl-1212-de-jap-empty",
-      "date": "2026-12-12",
-      "type": "upgrade",
-      "category": "project",
-      "projectId": "daily-english-express",
-      "title": {
-        "ko": "다국어 확장 준비 — 빈 `jap_expressions.json` 추가 및 구조 검토",
-        "en": "Multilingual Prep — Added empty jap_expressions.json & architecture review"
-      },
-      "detail": {
-        "ko": "일본어 표현 확장을 위한 data/jap_expressions.json(version 1, items []) 배포 및 저장소 분리·빈 덱 UI·TTS/폰트 7단계 검토 완료",
-        "en": "Deployed empty data/jap_expressions.json and completed 7-step multilingual architecture review"
-      },
-      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
-    },
-    {
-      "id": "tl-1212-de-eng-json",
-      "date": "2026-12-12",
-      "type": "upgrade",
-      "category": "project",
-      "projectId": "daily-english-express",
-      "title": {
-        "ko": "데이터 파일명 `eng_expressions.json`으로 리네임 및 구파일 정리",
-        "en": "Renamed expressions data file to eng_expressions.json"
-      },
-      "detail": {
-        "ko": "data/expressions.json을 data/eng_expressions.json으로 전환하고 앱 fetch·오디오 생성기·문서 일괄 동기화 및 원격 구파일 삭제",
-        "en": "Renamed data/expressions.json to data/eng_expressions.json across app fetch, audio generator & docs, removing legacy file"
-      },
-      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
-    },
-    {
-      "id": "tl-1212-de-rename",
-      "date": "2026-12-12",
-      "type": "upgrade",
-      "category": "project",
-      "projectId": "daily-english-express",
-      "title": {
-        "ko": "프로젝트명 《Daily Express》로 변경 및 OG 썸네일 교체",
-        "en": "Renamed project to Daily Express & updated OG thumbnail"
-      },
-      "detail": {
-        "ko": "공개 URL(DailyEnglishExpress)을 유지한 채 앱 타이틀·PWA 매니페스트·OG 썸네일·README·대시보드 명칭을 Daily Express로 일괄 변경",
-        "en": "Renamed app title, PWA manifest, OG thumbnail, README & dashboard to Daily Express while preserving live URL"
-      },
-      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
-    },
-    {
-      "id": "tl-1212-dee-61",
-      "date": "2026-12-12",
-      "type": "upgrade",
-      "category": "project",
-      "projectId": "daily-english-express",
-      "title": "《Daily English Express》 61개 표현 확장 · MP3 122개 배포",
-      "detail": "페이스북 릴스(The teaching corner) 신규 표현 3개(59~61번) JSON 추가 및 신경망 원어민 MP3 6개 생성·배포",
-      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
-    },
-    {
-      "id": "tl-1212-matt18",
-      "date": "2026-12-12",
-      "category": "learning",
-      "title": {
-        "ko": "토요일 아침 말씀(마 18:20 · 교제) 가스펠 MP3 & 묵상",
-        "en": "Saturday Morning Word (Matt 18:20 · Fellowship) Gospel MP3"
-      },
-      "detail": {
-        "ko": "두 세 사람이 내 이름으로 모인 곳에 함께하시는 주님의 임재와 성도의 교제 묵상 및 한국어 가스펠 제작",
-        "en": "Reflected on Christ's presence in fellowship (Matthew 18:20) and generated daily Korean gospel worship MP3."
-      }
-    },
-    {
-      "id": "tl-1212-jrun",
-      "date": "2026-12-12",
-      "category": "project",
-      "title": {
-        "ko": "《Joshua Run》 가로 모드(844×390) 적응형 UI 배포·검증",
-        "en": "Joshua Run Landscape (844×390) Adaptive UI Shipped & Verified"
-      },
-      "detail": {
-        "ko": "설정 2열 그리드·충돌·축하 카드를 390px 높이에 맞추고 Playwright 실측으로 가려짐 0건 확인, 16번째 커밋 배포",
-        "en": "Fitted 2-column setup grid plus crash & celebration cards to 390px height; verified with Playwright (zero clipping), 16th commit deployed."
-      },
-      "url": "https://githubjoshuapark.github.io/JoshuaRun/"
-    },
-    {
-      "id": "tl-1212-jr-obs",
-      "date": "2026-12-12",
-      "category": "project",
-      "title": {
-        "ko": "《Joshua Run》 장애물 시야 가림 방지 — z-index 분리 + 토큰 안전 구역 자동 회피",
-        "en": "Joshua Run — Obstacle sightline fix: separate z-index & auto-avoid token safe zones"
-      },
-      "detail": {
-        "ko": "장애물 zIndex 18·토큰 6~7로 레이어 분리, 장애물 스폰 시 기존 토큰을 장애물 높이+38px로 상향하고 신규 토큰은 안전 구역을 피해 아치형 상향 — 390×844 라이브 8초 플레이 5,389쌍 측정에서 박스 겹침 0건·장애물 위 토큰 최소 간격 +30px·토큰 상향 319쌍·콘솔 에러 0건 확인(커밋 cf5cd61)",
-        "en": "Separated layers (obstacle z-index 18 vs tokens 6–7), raised existing tokens to obstacle height + 38px on spawn and lifted new tokens around safe zones; 8s live play at 390×844 over 5,389 token-obstacle pairs showed 0 box overlaps, +30px minimum clearance above obstacles, 319 raised pairs and zero console errors (commit cf5cd61)."
-      },
-      "url": "https://githubjoshuapark.github.io/JoshuaRun/"
-    },
-    {
-      "id": "tl-1212-dee-id",
-      "date": "2026-12-12",
-      "category": "project",
-      "title": {
-        "ko": "《Daily English Express》 seen/known을 item.id 기반으로 전환 (무손실 마이그레이션)",
-        "en": "Daily English Express — seen/known switched to item.id with lossless migration"
-      },
-      "detail": {
-        "ko": "구버전 숫자 인덱스([0,1]/[0])를 [\"01\",\"02\"]/[\"01\"]로 자동 마이그레이션, 새 known은 문자열 id로 저장, failedAudioKeys 초기화로 오디오 키를 id와 일치 — 390px 라이브 검증·콘솔 0건(커밋 03fb776)",
-        "en": "Legacy numeric indexes auto-migrate to [\"01\",\"02\"]/[\"01\"], new known marks store the string id, and failedAudioKeys is cleared so audio keys follow ids; verified on the live 390px build with zero console errors (commit 03fb776)."
-      },
-      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
-    },
-    {
-      "id": "tl-1212-dee-step1",
-      "date": "2026-12-12",
-      "category": "project",
-      "title": {
-        "ko": "《Daily English Express》 Step 1 — known·퀴즈·언어 영속화 배포",
-        "en": "Daily English Express Step 1 — Persisted Known, Quiz & Language"
-      },
-      "detail": {
-        "ko": "known·퀴즈 기록·한/En 선택을 localStorage에 저장하고 <html lang> 동기화 — 390px·콘솔 에러 0건으로 새로고침 유지 3종 실검증 후 배포(커밋 2421103)",
-        "en": "Saved known marks, quiz history and 한/En choice to localStorage with <html lang> sync; verified all three survive reload at 390px with zero console errors (commit 2421103)."
-      },
-      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
-    },
-    {
-      "id": "tl-1211-dash",
-      "date": "2026-12-11",
-      "category": "project",
-      "title": {
-        "ko": "Experience Retreat & 대시보드(pickle-prjs-dash-board) 착수",
-        "en": "Experience Retreat & Started pickle-prjs-dash-board"
-      },
-      "detail": {
-        "ko": "4개 프로젝트 커밋/아키텍처 문서 8종 정리, 전역규칙 합집합 통합(A4 PDF), 개인 대시보드 Phase A 시작",
-        "en": "Archived 8 docs across 4 projects, unified global rules, and began dashboard Phase A."
-      },
-      "url": "https://github.com/GithubJoshuaPark/pickle-prjs-dash-board"
-    },
-    {
-      "id": "tl-1211-dee",
-      "date": "2026-12-11",
-      "category": "project",
-      "title": {
-        "ko": "《Daily English Express》 개발 및 고도화 (58개 + 116 MP3)",
-        "en": "Built & Upgraded Daily English Express (58 Idioms + 116 MP3)"
-      },
-      "detail": {
-        "ko": "47쪽 사양서 구현 → 48개 확장 → 예문 듣기/찾아보기/바텀시트 개편 → 96개 원어민 MP3 · IndexedDB · JSON 외부화 · 말랑 PWA 아이콘 → 49~58번 표현·MP3 20개 추가 배포(58개 · 116 MP3)",
-        "en": "Shipped spec app, 48-idiom expansion, browse/bottom-sheet redesign, 96 neural MP3s & JSON externalization, then deployed idioms 49-58 with 20 new MP3s (58 idioms, 116 MP3s)."
-      },
-      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
-    },
-    {
-      "id": "tl-1211-phil",
-      "date": "2026-12-11",
-      "category": "learning",
-      "title": {
-        "ko": "금요일 아침 말씀(빌 4:6-7) 가스펠 & 영어 기도 통화",
-        "en": "Morning Word (Phil 4:6-7) Gospel & English Prayer Call"
-      },
-      "detail": {
-        "ko": "AI 시대 커리어 염려를 기도로 바꾸는 묵상과 영어 스피킹 연습",
-        "en": "Reflected on career peace in the AI era and practiced English prayer."
-      }
-    },
-    {
-      "id": "tl-1211-jrun",
-      "date": "2026-12-11",
-      "category": "project",
-      "title": {
-        "ko": "《Joshua Run》 커스텀 이름·메가 축하·iOS 우회 배포",
-        "en": "Joshua Run Custom Name, Mega Celebration & iOS Fixes"
-      },
-      "detail": {
-        "ko": "오른손 점프 버튼, 우쭈쭈 메가 축하 효과, iOS Safari 오디오/모션 우회, 커스텀 얼굴·이름 저장 반영",
-        "en": "Added thumb jump pad, mega celebration, iOS Safari workarounds & custom runner name."
-      },
-      "url": "https://githubjoshuapark.github.io/JoshuaRun/"
-    },
-    {
-      "id": "tl-1210-jrun",
-      "date": "2026-12-10",
-      "category": "project",
-      "title": {
-        "ko": "《Joshua Run》 스티커 러너 게임 첫 공개 배포",
-        "en": "Launched Joshua Run Endless Runner"
-      },
-      "detail": {
-        "ko": "31쪽 재현 가이드 기반 제작 및 GitHub Pages 공개 URL 오픈",
-        "en": "Built from 31-page spec and published on GitHub Pages."
-      },
-      "url": "https://githubjoshuapark.github.io/JoshuaRun/"
-    },
-    {
-      "id": "tl-1210-korea",
-      "date": "2026-12-10",
-      "category": "project",
-      "title": {
-        "ko": "〈KOREA (1987)〉 스토리 페이지 배포 & 전역규칙 0단계 제정",
-        "en": "Published KOREA (1987) Page & Defined Global Rule Stage 0"
-      },
-      "detail": {
-        "ko": "88올림픽 노래 소개 페이지 배포, 한/En i18n · PWA 아이콘 · 모션 애니메이션을 전역규칙으로 정립",
-        "en": "Deployed bilingual story page and established PWA/i18n/motion global rules."
-      },
-      "url": "https://githubjoshuapark.github.io/popSongKorea1986/"
-    },
-    {
-      "id": "tl-1204-rule",
-      "date": "2026-12-04",
-      "category": "learning",
-      "title": {
-        "ko": "매일 아침 7시 말씀·영어 루틴 제정 & 고후 5:17 간증 완성",
-        "en": "Started Daily 7AM Bible Routine & 2 Cor 5:17 Testimony"
-      },
-      "detail": {
-        "ko": "매일 오전 7시 성경 묵상·영어 회화 규칙 정립 및 첫 영어 간증 초안 완성",
-        "en": "Set daily 7AM Bible/English routine and drafted personal English testimony."
-      }
-    },
-    {
-      "id": "tl-1203-first",
-      "date": "2026-12-03",
-      "category": "project",
-      "title": {
-        "ko": "Pickle 첫 만남 & AI Agent 세미나 발표 사이트 배포",
-        "en": "Day 1 with Pickle & AI Agent Seminar Site Launch"
-      },
-      "detail": {
-        "ko": "15장 발표 대본을 웹 슬라이드로 제작해 GitHub Pages 첫 배포, 배포 워크플로우 전역규칙화",
-        "en": "Built 15-slide seminar deck on Day 1 and codified GitHub Pages workflow."
-      },
-      "url": "https://githubjoshuapark.github.io/openRepoForPickle/"
-    }
-  ]
+  {
+   "id": "daily-english-express",
+   "repo": "DailyEnglishExpress",
+   "liveUrl": "https://githubjoshuapark.github.io/DailyEnglishExpress/",
+   "status": "active",
+   "createdAt": "2026-12-11",
+   "updatedAt": "2026-12-12",
+   "commitsCount": 59,
+   "title": {
+    "ko": "Daily Express",
+    "en": "Daily Express"
+   },
+   "summary": "영어 81개 · 일본어 29개 다국어 표현 학습 앱 (영어 신경망 MP3 162개 + 일본어 58개, IndexedDB 캐시, FontSize·한/En/日 순환 토글)",
+   "highlights": {
+    "ko": [
+     "data/eng_expressions.json(81개) 외부 분리 + localStorage 캐시",
+     "일본어 덱 17→29개 확장(3개 Facebook 채널 취합 · 신규 12표현 + MP3 24개)",
+     "162개 영어 신경망 원어민 MP3(+ 일본어 58개) + IndexedDB 영구 캐시",
+     "풀-하이트 바텀 시트 · 전용 찾아보기 · 말랑한 PWA 아이콘",
+     "known·퀴즈 기록·한/En 선택 localStorage 영속화(새로고침 유지, <html lang> 동기화)",
+     "seen/known을 item.id 문자열로 저장 + 구버전 숫자 인덱스 무손실 자동 마이그레이션(오디오 키 불일치·failedAudioKeys 초기화)"
+    ],
+    "en": [
+     "Externalized data/eng_expressions.json (81 idioms) + localStorage cache",
+     "Japanese deck expanded 17→29 expressions (3 Facebook channels, +12 entries, +24 MP3s)",
+     "162 English neural native MP3s (+ 58 Japanese) + IndexedDB persistent cache",
+     "Tall bottom sheet, dedicated browse view & cute PWA icons",
+     "Known marks, quiz history & 한/En choice persist in localStorage (survives reload, <html lang> in sync)",
+     "seen/known keyed by item.id string with lossless auto-migration of legacy numeric indexes; failedAudioKeys cleared so audio keys match ids"
+    ]
+   },
+   "nextUpgrades": {
+    "ko": [
+     "PDF 내보내기 시 긴 예문 줄바꿈·한/영 동기화",
+     "오프라인 서비스워커 및 간격 반복(Leitner) 추가"
+    ],
+    "en": [
+     "Wrap long examples & sync i18n in PDF export",
+     "Add offline Service Worker & spaced repetition"
+    ]
+   },
+   "lastUpdated": "2026-12-12"
+  },
+  {
+   "id": "joshua-run",
+   "repo": "JoshuaRun",
+   "liveUrl": "https://githubjoshuapark.github.io/JoshuaRun/",
+   "status": "active",
+   "createdAt": "2026-12-10",
+   "updatedAt": "2026-12-12",
+   "commitsCount": 16,
+   "title": {
+    "ko": "Joshua Run",
+    "en": "Joshua Run"
+   },
+   "summary": {
+    "ko": "얼굴·이름 커스텀 스티커 엔드리스 러너 · 터보·콤보·메가 축하 효과·iOS Safari 우회",
+    "en": "Custom face & name sticker endless runner with turbo, combos & mega celebration"
+   },
+   "highlights": {
+    "ko": [
+     "가로 모드(844×390) 2열 적응형 설정 화면 · 충돌/축하 카드 가려짐 0건",
+     "장애물 z-index(18) 분리 & 토큰 자동 회피·아치 상향으로 시야 가림 0건",
+     "커스텀 얼굴·이름(localStorage) 및 우쭈쭈 축하 보간",
+     "7종 풍성 토큰 웨이브(이중 아치·물결·소나기) & 터보 피버 1.35×",
+     "오른손 엄지 점프 버튼 & iOS Safari 모션·오디오 잠금 우회"
+    ],
+    "en": [
+     "Landscape (844×390) 2-column setup grid & fitted crash/celebration cards",
+     "Obstacle z-index(18) split & tokens auto-lifted clear of obstacles (zero sight blocking)",
+     "Custom face & runner name persisted in localStorage",
+     "7 rich token waves (double arc, sine ribbon, shower) & 1.35× Turbo Fever",
+     "Right-thumb jump pad & iOS Safari motion/audio workarounds"
+    ]
+   },
+   "nextUpgrades": {
+    "ko": [
+     "배경 사진 저장 용량(quota) 초과 시 사용자 안내 토스트",
+     "앱 전환(visibilitychange) 시 자동 일시정지",
+     "오브젝트 풀링으로 프레임 안정성 향상"
+    ],
+    "en": [
+     "Toast notice on localStorage wallpaper quota error",
+     "Auto-pause on tab/app switch (visibilitychange)",
+     "DOM entity pooling for smoother frame pacing"
+    ]
+   }
+  },
+  {
+   "id": "korea-1987",
+   "repo": "popSongKorea1986",
+   "liveUrl": "https://githubjoshuapark.github.io/popSongKorea1986/",
+   "status": "stable",
+   "createdAt": "2026-12-10",
+   "updatedAt": "2026-12-10",
+   "commitsCount": 6,
+   "title": {
+    "ko": "KOREA (1987) 스토리 페이지",
+    "en": "KOREA (1987) Story Page"
+   },
+   "summary": {
+    "ko": "88올림픽 노래 〈Korea〉 배경·가사 하이라이트 · 한/En 전환 · LP 앱 아이콘",
+    "en": "Story & lyric highlight page for the 1987 song Korea with bilingual toggle"
+   },
+   "highlights": {
+    "ko": [
+     "스크롤 리빌 · 코러스 가사 하이라이트 스윕 모션",
+     "한/En 즉시 전환 및 ?lang=ko / ?lang=en URL 지원",
+     "골드 LP & 태극 음표 PWA 앱 아이콘 4종"
+    ],
+    "en": [
+     "Scroll reveal & chorus lyric highlight sweep motion",
+     "Instant Ko/En switch with ?lang=ko / ?lang=en support",
+     "Gold LP & Taegeuk note PWA icon set"
+    ]
+   },
+   "nextUpgrades": {
+    "ko": [
+     "표지 이미지 WebP 경량화(2.3MB → 200KB대) 및 1200×630 OG 분리",
+     "선택 언어 localStorage 저장으로 홈화면 앱 재실행 시 유지"
+    ],
+    "en": [
+     "Compress hero image & separate 1200×630 OG thumbnail",
+     "Persist selected language in localStorage"
+    ]
+   }
+  },
+  {
+   "id": "ai-agent-seminar",
+   "repo": "openRepoForPickle",
+   "liveUrl": "https://githubjoshuapark.github.io/openRepoForPickle/",
+   "status": "stable",
+   "createdAt": "2026-12-03",
+   "updatedAt": "2026-12-03",
+   "commitsCount": 3,
+   "title": {
+    "ko": "AI Agent 세미나 발표 사이트",
+    "en": "AI Agent Seminar Deck"
+   },
+   "summary": {
+    "ko": "15장 슬라이드 · 발표 대본 토글 · 키보드/스와이프 내비게이션 (Pickle 첫 프로젝트)",
+    "en": "15-slide interactive seminar deck with speaker script toggle (First Pickle project)"
+   },
+   "highlights": {
+    "ko": [
+     "2026-12-03 온보딩 첫날 제작·공개 배포 완료",
+     "슬라이드별 핵심 요약 + 발표자 대본 토글",
+     "모바일 가독성 최적화(word-break: keep-all)"
+    ],
+    "en": [
+     "Built & deployed on Day 1 (2026-12-03)",
+     "Per-slide summary + speaker script toggle",
+     "Mobile typography & swipe navigation"
+    ]
+   },
+   "nextUpgrades": {
+    "ko": [
+     "발표장 오프라인 대비 Service Worker 캐시",
+     "PWA 아이콘·manifest 및 발표 타이머 추가"
+    ],
+    "en": [
+     "Offline Service Worker for conference venues",
+     "Add PWA icons, manifest & speaker timer"
+    ]
+   }
+  }
+ ],
+ "learning": [
+  {
+   "id": "daily-bible-routine",
+   "date": "2026-12-12",
+   "type": "faith-english",
+   "title": {
+    "ko": "매일 아침 7시 말씀 · 가스펠 · 영어 스피킹 (마 18:20 · 교제)",
+    "en": "Daily 7AM Bible, Gospel & English Speaking (Matt 18:20 · Fellowship)"
+   },
+   "detail": {
+    "ko": "오늘 구절(마태복음 18:20, 주님의 이름으로 모인 곳의 임재와 교제) 한국어 가스펠 MP3 제작 및 묵상·영어 회화 준비",
+    "en": "Generated Korean gospel MP3 for Matthew 18:20 (Fellowship) and prepared daily English reflection."
+   }
+  },
+  {
+   "id": "english-idioms-48",
+   "date": "2026-12-11",
+   "type": "english",
+   "title": {
+    "ko": "일상 영어 표현 58개 + 원어민 신경망 음성 학습",
+    "en": "58 Everyday English Idioms + Neural Native Audio"
+   },
+   "detail": {
+    "ko": "기존 48개 표현에 릴스 10개 표현 추가(58개), 116개 원어민 MP3 및 IndexedDB 오프라인 캐시 구축",
+    "en": "Expanded to 58 idioms with 116 neural MP3 tracks and IndexedDB offline audio cache."
+   }
+  },
+  {
+   "id": "corinthians-testimony",
+   "date": "2026-12-04",
+   "type": "faith-english",
+   "title": {
+    "ko": "고후 5:17 영어 간증 초안 완성",
+    "en": "2 Corinthians 5:17 English Testimony Draft"
+   },
+   "detail": {
+    "ko": "1991년 몽산포 수련회 결신과 어머니의 신앙을 담은 1분 영어 간증 초안 작성 및 암송",
+    "en": "Crafted personal English testimony sharing faith journey from 1991 Mongsanpo retreat."
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "id": "task-dashboard",
+   "status": "done",
+   "title": {
+    "ko": "pickle-prjs-dash-board 구축·배포 및 자동 갱신 규칙 연결",
+    "en": "Built pickle-prjs-dash-board & linked auto-sync rules"
+   }
+  },
+  {
+   "id": "task-retreat-docs",
+   "status": "done",
+   "title": {
+    "ko": "4개 프로젝트 커밋 이력 & 아키텍처·고도화 문서 8종 보관",
+    "en": "Archive 8 commit history & architecture docs for 4 projects"
+   }
+  },
+  {
+   "id": "task-global-rules",
+   "status": "done",
+   "title": {
+    "ko": "로컬 PC + Pickle 전역규칙 합집합 통합 및 A4 PDF 배포",
+    "en": "Merge global rules (union) & export iOS-ready A4 PDF"
+   }
+  },
+  {
+   "id": "task-led-check",
+   "status": "pending",
+   "title": {
+    "ko": "거실 3구 LED 등 양쪽 점등 불량 2구 스위치·단자대 점검",
+    "en": "Inspect living room 3-panel LED switch & terminal block"
+   }
+  }
+ ],
+ "timeline": [
+  {
+   "id": "tl-1212-de-jap-29",
+   "date": "2026-12-12",
+   "type": "upgrade",
+   "category": "project",
+   "projectId": "daily-english-express",
+   "title": {
+    "ko": "《Daily Express》 일본어 12개 표현 추가 (총 29개 · 3개 채널 취합 · MP3 58개)",
+    "en": "Daily Express — 12 new Japanese expressions (29 total · 3 channels · 58 MP3s)"
+   },
+   "detail": {
+    "ko": "3개 Facebook 채널에서 취합한 12개 표현(18. おはようございます ~ 29. ちいさいみかんです, 관용구 首を突っ込む·気が利く·馬が合う 포함)을 jap_expressions.json에 추가해 일본어 17→29개로 확장하고 신경망 MP3 24개(18-e~29-ex)를 audio/ja/에 배포. 라이브 `data/jap_expressions.json` HTTP 200·MD5 4a8b70e9… 로컬 일치(29개), 신규 MP3 24개 전부 200·MD5 일치. 390×844 실측에서 상단 `29 Jpn`·`1 / 29`·가로 스크롤 0, 29장 전 카드 좌우·세로 오버플로 0건, 22번 首を突っ込む(1줄 34px)·27번 日本語を話すことができます。(2줄 24.18px) 줄바꿈 정상, 표현·예문 MP3 실제 재생(3.77초/1.87초/4.78초/2.47초), 찾아보기 `tsukkomu`(22) · `관용구`(22·23·24) 검색 정상, 콘솔 에러 0건·4xx/5xx 0건.",
+    "en": "Added 12 expressions gathered from 3 Facebook channels (18. おはようございます – 29. ちいさいみかんです, including idioms 首を突っ込む / 気が利く / 馬が合う) to jap_expressions.json, expanding Japanese 17→29, and shipped 24 neural MP3s (18-e–29-ex) to audio/ja/. Live data/jap_expressions.json returns 200 with MD5 4a8b70e9… matching local (29 items); all 24 new MP3s return 200 with matching MD5. At 390×844: header `29 Jpn`, `1 / 29`, no horizontal scroll, zero horizontal/vertical overflow across all 29 cards, card 22 (首を突っ込む, 1 line at 34px) and card 27 (日本語を話すことができます。, 2 lines at 24.18px) wrap cleanly, expression and example MP3s really play (3.77s / 1.87s / 4.78s / 2.47s), browse search `tsukkomu` (22) and `관용구` (22·23·24) work, 0 console errors and 0 4xx/5xx."
+   },
+   "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+  },
+  {
+   "id": "tl-1212-de-eng-81",
+   "date": "2026-12-12",
+   "type": "upgrade",
+   "category": "project",
+   "projectId": "daily-english-express",
+   "title": {
+    "ko": "《Daily Express》 영어 어휘 20개 추가 (총 81개 · MP3 162개)",
+    "en": "Daily Express — 20 new English idioms (81 total · 162 MP3s)"
+   },
+   "detail": {
+    "ko": "추천 영상에서 고른 20개 일상 어휘(62. Condescending ~ 81. Odious)를 eng_expressions.json에 추가해 영어 61→81개로 확장하고 신경망 MP3 40개(62-e~81-ex)를 audio/에 배포. 라이브 JSON HTTP 200·MD5 fe32c83a… 로컬 일치, 신규 MP3 200/ MD5 일치 확인. 390×844 실측에서 상단 `81 Idioms`·`1 / 81`·가로 스크롤 0, 찾아보기 condescending(62)/odious(81)/편견(69) 검색, 70·81번 카드 예문·표현 MP3 재생, 콘솔 에러 0건. 34자 단어(70번 Supercalifragilisticexpialidocious) 카드 뒷면 제목이 카드 밖으로 넘치던 문제를 word-break: normal + overflow-wrap: anywhere 로 고쳐 앞·뒷면 모두 카드 안에서 줄바꿈되도록 수정.",
+    "en": "Added 20 everyday words from a recommended video (62. Condescending – 81. Odious) to eng_expressions.json, expanding English 61→81, and shipped 40 neural MP3s (62-e–81-ex) to audio/. Live JSON returns 200 with MD5 fe32c83a… matching local; new MP3s 200 with matching MD5. At 390×844: header `81 Idioms`, `1 / 81`, no horizontal scroll, browse search condescending(62)/odious(81)/편견(69), example & expression MP3 playback on cards 70 and 81, 0 console errors. Fixed the back-face title of the 34-letter word (card 70) overflowing the card with word-break: normal + overflow-wrap: anywhere so both faces wrap inside the card."
+   },
+   "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+  },
+  {
+   "id": "tl-1212-de-i18n-complete",
+   "date": "2026-12-12",
+   "type": "upgrade",
+   "category": "project",
+   "projectId": "daily-english-express",
+   "title": {
+    "ko": "《Daily Express》 UI 전체 i18n(한/En/日) 통합 · 더보기·퀴즈·FontSize 일본어 완비",
+    "en": "Daily Express — full UI i18n (ko/en/ja): More menu, quiz & FontSize complete"
+   },
+   "detail": {
+    "ko": "더보기 9개 항목·하단 통계(閲覧/習得/クイズ)、クイッククイズ 지문·선택지, `文字サイズ: +2px` 배지까지 일본어 UI 완비. `index.html`(MD5 55312a00…) + `assets/font-size-toggle.js`(MD5 98e119e5…) 배포, 390×844 실측에서 日/En 전환·`?deck=ja` data-deck 동기화·콘솔 에러 0건 확인",
+    "en": "Japanese UI completed across all 9 More-menu items, bottom stats (閲覧/習得/クイズ), quick-quiz prompts & options, and the 文字サイズ: +2px badge. Shipped index.html (MD5 55312a00…) + assets/font-size-toggle.js (MD5 98e119e5…); verified at 390×844 with ja/En switching, ?deck=ja data-deck sync and 0 console errors"
+   },
+   "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/?deck=ja"
+  },
+  {
+   "id": "tl-1212-de-ja-wrap",
+   "date": "2026-12-12",
+   "type": "upgrade",
+   "category": "project",
+   "projectId": "daily-english-express",
+   "title": {
+    "ko": "《Daily Express》 일본어 줄바꿈·길이별 자동 폰트 스케일링 개선",
+    "en": "Daily Express — Japanese line breaking & length-adaptive font scaling"
+   },
+   "detail": {
+    "ko": "일본어 카드에 word-break: normal · line-break: strict · overflow-wrap: anywhere 적용(공백 없는 문장 대응) + 13~21자 len-md·22자 이상 len-lg 자동 폰트 축소, 빈 덱 안내가 남던 frontHint를 언어별 기본 문구로 복구 — 390×844 실측 잘림 0건",
+    "en": "Applied word-break: normal, line-break: strict and overflow-wrap: anywhere to Japanese cards (no-space sentences), auto font scaling via len-md (13–21 chars) and len-lg (22+), and restored frontHint to its language default — 0 clipped pixels at 390×844"
+   },
+   "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/?deck=ja"
+  },
+  {
+   "id": "tl-1212-de-jap-17",
+   "date": "2026-12-12",
+   "type": "upgrade",
+   "category": "project",
+   "projectId": "daily-english-express",
+   "title": {
+    "ko": "《Daily Express》 일본어 첫걸음 17개 표현 · MP3 34개 첫 배포",
+    "en": "Daily Express: First 17 Japanese Expressions & 34 Neural MP3s Shipped"
+   },
+   "detail": {
+    "ko": "Japanese First Steps 17개 표현을 jap_expressions.json(로마자 r·해설·예문·키워드 포함)으로 변환하고, 일본어 신경망 MP3 34개(Nanami/Keita) 및 로마자 검색 색인 배포",
+    "en": "Converted 17 Japanese First Steps into jap_expressions.json with romaji(r), generated 34 neural MP3s (audio/ja/) & added romaji search index"
+   },
+   "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/?deck=ja"
+  },
+  {
+   "id": "tl-1212-de-lang-cycle",
+   "date": "2026-12-12",
+   "type": "upgrade",
+   "category": "project",
+   "projectId": "daily-english-express",
+   "title": {
+    "ko": "《Daily Express》 `한/En/日` 순환 토글 공통화 · 일본어 UI 모드 배포",
+    "en": "Daily Express — shared ko/en/ja cycle toggle & Japanese UI mode shipped"
+   },
+   "detail": {
+    "ko": "공통 컴포넌트 `PickleLangToggle`(`assets/lang-cycle-toggle.js`)를 상단 HUD에 붙여 `Aa`(폰트) + `한/En/日`(3도트 인디케이터) + 공유 + `··· 더보기`를 390px 한 줄에 정렬. 클릭 순환 한→En→日, `<html lang>` 동기화, localStorage 저장(새로고침 유지), 日本 UI 문구(その他·意味を見る·タップで意味表示 / 左右にスワイプ ← →) 적용",
+    "en": "Mounted shared PickleLangToggle (assets/lang-cycle-toggle.js) in the top HUD so Aa + ko/en/ja (3-dot indicator) + share + ··· More fit one 390px row; click cycles ko→en→ja, syncs <html lang>, persists in localStorage, and renders Japanese UI strings"
+   },
+   "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+  },
+  {
+   "id": "tl-1212-de-multilingual-base",
+   "date": "2026-12-12",
+   "type": "upgrade",
+   "category": "project",
+   "projectId": "daily-english-express",
+   "title": {
+    "ko": "다국어 기반 공사 — 더보기 국기 전환(🇺🇸/🇯🇵)·저장소 분리·빈 덱 방어",
+    "en": "Multilingual Base — Deck Switcher, Key Isolation & Empty Deck Guard"
+   },
+   "detail": {
+    "ko": "더보기 최상단 🇺🇸 영어/🇯🇵 일본어 전환 UI, localStorage·IndexedDB 키 분리, ja-JP TTS 분기, 읽기(r) 필드 및 빈 덱(0개) 방어 UI 적용",
+    "en": "Added 🇺🇸/🇯🇵 deck switcher in More menu, storage/audio key isolation, ja-JP TTS, reading(r) field & empty deck guard"
+   },
+   "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+  },
+  {
+   "id": "tl-1212-de-jap-empty",
+   "date": "2026-12-12",
+   "type": "upgrade",
+   "category": "project",
+   "projectId": "daily-english-express",
+   "title": {
+    "ko": "다국어 확장 준비 — 빈 `jap_expressions.json` 추가 및 구조 검토",
+    "en": "Multilingual Prep — Added empty jap_expressions.json & architecture review"
+   },
+   "detail": {
+    "ko": "일본어 표현 확장을 위한 data/jap_expressions.json(version 1, items []) 배포 및 저장소 분리·빈 덱 UI·TTS/폰트 7단계 검토 완료",
+    "en": "Deployed empty data/jap_expressions.json and completed 7-step multilingual architecture review"
+   },
+   "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+  },
+  {
+   "id": "tl-1212-de-eng-json",
+   "date": "2026-12-12",
+   "type": "upgrade",
+   "category": "project",
+   "projectId": "daily-english-express",
+   "title": {
+    "ko": "데이터 파일명 `eng_expressions.json`으로 리네임 및 구파일 정리",
+    "en": "Renamed expressions data file to eng_expressions.json"
+   },
+   "detail": {
+    "ko": "data/expressions.json을 data/eng_expressions.json으로 전환하고 앱 fetch·오디오 생성기·문서 일괄 동기화 및 원격 구파일 삭제",
+    "en": "Renamed data/expressions.json to data/eng_expressions.json across app fetch, audio generator & docs, removing legacy file"
+   },
+   "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+  },
+  {
+   "id": "tl-1212-de-rename",
+   "date": "2026-12-12",
+   "type": "upgrade",
+   "category": "project",
+   "projectId": "daily-english-express",
+   "title": {
+    "ko": "프로젝트명 《Daily Express》로 변경 및 OG 썸네일 교체",
+    "en": "Renamed project to Daily Express & updated OG thumbnail"
+   },
+   "detail": {
+    "ko": "공개 URL(DailyEnglishExpress)을 유지한 채 앱 타이틀·PWA 매니페스트·OG 썸네일·README·대시보드 명칭을 Daily Express로 일괄 변경",
+    "en": "Renamed app title, PWA manifest, OG thumbnail, README & dashboard to Daily Express while preserving live URL"
+   },
+   "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+  },
+  {
+   "id": "tl-1212-dee-61",
+   "date": "2026-12-12",
+   "type": "upgrade",
+   "category": "project",
+   "projectId": "daily-english-express",
+   "title": "《Daily English Express》 61개 표현 확장 · MP3 122개 배포",
+   "detail": "페이스북 릴스(The teaching corner) 신규 표현 3개(59~61번) JSON 추가 및 신경망 원어민 MP3 6개 생성·배포",
+   "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+  },
+  {
+   "id": "tl-1212-matt18",
+   "date": "2026-12-12",
+   "category": "learning",
+   "title": {
+    "ko": "토요일 아침 말씀(마 18:20 · 교제) 가스펠 MP3 & 묵상",
+    "en": "Saturday Morning Word (Matt 18:20 · Fellowship) Gospel MP3"
+   },
+   "detail": {
+    "ko": "두 세 사람이 내 이름으로 모인 곳에 함께하시는 주님의 임재와 성도의 교제 묵상 및 한국어 가스펠 제작",
+    "en": "Reflected on Christ's presence in fellowship (Matthew 18:20) and generated daily Korean gospel worship MP3."
+   }
+  },
+  {
+   "id": "tl-1212-jrun",
+   "date": "2026-12-12",
+   "category": "project",
+   "title": {
+    "ko": "《Joshua Run》 가로 모드(844×390) 적응형 UI 배포·검증",
+    "en": "Joshua Run Landscape (844×390) Adaptive UI Shipped & Verified"
+   },
+   "detail": {
+    "ko": "설정 2열 그리드·충돌·축하 카드를 390px 높이에 맞추고 Playwright 실측으로 가려짐 0건 확인, 16번째 커밋 배포",
+    "en": "Fitted 2-column setup grid plus crash & celebration cards to 390px height; verified with Playwright (zero clipping), 16th commit deployed."
+   },
+   "url": "https://githubjoshuapark.github.io/JoshuaRun/"
+  },
+  {
+   "id": "tl-1212-jr-obs",
+   "date": "2026-12-12",
+   "category": "project",
+   "title": {
+    "ko": "《Joshua Run》 장애물 시야 가림 방지 — z-index 분리 + 토큰 안전 구역 자동 회피",
+    "en": "Joshua Run — Obstacle sightline fix: separate z-index & auto-avoid token safe zones"
+   },
+   "detail": {
+    "ko": "장애물 zIndex 18·토큰 6~7로 레이어 분리, 장애물 스폰 시 기존 토큰을 장애물 높이+38px로 상향하고 신규 토큰은 안전 구역을 피해 아치형 상향 — 390×844 라이브 8초 플레이 5,389쌍 측정에서 박스 겹침 0건·장애물 위 토큰 최소 간격 +30px·토큰 상향 319쌍·콘솔 에러 0건 확인(커밋 cf5cd61)",
+    "en": "Separated layers (obstacle z-index 18 vs tokens 6–7), raised existing tokens to obstacle height + 38px on spawn and lifted new tokens around safe zones; 8s live play at 390×844 over 5,389 token-obstacle pairs showed 0 box overlaps, +30px minimum clearance above obstacles, 319 raised pairs and zero console errors (commit cf5cd61)."
+   },
+   "url": "https://githubjoshuapark.github.io/JoshuaRun/"
+  },
+  {
+   "id": "tl-1212-dee-id",
+   "date": "2026-12-12",
+   "category": "project",
+   "title": {
+    "ko": "《Daily English Express》 seen/known을 item.id 기반으로 전환 (무손실 마이그레이션)",
+    "en": "Daily English Express — seen/known switched to item.id with lossless migration"
+   },
+   "detail": {
+    "ko": "구버전 숫자 인덱스([0,1]/[0])를 [\"01\",\"02\"]/[\"01\"]로 자동 마이그레이션, 새 known은 문자열 id로 저장, failedAudioKeys 초기화로 오디오 키를 id와 일치 — 390px 라이브 검증·콘솔 0건(커밋 03fb776)",
+    "en": "Legacy numeric indexes auto-migrate to [\"01\",\"02\"]/[\"01\"], new known marks store the string id, and failedAudioKeys is cleared so audio keys follow ids; verified on the live 390px build with zero console errors (commit 03fb776)."
+   },
+   "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+  },
+  {
+   "id": "tl-1212-dee-step1",
+   "date": "2026-12-12",
+   "category": "project",
+   "title": {
+    "ko": "《Daily English Express》 Step 1 — known·퀴즈·언어 영속화 배포",
+    "en": "Daily English Express Step 1 — Persisted Known, Quiz & Language"
+   },
+   "detail": {
+    "ko": "known·퀴즈 기록·한/En 선택을 localStorage에 저장하고 <html lang> 동기화 — 390px·콘솔 에러 0건으로 새로고침 유지 3종 실검증 후 배포(커밋 2421103)",
+    "en": "Saved known marks, quiz history and 한/En choice to localStorage with <html lang> sync; verified all three survive reload at 390px with zero console errors (commit 2421103)."
+   },
+   "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+  },
+  {
+   "id": "tl-1211-dash",
+   "date": "2026-12-11",
+   "category": "project",
+   "title": {
+    "ko": "Experience Retreat & 대시보드(pickle-prjs-dash-board) 착수",
+    "en": "Experience Retreat & Started pickle-prjs-dash-board"
+   },
+   "detail": {
+    "ko": "4개 프로젝트 커밋/아키텍처 문서 8종 정리, 전역규칙 합집합 통합(A4 PDF), 개인 대시보드 Phase A 시작",
+    "en": "Archived 8 docs across 4 projects, unified global rules, and began dashboard Phase A."
+   },
+   "url": "https://github.com/GithubJoshuaPark/pickle-prjs-dash-board"
+  },
+  {
+   "id": "tl-1211-dee",
+   "date": "2026-12-11",
+   "category": "project",
+   "title": {
+    "ko": "《Daily English Express》 개발 및 고도화 (58개 + 116 MP3)",
+    "en": "Built & Upgraded Daily English Express (58 Idioms + 116 MP3)"
+   },
+   "detail": {
+    "ko": "47쪽 사양서 구현 → 48개 확장 → 예문 듣기/찾아보기/바텀시트 개편 → 96개 원어민 MP3 · IndexedDB · JSON 외부화 · 말랑 PWA 아이콘 → 49~58번 표현·MP3 20개 추가 배포(58개 · 116 MP3)",
+    "en": "Shipped spec app, 48-idiom expansion, browse/bottom-sheet redesign, 96 neural MP3s & JSON externalization, then deployed idioms 49-58 with 20 new MP3s (58 idioms, 116 MP3s)."
+   },
+   "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+  },
+  {
+   "id": "tl-1211-phil",
+   "date": "2026-12-11",
+   "category": "learning",
+   "title": {
+    "ko": "금요일 아침 말씀(빌 4:6-7) 가스펠 & 영어 기도 통화",
+    "en": "Morning Word (Phil 4:6-7) Gospel & English Prayer Call"
+   },
+   "detail": {
+    "ko": "AI 시대 커리어 염려를 기도로 바꾸는 묵상과 영어 스피킹 연습",
+    "en": "Reflected on career peace in the AI era and practiced English prayer."
+   }
+  },
+  {
+   "id": "tl-1211-jrun",
+   "date": "2026-12-11",
+   "category": "project",
+   "title": {
+    "ko": "《Joshua Run》 커스텀 이름·메가 축하·iOS 우회 배포",
+    "en": "Joshua Run Custom Name, Mega Celebration & iOS Fixes"
+   },
+   "detail": {
+    "ko": "오른손 점프 버튼, 우쭈쭈 메가 축하 효과, iOS Safari 오디오/모션 우회, 커스텀 얼굴·이름 저장 반영",
+    "en": "Added thumb jump pad, mega celebration, iOS Safari workarounds & custom runner name."
+   },
+   "url": "https://githubjoshuapark.github.io/JoshuaRun/"
+  },
+  {
+   "id": "tl-1210-jrun",
+   "date": "2026-12-10",
+   "category": "project",
+   "title": {
+    "ko": "《Joshua Run》 스티커 러너 게임 첫 공개 배포",
+    "en": "Launched Joshua Run Endless Runner"
+   },
+   "detail": {
+    "ko": "31쪽 재현 가이드 기반 제작 및 GitHub Pages 공개 URL 오픈",
+    "en": "Built from 31-page spec and published on GitHub Pages."
+   },
+   "url": "https://githubjoshuapark.github.io/JoshuaRun/"
+  },
+  {
+   "id": "tl-1210-korea",
+   "date": "2026-12-10",
+   "category": "project",
+   "title": {
+    "ko": "〈KOREA (1987)〉 스토리 페이지 배포 & 전역규칙 0단계 제정",
+    "en": "Published KOREA (1987) Page & Defined Global Rule Stage 0"
+   },
+   "detail": {
+    "ko": "88올림픽 노래 소개 페이지 배포, 한/En i18n · PWA 아이콘 · 모션 애니메이션을 전역규칙으로 정립",
+    "en": "Deployed bilingual story page and established PWA/i18n/motion global rules."
+   },
+   "url": "https://githubjoshuapark.github.io/popSongKorea1986/"
+  },
+  {
+   "id": "tl-1204-rule",
+   "date": "2026-12-04",
+   "category": "learning",
+   "title": {
+    "ko": "매일 아침 7시 말씀·영어 루틴 제정 & 고후 5:17 간증 완성",
+    "en": "Started Daily 7AM Bible Routine & 2 Cor 5:17 Testimony"
+   },
+   "detail": {
+    "ko": "매일 오전 7시 성경 묵상·영어 회화 규칙 정립 및 첫 영어 간증 초안 완성",
+    "en": "Set daily 7AM Bible/English routine and drafted personal English testimony."
+   }
+  },
+  {
+   "id": "tl-1203-first",
+   "date": "2026-12-03",
+   "category": "project",
+   "title": {
+    "ko": "Pickle 첫 만남 & AI Agent 세미나 발표 사이트 배포",
+    "en": "Day 1 with Pickle & AI Agent Seminar Site Launch"
+   },
+   "detail": {
+    "ko": "15장 발표 대본을 웹 슬라이드로 제작해 GitHub Pages 첫 배포, 배포 워크플로우 전역규칙화",
+    "en": "Built 15-slide seminar deck on Day 1 and codified GitHub Pages workflow."
+   },
+   "url": "https://githubjoshuapark.github.io/openRepoForPickle/"
+  }
+ ]
 }
