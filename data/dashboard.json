@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-13T00:41:52+09:00",
+    "updatedAt": "2026-12-13T01:45:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-13",
-      "commitsCount": 40,
+      "commitsCount": 41,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -58,7 +58,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-13",
-      "commitsCount": 63,
+      "commitsCount": 64,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -89,13 +89,11 @@
       "nextUpgrades": {
         "ko": [
           "중국어(🇨🇳) 덱 및 병음(Pinyin) 확장 · ZH 신경망 음성",
-          "PDF 표지 생성 날짜 KST 로컬 기준 보정 및 README 81/29 최신화",
           "간격 반복(Leitner) 복습 스케줄링",
           "오프라인 서비스워커(PWA) 캐시"
         ],
         "en": [
           "Chinese (🇨🇳) deck & Pinyin expansion with ZH neural audio",
-          "Fix PDF cover date to local KST & update README (81 EN / 29 JA)",
           "Spaced repetition (Leitner) review scheduling",
           "Offline Service Worker (PWA) cache"
         ]
@@ -302,6 +300,22 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1213-de-step1-kst-readme",
+      "date": "2026-12-13",
+      "type": "upgrade",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "《Daily Express》 PDF 표지 KST 날짜 보정 및 README 81/29 최신화",
+        "en": "Daily Express — PDF cover date fixed to local KST & README updated to 81 EN / 29 JA"
+      },
+      "detail": {
+        "ko": "`build.py`의 PDF 표지 생성 날짜를 UTC 고정(`new Date().toISOString().slice(0,10)`)에서 로컬 시간 기준(`getFullYear/getMonth/getDate`)으로 바꿔 재빌드하고, `README.md`를 영어 81(MP3 162)·일본어 29(MP3 58)·`eng/jap_expressions.json`·`한/En/日` UI 토글·예문 복사·PDF 표지/목차 기준으로 전면 최신화. 커밋 `6f77b92`로 두 파일을 `main`에 한 커밋으로 배포(`index.html` MD5 `0b889b3b43a705359f53b367fc391ef2`, 127,539 bytes · `README.md` MD5 `c61b0e01aeee62e4c12c1b1eb41e905c`, 4,658 bytes) → 라이브 `index.html` HTTP 200·MD5 일치, GitHub `README.md` API/페이지 HTTP 200·MD5 일치. 검증은 390×844·`Asia/Seoul` 타임존 컨텍스트(브라우저 UTC `2026-12-12T16:43Z` = KST `2026-12-13`)에서 `?lang=ko` 영어 덱 PDF를 내려받아 PyMuPDF 100 dpi로 표지 렌더: `생성 날짜`가 **`2026-12-13`**(KST 오늘)로 찍힘, 표지 요약 `81`·`31p`, 콘솔 에러 0건·pageerror 0건·4xx/5xx 0건·가로 넘침 없음(scrollWidth 390 = innerWidth 390).",
+        "en": "Changed the PDF cover date in `build.py` from the fixed UTC form (`new Date().toISOString().slice(0,10)`) to local time (`getFullYear/getMonth/getDate`) and rebuilt, and rewrote `README.md` for 81 English (162 MP3s) / 29 Japanese (58 MP3s) expressions, the `eng/jap_expressions.json` data files, the `한/En/日` UI toggle, one-tap example copy and the PDF cover/TOC. Commit `6f77b92` deployed both files to `main` in a single commit (`index.html` MD5 `0b889b3b43a705359f53b367fc391ef2`, 127,539 bytes · `README.md` MD5 `c61b0e01aeee62e4c12c1b1eb41e905c`, 4,658 bytes); the live `index.html` returns 200 with a matching MD5 and GitHub's `README.md` API/page returns 200 with a matching MD5. Verified at 390×844 in an `Asia/Seoul` timezone context (browser UTC `2026-12-12T16:43Z` = KST `2026-12-13`) by downloading the `?lang=ko` English deck PDF and rendering its cover with PyMuPDF at 100 dpi: the cover's date reads **`2026-12-13`** (today in KST), its summary boxes read `81` and `31p`, with 0 console errors, 0 pageerrors, 0 4xx/5xx and no horizontal overflow (scrollWidth 390 = innerWidth 390)."
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1213-de-pdf-cover-toc",
       "date": "2026-12-13",
