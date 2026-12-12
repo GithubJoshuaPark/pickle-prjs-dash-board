@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-12T19:28:54+09:00",
+    "updatedAt": "2026-12-12T19:44:13+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-12",
-      "commitsCount": 27,
+      "commitsCount": 28,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -58,7 +58,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-12",
-      "commitsCount": 41,
+      "commitsCount": 44,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -66,14 +66,14 @@
       "summary": "61개 일상 영어 이디엄·고급 어휘 학습 앱 (신경망 원어민 MP3 122개, IndexedDB 캐시, FontSize 토글, 한/En 전환)",
       "highlights": {
         "ko": [
-          "data/expressions.json(61개) 외부 분리 + localStorage 캐시",
+          "data/eng_expressions.json(61개) 외부 분리 + localStorage 캐시",
           "122개 신경망 원어민 MP3 + IndexedDB 영구 캐시",
           "풀-하이트 바텀 시트 · 전용 찾아보기 · 말랑한 PWA 아이콘",
           "known·퀴즈 기록·한/En 선택 localStorage 영속화(새로고침 유지, <html lang> 동기화)",
           "seen/known을 item.id 문자열로 저장 + 구버전 숫자 인덱스 무손실 자동 마이그레이션(오디오 키 불일치·failedAudioKeys 초기화)"
         ],
         "en": [
-          "Externalized data/expressions.json (61 idioms) + localStorage cache",
+          "Externalized data/eng_expressions.json (61 idioms) + localStorage cache",
           "122 neural native MP3s + IndexedDB persistent cache",
           "Tall bottom sheet, dedicated browse view & cute PWA icons",
           "Known marks, quiz history & 한/En choice persist in localStorage (survives reload, <html lang> in sync)",
@@ -292,6 +292,22 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1212-de-eng-json",
+      "date": "2026-12-12",
+      "type": "upgrade",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "데이터 파일명 `eng_expressions.json`으로 리네임 및 구파일 정리",
+        "en": "Renamed expressions data file to eng_expressions.json"
+      },
+      "detail": {
+        "ko": "data/expressions.json을 data/eng_expressions.json으로 전환하고 앱 fetch·오디오 생성기·문서 일괄 동기화 및 원격 구파일 삭제",
+        "en": "Renamed data/expressions.json to data/eng_expressions.json across app fetch, audio generator & docs, removing legacy file"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1212-de-rename",
       "date": "2026-12-12",
