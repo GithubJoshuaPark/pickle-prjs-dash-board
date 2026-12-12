@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-12T16:15:00+09:00",
+    "updatedAt": "2026-12-12T19:28:54+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-12",
-      "commitsCount": 26,
+      "commitsCount": 27,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -58,10 +58,10 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-12",
-      "commitsCount": 39,
+      "commitsCount": 41,
       "title": {
-        "ko": "Daily English Express",
-        "en": "Daily English Express"
+        "ko": "Daily Express",
+        "en": "Daily Express"
       },
       "summary": "61개 일상 영어 이디엄·고급 어휘 학습 앱 (신경망 원어민 MP3 122개, IndexedDB 캐시, FontSize 토글, 한/En 전환)",
       "highlights": {
@@ -292,6 +292,22 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1212-de-rename",
+      "date": "2026-12-12",
+      "type": "upgrade",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "프로젝트명 《Daily Express》로 변경 및 OG 썸네일 교체",
+        "en": "Renamed project to Daily Express & updated OG thumbnail"
+      },
+      "detail": {
+        "ko": "공개 URL(DailyEnglishExpress)을 유지한 채 앱 타이틀·PWA 매니페스트·OG 썸네일·README·대시보드 명칭을 Daily Express로 일괄 변경",
+        "en": "Renamed app title, PWA manifest, OG thumbnail, README & dashboard to Daily Express while preserving live URL"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1212-dee-61",
       "date": "2026-12-12",
