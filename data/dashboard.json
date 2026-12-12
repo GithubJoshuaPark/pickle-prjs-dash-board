@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-12T19:44:13+09:00",
+    "updatedAt": "2026-12-12T20:02:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-12",
-      "commitsCount": 28,
+      "commitsCount": 29,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -58,7 +58,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-12",
-      "commitsCount": 44,
+      "commitsCount": 45,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -292,6 +292,22 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1212-de-jap-empty",
+      "date": "2026-12-12",
+      "type": "upgrade",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "다국어 확장 준비 — 빈 `jap_expressions.json` 추가 및 구조 검토",
+        "en": "Multilingual Prep — Added empty jap_expressions.json & architecture review"
+      },
+      "detail": {
+        "ko": "일본어 표현 확장을 위한 data/jap_expressions.json(version 1, items []) 배포 및 저장소 분리·빈 덱 UI·TTS/폰트 7단계 검토 완료",
+        "en": "Deployed empty data/jap_expressions.json and completed 7-step multilingual architecture review"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1212-de-eng-json",
       "date": "2026-12-12",
