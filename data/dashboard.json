@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-13T18:15:28+09:00",
+    "updatedAt": "2026-12-14T07:02:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -17,8 +17,8 @@
       "liveUrl": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/",
       "status": "active",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-13",
-      "commitsCount": 46,
+      "updatedAt": "2026-12-14",
+      "commitsCount": 48,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -230,6 +230,28 @@
   ],
   "learning": [
     {
+      "id": "lrn-1214-bible-mat4-19",
+      "date": "2026-12-14",
+      "category": {
+        "ko": "매일 말씀 & 영어",
+        "en": "Daily Bible & English"
+      },
+      "title": {
+        "ko": "마태복음 4:19 (증거) · 영어 묵상",
+        "en": "Matthew 4:19 (Witnessing) · Morning Verse"
+      },
+      "summary": {
+        "ko": "\"말씀하시되 나를 따라오라 내가 너희로 사람을 낚는 어부가 되게 하리라 하시니\" — 주님의 부르심과 증거의 삶을 묵상하는 가스펠 MP3와 영어 스피킹 카드를 준비했습니다.",
+        "en": "\"Come, follow me,\" Jesus said, \"and I will make you fishers of men.\" — Prepared morning gospel MP3 & 1:1 English speaking card."
+      },
+      "tags": [
+        "Matthew 4:19",
+        "Witnessing",
+        "Daily Bible",
+        "Gospel MP3"
+      ]
+    },
+    {
       "id": "daily-bible-routine",
       "date": "2026-12-13",
       "type": "faith-english",
@@ -304,6 +326,20 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1214-bible-mat4-19",
+      "date": "2026-12-14",
+      "type": "learning",
+      "category": "learning",
+      "title": {
+        "ko": "오늘의 말씀 · 마 4:19 (증거)",
+        "en": "Today's Verse · Matthew 4:19 (Witnessing)"
+      },
+      "detail": {
+        "ko": "Daily Bible Touch 60 (2/60 · 3%) 마태복음 4:19 한·영 본문 카드 및 123초 한국어 가스펠 MP3 발송",
+        "en": "Sent Daily Bible Touch 60 (2/60 · 3%) Matthew 4:19 bilingual card & 123s Korean gospel MP3."
+      }
+    },
     {
       "id": "tl-1213-de-eng-95",
       "date": "2026-12-13",
