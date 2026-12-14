@@ -784,6 +784,61 @@
       transform: translate3d(-50%, 0, 0);
     }
 
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0 10px;
+      height: 38px;
+    }
+
+    .search-ico {
+      font-size: 13px;
+      opacity: 0.6;
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--muted);
+      opacity: 0.75;
+    }
+
+    .search-clear {
+      border: 0;
+      background: var(--surface-soft);
+      color: var(--muted);
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .empty-msg {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 20px 12px;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -815,6 +870,12 @@
       <button type="button" class="tab-btn active" id="tabSummary" role="tab">요약</button>
       <button type="button" class="tab-btn" id="tabTimeline" role="tab">시계열</button>
     </nav>
+
+    <div class="search-wrap" role="search">
+      <span class="search-ico" aria-hidden="true">🔍</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="검색 (제목 · 키워드 · 날짜)" autocomplete="off" />
+      <button type="button" class="search-clear hidden" id="btnClearSearch" aria-label="검색 지우기">✕</button>
+    </div>
 
     <!-- Summary View -->
     <main id="viewSummary">
@@ -921,6 +982,7 @@
     let lang = 'ko';
     let activeTab = 'summary';
     let tlFilter = 'all';
+    let searchQuery = '';
     let dashData = null;
     let liveCommits = [];
     let audioCtx = null;
@@ -1079,10 +1141,19 @@
       }
     }
 
+    function matchesQuery(parts) {
+      const q = searchQuery.trim().toLowerCase();
+      if (!q) return true;
+      const hay = parts.filter(Boolean).join(' ').toLowerCase();
+      return q.split(/\s+/).every((tok) => hay.includes(tok));
+    }
+
     function applyStaticLabels() {
       document.documentElement.lang = lang;
       document.getElementById('btnKo').classList.toggle('active', lang === 'ko');
       document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+      const sInput = document.getElementById('searchInput');
+      if (sInput) sInput.placeholder = lang === 'en' ? 'Search (title, keyword, date)' : '검색 (제목 · 키워드 · 날짜)';
       document.getElementById('tabSummary').textContent = t('tabSummary');
       document.getElementById('tabTimeline').textContent = t('tabTimeline');
       document.getElementById('kpiDaysLabel').textContent = t('daysLabel');
@@ -1120,10 +1191,22 @@
       const baseCommits = (dashData.projects || []).reduce((acc, p) => acc + (p.commitsCount || 0), 0);
       document.getElementById('kpiCommits').textContent = String(baseCommits);
 
-      // Projects (compact 1-line summary)
+      // Projects (compact 1-line summary + search filter)
       const projList = document.getElementById('projectList');
       projList.innerHTML = '';
-      (dashData.projects || []).forEach((p) => {
+      const matchedProjects = (dashData.projects || []).filter((p) =>
+        matchesQuery([
+          pick(p.title),
+          pick(p.summary),
+          p.updatedAt,
+          (p.tags || []).join(' '),
+          (pick(p.highlights) || []).join(' ')
+        ])
+      );
+      if (!matchedProjects.length) {
+        projList.innerHTML = `<div class="empty-msg">${lang === 'en' ? 'No matching projects' : '일치하는 프로젝트가 없어요'}</div>`;
+      }
+      matchedProjects.forEach((p) => {
         const card = document.createElement('div');
         card.className = 'proj-card';
         const dotCls = p.status === 'active' ? 'status-dot' : 'status-dot stable';
@@ -1144,7 +1227,10 @@
       // Learning
       const learnList = document.getElementById('learningList');
       learnList.innerHTML = '';
-      (dashData.learning || []).forEach((item) => {
+      const matchedLearning = (dashData.learning || []).filter((item) =>
+        matchesQuery([pick(item.title), pick(item.detail), (item.tags || []).join(' '), item.date])
+      );
+      matchedLearning.forEach((item) => {
         const el = document.createElement('div');
         el.className = 'simple-item';
         const titleTxt = pick(item.title);
@@ -1162,7 +1248,10 @@
       // Tasks
       const taskList = document.getElementById('taskList');
       taskList.innerHTML = '';
-      (dashData.tasks || []).forEach((tk) => {
+      const matchedTasks = (dashData.tasks || []).filter((tk) =>
+        matchesQuery([pick(tk.title), tk.status])
+      );
+      matchedTasks.forEach((tk) => {
         const el = document.createElement('div');
         el.className = 'simple-item';
         const icon = (I18N[lang].taskIcon && I18N[lang].taskIcon[tk.status]) || '•';
@@ -1176,6 +1265,15 @@
         el.querySelector('.btn-key-mini').addEventListener('click', () => copyPickleKey('TSK', tk.id, titleTxt));
         taskList.appendChild(el);
       });
+
+      const extraWrap = document.getElementById('extraSummaryWrap');
+      if (extraWrap) {
+        if (searchQuery.trim()) {
+          extraWrap.classList.remove('hidden');
+        } else {
+          extraWrap.classList.toggle('hidden', !extraOpen);
+        }
+      }
 
       renderTimeline();
     }
@@ -1219,9 +1317,16 @@
 
       merged.sort((a, b) => (b.date > a.date ? 1 : b.date < a.date ? -1 : 0));
 
-      const filtered = tlFilter === 'all'
-        ? merged
-        : merged.filter((m) => m.category === tlFilter);
+      const filtered = merged.filter((m) => {
+        if (tlFilter !== 'all' && m.category !== tlFilter) return false;
+        return matchesQuery([m.title, m.detail, m.date, m.id]);
+      });
+
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="empty-msg">${lang === 'en' ? 'No matching timeline items' : '일치하는 기록이 없어요'}</div>`;
+        if (moreBtn) moreBtn.classList.add('hidden');
+        return;
+      }
 
       const toShow = filtered.slice(0, tlVisibleCount);
 
@@ -1449,6 +1554,29 @@
       tlVisibleCount += 15;
       renderTimeline(false);
     });
+
+    const searchInputEl = document.getElementById('searchInput');
+    const clearSearchEl = document.getElementById('btnClearSearch');
+    if (searchInputEl) {
+      searchInputEl.addEventListener('input', (e) => {
+        searchQuery = e.target.value || '';
+        if (clearSearchEl) clearSearchEl.classList.toggle('hidden', !searchQuery.length);
+        tlVisibleCount = 15;
+        renderAll();
+      });
+    }
+    if (clearSearchEl) {
+      clearSearchEl.addEventListener('click', () => {
+        searchQuery = '';
+        if (searchInputEl) {
+          searchInputEl.value = '';
+          searchInputEl.focus();
+        }
+        clearSearchEl.classList.add('hidden');
+        tlVisibleCount = 15;
+        renderAll();
+      });
+    }
 
     document.getElementById('btnDetailClose').addEventListener('click', () => {
       document.getElementById('detailOverlay').classList.remove('open');
