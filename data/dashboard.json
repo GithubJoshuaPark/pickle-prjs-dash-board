@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-15T08:30:00+09:00",
+    "updatedAt": "2026-12-15T08:43:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-15",
-      "commitsCount": 63,
+      "commitsCount": 64,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -49,7 +49,7 @@
           "Add per-project commit sparklines & goal progress"
         ]
       },
-      "lastUpdated": "2026-12-13",
+      "lastUpdated": "2026-12-15",
       "tags": [
         "pickle-prjs-dash-board",
         "pickle-prjs-dash-board"
@@ -62,7 +62,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-15",
-      "commitsCount": 77,
+      "commitsCount": 79,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
