@@ -483,17 +483,23 @@
       position: relative;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 13px 14px;
+      border-radius: 12px;
+      padding: 10px 12px;
       min-width: 0;
       max-width: 100%;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tl-item:active {
+      transform: scale(0.99);
     }
 
     .tl-item::before {
       content: "";
       position: absolute;
       left: -16px;
-      top: 17px;
+      top: 15px;
       width: 10px;
       height: 10px;
       border-radius: 999px;
@@ -501,34 +507,85 @@
       border: 2px solid var(--bg);
     }
 
+    .tl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tl-head-left {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
     .tl-date {
-      font-size: 11.5px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 800;
       color: var(--accent);
-      margin-bottom: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .tl-title {
-      font-size: 14px;
-      font-weight: 800;
-      line-height: 1.4;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.35;
       overflow-wrap: anywhere;
       word-break: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tl-chevron {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .tl-item.open .tl-chevron {
+      transform: rotate(90deg);
+    }
+
+    .tl-item.open .tl-title {
+      -webkit-line-clamp: unset;
+    }
+
+    .tl-body {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .tl-item.open .tl-body {
+      display: block;
     }
 
     .tl-detail {
       font-size: 12.5px;
       color: var(--muted);
       line-height: 1.5;
-      margin-top: 4px;
       word-break: keep-all;
       overflow-wrap: anywhere;
     }
 
+    .tl-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
     .tl-link {
-      display: inline-block;
-      max-width: 100%;
-      margin-top: 7px;
       font-size: 12px;
       font-weight: 700;
       color: var(--accent);
@@ -621,24 +678,46 @@
       font-weight: 800;
       text-align: center;
       text-decoration: none;
-      padding: 13px 16px;
+      padding: 12px 14px;
       border-radius: 14px;
       cursor: pointer;
     }
 
-    .btn-secondary {
-      display: block;
-      width: 100%;
-      margin-top: 16px;
+    .btn-key-icon {
       border: 1px solid var(--line);
       background: var(--surface-soft);
       color: var(--ink);
-      font-size: 13.5px;
-      font-weight: 800;
-      text-align: center;
-      padding: 11px 14px;
+      font-size: 16px;
+      height: 44px;
+      width: 48px;
       border-radius: 14px;
       cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.12s ease;
+    }
+
+    .btn-key-icon:active {
+      transform: scale(0.93);
+    }
+
+    .btn-subtle-more {
+      width: 100%;
+      margin-top: 6px;
+      border: 1px dashed var(--line);
+      background: transparent;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-subtle-more:active {
+      transform: scale(0.98);
     }
 
     .row-head {
@@ -788,6 +867,7 @@
         <button type="button" class="chip" data-cat="commit" id="fltCommit">실시간 커밋</button>
       </div>
       <div class="tl-wrap" id="timelineWrap" style="margin-top:12px;"></div>
+      <button type="button" class="collapse-btn hidden" id="btnMoreTimeline" style="margin-top:12px;">더 보기</button>
     </main>
   </div>
 
@@ -802,13 +882,16 @@
       <div class="sheet-sec">
         <div class="sheet-label" id="detailHighLabel">핵심 구현</div>
         <ul class="sheet-ul" id="detailHighList"></ul>
+        <button type="button" class="btn-subtle-more hidden" id="btnMoreHighlights"></button>
       </div>
       <div class="sheet-sec">
         <div class="sheet-label" id="detailNextLabel">다음 고도화 포인트</div>
         <ul class="sheet-ul" id="detailNextList"></ul>
       </div>
-      <button type="button" class="btn-secondary" id="detailCopyKeyBtn">📋 식별자 키 복사 (Pickle 대화용)</button>
-      <a class="btn-primary" id="detailOpenBtn" href="#" target="_blank" rel="noopener noreferrer">공개 페이지 열기 →</a>
+      <div style="display:flex; align-items:center; gap:8px; margin-top:16px;">
+        <a class="btn-primary" id="detailOpenBtn" href="#" target="_blank" rel="noopener noreferrer" style="margin-top:0; flex:1;">공개 페이지 열기 →</a>
+        <button type="button" class="btn-key-icon" id="detailCopyKeyBtn" aria-label="Copy Key" title="식별자 키 복사">📋</button>
+      </div>
     </div>
   </div>
 
@@ -1016,7 +1099,8 @@
       document.getElementById('detailHighLabel').textContent = t('detailHigh');
       document.getElementById('detailNextLabel').textContent = t('detailNext');
       document.getElementById('detailOpenBtn').textContent = t('detailOpen');
-      document.getElementById('detailCopyKeyBtn').textContent = t('detailCopyKey');
+      document.getElementById('detailCopyKeyBtn').setAttribute('aria-label', t('detailCopyKey'));
+      document.getElementById('detailCopyKeyBtn').setAttribute('title', t('detailCopyKey'));
       document.getElementById('moreTitle').textContent = t('moreTitle');
       document.getElementById('menuShare').textContent = t('menuShare');
       document.getElementById('menuRefresh').textContent = t('menuRefresh');
@@ -1096,10 +1180,17 @@
       renderTimeline();
     }
 
-    function renderTimeline() {
+    let tlVisibleCount = 15;
+
+    function renderTimeline(resetCount = false) {
+      if (resetCount) tlVisibleCount = 15;
       const wrap = document.getElementById('timelineWrap');
+      const moreBtn = document.getElementById('btnMoreTimeline');
       wrap.innerHTML = '';
-      if (!dashData) return;
+      if (!dashData) {
+        if (moreBtn) moreBtn.classList.add('hidden');
+        return;
+      }
 
       const merged = [];
       (dashData.timeline || []).forEach((it) => {
@@ -1132,23 +1223,70 @@
         ? merged
         : merged.filter((m) => m.category === tlFilter);
 
-      filtered.forEach((item) => {
+      const toShow = filtered.slice(0, tlVisibleCount);
+
+      toShow.forEach((item) => {
         const el = document.createElement('div');
         el.className = 'tl-item';
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-expanded', 'false');
+
+        const shortDate = item.date && item.date.length >= 10 ? item.date.slice(5) : item.date;
+
         el.innerHTML = `
-          <div class="row-head">
-            <div>
-              <div class="tl-date">${item.date}</div>
-              <div class="tl-title">${escapeHtml(item.title)}</div>
+          <div class="tl-head">
+            <div class="tl-head-left">
+              <span class="tl-date">${escapeHtml(shortDate)}</span>
+              <span class="tl-title">${escapeHtml(item.title)}</span>
             </div>
-            <button type="button" class="btn-key-mini" aria-label="Copy Key" title="Copy Key">📋</button>
+            <span class="tl-chevron" aria-hidden="true">›</span>
           </div>
-          <div class="tl-detail">${escapeHtml(item.detail)}</div>
-          ${item.url ? `<a class="tl-link" href="${item.url}" target="_blank" rel="noopener noreferrer">${t('detailOpen')}</a>` : ''}
+          <div class="tl-body">
+            <div class="tl-detail">${escapeHtml(item.detail)}</div>
+            <div class="tl-actions">
+              ${item.url ? `<a class="tl-link" href="${item.url}" target="_blank" rel="noopener noreferrer">${t('detailOpen')}</a>` : '<span></span>'}
+              <button type="button" class="btn-key-mini" aria-label="Copy Key" title="Copy Key">📋</button>
+            </div>
+          </div>
         `;
-        el.querySelector('.btn-key-mini').addEventListener('click', () => copyPickleKey(item.keyType, item.id, item.title));
+
+        el.addEventListener('click', (e) => {
+          if (e.target.closest('a') || e.target.closest('.btn-key-mini')) return;
+          el.classList.toggle('open');
+          el.setAttribute('aria-expanded', String(el.classList.contains('open')));
+        });
+
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            if (e.target.closest('a') || e.target.closest('.btn-key-mini')) return;
+            e.preventDefault();
+            el.classList.toggle('open');
+            el.setAttribute('aria-expanded', String(el.classList.contains('open')));
+          }
+        });
+
+        const copyBtn = el.querySelector('.btn-key-mini');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            copyPickleKey(item.keyType, item.id, item.title);
+          });
+        }
+
         wrap.appendChild(el);
       });
+
+      if (moreBtn) {
+        if (filtered.length > tlVisibleCount) {
+          const rem = filtered.length - tlVisibleCount;
+          const isKo = lang !== 'en';
+          moreBtn.textContent = isKo ? `더 보기 (+${Math.min(15, rem)}개 · ${rem}개 남음)` : `Load More (+${Math.min(15, rem)} · ${rem} left)`;
+          moreBtn.classList.remove('hidden');
+        } else {
+          moreBtn.classList.add('hidden');
+        }
+      }
     }
 
     function escapeHtml(s) {
@@ -1169,19 +1307,50 @@
     }
 
     let currentDetailProject = null;
+    let detailHighExpanded = false;
+
+    function renderDetailHighlights(highlights) {
+      const highList = document.getElementById('detailHighList');
+      const moreBtn = document.getElementById('btnMoreHighlights');
+      if (!highList) return;
+      const list = highlights || [];
+      const showCount = detailHighExpanded ? list.length : Math.min(3, list.length);
+      highList.innerHTML = list.slice(0, showCount).map((x) => `<li>${escapeHtml(x)}</li>`).join('');
+
+      if (moreBtn) {
+        if (!detailHighExpanded && list.length > 3) {
+          const rem = list.length - 3;
+          const isKo = lang !== 'en';
+          moreBtn.textContent = isKo ? `+ ${rem}개 더 보기` : `+ Show ${rem} more`;
+          moreBtn.classList.remove('hidden');
+        } else {
+          moreBtn.classList.add('hidden');
+        }
+      }
+    }
 
     function openProjectDetail(p) {
       currentDetailProject = p;
+      detailHighExpanded = false;
       document.getElementById('detailTitle').textContent = pick(p.title);
       document.getElementById('detailSummary').textContent = pick(p.summary);
-      const highList = document.getElementById('detailHighList');
+
+      const rawHigh = pick(p.highlights) || [];
+      renderDetailHighlights(rawHigh);
+
       const nextList = document.getElementById('detailNextList');
-      highList.innerHTML = (pick(p.highlights) || []).map((x) => `<li>${escapeHtml(x)}</li>`).join('');
       nextList.innerHTML = (pick(p.nextUpgrades) || []).map((x) => `<li>${escapeHtml(x)}</li>`).join('');
       document.getElementById('detailOpenBtn').href = p.liveUrl;
       document.getElementById('detailOverlay').classList.add('open');
       animatePop(document.querySelector('#detailOverlay .sheet'));
     }
+
+    document.getElementById('btnMoreHighlights').addEventListener('click', () => {
+      detailHighExpanded = true;
+      if (currentDetailProject) {
+        renderDetailHighlights(pick(currentDetailProject.highlights) || []);
+      }
+    });
 
     document.getElementById('detailCopyKeyBtn').addEventListener('click', () => {
       if (!currentDetailProject) return;
@@ -1272,8 +1441,13 @@
       btn.addEventListener('click', () => {
         tlFilter = btn.dataset.cat;
         document.querySelectorAll('#filterRow .chip').forEach((b) => b.classList.toggle('active', b === btn));
-        renderTimeline();
+        renderTimeline(true);
       });
+    });
+
+    document.getElementById('btnMoreTimeline').addEventListener('click', () => {
+      tlVisibleCount += 15;
+      renderTimeline(false);
     });
 
     document.getElementById('btnDetailClose').addEventListener('click', () => {
