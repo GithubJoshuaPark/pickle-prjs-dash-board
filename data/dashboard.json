@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-14T14:20:00+09:00",
+    "updatedAt": "2026-12-14T14:28:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-14",
-      "commitsCount": 52,
+      "commitsCount": 55,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -349,6 +349,22 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1214-dash-search-paging",
+      "date": "2026-12-14",
+      "type": "project",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "《Pickle Projects Dashboard》 검색 · 페이지네이션 · 토큰화",
+        "en": "《Pickle Projects Dashboard》 Search, Pagination & Tokenization"
+      },
+      "detail": {
+        "ko": "명사형 키워드 토큰화 · 요약/시계열 통합 실시간 검색 · 10건 단위 페이지네이션(‹ 이전 · 1/N · 다음 ›)",
+        "en": "Noun-form keyword tokenization, unified live search & 10-item timeline pagination"
+      },
+      "url": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/"
+    },
     {
       "id": "tl-1214-dash-simplify",
       "date": "2026-12-14",
