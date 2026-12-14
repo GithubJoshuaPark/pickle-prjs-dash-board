@@ -1696,10 +1696,10 @@
       else likedPrjSet.delete(id);
       saveDashLikes();
       updateLikeChips();
-      renderSummary();
+      renderAll();
       syncDetailLikeBtn();
-      playTap();
-      showToast(lang === 'en' ? (willLike ? 'Added to Favorites ❤️' : 'Removed from Favorites') : (willLike ? '좋아요에 추가했어요 ❤️' : '좋아요를 해제했어요'));
+      playChime();
+      showShareToast(lang === 'en' ? (willLike ? 'Added to Favorites ❤️' : 'Removed from Favorites') : (willLike ? '좋아요에 추가했어요 ❤️' : '좋아요를 해제했어요'));
     }
 
     function toggleTlLike(id) {
@@ -1709,8 +1709,8 @@
       saveDashLikes();
       updateLikeChips();
       renderTimeline();
-      playTap();
-      showToast(lang === 'en' ? (willLike ? 'Added to Favorites ❤️' : 'Removed from Favorites') : (willLike ? '좋아요에 추가했어요 ❤️' : '좋아요를 해제했어요'));
+      playChime();
+      showShareToast(lang === 'en' ? (willLike ? 'Added to Favorites ❤️' : 'Removed from Favorites') : (willLike ? '좋아요에 추가했어요 ❤️' : '좋아요를 해제했어요'));
     }
 
     document.getElementById('detailLikeBtn').addEventListener('click', () => {
@@ -1722,8 +1722,8 @@
       chip.addEventListener('click', () => {
         summaryFilter = chip.dataset.sumFlt || 'all';
         updateLikeChips();
-        renderSummary();
-        playTap();
+        renderAll();
+        playChime();
       });
     });
 
