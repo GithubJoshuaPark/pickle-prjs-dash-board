@@ -785,6 +785,32 @@
       transform: scale(0.94);
     }
 
+    .btn-like-mini {
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--muted);
+      border-radius: 8px;
+      height: 26px;
+      min-width: 28px;
+      padding: 0 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.14s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-like-mini:active { transform: scale(0.9); }
+    .btn-like-mini.liked {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.38);
+      color: #ef4444;
+    }
+
     .menu-btn {
       width: 100%;
       text-align: left;
@@ -958,6 +984,10 @@
 
     <!-- Summary View -->
     <main id="viewSummary">
+      <div class="filter-row" id="summaryFilterRow" style="margin-bottom:10px;">
+        <button type="button" class="chip active" data-sum-flt="all" id="sumFltAll">전체</button>
+        <button type="button" class="chip" data-sum-flt="liked" id="sumFltLiked">❤️ 좋아요 (0)</button>
+      </div>
       <section class="hero-card" id="heroCard">
         <div class="kpi-grid">
           <div class="kpi-box">
@@ -1005,6 +1035,7 @@
         <button type="button" class="chip" data-cat="project" id="fltProject">프로젝트</button>
         <button type="button" class="chip" data-cat="learning" id="fltLearning">학습·묵상</button>
         <button type="button" class="chip" data-cat="commit" id="fltCommit">실시간 커밋</button>
+        <button type="button" class="chip" data-cat="liked" id="fltLiked">❤️ 좋아요 (0)</button>
       </div>
       <div class="tl-wrap" id="timelineWrap" style="margin-top:12px;"></div>
       <div class="pager-row hidden" id="tlPager">
@@ -1034,6 +1065,7 @@
       </div>
       <div style="display:flex; align-items:center; gap:8px; margin-top:16px;">
         <a class="btn-primary" id="detailOpenBtn" href="#" target="_blank" rel="noopener noreferrer" style="margin-top:0; flex:1;">공개 페이지 열기 →</a>
+        <button type="button" class="btn-key-pill" id="detailLikeBtn" style="min-width:44px; padding:11px 12px;" aria-label="좋아요">🤍</button>
         <button type="button" class="btn-key-pill" id="detailCopyKeyBtn">📋 키 복사</button>
       </div>
     </div>
@@ -1060,11 +1092,16 @@
     const SNAPSHOT_KEY = 'pickle-dash:snapshot-v1';
     const GH_CACHE_KEY = 'pickle-dash:gh-live-v1';
     const LANG_KEY = 'pickle-dash:lang-v1';
+    const LIKES_PRJ_KEY = 'pickle-dash:likes:projects';
+    const LIKES_TL_KEY = 'pickle-dash:likes:timeline';
     const GH_TTL_MS = 10 * 60 * 1000;
 
     let lang = 'ko';
     let activeTab = 'summary';
+    let summaryFilter = 'all';
     let tlFilter = 'all';
+    let likedPrjSet = new Set();
+    let likedTlSet = new Set();
     let searchQuery = '';
     let dashData = null;
     let liveCommits = [];
@@ -1250,6 +1287,7 @@
       document.getElementById('fltProject').textContent = t('fltProject');
       document.getElementById('fltLearning').textContent = t('fltLearning');
       document.getElementById('fltCommit').textContent = t('fltCommit');
+      updateLikeChips();
       document.getElementById('detailHighLabel').textContent = t('detailHigh');
       document.getElementById('detailNextLabel').textContent = t('detailNext');
       document.getElementById('detailOpenBtn').textContent = t('detailOpen');
@@ -1278,26 +1316,32 @@
       // Projects (compact 1-line summary + search filter)
       const projList = document.getElementById('projectList');
       projList.innerHTML = '';
-      const matchedProjects = (dashData.projects || []).filter((p) =>
-        matchesQuery([
+      const matchedProjects = (dashData.projects || []).filter((p) => {
+        if (summaryFilter === 'liked' && !likedPrjSet.has(p.id)) return false;
+        return matchesQuery([
           pick(p.title),
           pick(p.summary),
           p.updatedAt,
           (p.tags || []).join(' '),
           (pick(p.highlights) || []).join(' ')
-        ])
-      );
+        ]);
+      });
       if (!matchedProjects.length) {
-        projList.innerHTML = `<div class="empty-msg">${lang === 'en' ? 'No matching projects' : '일치하는 프로젝트가 없어요'}</div>`;
+        const msg = (summaryFilter === 'liked' && !searchQuery.trim())
+          ? (lang === 'en' ? 'No favorite projects yet. Tap 🤍 on a card!' : '아직 좋아요한 프로젝트가 없어요. 카드의 🤍 버튼을 눌러 보세요!')
+          : (lang === 'en' ? 'No matching projects' : '일치하는 프로젝트가 없어요');
+        projList.innerHTML = `<div class="empty-msg">${msg}</div>`;
       }
       matchedProjects.forEach((p) => {
         const card = document.createElement('div');
         card.className = 'proj-card';
         const dotCls = p.status === 'active' ? 'status-dot' : 'status-dot stable';
+        const isLiked = likedPrjSet.has(p.id);
         card.innerHTML = `
           <div class="proj-top">
             <div class="proj-name"><span class="${dotCls}"></span><span>${escapeHtml(pick(p.title))}</span></div>
             <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+              <button type="button" class="btn-like-mini${isLiked ? ' liked' : ''}" aria-label="좋아요" aria-pressed="${isLiked}">${isLiked ? '❤️' : '🤍'}</button>
               <button type="button" class="btn-key-mini btn-proj-copy" aria-label="인식표 키 복사" title="인식표 키 복사">📋</button>
               <span class="proj-link-hint">›</span>
             </div>
@@ -1307,6 +1351,13 @@
             <span>${p.updatedAt} · ${p.commitsCount || 0} ${t('commitsUnit')}</span>
           </div>
         `;
+        const likeBtn = card.querySelector('.btn-like-mini');
+        if (likeBtn) {
+          likeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            togglePrjLike(p.id);
+          });
+        }
         const copyBtn = card.querySelector('.btn-proj-copy');
         if (copyBtn) {
           copyBtn.addEventListener('click', (e) => {
@@ -1425,12 +1476,19 @@
       merged.sort((a, b) => (b.date > a.date ? 1 : b.date < a.date ? -1 : 0));
 
       const filtered = merged.filter((m) => {
-        if (tlFilter !== 'all' && m.category !== tlFilter) return false;
+        if (tlFilter === 'liked') {
+          if (!likedTlSet.has(m.id)) return false;
+        } else if (tlFilter !== 'all' && m.category !== tlFilter) {
+          return false;
+        }
         return matchesQuery([m.title, m.detail, m.date, m.id]);
       });
 
       if (!filtered.length) {
-        wrap.innerHTML = `<div class="empty-msg">${lang === 'en' ? 'No matching timeline items' : '일치하는 기록이 없어요'}</div>`;
+        const msg = (tlFilter === 'liked' && !searchQuery.trim())
+          ? (lang === 'en' ? 'No favorite timeline items yet. Tap 🤍 on any row!' : '아직 좋아요한 시계열 항목이 없어요. 항목의 🤍 버튼을 눌러 보세요!')
+          : (lang === 'en' ? 'No matching timeline items' : '일치하는 기록이 없어요');
+        wrap.innerHTML = `<div class="empty-msg">${msg}</div>`;
         if (pager) pager.classList.add('hidden');
         return;
       }
@@ -1450,6 +1508,7 @@
         el.setAttribute('aria-expanded', 'false');
 
         const shortDate = item.date && item.date.length >= 10 ? item.date.slice(5) : item.date;
+        const isTlLiked = likedTlSet.has(item.id);
 
         el.innerHTML = `
           <div class="tl-head">
@@ -1457,7 +1516,10 @@
               <span class="tl-date">${escapeHtml(shortDate)}</span>
               <span class="tl-title">${escapeHtml(item.title)}</span>
             </div>
-            <span class="tl-chevron" aria-hidden="true">›</span>
+            <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+              <button type="button" class="btn-like-mini${isTlLiked ? ' liked' : ''}" aria-label="좋아요" aria-pressed="${isTlLiked}">${isTlLiked ? '❤️' : '🤍'}</button>
+              <span class="tl-chevron" aria-hidden="true">›</span>
+            </div>
           </div>
           <div class="tl-body">
             <div class="tl-detail">${escapeHtml(item.detail)}</div>
@@ -1469,19 +1531,27 @@
         `;
 
         el.addEventListener('click', (e) => {
-          if (e.target.closest('a') || e.target.closest('.btn-key-mini')) return;
+          if (e.target.closest('a') || e.target.closest('.btn-key-mini') || e.target.closest('.btn-like-mini')) return;
           el.classList.toggle('open');
           el.setAttribute('aria-expanded', String(el.classList.contains('open')));
         });
 
         el.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {
-            if (e.target.closest('a') || e.target.closest('.btn-key-mini')) return;
+            if (e.target.closest('a') || e.target.closest('.btn-key-mini') || e.target.closest('.btn-like-mini')) return;
             e.preventDefault();
             el.classList.toggle('open');
             el.setAttribute('aria-expanded', String(el.classList.contains('open')));
           }
         });
+
+        const tlLikeBtn = el.querySelector('.btn-like-mini');
+        if (tlLikeBtn) {
+          tlLikeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleTlLike(item.id);
+          });
+        }
 
         const copyBtn = el.querySelector('.btn-key-mini');
         if (copyBtn) {
@@ -1569,9 +1639,95 @@
       const nextList = document.getElementById('detailNextList');
       nextList.innerHTML = (pick(p.nextUpgrades) || []).map((x) => `<li>${escapeHtml(x)}</li>`).join('');
       document.getElementById('detailOpenBtn').href = p.liveUrl;
+      syncDetailLikeBtn();
       document.getElementById('detailOverlay').classList.add('open');
       animatePop(document.querySelector('#detailOverlay .sheet'));
     }
+
+    function loadDashLikes() {
+      try {
+        const rp = localStorage.getItem(LIKES_PRJ_KEY);
+        if (rp) likedPrjSet = new Set(JSON.parse(rp));
+      } catch (_) { likedPrjSet = new Set(); }
+      try {
+        const rt = localStorage.getItem(LIKES_TL_KEY);
+        if (rt) likedTlSet = new Set(JSON.parse(rt));
+      } catch (_) { likedTlSet = new Set(); }
+      updateLikeChips();
+    }
+
+    function saveDashLikes() {
+      try {
+        localStorage.setItem(LIKES_PRJ_KEY, JSON.stringify(Array.from(likedPrjSet)));
+        localStorage.setItem(LIKES_TL_KEY, JSON.stringify(Array.from(likedTlSet)));
+      } catch (_) {}
+    }
+
+    function updateLikeChips() {
+      const isKo = lang !== 'en';
+      const sumAll = document.getElementById('sumFltAll');
+      const sumLiked = document.getElementById('sumFltLiked');
+      const tlLiked = document.getElementById('fltLiked');
+      if (sumAll) {
+        sumAll.textContent = isKo ? '전체' : 'All';
+        sumAll.classList.toggle('active', summaryFilter === 'all');
+      }
+      if (sumLiked) {
+        sumLiked.textContent = isKo ? `❤️ 좋아요 (${likedPrjSet.size})` : `❤️ Favorites (${likedPrjSet.size})`;
+        sumLiked.classList.toggle('active', summaryFilter === 'liked');
+      }
+      if (tlLiked) {
+        tlLiked.textContent = isKo ? `❤️ 좋아요 (${likedTlSet.size})` : `❤️ Favorites (${likedTlSet.size})`;
+      }
+    }
+
+    function syncDetailLikeBtn() {
+      const btn = document.getElementById('detailLikeBtn');
+      if (!btn || !currentDetailProject) return;
+      const isLiked = likedPrjSet.has(currentDetailProject.id);
+      btn.textContent = isLiked ? '❤️' : '🤍';
+      btn.style.borderColor = isLiked ? 'rgba(239, 68, 68, 0.4)' : '';
+      btn.style.background = isLiked ? 'rgba(239, 68, 68, 0.12)' : '';
+    }
+
+    function togglePrjLike(id) {
+      const willLike = !likedPrjSet.has(id);
+      if (willLike) likedPrjSet.add(id);
+      else likedPrjSet.delete(id);
+      saveDashLikes();
+      updateLikeChips();
+      renderSummary();
+      syncDetailLikeBtn();
+      playTap();
+      showToast(lang === 'en' ? (willLike ? 'Added to Favorites ❤️' : 'Removed from Favorites') : (willLike ? '좋아요에 추가했어요 ❤️' : '좋아요를 해제했어요'));
+    }
+
+    function toggleTlLike(id) {
+      const willLike = !likedTlSet.has(id);
+      if (willLike) likedTlSet.add(id);
+      else likedTlSet.delete(id);
+      saveDashLikes();
+      updateLikeChips();
+      renderTimeline();
+      playTap();
+      showToast(lang === 'en' ? (willLike ? 'Added to Favorites ❤️' : 'Removed from Favorites') : (willLike ? '좋아요에 추가했어요 ❤️' : '좋아요를 해제했어요'));
+    }
+
+    document.getElementById('detailLikeBtn').addEventListener('click', () => {
+      if (!currentDetailProject) return;
+      togglePrjLike(currentDetailProject.id);
+    });
+
+    document.querySelectorAll('#summaryFilterRow .chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        summaryFilter = chip.dataset.sumFlt || 'all';
+        updateLikeChips();
+        renderSummary();
+        playTap();
+      });
+    });
+
+    loadDashLikes();
 
     document.getElementById('btnMoreHighlights').addEventListener('click', () => {
       detailHighExpanded = true;
@@ -1876,7 +2032,7 @@
         insertBefore: '.lang-pill',
         compact: true,
         storageKey: 'pickle-dash:font-size-step',
-        exclude: ['.top-bar', '.tab-bar', '.btn-key-mini'],
+        exclude: ['.top-bar', '.tab-bar', '.btn-key-mini', '.btn-like-mini'],
         getLang: function () { return typeof lang !== 'undefined' ? lang : 'ko'; }
       });
     }
