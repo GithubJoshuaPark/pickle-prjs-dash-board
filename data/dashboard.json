@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-15T01:12:00+09:00",
+    "updatedAt": "2026-12-15T07:02:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -17,8 +17,8 @@
       "liveUrl": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/",
       "status": "active",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-14",
-      "commitsCount": 58,
+      "updatedAt": "2026-12-15",
+      "commitsCount": 59,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -255,6 +255,28 @@
   ],
   "learning": [
     {
+      "id": "lrn-1215-bible-rom1-16",
+      "date": "2026-12-15",
+      "category": {
+        "ko": "매일 말씀 & 영어",
+        "en": "Daily Bible & English"
+      },
+      "title": {
+        "ko": "로마서 1:16 (증거) · 영어 묵상",
+        "en": "Romans 1:16 (Witnessing) · Morning Verse"
+      },
+      "tags": [
+        "Romans 1:16",
+        "Witnessing",
+        "Daily Bible",
+        "Gospel MP3"
+      ],
+      "detail": {
+        "ko": "\"내가 복음을 부끄러워하지 아니하노니 이 복음은 모든 믿는 자에게 구원을 주시는 하나님의 능력이 됨이라 첫째는 유대인에게요 또한 헬라인에게로다\" — 복음의 능력과 증거의 삶을 묵상하는 가스펠 MP3와 영어 스피킹 카드",
+        "en": "\"I am not ashamed of the gospel, because it is the power of God for the salvation of everyone who believes: first for the Jew, then for the Gentile.\" — Prepared morning gospel MP3 & 1:1 English speaking card."
+      }
+    },
+    {
       "id": "lrn-1214-bible-mat4-19",
       "date": "2026-12-14",
       "category": {
@@ -351,6 +373,20 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1215-bible-rom1-16",
+      "date": "2026-12-15",
+      "type": "learning",
+      "category": "learning",
+      "title": {
+        "ko": "오늘의 말씀 · 롬 1:16 (증거)",
+        "en": "Today's Verse · Romans 1:16 (Witnessing)"
+      },
+      "detail": {
+        "ko": "매일 아침 7시 루틴 — 로마서 1:16(한·영 본문) 및 122초 한국어 가스펠 MP3 준비 완료",
+        "en": "Daily 7AM Routine — Prepared Romans 1:16 (KR/EN) card & 122s Korean gospel MP3."
+      }
+    },
     {
       "id": "tl-1215-de-eng-112",
       "date": "2026-12-15",
