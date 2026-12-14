@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-14T13:55:00+09:00",
+    "updatedAt": "2026-12-14T14:20:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,14 +18,14 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-14",
-      "commitsCount": 50,
+      "commitsCount": 52,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
       },
       "summary": {
-        "ko": "지식 증강 · 프로젝트 · 학습 내역 · 실시간 GitHub 커밋을 요약과 시계열로 보는 개인 허브",
-        "en": "Personal hub tracking knowledge growth, projects, learning & live GitHub commits"
+        "ko": "요약·시계열 허브 · GitHub 실시간 커밋 · 극단적 단순 UI",
+        "en": "Summary & Timeline Hub · Live GitHub Commits · Minimal UI"
       },
       "highlights": {
         "ko": [
@@ -49,7 +49,11 @@
           "Add per-project commit sparklines & goal progress"
         ]
       },
-      "lastUpdated": "2026-12-13"
+      "lastUpdated": "2026-12-13",
+      "tags": [
+        "pickle-prjs-dash-board",
+        "pickle-prjs-dash-board"
+      ]
     },
     {
       "id": "daily-english-express",
@@ -63,14 +67,17 @@
         "ko": "Daily Express",
         "en": "Daily Express"
       },
-      "summary": "영어 95개 · 일본어 29개 다국어 표현 학습 앱 (오프라인 서비스워커 PWA 캐시, 간격 반복 Leitner 복습 스케줄링, 영어 신경망 MP3 190개 + 일본어 58개, IndexedDB 캐시, FontSize·한/En/日 순환 토글, PDF 표지·덱별 2열 목차)",
+      "summary": {
+        "ko": "영어 95 · 일본어 29 · 신경망 MP3 248 · Leitner 복습 · PWA",
+        "en": "95 EN · 29 JA · 248 Neural MP3s · Leitner SRS · Offline PWA"
+      },
       "highlights": {
         "ko": [
           "영어 덱 81→95개 확장 — 페이스북 릴스 2건 취합, 중복 제외 신규 14표현(82~95번) + 신경망 MP3 28개(영어 총 190개) 추가·배포, 390×844 실화면 검증 완료",
-          "하단 한 손 조작 바 3분할 — `‹` · `👀 뜻 보기`(뒷면 `다음 ➡️`) · 스피커 아이콘 듣기(앞면 표현/뒷면 예문) · 복사 아이콘 · `›`를 390px 한 줄에 배치, 듣기·복사를 50×50 아이콘 버튼으로 줄여 주 버튼을 146px로 확장",
-          "오프라인 서비스워커(`daily-express-sw-v1`) — 코어 자산 8개 사전 캐시, 문서·JSON은 네트워크 우선/캐시 폴백, MP3·아이콘은 캐시 우선 → 비행기·지하철에서도 앱이 바로 열림",
-          "간격 반복(Leitner) 복습 스케줄링 — `알아요` 박스 승급(1·3·7·14일), `배우는 중` Box 1 오늘 복습, 덱별(`en`/`ja`) localStorage 분리, `priorityOrder()` 복습 도래 → 미학습 → 나머지 자동 정렬",
-          "PDF 표지 페이지 + 덱별 2열 목차(본문 페이지 번호 `p.N` 자동 연동)",
+          "하단 한 손 조작 바 3분할 — ‹ · 👀 뜻 보기(뒷면 다음 ➡️) · 스피커 아이콘 듣기(앞면 표현/뒷면 예문) · 복사 아이콘 · ›를 390px 한 줄에 배치, 듣기·복사를 50×50 아이콘 버튼으로 줄여 주 버튼을 146px로 확장",
+          "오프라인 서비스워커(daily-express-sw-v1) — 코어 자산 8개 사전 캐시, 문서·JSON은 네트워크 우선/캐시 폴백, MP3·아이콘은 캐시 우선 → 비행기·지하철에서도 앱이 바로 열림",
+          "간격 반복(Leitner) 복습 스케줄링 — 알아요 박스 승급(1·3·7·14일), 배우는 중 Box 1 오늘 복습, 덱별(en/ja) localStorage 분리, priorityOrder() 복습 도래 → 미학습 → 나머지 자동 정렬",
+          "PDF 표지 페이지 + 덱별 2열 목차(본문 페이지 번호 p.N 자동 연동)",
           "data/eng_expressions.json(95개) 외부 분리 + localStorage 캐시",
           "일본어 덱 17→29개 확장(3개 Facebook 채널 취합 · 신규 12표현 + MP3 24개)",
           "190개 영어 신경망 원어민 MP3(+ 일본어 58개) + IndexedDB 영구 캐시",
@@ -81,10 +88,10 @@
         ],
         "en": [
           "English deck expanded 81→95 — 14 new expressions (82–95) gathered from two Facebook Reels (duplicates removed) plus 28 neural MP3s (190 English total), deployed and verified at 390×844",
-          "One-hand bottom dock split three ways — `‹` · `👀 Meaning` (back: `Next ➡️`) · speaker-icon listen (expression on front, example on back) · copy icon · `›` on one 390px row, with listen/copy trimmed to 50×50 icon buttons so the primary button grew to 146px",
-          "Offline service worker (`daily-express-sw-v1`) — 8 core assets pre-cached, network-first with cache fallback for documents/JSON, cache-first for MP3s/icons, so the app opens on a plane or in the subway",
-          "Leitner spaced-repetition scheduling — `I know this` promotes boxes (1/3/7/14 days), `Still learning` resets to Box 1 due today, per-deck (`en`/`ja`) localStorage, `priorityOrder()` sorts due → unseen → rest",
-          "PDF cover page + per-deck two-column TOC with auto-linked body page numbers (`p.N`)",
+          "One-hand bottom dock split three ways — ‹ · 👀 Meaning (back: Next ➡️) · speaker-icon listen (expression on front, example on back) · copy icon · › on one 390px row, with listen/copy trimmed to 50×50 icon buttons so the primary button grew to 146px",
+          "Offline service worker (daily-express-sw-v1) — 8 core assets pre-cached, network-first with cache fallback for documents/JSON, cache-first for MP3s/icons, so the app opens on a plane or in the subway",
+          "Leitner spaced-repetition scheduling — I know this promotes boxes (1/3/7/14 days), Still learning resets to Box 1 due today, per-deck (en/ja) localStorage, priorityOrder() sorts due → unseen → rest",
+          "PDF cover page + per-deck two-column TOC with auto-linked body page numbers (p.N)",
           "Externalized data/eng_expressions.json (95 idioms) + localStorage cache",
           "Japanese deck expanded 17→29 expressions (3 Facebook channels, +12 entries, +24 MP3s)",
           "190 English neural native MP3s (+ 58 Japanese) + IndexedDB persistent cache",
@@ -102,7 +109,11 @@
           "Chinese (🇨🇳) deck & Pinyin expansion with ZH neural audio"
         ]
       },
-      "lastUpdated": "2026-12-13"
+      "lastUpdated": "2026-12-13",
+      "tags": [
+        "daily-english-express",
+        "DailyEnglishExpress"
+      ]
     },
     {
       "id": "joshua-run",
@@ -117,8 +128,8 @@
         "en": "Joshua Run"
       },
       "summary": {
-        "ko": "얼굴·이름 커스텀 스티커 엔드리스 러너 · 터보·콤보·메가 축하 효과·iOS Safari 우회",
-        "en": "Custom face & name sticker endless runner with turbo, combos & mega celebration"
+        "ko": "얼굴 스티커 엔드리스 러너 · 터보·콤보 · iOS Safari 우회",
+        "en": "Custom Face Runner · Turbo & Combo · iOS Safari Workarounds"
       },
       "highlights": {
         "ko": [
@@ -147,7 +158,11 @@
           "Auto-pause on tab/app switch (visibilitychange)",
           "DOM entity pooling for smoother frame pacing"
         ]
-      }
+      },
+      "tags": [
+        "joshua-run",
+        "JoshuaRun"
+      ]
     },
     {
       "id": "korea-1987",
@@ -162,8 +177,8 @@
         "en": "KOREA (1987) Story Page"
       },
       "summary": {
-        "ko": "88올림픽 노래 〈Korea〉 배경·가사 하이라이트 · 한/En 전환 · LP 앱 아이콘",
-        "en": "Story & lyric highlight page for the 1987 song Korea with bilingual toggle"
+        "ko": "88올림픽 〈Korea〉 배경·가사 · 한/En 전환 · LP 아이콘",
+        "en": "1988 Seoul 〈Korea〉 Story & Lyrics · Bilingual · LP Icon"
       },
       "highlights": {
         "ko": [
@@ -186,7 +201,11 @@
           "Compress hero image & separate 1200×630 OG thumbnail",
           "Persist selected language in localStorage"
         ]
-      }
+      },
+      "tags": [
+        "korea-1987",
+        "popSongKorea1986"
+      ]
     },
     {
       "id": "ai-agent-seminar",
@@ -201,8 +220,8 @@
         "en": "AI Agent Seminar Deck"
       },
       "summary": {
-        "ko": "15장 슬라이드 · 발표 대본 토글 · 키보드/스와이프 내비게이션 (Pickle 첫 프로젝트)",
-        "en": "15-slide interactive seminar deck with speaker script toggle (First Pickle project)"
+        "ko": "15장 슬라이드 · 대본 토글 · 키보드/스와이프 내비게이션",
+        "en": "15 Slides · Script Toggle · Keyboard & Swipe Navigation"
       },
       "highlights": {
         "ko": [
@@ -225,7 +244,11 @@
           "Offline Service Worker for conference venues",
           "Add PWA icons, manifest & speaker timer"
         ]
-      }
+      },
+      "tags": [
+        "ai-agent-seminar",
+        "openRepoForPickle"
+      ]
     }
   ],
   "learning": [
@@ -240,16 +263,16 @@
         "ko": "마태복음 4:19 (증거) · 영어 묵상",
         "en": "Matthew 4:19 (Witnessing) · Morning Verse"
       },
-      "summary": {
-        "ko": "\"말씀하시되 나를 따라오라 내가 너희로 사람을 낚는 어부가 되게 하리라 하시니\" — 주님의 부르심과 증거의 삶을 묵상하는 가스펠 MP3와 영어 스피킹 카드를 준비했습니다.",
-        "en": "\"Come, follow me,\" Jesus said, \"and I will make you fishers of men.\" — Prepared morning gospel MP3 & 1:1 English speaking card."
-      },
       "tags": [
         "Matthew 4:19",
         "Witnessing",
         "Daily Bible",
         "Gospel MP3"
-      ]
+      ],
+      "detail": {
+        "ko": "\"말씀하시되 나를 따라오라 내가 너희로 사람을 낚는 어부가 되게 하리라 하시니\" — 주님의 부르심과 증거의 삶을 묵상하는 가스펠 MP3와 영어 스피킹 카드",
+        "en": "\"Come, follow me,\" Jesus said, \"and I will make you fishers of men.\" — Prepared morning gospel MP3 & 1:1 English speaking card."
+      }
     },
     {
       "id": "daily-bible-routine",
@@ -367,7 +390,7 @@
         "en": "Daily Express — English deck expanded to 95 expressions (two Reels combined)"
       },
       "detail": {
-        "ko": "페이스북 릴스 2건에서 중복 제외한 신규 표현 14개(82~95번) 및 신경망 MP3 28개(총 190개) 추가·배포 및 390px 검증 완료",
+        "ko": "페이스북 릴스 2건에서 중복 제외한 신규 표현 14개(82~95번) 및 신경망 MP3 28개(총 190개) 추가·배포 및 390px 검증",
         "en": "Added and deployed 14 new expressions (82–95) after removing duplicates across two Facebook Reels, plus 28 neural MP3s (190 total); verified at 390px"
       },
       "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
@@ -383,8 +406,8 @@
         "en": "Daily Express — three-way one-hand bottom dock"
       },
       "detail": {
-        "ko": "하단 기본 버튼 영역을 Flip/Next · 듣기(앞면 표현/뒷면 예문) · 복사(SVG) 3개로 분할해 한 손 조작성 강화 및 390px 검증 완료. 듣기 버튼은 글자 라벨을 없애고 스피커 SVG(20×20)만 남긴 50×50 정사각 버튼(`aria-label`·`title`은 `UI_I18N`의 `dockListen` = 듣기/Listen/再生), 복사 버튼도 50×50 아이콘 버튼으로 맞춰 주 버튼(`#primaryBtn`)이 146px까지 넓어졌다. 주 버튼은 이모지 라벨로 간결하게 — 앞면 `👀 뜻 보기`/`👀 Meaning`/`👀 意味を見る`, 뒷면 `다음 ➡️`/`Next ➡️`/`次へ ➡️`. 라벨이 길어져도 버튼 밖으로 넘치지 않도록 `fitPrimaryLabel()`(0.7배 하한 + `ResizeObserver`) 안전장치를 두었다. 커밋 `402e0bf`(3분할 1차) → `8648eb6`(En 라벨 오버플로 수정) → `a2ccc39`(아이콘·이모지화)로 `main`에 배포, 라이브 `index.html` HTTP 200·MD5 `bf88441bf029f413856945351e23f3fe`(138,438 B) 로컬 원본과 일치(반영까지 약 40초, 저장소 68→71커밋). 390×844 라이브 실화면(Playwright·iPhone UA)에서 한/En/日 앞·뒷면 모두 `document.documentElement.scrollWidth` 390, `.dock-row` 폭 358 안에 5개 요소(42·146·50·50·42px)가 겹침·잘림 0으로 한 줄에 들어갔고(자동축소 미발동), 앞면 듣기는 `01-e.mp3`·뒷면 듣기는 `01-ex.mp3`를 재생하며 `.speaking` 클래스가 켜졌다가 재생 종료 시 해제, 복사는 표현/예문 텍스트를 클립보드에 넣고 `✓`로 바뀌며 토스트 `표현을 복사했어요! 📋`·`예문을 복사했어요! 📋`가 떴고, 다시 주 버튼을 누르면 `1 / 81` → `2 / 81`로 넘어갔다. 콘솔 에러 0·pageerror 0·4xx/5xx 0건.",
-        "en": "Split the bottom action bar three ways — Flip/Next, listen (expression on the front, example on the back) and copy (SVG) — for one-hand reach, verified at 390px. The listen button dropped its text label for a 20×20 speaker SVG in a 50×50 square (`aria-label`/`title` keep `UI_I18N` `dockListen` = 듣기/Listen/再生), and the copy button matches at 50×50, so the primary button (`#primaryBtn`) grew to 146px. The primary button now uses emoji labels — front `👀 뜻 보기` / `👀 Meaning` / `👀 意味を見る`, back `다음 ➡️` / `Next ➡️` / `次へ ➡️`. A `fitPrimaryLabel()` guard (0.7 floor + `ResizeObserver`) keeps a longer label from spilling out of the button. Shipped to `main` in commits `402e0bf` (3-way split) → `8648eb6` (En label overflow fix) → `a2ccc39` (icon/emoji dock); live `index.html` returns HTTP 200 with MD5 `bf88441bf029f413856945351e23f3fe` (138,438 B), matching local (~40s to go live, repo 68→71 commits). On the live URL at 390×844 (Playwright, iPhone UA) ko/en/ja front and back all report `document.documentElement.scrollWidth` 390, with the five controls (42·146·50·50·42px) inside a 358px `.dock-row` — no overlap, no clipping, no auto-shrink. Listen plays `01-e.mp3` on the front and `01-ex.mp3` on the back with `.speaking` toggled on and off at playback end; copy puts the expression/example on the clipboard, flips the button to `✓` and shows `표현을 복사했어요! 📋` / `예문을 복사했어요! 📋`; pressing the primary button again advances `1 / 81` → `2 / 81`. 0 console errors, 0 pageerrors, 0 4xx/5xx."
+        "ko": "하단 기본 버튼 영역을 Flip/Next · 듣기(앞면 표현/뒷면 예문) · 복사(SVG) 3개로 분할해 한 손 조작성 강화 및 390px 검증 완료. 듣기 버튼은 글자 라벨을 없애고 스피커 SVG(20×20)만 남긴 50×50 정사각 버튼(aria-label·title은 UI_I18N의 dockListen = 듣기/Listen/再生), 복사 버튼도 50×50 아이콘 버튼으로 맞춰 주 버튼(#primaryBtn)이 146px까지 넓어졌다. 주 버튼은 이모지 라벨로 간결하게 — 앞면 👀 뜻 보기/👀 Meaning/👀 意味を見る, 뒷면 다음 ➡️/Next ➡️/次へ ➡️. 라벨이 길어져도 버튼 밖으로 넘치지 않도록 fitPrimaryLabel()(0.7배 하한 + ResizeObserver) 안전장치를 두었다. 커밋 402e0bf(3분할 1차) → 8648eb6(En 라벨 오버플로 수정) → a2ccc39(아이콘·이모지화)로 main에 배포, 라이브 index.html HTTP 200·MD5 bf88441bf029f413856945351e23f3fe(138,438 B) 로컬 원본과 일치(반영까지 약 40초, 저장소 68→71커밋). 390×844 라이브 실화면(Playwright·iPhone UA)에서 한/En/日 앞·뒷면 모두 document.documentElement.scrollWidth 390, .dock-row 폭 358 안에 5개 요소(42·146·50·50·42px)가 겹침·잘림 0으로 한 줄에 들어갔고(자동축소 미발동), 앞면 듣기는 01-e.mp3·뒷면 듣기는 01-ex.mp3를 재생하며 .speaking 클래스가 켜졌다가 재생 종료 시 해제, 복사는 표현/예문 텍스트를 클립보드에 넣고 ✓로 바뀌며 토스트 표현을 복사했어요! 📋·예문을 복사했어요! 📋가 떴고, 다시 주 버튼을 누르면 1 / 81 → 2 / 81로 넘어갔다. 콘솔 에러 0·pageerror 0·4xx/5xx 0건.",
+        "en": "Split the bottom action bar three ways — Flip/Next, listen (expression on the front, example on the back) and copy (SVG) — for one-hand reach, verified at 390px. The listen button dropped its text label for a 20×20 speaker SVG in a 50×50 square (aria-label/title keep UI_I18N dockListen = 듣기/Listen/再生), and the copy button matches at 50×50, so the primary button (#primaryBtn) grew to 146px. The primary button now uses emoji labels — front 👀 뜻 보기 / 👀 Meaning / 👀 意味を見る, back 다음 ➡️ / Next ➡️ / 次へ ➡️. A fitPrimaryLabel() guard (0.7 floor + ResizeObserver) keeps a longer label from spilling out of the button. Shipped to main in commits 402e0bf (3-way split) → 8648eb6 (En label overflow fix) → a2ccc39 (icon/emoji dock); live index.html returns HTTP 200 with MD5 bf88441bf029f413856945351e23f3fe (138,438 B), matching local (~40s to go live, repo 68→71 commits). On the live URL at 390×844 (Playwright, iPhone UA) ko/en/ja front and back all report document.documentElement.scrollWidth 390, with the five controls (42·146·50·50·42px) inside a 358px .dock-row — no overlap, no clipping, no auto-shrink. Listen plays 01-e.mp3 on the front and 01-ex.mp3 on the back with .speaking toggled on and off at playback end; copy puts the expression/example on the clipboard, flips the button to ✓ and shows 표현을 복사했어요! 📋 / 예문을 복사했어요! 📋; pressing the primary button again advances 1 / 81 → 2 / 81. 0 console errors, 0 pageerrors, 0 4xx/5xx."
       },
       "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
     },
@@ -409,12 +432,12 @@
       "category": "project",
       "projectId": "daily-english-express",
       "title": {
-        "ko": "《Daily Express》 오프라인 서비스워커(PWA) 캐시 적용",
+        "ko": "《Daily Express》 오프라인 서비스워커(PWA) 캐시",
         "en": "Daily Express — Offline Service Worker (PWA) cache"
       },
       "detail": {
-        "ko": "`build.py`가 생성하는 `sw.js`(캐시 이름 `daily-express-sw-v1`)와 `index.html`의 등록 코드(`navigator.serviceWorker.register('./sw.js')`, https/localhost 한정·load 시점)를 추가해 오프라인에서도 앱이 열리도록 했다. SW는 `install`에서 `./`·`index.html`·`manifest.webmanifest`·`assets/font-size-toggle.js`·`assets/lang-cycle-toggle.js`·`data/eng_expressions.json`·`data/jap_expressions.json`·`icon-192.png` 8개 코어 자산을 `cache.addAll`로 미리 저장하고 `skipWaiting()`, `activate`에서 이전 캐시 삭제 + `clients.claim()`으로 즉시 제어권을 잡는다. 요청 처리는 문서·`/`·`/index.html`·`.json`에 한해 **네트워크 우선**(성공 시 캐시 갱신, 실패 시 캐시 → `index.html` 폴백), 그 밖의 MP3·아이콘·정적 자산은 **캐시 우선**이다. 두 파일을 커밋 `02c2b8d`로 `main`(GitHub Pages 루트)에 한 커밋 배포(저장소 65→67커밋) → 라이브 `sw.js` HTTP 200·MD5 `7ed70f5ebc3a5eb1acf8d950d024a8eb`(1,961 B), `index.html` HTTP 200·MD5 `bbd799ce149db043f23b12b0e00389ca`(131,077 B) 로컬 원본과 일치(반영까지 404 두 번 폴링 뒤 약 20초). 390×844 라이브 실화면(Playwright·iPhone UA): `?lang=ko` 첫 방문에서 SW 등록 `scope=https://githubjoshuapark.github.io/DailyEnglishExpress/`·`navigator.serviceWorker.ready` active, 캐시 `daily-express-sw-v1`에 코어 자산 8개 저장 확인 → `context.set_offline(True)` 후 새로고침해도 `What's the T?`·`1 / 81`·81개 덱이 캐시에서 로드되고 콘솔 에러 0·pageerror 0·4xx/5xx 0건, 오프라인 상태에서 카드 넘김(`What's eating you?` `2 / 81`)까지 동작 → 온라인 복귀 후 재로딩 정상·에러 0건. 같은 작업 중 실수로 만들어진 `english-expressions-practice/` 하위 폴더(사이트는 저장소 루트에서 서빙)는 커밋 `5a9a437`로 정리(최종 저장소 68커밋).",
-        "en": "Added a generated `sw.js` (cache `daily-express-sw-v1`) plus its registration in `index.html` (`navigator.serviceWorker.register('./sw.js')`, https/localhost only, on load) so the app opens offline. On `install` the worker pre-caches 8 core assets (`./`, `index.html`, `manifest.webmanifest`, both toggle scripts, both deck JSONs, `icon-192.png`) with `cache.addAll` and calls `skipWaiting()`; on `activate` it drops older caches and `clients.claim()`s. Documents, `/`, `/index.html` and `.json` are **network-first** (update cache on 200, fall back to cache then `index.html`); MP3s, icons and other static assets are **cache-first**. Both files shipped to `main` (the GitHub Pages root) in commit `02c2b8d` (repo 65→67 commits); the live `sw.js` returns HTTP 200 with MD5 `7ed70f5ebc3a5eb1acf8d950d024a8eb` (1,961 B) and `index.html` HTTP 200 with MD5 `bbd799ce149db043f23b12b0e00389ca` (131,077 B), matching local (two 404 polls, then live ~20s later). Verified at 390×844 on the live URL (Playwright, iPhone UA): first visit in `?lang=ko` registers the worker with scope `https://githubjoshuapark.github.io/DailyEnglishExpress/` and an active `navigator.serviceWorker.ready`, and the `daily-express-sw-v1` cache holds all 8 core assets; after `context.set_offline(True)` a reload still renders `What's the T?` / `1 / 81` with all 81 cards from cache, 0 console errors, 0 pageerrors, 0 4xx/5xx, and paging offline reaches `What's eating you?` / `2 / 81`; back online the reload is clean with 0 errors. A stray `english-expressions-practice/` subfolder created by mistake during the upload (the site is served from the repo root) was removed in commit `5a9a437` (repo now 68 commits)."
+        "ko": "build.py가 생성하는 sw.js(캐시 이름 daily-express-sw-v1)와 index.html의 등록 코드(navigator.serviceWorker.register('./sw.js'), https/localhost 한정·load 시점)를 추가해 오프라인에서도 앱이 열리도록 했다. SW는 install에서 ./·index.html·manifest.webmanifest·assets/font-size-toggle.js·assets/lang-cycle-toggle.js·data/eng_expressions.json·data/jap_expressions.json·icon-192.png 8개 코어 자산을 cache.addAll로 미리 저장하고 skipWaiting(), activate에서 이전 캐시 삭제 + clients.claim()으로 즉시 제어권을 잡는다. 요청 처리는 문서·/·/index.html·.json에 한해 **네트워크 우선**(성공 시 캐시 갱신, 실패 시 캐시 → index.html 폴백), 그 밖의 MP3·아이콘·정적 자산은 **캐시 우선**이다. 두 파일을 커밋 02c2b8d로 main(GitHub Pages 루트)에 한 커밋 배포(저장소 65→67커밋) → 라이브 sw.js HTTP 200·MD5 7ed70f5ebc3a5eb1acf8d950d024a8eb(1,961 B), index.html HTTP 200·MD5 bbd799ce149db043f23b12b0e00389ca(131,077 B) 로컬 원본과 일치(반영까지 404 두 번 폴링 뒤 약 20초). 390×844 라이브 실화면(Playwright·iPhone UA): ?lang=ko 첫 방문에서 SW 등록 scope=https://githubjoshuapark.github.io/DailyEnglishExpress/·navigator.serviceWorker.ready active, 캐시 daily-express-sw-v1에 코어 자산 8개 저장 확인 → context.set_offline(True) 후 새로고침해도 What's the T?·1 / 81·81개 덱이 캐시에서 로드되고 콘솔 에러 0·pageerror 0·4xx/5xx 0건, 오프라인 상태에서 카드 넘김(What's eating you? 2 / 81)까지 동작 → 온라인 복귀 후 재로딩 정상·에러 0건. 같은 작업 중 실수로 만들어진 english-expressions-practice/ 하위 폴더(사이트는 저장소 루트에서 서빙)는 커밋 5a9a437로 정리(최종 저장소 68커밋).",
+        "en": "Added a generated sw.js (cache daily-express-sw-v1) plus its registration in index.html (navigator.serviceWorker.register('./sw.js'), https/localhost only, on load) so the app opens offline. On install the worker pre-caches 8 core assets (./, index.html, manifest.webmanifest, both toggle scripts, both deck JSONs, icon-192.png) with cache.addAll and calls skipWaiting(); on activate it drops older caches and clients.claim()s. Documents, /, /index.html and .json are **network-first** (update cache on 200, fall back to cache then index.html); MP3s, icons and other static assets are **cache-first**. Both files shipped to main (the GitHub Pages root) in commit 02c2b8d (repo 65→67 commits); the live sw.js returns HTTP 200 with MD5 7ed70f5ebc3a5eb1acf8d950d024a8eb (1,961 B) and index.html HTTP 200 with MD5 bbd799ce149db043f23b12b0e00389ca (131,077 B), matching local (two 404 polls, then live ~20s later). Verified at 390×844 on the live URL (Playwright, iPhone UA): first visit in ?lang=ko registers the worker with scope https://githubjoshuapark.github.io/DailyEnglishExpress/ and an active navigator.serviceWorker.ready, and the daily-express-sw-v1 cache holds all 8 core assets; after context.set_offline(True) a reload still renders What's the T? / 1 / 81 with all 81 cards from cache, 0 console errors, 0 pageerrors, 0 4xx/5xx, and paging offline reaches What's eating you? / 2 / 81; back online the reload is clean with 0 errors. A stray english-expressions-practice/ subfolder created by mistake during the upload (the site is served from the repo root) was removed in commit 5a9a437 (repo now 68 commits)."
       },
       "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
     },
@@ -425,12 +448,12 @@
       "category": "project",
       "projectId": "daily-english-express",
       "title": {
-        "ko": "《Daily Express》 간격 반복(Leitner) 복습 스케줄링 및 README 보완",
+        "ko": "《Daily Express》 간격 반복(Leitner) 복습 스케줄링 및 README",
         "en": "Daily Express — Leitner spaced-repetition review scheduling & README Run & Deploy"
       },
       "detail": {
-        "ko": "`build.py`에 간격 반복(Leitner) 복습 스케줄링을 추가하고 재빌드(`build.py` MD5 `e9e762564c54ab62c51bd1151da84d8e`, 132,736 bytes). 항목 `id`별로 `localStorage['english-expressions-practice:en:leitner']`·`…:ja:leitner`에 `{box, nextDue}`를 저장하고, `··· 더보기` → `알아요 · I know this`를 누르면 Box 1→2→3→4로 승급하며 다음 복습일을 1·3·7·14일 뒤로 계산(최대 Box 4), `아직 배우는 중`을 누르면 Box 1·`nextDue = now`로 오늘 복습 목록에 넣는다. `priorityOrder()`는 **복습 기한 도래(nextDue ≤ now) → 미학습 → 나머지** 순으로 정렬하고, 더보기 하단 통계는 `N known · 복습 M`으로 도래 카드 수를 표시한다(한/En/日 토스트·라벨 동기화). `README.md`에는 그동안 빠져 있던 `## Run & Deploy`(로컬 미리보기·`python3 build.py`·`generate_audio.py --deck en|ja`·배포·라이브 URL) 섹션을 보완(MD5 `47247d23673aa822772d925f848fb7fc`, 5,113 bytes). 두 파일을 커밋 `4603f06`으로 `main`에 한 커밋 배포(저장소 65커밋) → 라이브 `index.html` HTTP 200·MD5 `ff5e4d739cadd4804ae379ec42cc4518`(130,784 bytes) 로컬 일치, `README.md` raw/blob HTTP 200·MD5 일치. 390×844 실화면(라이브 URL, Playwright): `?lang=ko` 1번 카드(`What's the T?`)에서 `알아요` → 토스트 `Box 1 · 1일 뒤 다시 복습해요! 🧠` + `{\"01\":{box:1,nextDue:…}}` 저장, 한 번 더 → `Box 2 · 3일 뒤 다시 복습해요! 🧠`; 2번 카드(`What's eating you?`)에서 `배우는 중` → 토스트 `Box 1 · 오늘 다시 복습 목록에 넣었어요! 🔁` + `nextDue ≤ now` + 통계 `1 known · 복습 1`; 새로고침 후 복습 도래 카드 `02`가 1번째로 재정렬(`orderIds = [02, 01, 03, 04]`); `?deck=ja&lang=ja`는 `…:ja:leitner`에만 저장되고 영어 키 불변(토스트 `Box 1 · 1日後に復習します！ 🧠`). 콘솔 에러 0건·pageerror 0건·4xx/5xx 0건.",
-        "en": "Added Leitner spaced-repetition scheduling to `build.py` and rebuilt (`build.py` MD5 `e9e762564c54ab62c51bd1151da84d8e`, 132,736 bytes). Each item `id` stores `{box, nextDue}` in `localStorage['english-expressions-practice:en:leitner']` / `…:ja:leitner`; `··· More` → `I know this` promotes Box 1→2→3→4 with the next review 1/3/7/14 days out (capped at Box 4), while `Still learning` resets to Box 1 with `nextDue = now` so the card joins today's review. `priorityOrder()` now sorts **due (nextDue ≤ now) → unseen → rest**, and the More-sheet stats line shows `N known · M due` (toasts/labels synced across 한/En/日). `README.md` gained the missing `## Run & Deploy` section (local preview, `python3 build.py`, `generate_audio.py --deck en|ja`, deploy, live URL) (MD5 `47247d23673aa822772d925f848fb7fc`, 5,113 bytes). Both files went to `main` in a single commit `4603f06` (repo now 65 commits); the live `index.html` returns HTTP 200 with MD5 `ff5e4d739cadd4804ae379ec42cc4518` (130,784 bytes) matching local, and `README.md` raw/blob return 200 with a matching MD5. Verified at 390×844 on the live URL with Playwright: in `?lang=ko`, card 1 (`What's the T?`) → `I know this` shows `Box 1 · 1일 뒤 다시 복습해요! 🧠` and stores `{\"01\":{box:1,nextDue:…}}`, a second tap shows `Box 2 · 3일 뒤 다시 복습해요! 🧠`; card 2 (`What's eating you?`) → `Still learning` shows `Box 1 · 오늘 다시 복습 목록에 넣었어요! 🔁`, stores `nextDue ≤ now` and the stats read `1 known · 복습 1`; after a reload the due card `02` comes first (`orderIds = [02, 01, 03, 04]`); `?deck=ja&lang=ja` writes only `…:ja:leitner` and leaves the English key untouched (toast `Box 1 · 1日後に復習します！ 🧠`). 0 console errors, 0 pageerrors, 0 4xx/5xx."
+        "ko": "build.py에 간격 반복(Leitner) 복습 스케줄링을 추가하고 재빌드(build.py MD5 e9e762564c54ab62c51bd1151da84d8e, 132,736 bytes). 항목 id별로 localStorage['english-expressions-practice:en:leitner']·…:ja:leitner에 {box, nextDue}를 저장하고, ··· 더보기 → 알아요 · I know this를 누르면 Box 1→2→3→4로 승급하며 다음 복습일을 1·3·7·14일 뒤로 계산(최대 Box 4), 아직 배우는 중을 누르면 Box 1·nextDue = now로 오늘 복습 목록에 넣는다. priorityOrder()는 **복습 기한 도래(nextDue ≤ now) → 미학습 → 나머지** 순으로 정렬하고, 더보기 하단 통계는 N known · 복습 M으로 도래 카드 수를 표시한다(한/En/日 토스트·라벨 동기화). README.md에는 그동안 빠져 있던 ## Run & Deploy(로컬 미리보기·python3 build.py·generate_audio.py --deck en|ja·배포·라이브 URL) 섹션을 보완(MD5 47247d23673aa822772d925f848fb7fc, 5,113 bytes). 두 파일을 커밋 4603f06으로 main에 한 커밋 배포(저장소 65커밋) → 라이브 index.html HTTP 200·MD5 ff5e4d739cadd4804ae379ec42cc4518(130,784 bytes) 로컬 일치, README.md raw/blob HTTP 200·MD5 일치. 390×844 실화면(라이브 URL, Playwright): ?lang=ko 1번 카드(What's the T?)에서 알아요 → 토스트 Box 1 · 1일 뒤 다시 복습해요! 🧠 + {\"01\":{box:1,nextDue:…}} 저장, 한 번 더 → Box 2 · 3일 뒤 다시 복습해요! 🧠; 2번 카드(What's eating you?)에서 배우는 중 → 토스트 Box 1 · 오늘 다시 복습 목록에 넣었어요! 🔁 + nextDue ≤ now + 통계 1 known · 복습 1; 새로고침 후 복습 도래 카드 02가 1번째로 재정렬(orderIds = [02, 01, 03, 04]); ?deck=ja&lang=ja는 …:ja:leitner에만 저장되고 영어 키 불변(토스트 Box 1 · 1日後に復習します！ 🧠). 콘솔 에러 0건·pageerror 0건·4xx/5xx 0건.",
+        "en": "Added Leitner spaced-repetition scheduling to build.py and rebuilt (build.py MD5 e9e762564c54ab62c51bd1151da84d8e, 132,736 bytes). Each item id stores {box, nextDue} in localStorage['english-expressions-practice:en:leitner'] / …:ja:leitner; ··· More → I know this promotes Box 1→2→3→4 with the next review 1/3/7/14 days out (capped at Box 4), while Still learning resets to Box 1 with nextDue = now so the card joins today's review. priorityOrder() now sorts **due (nextDue ≤ now) → unseen → rest**, and the More-sheet stats line shows N known · M due (toasts/labels synced across 한/En/日). README.md gained the missing ## Run & Deploy section (local preview, python3 build.py, generate_audio.py --deck en|ja, deploy, live URL) (MD5 47247d23673aa822772d925f848fb7fc, 5,113 bytes). Both files went to main in a single commit 4603f06 (repo now 65 commits); the live index.html returns HTTP 200 with MD5 ff5e4d739cadd4804ae379ec42cc4518 (130,784 bytes) matching local, and README.md raw/blob return 200 with a matching MD5. Verified at 390×844 on the live URL with Playwright: in ?lang=ko, card 1 (What's the T?) → I know this shows Box 1 · 1일 뒤 다시 복습해요! 🧠 and stores {\"01\":{box:1,nextDue:…}}, a second tap shows Box 2 · 3일 뒤 다시 복습해요! 🧠; card 2 (What's eating you?) → Still learning shows Box 1 · 오늘 다시 복습 목록에 넣었어요! 🔁, stores nextDue ≤ now and the stats read 1 known · 복습 1; after a reload the due card 02 comes first (orderIds = [02, 01, 03, 04]); ?deck=ja&lang=ja writes only …:ja:leitner and leaves the English key untouched (toast Box 1 · 1日後に復習します！ 🧠). 0 console errors, 0 pageerrors, 0 4xx/5xx."
       },
       "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
     },
@@ -445,8 +468,8 @@
         "en": "Daily Express — PDF cover date fixed to local KST & README updated to 81 EN / 29 JA"
       },
       "detail": {
-        "ko": "`build.py`의 PDF 표지 생성 날짜를 UTC 고정(`new Date().toISOString().slice(0,10)`)에서 로컬 시간 기준(`getFullYear/getMonth/getDate`)으로 바꿔 재빌드하고, `README.md`를 영어 81(MP3 162)·일본어 29(MP3 58)·`eng/jap_expressions.json`·`한/En/日` UI 토글·예문 복사·PDF 표지/목차 기준으로 전면 최신화. 커밋 `6f77b92`로 두 파일을 `main`에 한 커밋으로 배포(`index.html` MD5 `0b889b3b43a705359f53b367fc391ef2`, 127,539 bytes · `README.md` MD5 `c61b0e01aeee62e4c12c1b1eb41e905c`, 4,658 bytes) → 라이브 `index.html` HTTP 200·MD5 일치, GitHub `README.md` API/페이지 HTTP 200·MD5 일치. 검증은 390×844·`Asia/Seoul` 타임존 컨텍스트(브라우저 UTC `2026-12-12T16:43Z` = KST `2026-12-13`)에서 `?lang=ko` 영어 덱 PDF를 내려받아 PyMuPDF 100 dpi로 표지 렌더: `생성 날짜`가 **`2026-12-13`**(KST 오늘)로 찍힘, 표지 요약 `81`·`31p`, 콘솔 에러 0건·pageerror 0건·4xx/5xx 0건·가로 넘침 없음(scrollWidth 390 = innerWidth 390).",
-        "en": "Changed the PDF cover date in `build.py` from the fixed UTC form (`new Date().toISOString().slice(0,10)`) to local time (`getFullYear/getMonth/getDate`) and rebuilt, and rewrote `README.md` for 81 English (162 MP3s) / 29 Japanese (58 MP3s) expressions, the `eng/jap_expressions.json` data files, the `한/En/日` UI toggle, one-tap example copy and the PDF cover/TOC. Commit `6f77b92` deployed both files to `main` in a single commit (`index.html` MD5 `0b889b3b43a705359f53b367fc391ef2`, 127,539 bytes · `README.md` MD5 `c61b0e01aeee62e4c12c1b1eb41e905c`, 4,658 bytes); the live `index.html` returns 200 with a matching MD5 and GitHub's `README.md` API/page returns 200 with a matching MD5. Verified at 390×844 in an `Asia/Seoul` timezone context (browser UTC `2026-12-12T16:43Z` = KST `2026-12-13`) by downloading the `?lang=ko` English deck PDF and rendering its cover with PyMuPDF at 100 dpi: the cover's date reads **`2026-12-13`** (today in KST), its summary boxes read `81` and `31p`, with 0 console errors, 0 pageerrors, 0 4xx/5xx and no horizontal overflow (scrollWidth 390 = innerWidth 390)."
+        "ko": "build.py의 PDF 표지 생성 날짜를 UTC 고정(new Date().toISOString().slice(0,10))에서 로컬 시간 기준(getFullYear/getMonth/getDate)으로 바꿔 재빌드하고, README.md를 영어 81(MP3 162)·일본어 29(MP3 58)·eng/jap_expressions.json·한/En/日 UI 토글·예문 복사·PDF 표지/목차 기준으로 전면 최신화. 커밋 6f77b92로 두 파일을 main에 한 커밋으로 배포(index.html MD5 0b889b3b43a705359f53b367fc391ef2, 127,539 bytes · README.md MD5 c61b0e01aeee62e4c12c1b1eb41e905c, 4,658 bytes) → 라이브 index.html HTTP 200·MD5 일치, GitHub README.md API/페이지 HTTP 200·MD5 일치. 검증은 390×844·Asia/Seoul 타임존 컨텍스트(브라우저 UTC 2026-12-12T16:43Z = KST 2026-12-13)에서 ?lang=ko 영어 덱 PDF를 내려받아 PyMuPDF 100 dpi로 표지 렌더: 생성 날짜가 **2026-12-13**(KST 오늘)로 찍힘, 표지 요약 81·31p, 콘솔 에러 0건·pageerror 0건·4xx/5xx 0건·가로 넘침 없음(scrollWidth 390 = innerWidth 390).",
+        "en": "Changed the PDF cover date in build.py from the fixed UTC form (new Date().toISOString().slice(0,10)) to local time (getFullYear/getMonth/getDate) and rebuilt, and rewrote README.md for 81 English (162 MP3s) / 29 Japanese (58 MP3s) expressions, the eng/jap_expressions.json data files, the 한/En/日 UI toggle, one-tap example copy and the PDF cover/TOC. Commit 6f77b92 deployed both files to main in a single commit (index.html MD5 0b889b3b43a705359f53b367fc391ef2, 127,539 bytes · README.md MD5 c61b0e01aeee62e4c12c1b1eb41e905c, 4,658 bytes); the live index.html returns 200 with a matching MD5 and GitHub's README.md API/page returns 200 with a matching MD5. Verified at 390×844 in an Asia/Seoul timezone context (browser UTC 2026-12-12T16:43Z = KST 2026-12-13) by downloading the ?lang=ko English deck PDF and rendering its cover with PyMuPDF at 100 dpi: the cover's date reads **2026-12-13** (today in KST), its summary boxes read 81 and 31p, with 0 console errors, 0 pageerrors, 0 4xx/5xx and no horizontal overflow (scrollWidth 390 = innerWidth 390)."
       },
       "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
     },
@@ -457,12 +480,12 @@
       "category": "project",
       "projectId": "daily-english-express",
       "title": {
-        "ko": "《Daily Express》 PDF 표지·덱별 2열 목차 페이지 추가",
+        "ko": "《Daily Express》 PDF 표지·덱별 2열 목차 페이지",
         "en": "Daily Express — PDF cover page & per-deck two-column table of contents"
       },
       "detail": {
-        "ko": "`build.py` PDF 내보내기에 1쪽 표지(덱 제목·수록 표현 수·전체 분량·생성 날짜 3개 요약 박스)와 덱별 2열 목차(쪽당 36항목 = 2열×18행, 각 항목에 실제 본문 페이지 `p.N` 자동 연동)를 추가해 재빌드(`build.py`, MD5 `d02b544dc5807b1ca2b4961f515aa92a`, 127,419 bytes). 커밋 `897bb5e`로 `main` 배포 후 라이브 `index.html` HTTP 200·MD5 로컬 일치. 390×844 실측: `?lang=ko` 영어 덱(81개)에서 `↓ 자료 다운받기 (PDF)` 클릭 → `daily-express-en-81-ko.pdf` 31쪽(표지 1 + 목차 3 + 본문 27, 4,963,658 bytes), 목차 1쪽 첫 항목 `1. What's the T?` = `p.5`이고 실제 5쪽이 본문 1~3번으로 시작(81번 `Odious` = `p.31` = 마지막 본문쪽). `?deck=ja&lang=ja` 일본어 덱(29개) → `daily-express-ja-29-ja.pdf` 12쪽(표지 1 + 목차 1 + 본문 10, 1,856,390 bytes), 목차 첫 항목 `1. はじめまして、私はジョシュアです…` = `p.3`, 실제 3쪽이 본문 1~3번. 전 항목 페이지 번호가 계산식(1 + 목차쪽수 + ⌊idx/3⌋ + 1)과 일치, 콘솔 에러 0건·pageerror 0건·4xx/5xx 0건.",
-        "en": "Added a page-1 cover (deck title, item count, total pages and generated date in three summary boxes) and a per-deck two-column table of contents (36 entries per page, 2 columns × 18 rows, each entry auto-linked to its real body page `p.N`) to the PDF export in `build.py` and rebuilt (MD5 `d02b544dc5807b1ca2b4961f515aa92a`, 127,419 bytes). Deployed to `main` as commit `897bb5e`; live `index.html` returns 200 with the local MD5 matching. At 390×844, `?lang=ko` English deck (81 items) → tapping `↓ 자료 다운받기 (PDF)` downloaded `daily-express-en-81-ko.pdf`, 31 pages (cover 1 + TOC 3 + body 27, 4,963,658 bytes); TOC page 1 lists `1. What's the T?` at `p.5` and page 5 really starts the body at items 1–3 (item 81 `Odious` = `p.31`, the last body page). `?deck=ja&lang=ja` Japanese deck (29 items) → `daily-express-ja-29-ja.pdf`, 12 pages (cover 1 + TOC 1 + body 10, 1,856,390 bytes); the first TOC entry `1. はじめまして、私はジョシュアです…` = `p.3` and page 3 starts the body at items 1–3. Every entry's page number matches the formula (1 + TOC pages + ⌊idx/3⌋ + 1); 0 console errors, 0 pageerrors, 0 4xx/5xx."
+        "ko": "build.py PDF 내보내기에 1쪽 표지(덱 제목·수록 표현 수·전체 분량·생성 날짜 3개 요약 박스)와 덱별 2열 목차(쪽당 36항목 = 2열×18행, 각 항목에 실제 본문 페이지 p.N 자동 연동)를 추가해 재빌드(build.py, MD5 d02b544dc5807b1ca2b4961f515aa92a, 127,419 bytes). 커밋 897bb5e로 main 배포 후 라이브 index.html HTTP 200·MD5 로컬 일치. 390×844 실측: ?lang=ko 영어 덱(81개)에서 ↓ 자료 다운받기 (PDF) 클릭 → daily-express-en-81-ko.pdf 31쪽(표지 1 + 목차 3 + 본문 27, 4,963,658 bytes), 목차 1쪽 첫 항목 1. What's the T? = p.5이고 실제 5쪽이 본문 1~3번으로 시작(81번 Odious = p.31 = 마지막 본문쪽). ?deck=ja&lang=ja 일본어 덱(29개) → daily-express-ja-29-ja.pdf 12쪽(표지 1 + 목차 1 + 본문 10, 1,856,390 bytes), 목차 첫 항목 1. はじめまして、私はジョシュアです… = p.3, 실제 3쪽이 본문 1~3번. 전 항목 페이지 번호가 계산식(1 + 목차쪽수 + ⌊idx/3⌋ + 1)과 일치, 콘솔 에러 0건·pageerror 0건·4xx/5xx 0건.",
+        "en": "Added a page-1 cover (deck title, item count, total pages and generated date in three summary boxes) and a per-deck two-column table of contents (36 entries per page, 2 columns × 18 rows, each entry auto-linked to its real body page p.N) to the PDF export in build.py and rebuilt (MD5 d02b544dc5807b1ca2b4961f515aa92a, 127,419 bytes). Deployed to main as commit 897bb5e; live index.html returns 200 with the local MD5 matching. At 390×844, ?lang=ko English deck (81 items) → tapping ↓ 자료 다운받기 (PDF) downloaded daily-express-en-81-ko.pdf, 31 pages (cover 1 + TOC 3 + body 27, 4,963,658 bytes); TOC page 1 lists 1. What's the T? at p.5 and page 5 really starts the body at items 1–3 (item 81 Odious = p.31, the last body page). ?deck=ja&lang=ja Japanese deck (29 items) → daily-express-ja-29-ja.pdf, 12 pages (cover 1 + TOC 1 + body 10, 1,856,390 bytes); the first TOC entry 1. はじめまして、私はジョシュアです… = p.3 and page 3 starts the body at items 1–3. Every entry's page number matches the formula (1 + TOC pages + ⌊idx/3⌋ + 1); 0 console errors, 0 pageerrors, 0 4xx/5xx."
       },
       "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
     },
@@ -473,12 +496,12 @@
       "category": "project",
       "projectId": "daily-english-express",
       "title": {
-        "ko": "《Daily Express》 카드 예문 원클릭 복사 이모지 버튼 추가",
+        "ko": "《Daily Express》 카드 예문 원클릭 복사 이모지 버튼",
         "en": "Daily Express — one-tap copy button for card examples (📋)"
       },
       "detail": {
-        "ko": "카드 뒷면 예문 박스(`.example-box`) 우측 아래에 30×30 원형 복사 버튼(`#btnCopyExample`, 📋)을 추가하고 재빌드(`build.py`, MD5 `960d7823c810e2ac7baf8937871c4a24`). 복사 시 앞뒤 큰따옴표를 제거한 순수 예문을 클립보드에 넣고 버튼이 `✓`(`.copied`, 1.4초 후 복귀)로 바뀌며 토스트(`예문을 복사했어요! 📋` / `例文をコピーしました！ 📋`)가 뜬다. `stopPropagation`으로 카드가 앞면으로 뒤집히지 않는다. 커밋 `ddfd108`(저장소 62커밋)로 `main` 배포 후 라이브 `index.html` HTTP 200·MD5 로컬 일치(이전 `86ba0a4b…` 117,104B → 120,457B). 390×844 실측: `?lang=ko`와 `?deck=ja&lang=ja`(29개) 모두 버튼이 박스 우측 아래(오른쪽 15px·아래 13px)에 자리잡고, 클릭 시 클립보드에 `You saw Minji yesterday? Okay, what's the T?` / `はじめまして、私はジョシュアです。今日からよろしくお願いします。`가 큰따옴표 없이 복사, 뒤집힘 상태(`card-flipper flipped`) 유지, 콘솔 에러 0건·pageerror 0건·4xx/5xx 0건.",
-        "en": "Added a 30×30 round copy button (`#btnCopyExample`, 📋) at the bottom-right of the example box (`.example-box`) on the card back and rebuilt (`build.py`, MD5 `960d7823c810e2ac7baf8937871c4a24`). Copying writes the bare example (outer quotes stripped) to the clipboard, flips the button to `✓` (`.copied`, back after 1.4s) and shows a toast (`예문을 복사했어요! 📋` / `例文をコピーしました！ 📋`); `stopPropagation` keeps the card from flipping to the front. Deployed to `main` as commit `ddfd108` (repo now 62 commits); live `index.html` returns 200 with the local MD5 (117,104B → 120,457B). At 390×844, both `?lang=ko` and `?deck=ja&lang=ja` (29 items) place the button at the box's bottom-right (15px right, 13px bottom); a click copies `You saw Minji yesterday? Okay, what's the T?` / `はじめまして、私はジョシュアです。今日からよろしくお願いします。` without quotes, keeps the flip state (`card-flipper flipped`), and yields 0 console errors, 0 pageerrors and 0 4xx/5xx."
+        "ko": "카드 뒷면 예문 박스(.example-box) 우측 아래에 30×30 원형 복사 버튼(#btnCopyExample, 📋)을 추가하고 재빌드(build.py, MD5 960d7823c810e2ac7baf8937871c4a24). 복사 시 앞뒤 큰따옴표를 제거한 순수 예문을 클립보드에 넣고 버튼이 ✓(.copied, 1.4초 후 복귀)로 바뀌며 토스트(예문을 복사했어요! 📋 / 例文をコピーしました！ 📋)가 뜬다. stopPropagation으로 카드가 앞면으로 뒤집히지 않는다. 커밋 ddfd108(저장소 62커밋)로 main 배포 후 라이브 index.html HTTP 200·MD5 로컬 일치(이전 86ba0a4b… 117,104B → 120,457B). 390×844 실측: ?lang=ko와 ?deck=ja&lang=ja(29개) 모두 버튼이 박스 우측 아래(오른쪽 15px·아래 13px)에 자리잡고, 클릭 시 클립보드에 You saw Minji yesterday? Okay, what's the T? / はじめまして、私はジョシュアです。今日からよろしくお願いします。가 큰따옴표 없이 복사, 뒤집힘 상태(card-flipper flipped) 유지, 콘솔 에러 0건·pageerror 0건·4xx/5xx 0건.",
+        "en": "Added a 30×30 round copy button (#btnCopyExample, 📋) at the bottom-right of the example box (.example-box) on the card back and rebuilt (build.py, MD5 960d7823c810e2ac7baf8937871c4a24). Copying writes the bare example (outer quotes stripped) to the clipboard, flips the button to ✓ (.copied, back after 1.4s) and shows a toast (예문을 복사했어요! 📋 / 例文をコピーしました！ 📋); stopPropagation keeps the card from flipping to the front. Deployed to main as commit ddfd108 (repo now 62 commits); live index.html returns 200 with the local MD5 (117,104B → 120,457B). At 390×844, both ?lang=ko and ?deck=ja&lang=ja (29 items) place the button at the box's bottom-right (15px right, 13px bottom); a click copies You saw Minji yesterday? Okay, what's the T? / はじめまして、私はジョシュアです。今日からよろしくお願いします。 without quotes, keeps the flip state (card-flipper flipped), and yields 0 console errors, 0 pageerrors and 0 4xx/5xx."
       },
       "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
     },
@@ -493,8 +516,8 @@
         "en": "Daily Express — PDF export upgrade (long-example & CJK wrapping, ko/en/ja sync)"
       },
       "detail": {
-        "ko": "`build.py` PDF 내보내기에 전용 `wrapText`(단어 단위 + 긴 단어·CJK 글자 단위 분할·말줄임)를 넣어 제목 2줄·예문 3줄까지 줄바꿈하고, `UI_I18N` ko/en/ja로 PDF 라벨을 동기화(`Daily Express — 81가지 영어 표현`/`日本語表現 29選`, `MEANING · 뜻`/`意味`, `EXAMPLE · 예문`/`例文`, `페이지 24 / 27`/`1 / 10 ページ`), 일본어 덱 로마자 읽기(`r`) 줄 표시, `Learn with Maxx` 문구 제거. 검증 중 PDF 버튼이 `ReferenceError: showToast is not defined`로 즉시 죽는 회귀를 발견해 `showToast` 별칭 함수를 추가(커밋 `792030d`)하고 재배포. 라이브 index.html HTTP 200·117,104 bytes·MD5 `86ba0a4b…` 로컬 일치. 390×844에서 `··· 더보기` → `↓ 자료 다운받기 (PDF)`를 실제 클릭해 `daily-express-en-81-ko.pdf`(27쪽·4,486,946 bytes) 다운로드, 24쪽(70. Supercalifragilisticexpialidocious·71·72) 렌더링에서 한글 헤더·`MEANING · 뜻`·`페이지 24 / 27` 확인. `?deck=ja&lang=ja`에서 `↓ 資料ダウンロード (PDF)` → `daily-express-ja-29-ja.pdf`(10쪽·1,612,751 bytes), 1쪽에서 일본어 줄바꿈·로마자(`Hajimemashite, watashi wa Joshua desu…`)·`日本語表現 29選`·`1 / 10 ページ` 확인. 영어 81개·일본어 29개 전 항목 레이아웃 계산으로 카드 넘침 0건·말줄임 0건, 콘솔 에러 0건·4xx/5xx 0건.",
-        "en": "Added a dedicated `wrapText` to the PDF export in `build.py` (word-aware plus character-level splitting for long words and CJK, with ellipsis), wrapping titles up to 2 lines and examples up to 3, and synced the PDF labels through `UI_I18N` for ko/en/ja (`Daily Express — 81가지 영어 표현`/`日本語表現 29選`, `MEANING · 뜻`/`意味`, `EXAMPLE · 예문`/`例文`, `페이지 24 / 27`/`1 / 10 ページ`), printed the Japanese romaji (`r`) reading line and removed the \"Learn with Maxx\" wording. During verification the PDF button died immediately with `ReferenceError: showToast is not defined`; added a `showToast` alias (commit `792030d`) and redeployed. Live index.html returns 200 at 117,104 bytes with MD5 `86ba0a4b…` matching local. At 390×844, tapping `··· 더보기` → `↓ 자료 다운받기 (PDF)` downloaded `daily-express-en-81-ko.pdf` (27 pages, 4,486,946 bytes); page 24 (70. Supercalifragilisticexpialidocious, 71, 72) shows the Korean header, `MEANING · 뜻` and `페이지 24 / 27`. With `?deck=ja&lang=ja`, `↓ 資料ダウンロード (PDF)` downloaded `daily-express-ja-29-ja.pdf` (10 pages, 1,612,751 bytes) and page 1 shows Japanese wrapping, the romaji line (`Hajimemashite, watashi wa Joshua desu…`), `日本語表現 29選` and `1 / 10 ページ`. Layout math across every item (81 English, 29 Japanese) found 0 card overflows and 0 truncated strings; 0 console errors and 0 4xx/5xx."
+        "ko": "build.py PDF 내보내기에 전용 wrapText(단어 단위 + 긴 단어·CJK 글자 단위 분할·말줄임)를 넣어 제목 2줄·예문 3줄까지 줄바꿈하고, UI_I18N ko/en/ja로 PDF 라벨을 동기화(Daily Express — 81가지 영어 표현/日本語表現 29選, MEANING · 뜻/意味, EXAMPLE · 예문/例文, 페이지 24 / 27/1 / 10 ページ), 일본어 덱 로마자 읽기(r) 줄 표시, Learn with Maxx 문구 제거. 검증 중 PDF 버튼이 ReferenceError: showToast is not defined로 즉시 죽는 회귀를 발견해 showToast 별칭 함수를 추가(커밋 792030d)하고 재배포. 라이브 index.html HTTP 200·117,104 bytes·MD5 86ba0a4b… 로컬 일치. 390×844에서 ··· 더보기 → ↓ 자료 다운받기 (PDF)를 실제 클릭해 daily-express-en-81-ko.pdf(27쪽·4,486,946 bytes) 다운로드, 24쪽(70. Supercalifragilisticexpialidocious·71·72) 렌더링에서 한글 헤더·MEANING · 뜻·페이지 24 / 27 확인. ?deck=ja&lang=ja에서 ↓ 資料ダウンロード (PDF) → daily-express-ja-29-ja.pdf(10쪽·1,612,751 bytes), 1쪽에서 일본어 줄바꿈·로마자(Hajimemashite, watashi wa Joshua desu…)·日本語表現 29選·1 / 10 ページ 확인. 영어 81개·일본어 29개 전 항목 레이아웃 계산으로 카드 넘침 0건·말줄임 0건, 콘솔 에러 0건·4xx/5xx 0건.",
+        "en": "Added a dedicated wrapText to the PDF export in build.py (word-aware plus character-level splitting for long words and CJK, with ellipsis), wrapping titles up to 2 lines and examples up to 3, and synced the PDF labels through UI_I18N for ko/en/ja (Daily Express — 81가지 영어 표현/日本語表現 29選, MEANING · 뜻/意味, EXAMPLE · 예문/例文, 페이지 24 / 27/1 / 10 ページ), printed the Japanese romaji (r) reading line and removed the \"Learn with Maxx\" wording. During verification the PDF button died immediately with ReferenceError: showToast is not defined; added a showToast alias (commit 792030d) and redeployed. Live index.html returns 200 at 117,104 bytes with MD5 86ba0a4b… matching local. At 390×844, tapping ··· 더보기 → ↓ 자료 다운받기 (PDF) downloaded daily-express-en-81-ko.pdf (27 pages, 4,486,946 bytes); page 24 (70. Supercalifragilisticexpialidocious, 71, 72) shows the Korean header, MEANING · 뜻 and 페이지 24 / 27. With ?deck=ja&lang=ja, ↓ 資料ダウンロード (PDF) downloaded daily-express-ja-29-ja.pdf (10 pages, 1,612,751 bytes) and page 1 shows Japanese wrapping, the romaji line (Hajimemashite, watashi wa Joshua desu…), 日本語表現 29選 and 1 / 10 ページ. Layout math across every item (81 English, 29 Japanese) found 0 card overflows and 0 truncated strings; 0 console errors and 0 4xx/5xx."
       },
       "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
     },
@@ -509,8 +532,8 @@
         "en": "Daily Express — 12 new Japanese expressions (29 total · 3 channels · 58 MP3s)"
       },
       "detail": {
-        "ko": "3개 Facebook 채널에서 취합한 12개 표현(18. おはようございます ~ 29. ちいさいみかんです, 관용구 首を突っ込む·気が利く·馬が合う 포함)을 jap_expressions.json에 추가해 일본어 17→29개로 확장하고 신경망 MP3 24개(18-e~29-ex)를 audio/ja/에 배포. 라이브 `data/jap_expressions.json` HTTP 200·MD5 4a8b70e9… 로컬 일치(29개), 신규 MP3 24개 전부 200·MD5 일치. 390×844 실측에서 상단 `29 Jpn`·`1 / 29`·가로 스크롤 0, 29장 전 카드 좌우·세로 오버플로 0건, 22번 首を突っ込む(1줄 34px)·27번 日本語を話すことができます。(2줄 24.18px) 줄바꿈 정상, 표현·예문 MP3 실제 재생(3.77초/1.87초/4.78초/2.47초), 찾아보기 `tsukkomu`(22) · `관용구`(22·23·24) 검색 정상, 콘솔 에러 0건·4xx/5xx 0건.",
-        "en": "Added 12 expressions gathered from 3 Facebook channels (18. おはようございます – 29. ちいさいみかんです, including idioms 首を突っ込む / 気が利く / 馬が合う) to jap_expressions.json, expanding Japanese 17→29, and shipped 24 neural MP3s (18-e–29-ex) to audio/ja/. Live data/jap_expressions.json returns 200 with MD5 4a8b70e9… matching local (29 items); all 24 new MP3s return 200 with matching MD5. At 390×844: header `29 Jpn`, `1 / 29`, no horizontal scroll, zero horizontal/vertical overflow across all 29 cards, card 22 (首を突っ込む, 1 line at 34px) and card 27 (日本語を話すことができます。, 2 lines at 24.18px) wrap cleanly, expression and example MP3s really play (3.77s / 1.87s / 4.78s / 2.47s), browse search `tsukkomu` (22) and `관용구` (22·23·24) work, 0 console errors and 0 4xx/5xx."
+        "ko": "3개 Facebook 채널에서 취합한 12개 표현(18. おはようございます ~ 29. ちいさいみかんです, 관용구 首を突っ込む·気が利く·馬が合う 포함)을 jap_expressions.json에 추가해 일본어 17→29개로 확장하고 신경망 MP3 24개(18-e~29-ex)를 audio/ja/에 배포. 라이브 data/jap_expressions.json HTTP 200·MD5 4a8b70e9… 로컬 일치(29개), 신규 MP3 24개 전부 200·MD5 일치. 390×844 실측에서 상단 29 Jpn·1 / 29·가로 스크롤 0, 29장 전 카드 좌우·세로 오버플로 0건, 22번 首を突っ込む(1줄 34px)·27번 日本語を話すことができます。(2줄 24.18px) 줄바꿈 정상, 표현·예문 MP3 실제 재생(3.77초/1.87초/4.78초/2.47초), 찾아보기 tsukkomu(22) · 관용구(22·23·24) 검색 정상, 콘솔 에러 0건·4xx/5xx 0건.",
+        "en": "Added 12 expressions gathered from 3 Facebook channels (18. おはようございます – 29. ちいさいみかんです, including idioms 首を突っ込む / 気が利く / 馬が合う) to jap_expressions.json, expanding Japanese 17→29, and shipped 24 neural MP3s (18-e–29-ex) to audio/ja/. Live data/jap_expressions.json returns 200 with MD5 4a8b70e9… matching local (29 items); all 24 new MP3s return 200 with matching MD5. At 390×844: header 29 Jpn, 1 / 29, no horizontal scroll, zero horizontal/vertical overflow across all 29 cards, card 22 (首を突っ込む, 1 line at 34px) and card 27 (日本語を話すことができます。, 2 lines at 24.18px) wrap cleanly, expression and example MP3s really play (3.77s / 1.87s / 4.78s / 2.47s), browse search tsukkomu (22) and 관용구 (22·23·24) work, 0 console errors and 0 4xx/5xx."
       },
       "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
     },
@@ -525,8 +548,8 @@
         "en": "Daily Express — 20 new English idioms (81 total · 162 MP3s)"
       },
       "detail": {
-        "ko": "추천 영상에서 고른 20개 일상 어휘(62. Condescending ~ 81. Odious)를 eng_expressions.json에 추가해 영어 61→81개로 확장하고 신경망 MP3 40개(62-e~81-ex)를 audio/에 배포. 라이브 JSON HTTP 200·MD5 fe32c83a… 로컬 일치, 신규 MP3 200/ MD5 일치 확인. 390×844 실측에서 상단 `81 Idioms`·`1 / 81`·가로 스크롤 0, 찾아보기 condescending(62)/odious(81)/편견(69) 검색, 70·81번 카드 예문·표현 MP3 재생, 콘솔 에러 0건. 34자 단어(70번 Supercalifragilisticexpialidocious) 카드 뒷면 제목이 카드 밖으로 넘치던 문제를 word-break: normal + overflow-wrap: anywhere 로 고쳐 앞·뒷면 모두 카드 안에서 줄바꿈되도록 수정.",
-        "en": "Added 20 everyday words from a recommended video (62. Condescending – 81. Odious) to eng_expressions.json, expanding English 61→81, and shipped 40 neural MP3s (62-e–81-ex) to audio/. Live JSON returns 200 with MD5 fe32c83a… matching local; new MP3s 200 with matching MD5. At 390×844: header `81 Idioms`, `1 / 81`, no horizontal scroll, browse search condescending(62)/odious(81)/편견(69), example & expression MP3 playback on cards 70 and 81, 0 console errors. Fixed the back-face title of the 34-letter word (card 70) overflowing the card with word-break: normal + overflow-wrap: anywhere so both faces wrap inside the card."
+        "ko": "추천 영상에서 고른 20개 일상 어휘(62. Condescending ~ 81. Odious)를 eng_expressions.json에 추가해 영어 61→81개로 확장하고 신경망 MP3 40개(62-e~81-ex)를 audio/에 배포. 라이브 JSON HTTP 200·MD5 fe32c83a… 로컬 일치, 신규 MP3 200/ MD5 일치 확인. 390×844 실측에서 상단 81 Idioms·1 / 81·가로 스크롤 0, 찾아보기 condescending(62)/odious(81)/편견(69) 검색, 70·81번 카드 예문·표현 MP3 재생, 콘솔 에러 0건. 34자 단어(70번 Supercalifragilisticexpialidocious) 카드 뒷면 제목이 카드 밖으로 넘치던 문제를 word-break: normal + overflow-wrap: anywhere 로 고쳐 앞·뒷면 모두 카드 안에서 줄바꿈되도록 수정.",
+        "en": "Added 20 everyday words from a recommended video (62. Condescending – 81. Odious) to eng_expressions.json, expanding English 61→81, and shipped 40 neural MP3s (62-e–81-ex) to audio/. Live JSON returns 200 with MD5 fe32c83a… matching local; new MP3s 200 with matching MD5. At 390×844: header 81 Idioms, 1 / 81, no horizontal scroll, browse search condescending(62)/odious(81)/편견(69), example & expression MP3 playback on cards 70 and 81, 0 console errors. Fixed the back-face title of the 34-letter word (card 70) overflowing the card with word-break: normal + overflow-wrap: anywhere so both faces wrap inside the card."
       },
       "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
     },
@@ -541,7 +564,7 @@
         "en": "Daily Express — full UI i18n (ko/en/ja): More menu, quiz & FontSize complete"
       },
       "detail": {
-        "ko": "더보기 9개 항목·하단 통계(閲覧/習得/クイズ)、クイッククイズ 지문·선택지, `文字サイズ: +2px` 배지까지 일본어 UI 완비. `index.html`(MD5 55312a00…) + `assets/font-size-toggle.js`(MD5 98e119e5…) 배포, 390×844 실측에서 日/En 전환·`?deck=ja` data-deck 동기화·콘솔 에러 0건 확인",
+        "ko": "더보기 9개 항목·하단 통계(閲覧/習得/クイズ)、クイッククイズ 지문·선택지, 文字サイズ: +2px 배지까지 일본어 UI 완비. index.html(MD5 55312a00…) + assets/font-size-toggle.js(MD5 98e119e5…) 배포, 390×844 실측에서 日/En 전환·?deck=ja data-deck 동기화·콘솔 에러 0건 확인",
         "en": "Japanese UI completed across all 9 More-menu items, bottom stats (閲覧/習得/クイズ), quick-quiz prompts & options, and the 文字サイズ: +2px badge. Shipped index.html (MD5 55312a00…) + assets/font-size-toggle.js (MD5 98e119e5…); verified at 390×844 with ja/En switching, ?deck=ja data-deck sync and 0 console errors"
       },
       "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/?deck=ja"
@@ -553,7 +576,7 @@
       "category": "project",
       "projectId": "daily-english-express",
       "title": {
-        "ko": "《Daily Express》 일본어 줄바꿈·길이별 자동 폰트 스케일링 개선",
+        "ko": "《Daily Express》 일본어 줄바꿈·길이별 자동 폰트 스케일링",
         "en": "Daily Express — Japanese line breaking & length-adaptive font scaling"
       },
       "detail": {
@@ -585,11 +608,11 @@
       "category": "project",
       "projectId": "daily-english-express",
       "title": {
-        "ko": "《Daily Express》 `한/En/日` 순환 토글 공통화 · 일본어 UI 모드 배포",
+        "ko": "《Daily Express》 한/En/日 순환 토글 공통화 · 일본어 UI 모드 배포",
         "en": "Daily Express — shared ko/en/ja cycle toggle & Japanese UI mode shipped"
       },
       "detail": {
-        "ko": "공통 컴포넌트 `PickleLangToggle`(`assets/lang-cycle-toggle.js`)를 상단 HUD에 붙여 `Aa`(폰트) + `한/En/日`(3도트 인디케이터) + 공유 + `··· 더보기`를 390px 한 줄에 정렬. 클릭 순환 한→En→日, `<html lang>` 동기화, localStorage 저장(새로고침 유지), 日本 UI 문구(その他·意味を見る·タップで意味表示 / 左右にスワイプ ← →) 적용",
+        "ko": "공통 컴포넌트 PickleLangToggle(assets/lang-cycle-toggle.js)를 상단 HUD에 붙여 Aa(폰트) + 한/En/日(3도트 인디케이터) + 공유 + ··· 더보기를 390px 한 줄에 정렬. 클릭 순환 한→En→日, <html lang> 동기화, localStorage 저장(새로고침 유지), 日本 UI 문구(その他·意味を見る·タップで意味表示 / 左右にスワイプ ← →)",
         "en": "Mounted shared PickleLangToggle (assets/lang-cycle-toggle.js) in the top HUD so Aa + ko/en/ja (3-dot indicator) + share + ··· More fit one 390px row; click cycles ko→en→ja, syncs <html lang>, persists in localStorage, and renders Japanese UI strings"
       },
       "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
@@ -605,7 +628,7 @@
         "en": "Multilingual Base — Deck Switcher, Key Isolation & Empty Deck Guard"
       },
       "detail": {
-        "ko": "더보기 최상단 🇺🇸 영어/🇯🇵 일본어 전환 UI, localStorage·IndexedDB 키 분리, ja-JP TTS 분기, 읽기(r) 필드 및 빈 덱(0개) 방어 UI 적용",
+        "ko": "더보기 최상단 🇺🇸 영어/🇯🇵 일본어 전환 UI, localStorage·IndexedDB 키 분리, ja-JP TTS 분기, 읽기(r) 필드 및 빈 덱(0개) 방어 UI",
         "en": "Added 🇺🇸/🇯🇵 deck switcher in More menu, storage/audio key isolation, ja-JP TTS, reading(r) field & empty deck guard"
       },
       "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
@@ -617,11 +640,11 @@
       "category": "project",
       "projectId": "daily-english-express",
       "title": {
-        "ko": "다국어 확장 준비 — 빈 `jap_expressions.json` 추가 및 구조 검토",
+        "ko": "다국어 확장 준비 — 빈 jap_expressions.json 추가 및 구조 검토",
         "en": "Multilingual Prep — Added empty jap_expressions.json & architecture review"
       },
       "detail": {
-        "ko": "일본어 표현 확장을 위한 data/jap_expressions.json(version 1, items []) 배포 및 저장소 분리·빈 덱 UI·TTS/폰트 7단계 검토 완료",
+        "ko": "일본어 표현 확장을 위한 data/jap_expressions.json(version 1, items []) 배포 및 저장소 분리·빈 덱 UI·TTS/폰트 7단계 검토",
         "en": "Deployed empty data/jap_expressions.json and completed 7-step multilingual architecture review"
       },
       "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
@@ -633,7 +656,7 @@
       "category": "project",
       "projectId": "daily-english-express",
       "title": {
-        "ko": "데이터 파일명 `eng_expressions.json`으로 리네임 및 구파일 정리",
+        "ko": "데이터 파일명 eng_expressions.json으로 리네임 및 구파일 정리",
         "en": "Renamed expressions data file to eng_expressions.json"
       },
       "detail": {
