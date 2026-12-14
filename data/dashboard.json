@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-15T08:15:00+09:00",
+    "updatedAt": "2026-12-15T08:30:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-15",
-      "commitsCount": 60,
+      "commitsCount": 63,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -62,7 +62,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-15",
-      "commitsCount": 75,
+      "commitsCount": 77,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -373,6 +373,38 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1215-dash-likes",
+      "date": "2026-12-15",
+      "type": "project",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "Dashboard · 프로젝트·시계열 좋아요(❤️) 및 필터 검색",
+        "en": "Dashboard · Likes (❤️) & Favorites Filter"
+      },
+      "detail": {
+        "ko": "요약 카드·상세 시트·시계열 항목별 🤍/❤️ 토글 및 전체/❤️ 좋아요 필터 칩을 추가하고 390px 실화면 검증을 완료했습니다.",
+        "en": "Added per-item 🤍/❤️ likes across Summary cards, Detail sheet, and Timeline rows with Favorites filter chips, verified at 390×844."
+      },
+      "url": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/"
+    },
+    {
+      "id": "tl-1215-de-likes",
+      "date": "2026-12-15",
+      "type": "project",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "Daily Express · 카드 앞·뒷면 좋아요(❤️) 및 찾아보기 필터",
+        "en": "Daily Express · Card Likes (❤️) & Browse Filter"
+      },
+      "detail": {
+        "ko": "카드 앞면 좌상단·뒷면 우상단 🤍/❤️ 토글(비뒤집힘·덱별 저장)과 찾아보기 ❤️ 좋아요 필터 칩을 추가해 배포·검증했습니다.",
+        "en": "Added front/back 🤍/❤️ like buttons (non-flipping, per-deck storage) and Browse Favorites filter chip, verified at 390×844."
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1215-bible-rom1-16",
       "date": "2026-12-15",
