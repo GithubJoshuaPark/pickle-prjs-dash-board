@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-14T07:02:00+09:00",
+    "updatedAt": "2026-12-14T13:55:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-14",
-      "commitsCount": 48,
+      "commitsCount": 50,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -326,6 +326,22 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1214-dash-simplify",
+      "date": "2026-12-14",
+      "type": "project",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "《Pickle Projects Dashboard》 극단적 UI 단순화",
+        "en": "《Pickle Projects Dashboard》 Extreme UI Simplification"
+      },
+      "detail": {
+        "ko": "상단 바 테마 메뉴 통합, 요약 탭 72px Hero 압축 및 1줄 프로젝트 카드, 학습·Task 기본 접기, 시계열 아코디언·페이징(15건) 및 상세 시트 슬림화",
+        "en": "Integrated theme toggle into more menu, compacted Hero bar to 72px, 1-line project cards, collapsible learning/tasks, accordion timeline with 15-item paging & slim detail sheet."
+      },
+      "url": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/"
+    },
     {
       "id": "tl-1214-bible-mat4-19",
       "date": "2026-12-14",
