@@ -683,23 +683,26 @@
       cursor: pointer;
     }
 
-    .btn-key-icon {
+    .btn-key-pill {
       border: 1px solid var(--line);
       background: var(--surface-soft);
       color: var(--ink);
-      font-size: 16px;
+      font-size: 13px;
+      font-weight: 700;
       height: 44px;
-      width: 48px;
+      padding: 0 14px;
       border-radius: 14px;
       cursor: pointer;
-      display: grid;
-      place-items: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       flex-shrink: 0;
+      white-space: nowrap;
       transition: transform 0.12s ease;
     }
 
-    .btn-key-icon:active {
-      transform: scale(0.93);
+    .btn-key-pill:active {
+      transform: scale(0.95);
     }
 
     .btn-subtle-more {
@@ -992,7 +995,7 @@
       </div>
       <div style="display:flex; align-items:center; gap:8px; margin-top:16px;">
         <a class="btn-primary" id="detailOpenBtn" href="#" target="_blank" rel="noopener noreferrer" style="margin-top:0; flex:1;">공개 페이지 열기 →</a>
-        <button type="button" class="btn-key-icon" id="detailCopyKeyBtn" aria-label="Copy Key" title="식별자 키 복사">📋</button>
+        <button type="button" class="btn-key-pill" id="detailCopyKeyBtn">📋 키 복사</button>
       </div>
     </div>
   </div>
@@ -1054,7 +1057,7 @@
         detailHigh: '핵심 구현',
         detailNext: '다음 고도화 포인트',
         detailOpen: '공개 페이지 열기 →',
-        detailCopyKey: '📋 식별자 키 복사 (Pickle 대화용)',
+        detailCopyKey: '📋 키 복사',
         keyCopiedToast: '키를 복사했어요! 채팅창에 붙여넣어 이어가세요 💚',
         moreTitle: '더보기',
         menuShare: '🔗 대시보드 공유하기 (링크 복사)',
@@ -1089,7 +1092,7 @@
         detailHigh: 'Key Highlights',
         detailNext: 'Next Upgrades',
         detailOpen: 'Open Live Page →',
-        detailCopyKey: '📋 Copy Pickle Key (For Chat)',
+        detailCopyKey: '📋 Copy Key',
         keyCopiedToast: 'Copied key! Paste in chat to continue 💚',
         moreTitle: 'More',
         menuShare: '🔗 Share Dashboard (Copy Link)',
@@ -1211,6 +1214,7 @@
       document.getElementById('detailHighLabel').textContent = t('detailHigh');
       document.getElementById('detailNextLabel').textContent = t('detailNext');
       document.getElementById('detailOpenBtn').textContent = t('detailOpen');
+      document.getElementById('detailCopyKeyBtn').textContent = t('detailCopyKey');
       document.getElementById('detailCopyKeyBtn').setAttribute('aria-label', t('detailCopyKey'));
       document.getElementById('detailCopyKeyBtn').setAttribute('title', t('detailCopyKey'));
       document.getElementById('moreTitle').textContent = t('moreTitle');
@@ -1254,13 +1258,23 @@
         card.innerHTML = `
           <div class="proj-top">
             <div class="proj-name"><span class="${dotCls}"></span><span>${escapeHtml(pick(p.title))}</span></div>
-            <span class="proj-link-hint">›</span>
+            <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+              <button type="button" class="btn-key-mini btn-proj-copy" aria-label="인식표 키 복사" title="인식표 키 복사">📋</button>
+              <span class="proj-link-hint">›</span>
+            </div>
           </div>
           <div class="proj-summary">${escapeHtml(pick(p.summary))}</div>
           <div class="proj-meta">
             <span>${p.updatedAt} · ${p.commitsCount || 0} ${t('commitsUnit')}</span>
           </div>
         `;
+        const copyBtn = card.querySelector('.btn-proj-copy');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            copyPickleKey('PRJ', p.id, pick(p.title));
+          });
+        }
         card.addEventListener('click', () => openProjectDetail(p));
         projList.appendChild(card);
       });
