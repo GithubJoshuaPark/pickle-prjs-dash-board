@@ -839,6 +839,43 @@
       padding: 20px 12px;
     }
 
+    .pager-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pager-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      min-width: 84px;
+      transition: transform 0.12s ease, opacity 0.18s ease;
+    }
+
+    .pager-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .pager-btn:disabled {
+      opacity: 0.38;
+      cursor: default;
+    }
+
+    .pager-info {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -907,12 +944,12 @@
         <span id="toggleExtraCount" style="color:var(--muted); font-size:12px;"></span>
       </button>
       <div id="extraSummaryWrap" class="hidden">
-        <div class="sec-head" style="margin-top:12px;">
+        <div class="sec-head" id="secLearningHead" style="margin-top:12px;">
           <div class="sec-title" id="secLearningTitle">지식 · 학습 내역</div>
         </div>
         <div class="card-list" id="learningList"></div>
 
-        <div class="sec-head" style="margin-top:14px;">
+        <div class="sec-head" id="secTaskHead" style="margin-top:14px;">
           <div class="sec-title" id="secTaskTitle">진행 Task</div>
         </div>
         <div class="card-list" id="taskList"></div>
@@ -928,7 +965,11 @@
         <button type="button" class="chip" data-cat="commit" id="fltCommit">실시간 커밋</button>
       </div>
       <div class="tl-wrap" id="timelineWrap" style="margin-top:12px;"></div>
-      <button type="button" class="collapse-btn hidden" id="btnMoreTimeline" style="margin-top:12px;">더 보기</button>
+      <div class="pager-row hidden" id="tlPager">
+        <button type="button" class="pager-btn" id="btnTlPrev">‹ 이전</button>
+        <span class="pager-info" id="tlPageInfo">1 / 1</span>
+        <button type="button" class="pager-btn" id="btnTlNext">다음 ›</button>
+      </div>
     </main>
   </div>
 
@@ -1266,27 +1307,40 @@
         taskList.appendChild(el);
       });
 
+      const isSearching = Boolean(searchQuery.trim());
+      const toggleBtn = document.getElementById('btnToggleExtra');
+      const learnHead = document.getElementById('secLearningHead');
+      const taskHead = document.getElementById('secTaskHead');
       const extraWrap = document.getElementById('extraSummaryWrap');
-      if (extraWrap) {
-        if (searchQuery.trim()) {
-          extraWrap.classList.remove('hidden');
-        } else {
-          extraWrap.classList.toggle('hidden', !extraOpen);
-        }
+
+      if (learnHead) learnHead.classList.toggle('hidden', isSearching && matchedLearning.length === 0);
+      if (taskHead) taskHead.classList.toggle('hidden', isSearching && matchedTasks.length === 0);
+
+      if (isSearching) {
+        const hasAnyExtra = matchedLearning.length > 0 || matchedTasks.length > 0;
+        if (toggleBtn) toggleBtn.classList.add('hidden');
+        if (extraWrap) extraWrap.classList.toggle('hidden', !hasAnyExtra);
+      } else {
+        if (toggleBtn) toggleBtn.classList.remove('hidden');
+        if (extraWrap) extraWrap.classList.toggle('hidden', !extraOpen);
       }
 
       renderTimeline();
     }
 
-    let tlVisibleCount = 15;
+    const TL_PAGE_SIZE = 10;
+    let tlPage = 1;
 
-    function renderTimeline(resetCount = false) {
-      if (resetCount) tlVisibleCount = 15;
+    function renderTimeline(resetPage = false) {
+      if (resetPage) tlPage = 1;
       const wrap = document.getElementById('timelineWrap');
-      const moreBtn = document.getElementById('btnMoreTimeline');
+      const pager = document.getElementById('tlPager');
+      const prevBtn = document.getElementById('btnTlPrev');
+      const nextBtn = document.getElementById('btnTlNext');
+      const infoEl = document.getElementById('tlPageInfo');
       wrap.innerHTML = '';
       if (!dashData) {
-        if (moreBtn) moreBtn.classList.add('hidden');
+        if (pager) pager.classList.add('hidden');
         return;
       }
 
@@ -1324,11 +1378,16 @@
 
       if (!filtered.length) {
         wrap.innerHTML = `<div class="empty-msg">${lang === 'en' ? 'No matching timeline items' : '일치하는 기록이 없어요'}</div>`;
-        if (moreBtn) moreBtn.classList.add('hidden');
+        if (pager) pager.classList.add('hidden');
         return;
       }
 
-      const toShow = filtered.slice(0, tlVisibleCount);
+      const totalPages = Math.max(1, Math.ceil(filtered.length / TL_PAGE_SIZE));
+      if (tlPage > totalPages) tlPage = totalPages;
+      if (tlPage < 1) tlPage = 1;
+
+      const startIdx = (tlPage - 1) * TL_PAGE_SIZE;
+      const toShow = filtered.slice(startIdx, startIdx + TL_PAGE_SIZE);
 
       toShow.forEach((item) => {
         const el = document.createElement('div');
@@ -1382,14 +1441,25 @@
         wrap.appendChild(el);
       });
 
-      if (moreBtn) {
-        if (filtered.length > tlVisibleCount) {
-          const rem = filtered.length - tlVisibleCount;
+      if (pager) {
+        if (totalPages > 1) {
+          pager.classList.remove('hidden');
           const isKo = lang !== 'en';
-          moreBtn.textContent = isKo ? `더 보기 (+${Math.min(15, rem)}개 · ${rem}개 남음)` : `Load More (+${Math.min(15, rem)} · ${rem} left)`;
-          moreBtn.classList.remove('hidden');
+          if (prevBtn) {
+            prevBtn.textContent = isKo ? '‹ 이전' : '‹ Prev';
+            prevBtn.disabled = tlPage <= 1;
+          }
+          if (nextBtn) {
+            nextBtn.textContent = isKo ? '다음 ›' : 'Next ›';
+            nextBtn.disabled = tlPage >= totalPages;
+          }
+          if (infoEl) {
+            infoEl.textContent = isKo
+              ? `${tlPage} / ${totalPages} · ${filtered.length}건`
+              : `${tlPage} / ${totalPages} · ${filtered.length}`;
+          }
         } else {
-          moreBtn.classList.add('hidden');
+          pager.classList.add('hidden');
         }
       }
     }
@@ -1550,9 +1620,18 @@
       });
     });
 
-    document.getElementById('btnMoreTimeline').addEventListener('click', () => {
-      tlVisibleCount += 15;
+    document.getElementById('btnTlPrev').addEventListener('click', () => {
+      if (tlPage > 1) {
+        tlPage -= 1;
+        renderTimeline(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('btnTlNext').addEventListener('click', () => {
+      tlPage += 1;
       renderTimeline(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     const searchInputEl = document.getElementById('searchInput');
@@ -1561,7 +1640,7 @@
       searchInputEl.addEventListener('input', (e) => {
         searchQuery = e.target.value || '';
         if (clearSearchEl) clearSearchEl.classList.toggle('hidden', !searchQuery.length);
-        tlVisibleCount = 15;
+        tlPage = 1;
         renderAll();
       });
     }
@@ -1573,7 +1652,7 @@
           searchInputEl.focus();
         }
         clearSearchEl.classList.add('hidden');
-        tlVisibleCount = 15;
+        tlPage = 1;
         renderAll();
       });
     }
