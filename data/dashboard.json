@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-15T20:15:00+09:00",
+    "updatedAt": "2026-12-16T07:10:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-15",
-      "commitsCount": 83,
+      "commitsCount": 84,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -62,14 +62,14 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-15",
-      "commitsCount": 102,
+      "commitsCount": 104,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "영어 112 · 일본어 37 · 신경망 MP3 298 · 통합 토큰 조회",
-        "en": "EN 112 · JA 37 · Neural MP3 298 · Unified Token Search"
+        "ko": "영어 124 · 일본어 37 · 신경망 MP3 322 · 통합 토큰 조회",
+        "en": "EN 124 · JA 37 · Neural MP3 322 · Unified Token Search"
       },
       "highlights": {
         "ko": [
@@ -261,6 +261,28 @@
   ],
   "learning": [
     {
+      "id": "lrn-1216-bible-rom3-23",
+      "date": "2026-12-16",
+      "category": {
+        "ko": "매일 말씀 & 영어",
+        "en": "Daily Bible & English"
+      },
+      "title": {
+        "ko": "로마서 3:23 (모든 사람이 죄를 범함) · 영어 묵상",
+        "en": "Romans 3:23 (All Have Sinned) · Morning Verse"
+      },
+      "tags": [
+        "Romans 3:23",
+        "All Have Sinned",
+        "Daily Bible",
+        "Gospel MP3"
+      ],
+      "detail": {
+        "ko": "\"모든 사람이 죄를 범하였으매 하나님의 영광에 이르지 못하더니\" — 인간의 연약함과 하나님의 은혜를 묵상하는 가스펠 MP3와 영어 스피킹 카드",
+        "en": "\"for all have sinned and fall short of the glory of God,\" — Prepared morning gospel MP3 & 1:1 English speaking card."
+      }
+    },
+    {
       "id": "lrn-1215-bible-rom1-16",
       "date": "2026-12-15",
       "category": {
@@ -379,6 +401,48 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1216-de-eng-124",
+      "date": "2026-12-16",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "Daily Express · 영어 연결표현 12개 추가 (총 124개)",
+        "en": "Daily Express · 12 Connector Expressions Added (124 Total)"
+      },
+      "detail": {
+        "ko": "Oneenglishjiwon 릴스에서 자연스러운 영어 연결표현 12개(For what it's worth ~ Bottom line)를 추출해 113~124번으로 추가하고 신규 신경망 MP3 24개(영어 총 248개 · 전체 322개)를 반영했습니다.",
+        "en": "Extracted 12 natural English connector expressions from Oneenglishjiwon Reel (113-124), generating 24 new neural MP3s (248 EN, 322 total)."
+      },
+      "tags": [
+        "124 Idioms",
+        "Connectors",
+        "Neural TTS",
+        "24 MP3"
+      ],
+      "type": "content",
+      "category": "project",
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1216-bible-rom3-23",
+      "date": "2026-12-16",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "오늘의 말씀 · 롬 3:23 (모든 사람이 죄를 범함)",
+        "en": "Daily Verse · Romans 3:23 (All Have Sinned)"
+      },
+      "detail": {
+        "ko": "Daily Bible Touch 60 오늘 날짜(2026-12-16 수) 말씀 로마서 3:23 한·영 본문 확인, 122초 한국어 가스펠 MP3 생성 및 1:1 영어 스피킹 카드 발송.",
+        "en": "Confirmed Romans 3:23 (Dec 16, 2026) in Korean & English, generated 122s Korean gospel MP3, and sent 1:1 English speaking card."
+      },
+      "tags": [
+        "Romans 3:23",
+        "Gospel MP3",
+        "Daily Bible"
+      ],
+      "type": "learning",
+      "category": "learning"
+    },
     {
       "id": "tl-1215-de-prj-btn-style",
       "date": "2026-12-15",
