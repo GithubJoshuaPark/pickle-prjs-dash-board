@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-16T07:10:00+09:00",
+    "updatedAt": "2026-12-16T07:18:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-15",
-      "commitsCount": 84,
+      "commitsCount": 86,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -62,14 +62,14 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-15",
-      "commitsCount": 104,
+      "commitsCount": 108,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "영어 124 · 일본어 37 · 신경망 MP3 322 · 통합 토큰 조회",
-        "en": "EN 124 · JA 37 · Neural MP3 322 · Unified Token Search"
+        "ko": "영어 133 · 일본어 40 · 신경망 MP3 346 · 통합 토큰 조회",
+        "en": "EN 133 · JA 40 · Neural MP3 346 · Unified Token Search"
       },
       "highlights": {
         "ko": [
@@ -401,6 +401,50 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1216-de-ja-40",
+      "date": "2026-12-16",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "Daily Express · 일본어 스시 주문 표현 3개 추가 (총 40개)",
+        "en": "Daily Express · 3 Japanese Sushi Phrases Added (40 Total)"
+      },
+      "detail": {
+        "ko": "Sushiman Japanese 스시 카운터 릴스에서 주문 표현 3개(おすすめは何ですか？ · おまかせでお願いします · わさび抜きでお願いします)를 38~40번으로 추가하고 신규 신경망 MP3 6개(일본어 총 80개 · 전체 346개)를 반영했습니다.",
+        "en": "Added 3 Japanese sushi counter phrases from Sushiman Japanese Reel (38-40) with 6 new neural MP3s (80 JA, 346 total)."
+      },
+      "tags": [
+        "40 Japanese",
+        "Sushi Counter",
+        "Neural TTS",
+        "6 MP3"
+      ],
+      "type": "content",
+      "category": "project",
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/?deck=ja"
+    },
+    {
+      "id": "tl-1216-de-eng-133",
+      "date": "2026-12-16",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "Daily Express · 영어 시간표현 9개 추가 (총 133개)",
+        "en": "Daily Express · 9 Time Expressions Added (133 Total)"
+      },
+      "detail": {
+        "ko": "Oneenglishjiwon 시간표현 2탄 릴스에서 9개(A while ago ~ In the end)를 추출해 125~133번으로 추가하고 신규 신경망 MP3 18개(영어 총 266개 · 전체 340개)를 반영했습니다.",
+        "en": "Extracted 9 daily time expressions from Oneenglishjiwon Reel (125-133), generating 18 new neural MP3s (266 EN, 340 total)."
+      },
+      "tags": [
+        "133 Idioms",
+        "Time Expressions",
+        "Neural TTS",
+        "18 MP3"
+      ],
+      "type": "content",
+      "category": "project",
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1216-de-eng-124",
       "date": "2026-12-16",
