@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-15T13:28:00+09:00",
+    "updatedAt": "2026-12-15T14:05:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-15",
-      "commitsCount": 68,
+      "commitsCount": 69,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -62,14 +62,14 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-15",
-      "commitsCount": 83,
+      "commitsCount": 85,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "영어 112 · 일본어 29 · 신경망 MP3 282 · Leitner 복습 · PWA",
-        "en": "112 EN · 29 JA · 282 MP3s · Leitner · PWA"
+        "ko": "영어 112 · 일본어 37 · 신경망 MP3 298 · Leitner 복습 · PWA",
+        "en": "EN 112 · JA 37 · Neural MP3 298 · Leitner · PWA"
       },
       "highlights": {
         "ko": [
@@ -375,6 +375,22 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1215-de-ja-37",
+      "date": "2026-12-15",
+      "type": "project",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "Daily Express · 일본어 요리 동사 8개 추가 (총 37개)",
+        "en": "Daily Express · 8 Japanese Cooking Verbs Added (Total 37)"
+      },
+      "detail": {
+        "ko": "Sushiman Japanese 릴스에서 요리 동사 8개(30~37번)를 추출해 예문·로마자·신경망 MP3 16개(총 74개)를 생성하고 배포·검증했습니다.",
+        "en": "Added 8 cooking verbs (30-37) from Sushiman Japanese reel with examples, romaji, and 16 neural MP3s (74 total)."
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/?deck=ja"
+    },
     {
       "id": "tl-1215-de-back-title-fix",
       "date": "2026-12-15",
