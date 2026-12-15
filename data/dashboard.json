@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-15T16:27:00+09:00",
+    "updatedAt": "2026-12-15T18:42:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-15",
-      "commitsCount": 76,
+      "commitsCount": 77,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -62,7 +62,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-15",
-      "commitsCount": 91,
+      "commitsCount": 93,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -73,11 +73,12 @@
       },
       "highlights": {
         "ko": [
+          "PrjBtnStyle(Glassmorphism·물 수제비·솔 음) 및 다음 화살표 제거",
           "상단 HUD 첫 줄 ☀️/🌙 화이트·블랙 테마 토글 — data-theme 라이트/다크 전환·localStorage 유지(새로고침 후 유지), 390×844 1줄 유지·가로 넘침 0건",
           "더보기 메뉴 슬림화(11→4개: 퀴즈·종이 소리·PDF 다운·본 기록 초기화) + 카드 앞·뒷면 상단 60px 구분 헤더 밴드와 좋아요·알아요·섞기 공통 버튼 배치, 뒷면 긴 제목(영어 43자·일본어 31자)의 버튼 겹침 0건 수정·재배포",
           "영어 덱 95→112개 확장 — 페이스북 10월 총정리 릴스(Learn with Maxx) 신규 17표현(96~112번) + 신경망 MP3 34개(영어 총 224개) 추가·배포",
           "영어 덱 81→95개 확장 — 페이스북 릴스 2건 취합, 중복 제외 신규 14표현(82~95번) + 신경망 MP3 28개(영어 총 190개) 추가·배포, 390×844 실화면 검증 완료",
-          "하단 한 손 조작 바 3분할 — ‹ · 👀 뜻 보기(뒷면 다음 ➡️) · 스피커 아이콘 듣기(앞면 표현/뒷면 예문) · 복사 아이콘 · ›를 390px 한 줄에 배치, 듣기·복사를 50×50 아이콘 버튼으로 줄여 주 버튼을 146px로 확장",
+          "하단 한 손 조작 바 3분할 — ‹ · 👀 뜻 보기(뒷면 다음) · 스피커 아이콘 듣기(앞면 표현/뒷면 예문) · 복사 아이콘 · ›를 390px 한 줄에 배치, 듣기·복사를 50×50 아이콘 버튼으로 줄여 주 버튼을 146px로 확장",
           "오프라인 서비스워커(daily-express-sw-v1) — 코어 자산 8개 사전 캐시, 문서·JSON은 네트워크 우선/캐시 폴백, MP3·아이콘은 캐시 우선 → 비행기·지하철에서도 앱이 바로 열림",
           "간격 반복(Leitner) 복습 스케줄링 — 알아요 박스 승급(1·3·7·14일), 배우는 중 Box 1 오늘 복습, 덱별(en/ja) localStorage 분리, priorityOrder() 복습 도래 → 미학습 → 나머지 자동 정렬",
           "PDF 표지 페이지 + 덱별 2열 목차(본문 페이지 번호 p.N 자동 연동)",
@@ -90,6 +91,7 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "PrjBtnStyle glassmorphism, water-skip ripple, and Sol tone",
           "☀️/🌙 light-dark theme toggle in the first HUD row — data-theme switch with localStorage persistence (survives reload), verified at 390×844 with a single row and zero horizontal overflow",
           "Slim More menu (11→4: Quiz, Page sound, PDF, Reset seen) + 60px card top header band with shared Like/Know/Shuffle buttons on both faces; back-title overlap with those buttons fixed for long expressions (43-char EN, 31-char JA)",
           "English deck expanded 95→112 — 17 new idioms from October recap reel (96–112) + 34 neural MP3s (224 EN total)",
@@ -377,6 +379,28 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1215-de-prj-btn-style",
+      "date": "2026-12-15",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "《Daily Express》 PrjBtnStyle 유리 버튼·물 수제비·솔 음",
+        "en": "Daily Express · PrjBtnStyle glass buttons, ripple, Sol tone"
+      },
+      "detail": {
+        "ko": "카드 뒷면 다음 버튼의 화살표(➡️) 제거 및 전 버튼 38개+공통 토글에 shared-components/prj-btn-style.js 일괄 적용 · sw daily-express-sw-v2 · 390px 라이트/다크 검증",
+        "en": "Removed the arrow from the back-face next button and applied shared-components/prj-btn-style.js to 38 buttons plus the shared toggles · sw daily-express-sw-v2 · verified at 390px in light and dark"
+      },
+      "tags": [
+        "Glassmorphism",
+        "PrjBtnStyle",
+        "물수제비",
+        "WebAudio"
+      ],
+      "type": "upgrade",
+      "category": "project",
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1215-de-theme-toggle",
       "date": "2026-12-15",
