@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-15T20:04:00+09:00",
+    "updatedAt": "2026-12-15T20:15:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-15",
-      "commitsCount": 82,
+      "commitsCount": 83,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -62,7 +62,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-15",
-      "commitsCount": 100,
+      "commitsCount": 102,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -73,7 +73,6 @@
       },
       "highlights": {
         "ko": [
-          "바닥 썸네일 배경(og-thumbnail.png) 위에 화면 전체 반투명 유리 레이어(blur 18px, 라이트 0.72 · 다크 0.80)를 얹은 카드 배경 연출 — 390×844 라이트·다크 실화면 배경 로드·가로 넘침 0건",
           "PrjBtnStyle(Glassmorphism·물 수제비·솔 음) 및 다음 화살표 제거",
           "상단 HUD 첫 줄 ☀️/🌙 화이트·블랙 테마 토글 — data-theme 라이트/다크 전환·localStorage 유지(새로고침 후 유지), 390×844 1줄 유지·가로 넘침 0건",
           "더보기 메뉴 슬림화(11→4개: 퀴즈·종이 소리·PDF 다운·본 기록 초기화) + 카드 앞·뒷면 상단 60px 구분 헤더 밴드와 좋아요·알아요·섞기 공통 버튼 배치, 뒷면 긴 제목(영어 43자·일본어 31자)의 버튼 겹침 0건 수정·재배포",
@@ -92,7 +91,6 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
-          "Thumbnail backdrop under a full-screen translucent glass layer (blur 18px, light 0.72 / dark 0.80) — verified at 390×844 in light and dark with the backdrop loaded and zero horizontal overflow",
           "PrjBtnStyle glassmorphism, water-skip ripple, and Sol tone",
           "☀️/🌙 light-dark theme toggle in the first HUD row — data-theme switch with localStorage persistence (survives reload), verified at 390×844 with a single row and zero horizontal overflow",
           "Slim More menu (11→4: Quiz, Page sound, PDF, Reset seen) + 60px card top header band with shared Like/Know/Shuffle buttons on both faces; back-title overlap with those buttons fixed for long expressions (43-char EN, 31-char JA)",
@@ -381,29 +379,6 @@
     }
   ],
   "timeline": [
-    {
-      "id": "tl-1215-de-bg-thumb-glass",
-      "date": "2026-12-15",
-      "type": "upgrade",
-      "category": "project",
-      "projectId": "daily-english-express",
-      "title": {
-        "ko": "Daily Express · 바닥 썸네일 배경 · 반투명 유리 레이어",
-        "en": "Daily Express · Thumbnail Backdrop · Translucent Glass Layer"
-      },
-      "detail": {
-        "ko": "화면 최하단에 og-thumbnail.png 썸네일 배경(z-index -2)을 깔고 그 위에 화면 전체 반투명 유리(z-index -1, blur 18px · saturate 145%, 라이트 0.72 · 다크 0.80)와 반투명 카드를 얹음 · 서비스워커 daily-express-sw-v6 · 커밋 f9a2d73 · 390×844 라이트/다크 실화면에서 배경 이미지 로드·유리 렌더·가로 넘침 0건·콘솔 에러 0건 검증",
-        "en": "Laid the og-thumbnail.png backdrop (z-index -2) at the bottom of the screen with a full-screen translucent glass layer above it (z-index -1, blur 18px · saturate 145%, light 0.72 · dark 0.80) and translucent cards · service worker daily-express-sw-v6 · commit f9a2d73 · verified at 390×844 in light and dark: backdrop image loaded, glass rendered, zero horizontal overflow, zero console errors"
-      },
-      "tags": [
-        "Glassmorphism",
-        "Backdrop",
-        "Thumbnail",
-        "SW v6",
-        "390px"
-      ],
-      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
-    },
     {
       "id": "tl-1215-de-prj-btn-style",
       "date": "2026-12-15",
