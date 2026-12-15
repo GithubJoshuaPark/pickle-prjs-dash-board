@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-15T11:30:00+09:00",
+    "updatedAt": "2026-12-15T12:46:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-15",
-      "commitsCount": 65,
+      "commitsCount": 66,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -62,7 +62,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-15",
-      "commitsCount": 80,
+      "commitsCount": 81,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -373,6 +373,22 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1215-de-card-header-more",
+      "date": "2026-12-15",
+      "type": "project",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "Daily Express · 더보기 메뉴 슬림화 및 카드 상단 헤더·액션 바",
+        "en": "Daily Express · Slim More Menu & Card Top Header Bar"
+      },
+      "detail": {
+        "ko": "더보기 메뉴를 4개 핵심 항목으로 정리하고 카드 앞·뒷면 상단 구분 배경 헤더에 좋아요·알아요·섞기 공통 버튼을 배치했습니다.",
+        "en": "Streamlined More menu to 4 core items and added a distinct card top header band with Like, Know, and Shuffle buttons."
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1215-de-hud-sheet",
       "date": "2026-12-15",
