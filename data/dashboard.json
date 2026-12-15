@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-15T14:05:00+09:00",
+    "updatedAt": "2026-12-15T14:15:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-15",
-      "commitsCount": 69,
+      "commitsCount": 71,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -62,14 +62,14 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-15",
-      "commitsCount": 85,
+      "commitsCount": 86,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "영어 112 · 일본어 37 · 신경망 MP3 298 · Leitner 복습 · PWA",
-        "en": "EN 112 · JA 37 · Neural MP3 298 · Leitner · PWA"
+        "ko": "영어 112 · 일본어 37 · 신경망 MP3 298 · 통합 토큰 조회",
+        "en": "EN 112 · JA 37 · Neural MP3 298 · Unified Token Search"
       },
       "highlights": {
         "ko": [
@@ -375,6 +375,22 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1215-de-unified-token-search",
+      "date": "2026-12-15",
+      "type": "project",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "Daily Express · 통합 토큰 조회 및 언어 순환 토글 (ALL/EN/JP)",
+        "en": "Daily Express · Unified Token Search & Deck Cycle Toggle"
+      },
+      "detail": {
+        "ko": "한국어 어미·조사 정규화, 초성(ㅇㄹ·ㅅㅅ)·CJK 2-gram 색인, ALL/EN/JP 언어 순환 토글을 구현해 신규 콘텐츠도 자동 통합 조회됩니다.",
+        "en": "Added runtime Korean suffix/chosung & CJK 2-gram tokenization with 🌐 ALL / 🇺🇸 EN / 🇯🇵 JP cycle toggle for automatic multi-deck search."
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1215-de-ja-37",
       "date": "2026-12-15",
