@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-15T16:08:00+09:00",
+    "updatedAt": "2026-12-15T16:27:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-15",
-      "commitsCount": 75,
+      "commitsCount": 76,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -73,6 +73,7 @@
       },
       "highlights": {
         "ko": [
+          "상단 HUD 첫 줄 ☀️/🌙 화이트·블랙 테마 토글 — data-theme 라이트/다크 전환·localStorage 유지(새로고침 후 유지), 390×844 1줄 유지·가로 넘침 0건",
           "더보기 메뉴 슬림화(11→4개: 퀴즈·종이 소리·PDF 다운·본 기록 초기화) + 카드 앞·뒷면 상단 60px 구분 헤더 밴드와 좋아요·알아요·섞기 공통 버튼 배치, 뒷면 긴 제목(영어 43자·일본어 31자)의 버튼 겹침 0건 수정·재배포",
           "영어 덱 95→112개 확장 — 페이스북 10월 총정리 릴스(Learn with Maxx) 신규 17표현(96~112번) + 신경망 MP3 34개(영어 총 224개) 추가·배포",
           "영어 덱 81→95개 확장 — 페이스북 릴스 2건 취합, 중복 제외 신규 14표현(82~95번) + 신경망 MP3 28개(영어 총 190개) 추가·배포, 390×844 실화면 검증 완료",
@@ -89,6 +90,7 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "☀️/🌙 light-dark theme toggle in the first HUD row — data-theme switch with localStorage persistence (survives reload), verified at 390×844 with a single row and zero horizontal overflow",
           "Slim More menu (11→4: Quiz, Page sound, PDF, Reset seen) + 60px card top header band with shared Like/Know/Shuffle buttons on both faces; back-title overlap with those buttons fixed for long expressions (43-char EN, 31-char JA)",
           "English deck expanded 95→112 — 17 new idioms from October recap reel (96–112) + 34 neural MP3s (224 EN total)",
           "English deck expanded 81→95 — 14 new expressions (82–95) gathered from two Facebook Reels (duplicates removed) plus 28 neural MP3s (190 English total), deployed and verified at 390×844",
@@ -375,6 +377,22 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1215-de-theme-toggle",
+      "date": "2026-12-15",
+      "type": "project",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "Daily Express · HUD 화이트/블랙 테마 토글",
+        "en": "Daily Express · HUD Light/Dark Theme Toggle"
+      },
+      "detail": {
+        "ko": "상단 HUD 첫 줄에 ☀️/🌙 테마 토글 버튼을 넣어 data-theme 라이트/다크 전환과 localStorage 유지를 구현, 390×844 실화면에서 1줄 유지·가로 넘침 0건·콘솔 에러 0건 검증.",
+        "en": "Added a ☀️/🌙 theme toggle to the first HUD row with data-theme light/dark switching and localStorage persistence, verified at 390×844 with a single row, zero horizontal overflow and zero console errors."
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1215-de-unified-token-search",
       "date": "2026-12-15",
