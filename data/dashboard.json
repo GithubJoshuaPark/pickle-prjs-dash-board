@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-15T12:46:00+09:00",
+    "updatedAt": "2026-12-15T12:58:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -62,7 +62,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-15",
-      "commitsCount": 81,
+      "commitsCount": 82,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -73,6 +73,7 @@
       },
       "highlights": {
         "ko": [
+          "더보기 메뉴 슬림화(11→4개: 퀴즈·종이 소리·PDF 다운·본 기록 초기화) + 카드 앞·뒷면 상단 60px 구분 헤더 밴드와 좋아요·알아요·섞기 공통 버튼 배치, 뒷면 긴 제목(영어 43자·일본어 31자)의 버튼 겹침 0건 수정·재배포",
           "영어 덱 95→112개 확장 — 페이스북 10월 총정리 릴스(Learn with Maxx) 신규 17표현(96~112번) + 신경망 MP3 34개(영어 총 224개) 추가·배포",
           "영어 덱 81→95개 확장 — 페이스북 릴스 2건 취합, 중복 제외 신규 14표현(82~95번) + 신경망 MP3 28개(영어 총 190개) 추가·배포, 390×844 실화면 검증 완료",
           "하단 한 손 조작 바 3분할 — ‹ · 👀 뜻 보기(뒷면 다음 ➡️) · 스피커 아이콘 듣기(앞면 표현/뒷면 예문) · 복사 아이콘 · ›를 390px 한 줄에 배치, 듣기·복사를 50×50 아이콘 버튼으로 줄여 주 버튼을 146px로 확장",
@@ -88,6 +89,7 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "Slim More menu (11→4: Quiz, Page sound, PDF, Reset seen) + 60px card top header band with shared Like/Know/Shuffle buttons on both faces; back-title overlap with those buttons fixed for long expressions (43-char EN, 31-char JA)",
           "English deck expanded 95→112 — 17 new idioms from October recap reel (96–112) + 34 neural MP3s (224 EN total)",
           "English deck expanded 81→95 — 14 new expressions (82–95) gathered from two Facebook Reels (duplicates removed) plus 28 neural MP3s (190 English total), deployed and verified at 390×844",
           "One-hand bottom dock split three ways — ‹ · 👀 Meaning (back: Next ➡️) · speaker-icon listen (expression on front, example on back) · copy icon · › on one 390px row, with listen/copy trimmed to 50×50 icon buttons so the primary button grew to 146px",
@@ -373,6 +375,22 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1215-de-back-title-fix",
+      "date": "2026-12-15",
+      "type": "project",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "Daily Express · 카드 뒷면 긴 제목 겹침 수정·재배포",
+        "en": "Daily Express · Back Title Overlap Fix & Redeploy"
+      },
+      "detail": {
+        "ko": "카드 뒷면 긴 표현(영어 43자·일본어 31자)에서 제목이 좋아요·알아요·섞기 버튼과 41~67px 겹치고 60px 밴드 구분선을 침범하던 문제를 `.face-back .expr-title` margin-top 38px·padding-right 0으로 수정, 390×844 재검증(겹침 0건·콘솔 에러 0건) 후 커밋 7392545로 재배포",
+        "en": "Fixed long back titles (43-char EN, 31-char JA) that overlapped the Like/Know/Shuffle buttons by 41-67px and crossed the 60px band divider, via `.face-back .expr-title` margin-top 38px / padding-right 0; re-verified at 390x844 (0 overlaps, 0 console errors) and redeployed as commit 7392545."
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1215-de-card-header-more",
       "date": "2026-12-15",
