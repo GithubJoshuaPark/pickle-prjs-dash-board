@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-15T08:43:00+09:00",
+    "updatedAt": "2026-12-15T11:30:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-15",
-      "commitsCount": 64,
+      "commitsCount": 65,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -62,7 +62,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-15",
-      "commitsCount": 79,
+      "commitsCount": 80,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -373,6 +373,22 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1215-de-hud-sheet",
+      "date": "2026-12-15",
+      "type": "project",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "Daily Express · 메인 HUD 검색·필터 및 찾아보기 바텀 시트",
+        "en": "Daily Express · Main HUD Search & Browse Bottom Sheet"
+      },
+      "detail": {
+        "ko": "상단 2번째 줄 HUD 검색창·필터 칩 추가, 입력/선택 시 찾아보기 바텀 시트(z-index 120) 슬라이드 업·다운 및 카드 즉시 전환을 배포·검증했습니다.",
+        "en": "Added 2nd-row HUD search/filter chips triggering a slide-up Browse bottom sheet (z-index 120) that closes and jumps to the selected card."
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1215-dash-likes",
       "date": "2026-12-15",
