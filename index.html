@@ -1326,7 +1326,11 @@
           <button type="button" class="chip" data-lcat="lang" id="lFltLang">🗣️ 언어·표현</button>
         </div>
         <div class="card-list" id="learningList"></div>
-        <button type="button" class="collapse-btn hidden" id="btnMoreLearning" style="margin-top:8px; justify-content:center;"></button>
+        <div class="pager-row hidden" id="learnPager" style="margin-top:8px;">
+          <button type="button" class="pager-btn" id="btnLearnPrev">‹ 이전</button>
+          <span class="pager-info" id="learnPageInfo">1 / 1</span>
+          <button type="button" class="pager-btn" id="btnLearnNext">다음 ›</button>
+        </div>
 
         <div class="sec-head" id="secTaskHead" style="margin-top:14px;">
           <div class="sec-title" id="secTaskTitle">진행 Task</div>
@@ -1338,7 +1342,11 @@
           <button type="button" class="chip" data-tstat="done" id="tFltDone">✅ 완료</button>
         </div>
         <div class="card-list" id="taskList"></div>
-        <button type="button" class="collapse-btn hidden" id="btnMoreTasks" style="margin-top:8px; justify-content:center;"></button>
+        <div class="pager-row hidden" id="taskPager" style="margin-top:8px;">
+          <button type="button" class="pager-btn" id="btnTaskPrev">‹ 이전</button>
+          <span class="pager-info" id="taskPageInfo">1 / 1</span>
+          <button type="button" class="pager-btn" id="btnTaskNext">다음 ›</button>
+        </div>
       </div>
     </main>
 
@@ -1728,17 +1736,17 @@
       renderTimeline();
     }
 
-    const EXTRA_PAGE_SIZE = 20;
-    let learnLimit = EXTRA_PAGE_SIZE;
-    let taskLimit = EXTRA_PAGE_SIZE;
+    const EXTRA_PAGE_SIZE = 5;
+    let learnPage = 1;
+    let taskPage = 1;
     let learnCatFilter = 'all';
     let taskStatusFilter = 'all';
 
-    function renderExtraLists(resetLimits = false) {
+    function renderExtraLists(resetPages = false) {
       if (!dashData) return;
-      if (resetLimits) {
-        learnLimit = EXTRA_PAGE_SIZE;
-        taskLimit = EXTRA_PAGE_SIZE;
+      if (resetPages) {
+        learnPage = 1;
+        taskPage = 1;
       }
       const isSearching = Boolean(searchQuery.trim());
       const toggleBtn = document.getElementById('btnToggleExtra');
@@ -1749,16 +1757,16 @@
       const extraWrap = document.getElementById('extraSummaryWrap');
       const learnList = document.getElementById('learningList');
       const taskList = document.getElementById('taskList');
-      const moreLearnBtn = document.getElementById('btnMoreLearning');
-      const moreTaskBtn = document.getElementById('btnMoreTasks');
+      const learnPager = document.getElementById('learnPager');
+      const taskPager = document.getElementById('taskPager');
 
       if (!extraOpen && !isSearching) {
         if (toggleBtn) toggleBtn.classList.remove('hidden');
         if (extraWrap) extraWrap.classList.add('hidden');
         if (learnList) learnList.innerHTML = '';
         if (taskList) taskList.innerHTML = '';
-        if (moreLearnBtn) moreLearnBtn.classList.add('hidden');
-        if (moreTaskBtn) moreTaskBtn.classList.add('hidden');
+        if (learnPager) learnPager.classList.add('hidden');
+        if (taskPager) taskPager.classList.add('hidden');
         return;
       }
 
@@ -1791,11 +1799,16 @@
         if (extraWrap) extraWrap.classList.remove('hidden');
       }
 
+      const lTotalPages = Math.max(1, Math.ceil(matchedLearning.length / EXTRA_PAGE_SIZE));
+      if (learnPage > lTotalPages) learnPage = lTotalPages;
+      const lStart = (learnPage - 1) * EXTRA_PAGE_SIZE;
+      const lSlice = matchedLearning.slice(lStart, lStart + EXTRA_PAGE_SIZE);
+
       learnList.innerHTML = '';
       if (!matchedLearning.length && !(isSearching && matchedLearning.length === 0)) {
         learnList.innerHTML = `<div class="empty-msg">${lang === 'en' ? 'No matching learning items' : '해당 분류의 학습 내역이 없어요'}</div>`;
       } else {
-        matchedLearning.slice(0, learnLimit).forEach((item) => {
+        lSlice.forEach((item) => {
           const el = document.createElement('div');
           el.className = 'simple-item';
           const titleTxt = pick(item.title);
@@ -1810,21 +1823,25 @@
           learnList.appendChild(el);
         });
       }
-      if (moreLearnBtn) {
-        const remL = matchedLearning.length - learnLimit;
-        moreLearnBtn.classList.toggle('hidden', remL <= 0);
-        if (remL > 0) {
-          moreLearnBtn.textContent = lang === 'en'
-            ? `Show more (${Math.min(learnLimit, matchedLearning.length)} / ${matchedLearning.length})`
-            : `더 보기 (${Math.min(learnLimit, matchedLearning.length)} / ${matchedLearning.length})`;
-        }
+      if (learnPager) {
+        learnPager.classList.toggle('hidden', lTotalPages <= 1);
+        document.getElementById('btnLearnPrev').textContent = lang === 'en' ? '‹ Prev' : '‹ 이전';
+        document.getElementById('btnLearnNext').textContent = lang === 'en' ? 'Next ›' : '다음 ›';
+        document.getElementById('btnLearnPrev').disabled = learnPage <= 1;
+        document.getElementById('btnLearnNext').disabled = learnPage >= lTotalPages;
+        document.getElementById('learnPageInfo').textContent = `${learnPage} / ${lTotalPages}`;
       }
+
+      const tTotalPages = Math.max(1, Math.ceil(matchedTasks.length / EXTRA_PAGE_SIZE));
+      if (taskPage > tTotalPages) taskPage = tTotalPages;
+      const tStart = (taskPage - 1) * EXTRA_PAGE_SIZE;
+      const tSlice = matchedTasks.slice(tStart, tStart + EXTRA_PAGE_SIZE);
 
       taskList.innerHTML = '';
       if (!matchedTasks.length && !(isSearching && matchedTasks.length === 0)) {
         taskList.innerHTML = `<div class="empty-msg">${lang === 'en' ? 'No matching tasks' : '해당 상태의 Task가 없어요'}</div>`;
       } else {
-        matchedTasks.slice(0, taskLimit).forEach((tk) => {
+        tSlice.forEach((tk) => {
           const el = document.createElement('div');
           el.className = 'simple-item';
           const icon = (I18N[lang].taskIcon && I18N[lang].taskIcon[tk.status]) || '•';
@@ -1839,14 +1856,13 @@
           taskList.appendChild(el);
         });
       }
-      if (moreTaskBtn) {
-        const remT = matchedTasks.length - taskLimit;
-        moreTaskBtn.classList.toggle('hidden', remT <= 0);
-        if (remT > 0) {
-          moreTaskBtn.textContent = lang === 'en'
-            ? `Show more (${Math.min(taskLimit, matchedTasks.length)} / ${matchedTasks.length})`
-            : `더 보기 (${Math.min(taskLimit, matchedTasks.length)} / ${matchedTasks.length})`;
-        }
+      if (taskPager) {
+        taskPager.classList.toggle('hidden', tTotalPages <= 1);
+        document.getElementById('btnTaskPrev').textContent = lang === 'en' ? '‹ Prev' : '‹ 이전';
+        document.getElementById('btnTaskNext').textContent = lang === 'en' ? 'Next ›' : '다음 ›';
+        document.getElementById('btnTaskPrev').disabled = taskPage <= 1;
+        document.getElementById('btnTaskNext').disabled = taskPage >= tTotalPages;
+        document.getElementById('taskPageInfo').textContent = `${taskPage} / ${tTotalPages}`;
       }
     }
 
@@ -2363,13 +2379,24 @@
       renderExtraLists(true);
     });
 
-    document.getElementById('btnMoreLearning').addEventListener('click', () => {
-      learnLimit += EXTRA_PAGE_SIZE;
+    document.getElementById('btnLearnPrev').addEventListener('click', () => {
+      if (learnPage > 1) {
+        learnPage -= 1;
+        renderExtraLists(false);
+      }
+    });
+    document.getElementById('btnLearnNext').addEventListener('click', () => {
+      learnPage += 1;
       renderExtraLists(false);
     });
-
-    document.getElementById('btnMoreTasks').addEventListener('click', () => {
-      taskLimit += EXTRA_PAGE_SIZE;
+    document.getElementById('btnTaskPrev').addEventListener('click', () => {
+      if (taskPage > 1) {
+        taskPage -= 1;
+        renderExtraLists(false);
+      }
+    });
+    document.getElementById('btnTaskNext').addEventListener('click', () => {
+      taskPage += 1;
       renderExtraLists(false);
     });
 
@@ -2377,7 +2404,7 @@
       btn.addEventListener('click', () => {
         learnCatFilter = btn.dataset.lcat || 'all';
         document.querySelectorAll('#learningFilterRow .chip').forEach((b) => b.classList.toggle('active', b === btn));
-        learnLimit = EXTRA_PAGE_SIZE;
+        learnPage = 1;
         renderExtraLists(false);
       });
     });
@@ -2386,7 +2413,7 @@
       btn.addEventListener('click', () => {
         taskStatusFilter = btn.dataset.tstat || 'all';
         document.querySelectorAll('#taskFilterRow .chip').forEach((b) => b.classList.toggle('active', b === btn));
-        taskLimit = EXTRA_PAGE_SIZE;
+        taskPage = 1;
         renderExtraLists(false);
       });
     });
