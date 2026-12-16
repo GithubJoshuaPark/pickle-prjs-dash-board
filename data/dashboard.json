@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-17T02:15:00+09:00",
+    "updatedAt": "2026-12-17T05:50:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -298,6 +298,71 @@
           "en": "items"
         }
       }
+    },
+    {
+      "id": "daily-bible-touch-60",
+      "repo": "DailyBibleTouch60",
+      "liveUrl": "https://dailybibletouch60.web.app/",
+      "status": "active",
+      "createdAt": "2025-11-01",
+      "updatedAt": "2026-12-17",
+      "commitsCount": 868,
+      "title": {
+        "ko": "Daily Bible Touch 60",
+        "en": "Daily Bible Touch 60"
+      },
+      "summary": {
+        "ko": "매일 성경 암송 · AI 묵상 · Next.js 15 · Firebase PWA",
+        "en": "AI Bible Meditation · Next.js 15 · Firebase · PWA"
+      },
+      "highlights": {
+        "ko": [
+          "Google Genkit(Gemini 2.5 Flash) AI 암송·묵상 플랫폼",
+          "ListenVerse 배속·BGM · 브랜드 글래스모피즘 버튼",
+          "GitHub Actions CI/CD · 텔레그램 배포 알림 연동"
+        ],
+        "en": [
+          "Google Genkit (Gemini 2.5 Flash) Bible & meditation app",
+          "ListenVerse speed/BGM & brand glassmorphism buttons",
+          "GitHub Actions CI/CD with Telegram deploy alerts"
+        ]
+      },
+      "nextUpgrades": {
+        "ko": [
+          "dev 브랜치 신규 기능 고도화 및 다국어·음성 품질 개선"
+        ],
+        "en": [
+          "dev branch feature upgrades and multilingual audio polish"
+        ]
+      },
+      "lastUpdated": "2026-12-17",
+      "tags": [
+        "Next.js 15",
+        "Firebase",
+        "Genkit",
+        "PWA"
+      ],
+      "commitSeries": [
+        { "date": "12-11", "count": 2 },
+        { "date": "12-12", "count": 11 },
+        { "date": "12-13", "count": 19 },
+        { "date": "12-14", "count": 7 },
+        { "date": "12-15", "count": 2 },
+        { "date": "12-16", "count": 3 },
+        { "date": "12-17", "count": 5 }
+      ],
+      "goalProgress": {
+        "label": {
+          "ko": "dev 브랜치 고도화",
+          "en": "dev Branch Polish"
+        },
+        "current": 868,
+        "target": 900,
+        "unit": {
+          "ko": "커밋",
+          "en": "commits"
+        }
+      }
     }
   ],
   "learning": [
@@ -474,6 +539,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1217-add-dailybibletouch60",
+      "date": "2026-12-17",
+      "category": "project",
+      "projectId": "daily-bible-touch-60",
+      "title": {
+        "ko": "Daily Bible Touch 60 대시보드 관리 목록 추가",
+        "en": "Added Daily Bible Touch 60 to Dashboard"
+      },
+      "detail": {
+        "ko": "Private 저장소 dev 브랜치(868커밋) 연동 후 대시보드 관리 프로젝트(4개)로 편입했습니다.",
+        "en": "Connected private DailyBibleTouch60 dev branch (868 commits) and added it as the 4th managed project."
+      },
+      "url": "https://dailybibletouch60.web.app/"
+    },
     {
       "id": "tl-1217-dash-extreme-simple-ui",
       "date": "2026-12-17",
