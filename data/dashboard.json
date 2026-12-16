@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 88,
+      "commitsCount": 89,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -62,7 +62,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 112,
+      "commitsCount": 114,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -401,6 +401,20 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1216-de-card-source",
+      "key": "PKL:TL:tl-1216-de-card-source",
+      "date": "2026-12-16",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "생성 콘텐츠 카드 하단 출처 표기 반영",
+        "en": "Subtle Source Footer on Generated Cards"
+      },
+      "detail": {
+        "ko": "릴스(Learn with Maxx·Oneenglishjiwon·Sushiman Japanese)와 Daily Bible Touch 60 말씀에서 생성된 표현 카드 뒷면 하단에 11px 은은한 출처 표기를 추가",
+        "en": "Added subtle 11px source attribution footer on card back for Reels and Daily Bible Touch 60 expressions"
+      }
+    },
     {
       "id": "tl-1216-de-bible-rom3-23-vocab",
       "key": "PKL:TL:tl-1216-de-bible-rom3-23-vocab",
