@@ -288,38 +288,61 @@
       color: #ffffff;
     }
 
-    /* Hero Momentum Bar (Compact) */
+    /* Hero Momentum Bar (1-Line Pill) */
     .hero-card {
       background: linear-gradient(135deg, #0b8f7a 0%, #0d7a69 100%);
       color: #ffffff;
-      border-radius: 16px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 10px 14px;
       box-shadow: var(--shadow);
     }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .kpi-pill-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
     }
 
-    .kpi-box {
-      background: rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
-      padding: 8px 6px;
-      text-align: center;
+    .kpi-pill-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
     }
 
     .kpi-val {
-      font-size: 18px;
+      font-size: 15px;
       font-weight: 800;
-      line-height: 1.15;
     }
 
     .kpi-label {
       font-size: 11px;
       opacity: 0.9;
-      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .kpi-sep {
+      opacity: 0.45;
+      font-weight: 400;
+    }
+
+    .more-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 2px 12px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .more-ctrl-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
     }
 
     /* Section */
@@ -1247,10 +1270,7 @@
         <div class="brand-title" id="brandTitle">Pickle</div>
       </div>
       <div class="top-actions">
-        <div class="lang-pill" role="group" aria-label="Language">
-          <button type="button" id="btnKo" class="active">한</button>
-          <button type="button" id="btnEn">En</button>
-        </div>
+        <button type="button" class="btn-more" id="btnToggleSearch" aria-label="검색" title="검색">🔍</button>
         <button type="button" class="btn-more" id="btnMore" aria-label="More">···</button>
       </div>
     </header>
@@ -1260,7 +1280,7 @@
       <button type="button" class="tab-btn" id="tabTimeline" role="tab">시계열</button>
     </nav>
 
-    <div class="search-wrap" role="search">
+    <div class="search-wrap hidden" id="searchWrap" role="search">
       <span class="search-ico" aria-hidden="true">🔍</span>
       <input type="text" class="search-input" id="searchInput" placeholder="검색 (제목 · 키워드 · 날짜)" autocomplete="off" />
       <button type="button" class="search-clear hidden" id="btnClearSearch" aria-label="검색 지우기">✕</button>
@@ -1268,48 +1288,43 @@
 
     <!-- Summary View -->
     <main id="viewSummary">
-      <div class="filter-row" id="summaryFilterRow" style="margin-bottom:10px;">
-        <button type="button" class="chip active" data-sum-flt="all" id="sumFltAll">전체</button>
-        <button type="button" class="chip" data-sum-flt="liked" id="sumFltLiked">❤️ 좋아요 (0)</button>
-      </div>
       <section class="hero-card" id="heroCard">
-        <div class="kpi-grid">
-          <div class="kpi-box">
-            <div class="kpi-val" id="kpiDays">-</div>
-            <div class="kpi-label" id="kpiDaysLabel">여정 일수</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-val" id="kpiProjects">-</div>
-            <div class="kpi-label" id="kpiProjectsLabel">공개 프로젝트</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-val" id="kpiCommits">-</div>
-            <div class="kpi-label" id="kpiCommitsLabel">누적 커밋</div>
-          </div>
+        <div class="kpi-pill-bar">
+          <span class="kpi-pill-item"><span class="kpi-val" id="kpiDays">-</span><span class="kpi-label" id="kpiDaysLabel">여정</span></span>
+          <span class="kpi-sep">·</span>
+          <span class="kpi-pill-item"><span class="kpi-val" id="kpiProjects">-</span><span class="kpi-label" id="kpiProjectsLabel">프로젝트</span></span>
+          <span class="kpi-sep">·</span>
+          <span class="kpi-pill-item"><span class="kpi-val" id="kpiCommits">-</span><span class="kpi-label" id="kpiCommitsLabel">커밋</span></span>
         </div>
       </section>
 
       <div class="sec-head" style="margin-top:12px;">
         <div class="sec-title" id="secProjectsTitle">프로젝트</div>
-        <div class="sec-sub" id="secProjectsSub">눌러서 상세 보기</div>
+        <button type="button" class="chip" data-sum-flt="liked" id="sumFltLiked" style="padding:4px 9px; font-size:11px;">❤️ 0</button>
       </div>
       <div class="card-list" id="projectList"></div>
 
-      <section class="viz-card" id="calCard">
-        <div class="viz-head">
-          <div class="viz-title" id="calCardTitle">📅 Apple 캘린더 일정</div>
-          <div class="viz-meta" id="calSyncMeta"></div>
-        </div>
-        <div class="cal-list" id="calEventList"></div>
-      </section>
+      <button type="button" class="collapse-btn" id="btnToggleInsights" aria-expanded="false">
+        <span id="toggleInsightsLabel">▶ 일정 · 주간 통계 보기</span>
+        <span id="toggleInsightsMeta" style="color:var(--muted); font-size:12px;"></span>
+      </button>
+      <div id="insightsWrap" class="hidden">
+        <section class="viz-card" id="calCard">
+          <div class="viz-head">
+            <div class="viz-title" id="calCardTitle">📅 Apple 캘린더 일정</div>
+            <div class="viz-meta" id="calSyncMeta"></div>
+          </div>
+          <div class="cal-list" id="calEventList"></div>
+        </section>
 
-      <section class="viz-card" id="weeklyChartCard">
-        <div class="viz-head">
-          <div class="viz-title" id="weeklyChartTitle">📊 주간 학습 통계</div>
-          <div class="viz-meta" id="weeklyChartMeta"></div>
-        </div>
-        <div class="chart-svg-wrap" id="weeklyChartWrap"></div>
-      </section>
+        <section class="viz-card" id="weeklyChartCard">
+          <div class="viz-head">
+            <div class="viz-title" id="weeklyChartTitle">📊 주간 학습 통계</div>
+            <div class="viz-meta" id="weeklyChartMeta"></div>
+          </div>
+          <div class="chart-svg-wrap" id="weeklyChartWrap"></div>
+        </section>
+      </div>
 
       <button type="button" class="collapse-btn" id="btnToggleExtra" aria-expanded="false">
         <span id="toggleExtraLabel">▶ 학습 · Task 보기</span>
@@ -1410,6 +1425,16 @@
       <div class="sheet-head">
         <div class="sheet-title" id="moreTitle">더보기</div>
         <button type="button" class="btn-close" id="btnMoreClose">✕</button>
+      </div>
+      <div class="more-controls-row">
+        <span class="more-ctrl-label" id="moreCtrlLabel">언어 · 글자 크기</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div class="more-font-slot"></div>
+          <div class="lang-pill" role="group" aria-label="Language">
+            <button type="button" id="btnKo" class="active">한</button>
+            <button type="button" id="btnEn">En</button>
+          </div>
+        </div>
       </div>
       <button type="button" class="menu-btn" id="menuTheme">🌙 다크 모드로 전환</button>
       <button type="button" class="menu-btn" id="menuShare">🔗 대시보드 공유하기 (링크 복사)</button>
@@ -1580,6 +1605,26 @@
       }
     }
 
+    let insightsOpen = false;
+    function updateInsightsToggleLabel() {
+      const btn = document.getElementById('btnToggleInsights');
+      const lbl = document.getElementById('toggleInsightsLabel');
+      const meta = document.getElementById('toggleInsightsMeta');
+      const wrap = document.getElementById('insightsWrap');
+      if (!btn || !lbl || !wrap) return;
+      btn.setAttribute('aria-expanded', String(insightsOpen));
+      wrap.classList.toggle('hidden', !insightsOpen);
+      const isKo = lang !== 'en';
+      lbl.textContent = insightsOpen
+        ? (isKo ? '▼ 일정 · 주간 통계 접기' : '▼ Hide Calendar & Stats')
+        : (isKo ? '▶ 일정 · 주간 통계 보기' : '▶ Calendar & Weekly Stats');
+      if (meta && dashData) {
+        const evCount = (dashData.calendarEvents || []).length;
+        const days = (dashData.weeklyLearning || []).length;
+        meta.textContent = isKo ? `${evCount}건 · ${days}일` : `${evCount} · ${days}d`;
+      }
+    }
+
     let extraOpen = false;
     function updateExtraToggleLabel() {
       const btn = document.getElementById('btnToggleExtra');
@@ -1619,7 +1664,9 @@
       document.getElementById('kpiProjectsLabel').textContent = t('projectsLabel');
       document.getElementById('kpiCommitsLabel').textContent = t('commitsLabel');
       document.getElementById('secProjectsTitle').textContent = t('secProjects');
-      document.getElementById('secProjectsSub').textContent = t('secProjectsSub');
+      const moreCtrl = document.getElementById('moreCtrlLabel');
+      if (moreCtrl) moreCtrl.textContent = lang === 'en' ? 'Language · Font Size' : '언어 · 글자 크기';
+      updateInsightsToggleLabel();
       document.getElementById('secLearningTitle').textContent = t('secLearning');
       document.getElementById('secTaskTitle').textContent = t('secTasks');
       const lAll = document.getElementById('lFltAll');
@@ -1698,23 +1745,12 @@
           <div class="proj-top">
             <div class="proj-name"><span class="${dotCls}"></span><span>${escapeHtml(pick(p.title))}</span></div>
             <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-              <button type="button" class="btn-like-mini${isLiked ? ' liked' : ''}" aria-label="좋아요" aria-pressed="${isLiked}">${isLiked ? '❤️' : '🤍'}</button>
               <button type="button" class="btn-key-mini btn-proj-copy" aria-label="인식표 키 복사" title="인식표 키 복사">📋</button>
               <span class="proj-link-hint">›</span>
             </div>
           </div>
           <div class="proj-summary">${escapeHtml(pick(p.summary))}</div>
-          <div class="proj-meta">
-            <span>${p.updatedAt} · ${p.commitsCount || 0} ${t('commitsUnit')}</span>
-          </div>
         `;
-        const likeBtn = card.querySelector('.btn-like-mini');
-        if (likeBtn) {
-          likeBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            togglePrjLike(p.id);
-          });
-        }
         const copyBtn = card.querySelector('.btn-proj-copy');
         if (copyBtn) {
           copyBtn.addEventListener('click', (e) => {
@@ -1726,9 +1762,11 @@
         projList.appendChild(card);
       });
 
-      // Calendar & Weekly Learning Charts
-      renderCalendarCard();
-      renderWeeklyChart();
+      // Lazy render Calendar & Weekly Learning Charts when expanded
+      if (insightsOpen) {
+        renderCalendarCard();
+        renderWeeklyChart();
+      }
 
       // Lazy render Learning & Tasks (only when expanded or searching)
       renderExtraLists(true);
@@ -2222,15 +2260,10 @@
 
     function updateLikeChips() {
       const isKo = lang !== 'en';
-      const sumAll = document.getElementById('sumFltAll');
       const sumLiked = document.getElementById('sumFltLiked');
       const tlLiked = document.getElementById('fltLiked');
-      if (sumAll) {
-        sumAll.textContent = isKo ? '전체' : 'All';
-        sumAll.classList.toggle('active', summaryFilter === 'all');
-      }
       if (sumLiked) {
-        sumLiked.textContent = isKo ? `❤️ 좋아요 (${likedPrjSet.size})` : `❤️ Favorites (${likedPrjSet.size})`;
+        sumLiked.textContent = `❤️ ${likedPrjSet.size}`;
         sumLiked.classList.toggle('active', summaryFilter === 'liked');
       }
       if (tlLiked) {
@@ -2275,14 +2308,15 @@
       togglePrjLike(currentDetailProject.id);
     });
 
-    document.querySelectorAll('#summaryFilterRow .chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        summaryFilter = chip.dataset.sumFlt || 'all';
+    const sumFltLikedBtn = document.getElementById('sumFltLiked');
+    if (sumFltLikedBtn) {
+      sumFltLikedBtn.addEventListener('click', () => {
+        summaryFilter = summaryFilter === 'liked' ? 'all' : 'liked';
         updateLikeChips();
         renderAll();
         playChime();
       });
-    });
+    }
 
     loadDashLikes();
 
@@ -2373,6 +2407,30 @@
     document.getElementById('btnEn').addEventListener('click', () => setLanguage('en'));
     document.getElementById('tabSummary').addEventListener('click', () => switchTab('summary'));
     document.getElementById('tabTimeline').addEventListener('click', () => switchTab('timeline'));
+    document.getElementById('btnToggleSearch').addEventListener('click', () => {
+      const sw = document.getElementById('searchWrap');
+      if (!sw) return;
+      const willOpen = sw.classList.contains('hidden');
+      sw.classList.toggle('hidden', !willOpen);
+      if (willOpen) {
+        document.getElementById('searchInput').focus();
+      } else if (searchQuery) {
+        searchQuery = '';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('btnClearSearch').classList.add('hidden');
+        renderProjects();
+        renderExtraLists(true);
+        renderTimeline(true);
+      }
+    });
+    document.getElementById('btnToggleInsights').addEventListener('click', () => {
+      insightsOpen = !insightsOpen;
+      updateInsightsToggleLabel();
+      if (insightsOpen) {
+        renderCalendarCard();
+        renderWeeklyChart();
+      }
+    });
     document.getElementById('btnToggleExtra').addEventListener('click', () => {
       extraOpen = !extraOpen;
       updateExtraToggleLabel();
@@ -2638,8 +2696,7 @@
   <script src="assets/prj-btn-style.js"></script>
   <script>
     if (window.PickleFontSize) {
-      window.pklFontSizeCtrl = window.PickleFontSize.mount('.top-actions', {
-        insertBefore: '.lang-pill',
+      window.pklFontSizeCtrl = window.PickleFontSize.mount('.more-font-slot', {
         compact: true,
         storageKey: 'pickle-dash:font-size-step',
         exclude: ['.top-bar', '.tab-bar', '.btn-key-mini', '.btn-like-mini'],
