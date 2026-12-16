@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 102,
+      "commitsCount": 103,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -62,7 +62,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 128,
+      "commitsCount": 129,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -407,8 +407,8 @@
       "date": "2026-12-16",
       "projectId": "daily-english-express",
       "title": {
-        "ko": "3D 반투명 표현 구체 · 꽃(🌹·🌸) → 열매(🍎·감) 업그레이드",
-        "en": "3D Translucent Sphere · Rose/Sakura to Apple/Persimmon"
+        "ko": "3D 반투명 지식맵 · 꽃(🌹·🌸) → 열매(🍎·감) 업그레이드",
+        "en": "3D Knowledge Map · Rose/Sakura to Apple/Persimmon"
       },
       "detail": {
         "ko": "1,000개 이상 확장을 대비한 피보나치 3D 반투명 유리 구체(상하좌우 회전·핀치 줌·LOD·내부 검색·연결 아크)와 미학습 꽃·완료 열매 아이콘을 적용",
