@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 89,
+      "commitsCount": 90,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -62,14 +62,14 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 114,
+      "commitsCount": 117,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "영어 135 · 일본어 42 · 신경망 MP3 354 · 말씀 연계",
-        "en": "135 EN · 42 JA · 354 neural MP3 · Bible-linked"
+        "ko": "통합 expressions.json · 유사 표현 Top-3 · 표현 숲 WordCloud",
+        "en": "Unified expressions.json · Top-3 Similar · WordCloud"
       },
       "highlights": {
         "ko": [
@@ -401,6 +401,20 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1216-de-unified-wordcloud",
+      "key": "PKL:TL:tl-1216-de-unified-wordcloud",
+      "date": "2026-12-16",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "통합 expressions.json · 유사 표현 Top-3 · 표현 숲 WordCloud",
+        "en": "Unified expressions.json · Top-3 Similar · WordCloud"
+      },
+      "detail": {
+        "ko": "영어·일본어 덱을 trackId 기반 expressions.json(177개)으로 통합하고 교차 언어 코사인 유사도 Top-3 추천 칩과 바람에 흔들리는 나무 WordCloud(연결 고리·풍선 팝업·바로가기) 구현",
+        "en": "Unified EN/JA into expressions.json (177 items) with cross-language cosSimilarity Top-3 chips and interactive swaying-tree WordCloud"
+      }
+    },
     {
       "id": "tl-1216-de-card-source",
       "key": "PKL:TL:tl-1216-de-card-source",
