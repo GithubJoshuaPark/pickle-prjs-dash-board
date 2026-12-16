@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-16T14:50:00+09:00",
+    "updatedAt": "2026-12-17T00:14:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -17,7 +17,7 @@
       "liveUrl": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/",
       "status": "active",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-16",
+      "updatedAt": "2026-12-17",
       "commitsCount": 108,
       "title": {
         "ko": "Pickle Projects Dashboard",
@@ -170,92 +170,6 @@
       "tags": [
         "joshua-run",
         "JoshuaRun"
-      ]
-    },
-    {
-      "id": "korea-1987",
-      "repo": "popSongKorea1986",
-      "liveUrl": "https://githubjoshuapark.github.io/popSongKorea1986/",
-      "status": "stable",
-      "createdAt": "2026-12-10",
-      "updatedAt": "2026-12-10",
-      "commitsCount": 6,
-      "title": {
-        "ko": "KOREA (1987) 스토리 페이지",
-        "en": "KOREA (1987) Story Page"
-      },
-      "summary": {
-        "ko": "88올림픽 〈Korea〉 배경·가사 · 한/En 전환 · LP 아이콘",
-        "en": "1988 Seoul 〈Korea〉 Story & Lyrics · Bilingual · LP Icon"
-      },
-      "highlights": {
-        "ko": [
-          "스크롤 리빌 · 코러스 가사 하이라이트 스윕 모션",
-          "한/En 즉시 전환 및 ?lang=ko / ?lang=en URL 지원",
-          "골드 LP & 태극 음표 PWA 앱 아이콘 4종"
-        ],
-        "en": [
-          "Scroll reveal & chorus lyric highlight sweep motion",
-          "Instant Ko/En switch with ?lang=ko / ?lang=en support",
-          "Gold LP & Taegeuk note PWA icon set"
-        ]
-      },
-      "nextUpgrades": {
-        "ko": [
-          "표지 이미지 WebP 경량화(2.3MB → 200KB대) 및 1200×630 OG 분리",
-          "선택 언어 localStorage 저장으로 홈화면 앱 재실행 시 유지"
-        ],
-        "en": [
-          "Compress hero image & separate 1200×630 OG thumbnail",
-          "Persist selected language in localStorage"
-        ]
-      },
-      "tags": [
-        "korea-1987",
-        "popSongKorea1986"
-      ]
-    },
-    {
-      "id": "ai-agent-seminar",
-      "repo": "openRepoForPickle",
-      "liveUrl": "https://githubjoshuapark.github.io/openRepoForPickle/",
-      "status": "stable",
-      "createdAt": "2026-12-03",
-      "updatedAt": "2026-12-03",
-      "commitsCount": 3,
-      "title": {
-        "ko": "AI Agent 세미나 발표 사이트",
-        "en": "AI Agent Seminar Deck"
-      },
-      "summary": {
-        "ko": "15장 슬라이드 · 대본 토글 · 키보드/스와이프 내비게이션",
-        "en": "15 Slides · Script Toggle · Keyboard & Swipe Navigation"
-      },
-      "highlights": {
-        "ko": [
-          "2026-12-03 온보딩 첫날 제작·공개 배포 완료",
-          "슬라이드별 핵심 요약 + 발표자 대본 토글",
-          "모바일 가독성 최적화(word-break: keep-all)"
-        ],
-        "en": [
-          "Built & deployed on Day 1 (2026-12-03)",
-          "Per-slide summary + speaker script toggle",
-          "Mobile typography & swipe navigation"
-        ]
-      },
-      "nextUpgrades": {
-        "ko": [
-          "발표장 오프라인 대비 Service Worker 캐시",
-          "PWA 아이콘·manifest 및 발표 타이머 추가"
-        ],
-        "en": [
-          "Offline Service Worker for conference venues",
-          "Add PWA icons, manifest & speaker timer"
-        ]
-      },
-      "tags": [
-        "ai-agent-seminar",
-        "openRepoForPickle"
       ]
     }
   ],
