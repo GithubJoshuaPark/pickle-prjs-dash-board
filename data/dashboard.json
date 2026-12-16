@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 93,
+      "commitsCount": 94,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -62,7 +62,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 121,
+      "commitsCount": 122,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -401,6 +401,20 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1216-de-ios-wheel-picker",
+      "key": "PKL:TL:tl-1216-de-ios-wheel-picker",
+      "date": "2026-12-16",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "iOS 3D 휠 피커 차용 · PrjBtnStyle 유리 렌즈 적용",
+        "en": "iOS 3D Wheel Picker · PrjBtnStyle Glass Lens"
+      },
+      "detail": {
+        "ko": "카드 뒷면과 표현 숲 팝업의 유사 표현 스크롤 영역에 과거 iOS 휠 피커(3D 원근·중앙 유리 렌즈·스크롤 스냅·틱 사운드)를 적용",
+        "en": "Replaced similar-expression lists on card back & WordCloud popover with a 3D iOS Wheel Picker featuring a PrjBtnStyle glass lens"
+      }
+    },
     {
       "id": "tl-1216-de-wc-popover-highlight",
       "key": "PKL:TL:tl-1216-de-wc-popover-highlight",
