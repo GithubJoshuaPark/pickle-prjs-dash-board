@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 100,
+      "commitsCount": 101,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -62,7 +62,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 126,
+      "commitsCount": 127,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -401,6 +401,20 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1216-de-3d-sphere-wordcloud",
+      "key": "PKL:TL:tl-1216-de-3d-sphere-wordcloud",
+      "date": "2026-12-16",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "3D 반투명 표현 구체 · 꽃(🌹·🌸) → 열매(🍎·감) 업그레이드",
+        "en": "3D Translucent Sphere · Rose/Sakura to Apple/Persimmon"
+      },
+      "detail": {
+        "ko": "1,000개 이상 확장을 대비한 피보나치 3D 반투명 유리 구체(상하좌우 회전·핀치 줌·LOD·내부 검색·연결 아크)와 미학습 꽃·완료 열매 아이콘을 적용",
+        "en": "Upgraded WordCloud to a 3D translucent glass sphere with 360-degree drag/pinch zoom, LOD labels, search rotation, and flower/fruit progress glyphs"
+      }
+    },
     {
       "id": "tl-1216-dash-pwa-dancing-splash",
       "key": "PKL:TL:tl-1216-dash-pwa-dancing-splash",
