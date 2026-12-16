@@ -475,6 +475,21 @@
   ],
   "timeline": [
     {
+      "id": "tl-1217-dash-pager-prjbtn",
+      "date": "2026-12-17",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "학습·Task 5건 페이지네이션 · 전체 버튼 PrjBtnStyle 적용",
+        "en": "5-Item Paging & PrjBtnStyle Across All Buttons"
+      },
+      "detail": {
+        "ko": "학습·Task 목록에 이전/다음 페이지네이션(페이지당 5건)을 적용하고 대시보드 전체 버튼에 반투명 유리 PrjBtnStyle을 통일했습니다.",
+        "en": "Added 5-item prev/next pagination to learning and task lists and unified all dashboard buttons with glassmorphic PrjBtnStyle."
+      },
+      "url": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/"
+    },
+    {
       "id": "tl-1217-dash-10k-lazy-filter",
       "date": "2026-12-17",
       "category": "project",
