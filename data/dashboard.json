@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-17T05:50:00+09:00",
+    "updatedAt": "2026-12-17T07:05:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -104,15 +104,15 @@
       "liveUrl": "https://githubjoshuapark.github.io/DailyEnglishExpress/",
       "status": "active",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-16",
+      "updatedAt": "2026-12-17",
       "commitsCount": 147,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "영어 135 · 일본어 284 · 신경망 MP3 838 · 3D 지식맵·휠 피커",
-        "en": "EN 135 · JA 284 · Neural MP3 838 · 3D Knowledge Map"
+        "ko": "영어 137 · 일본어 286 · 신경망 MP3 846 · 3D 지식맵·휠 피커",
+        "en": "EN 137 · JA 286 · Neural MP3 846 · 3D Knowledge Map"
       },
       "highlights": {
         "ko": [
@@ -200,7 +200,7 @@
           "ko": "핵심 표현 500개 목표",
           "en": "500 Expressions Goal"
         },
-        "current": 419,
+        "current": 423,
         "target": 500,
         "unit": {
           "ko": "개",
@@ -343,13 +343,34 @@
         "PWA"
       ],
       "commitSeries": [
-        { "date": "12-11", "count": 2 },
-        { "date": "12-12", "count": 11 },
-        { "date": "12-13", "count": 19 },
-        { "date": "12-14", "count": 7 },
-        { "date": "12-15", "count": 2 },
-        { "date": "12-16", "count": 3 },
-        { "date": "12-17", "count": 5 }
+        {
+          "date": "12-11",
+          "count": 2
+        },
+        {
+          "date": "12-12",
+          "count": 11
+        },
+        {
+          "date": "12-13",
+          "count": 19
+        },
+        {
+          "date": "12-14",
+          "count": 7
+        },
+        {
+          "date": "12-15",
+          "count": 2
+        },
+        {
+          "date": "12-16",
+          "count": 3
+        },
+        {
+          "date": "12-17",
+          "count": 5
+        }
       ],
       "goalProgress": {
         "label": {
@@ -366,6 +387,29 @@
     }
   ],
   "learning": [
+    {
+      "id": "lrn-1217-bible-isa53-6",
+      "date": "2026-12-17",
+      "categoryKey": "bible",
+      "category": {
+        "ko": "말씀 · 묵상",
+        "en": "Bible & Faith"
+      },
+      "title": {
+        "ko": "이사야 53:6 · 대속의 은혜 묵상",
+        "en": "Isaiah 53:6 · Grace of Redemption"
+      },
+      "tags": [
+        "이사야 53:6",
+        "가스펠 MP3",
+        "일상 어휘 4건",
+        "영어 묵상"
+      ],
+      "detail": {
+        "ko": "길 잃은 양 · 대속의 사랑 · 가스펠 MP3 · 일상 표현 4건",
+        "en": "Stray sheep · Redeeming love · Gospel MP3 · 4 daily phrases"
+      }
+    },
     {
       "id": "lrn-1216-bible-rom3-23",
       "date": "2026-12-16",
@@ -539,6 +583,20 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1217-bible-isa53-6",
+      "date": "2026-12-17",
+      "category": "learning",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "사 53:6 아침 말씀 · 일상 표현 4건 추가",
+        "en": "Isaiah 53:6 Devotion & 4 Daily Phrases"
+      },
+      "detail": {
+        "ko": "영어 2건·일본어 2건 추가 · 총 423표현·846 MP3 동기화",
+        "en": "Added 2 EN & 2 JA phrases · Synced 423 items & 846 MP3s"
+      }
+    },
     {
       "id": "tl-1217-add-dailybibletouch60",
       "date": "2026-12-17",
@@ -1742,8 +1800,8 @@
         "ko": "목",
         "en": "Thu"
       },
-      "bible": 0,
-      "expr": 0
+      "bible": 1,
+      "expr": 4
     }
   ]
 }
