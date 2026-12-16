@@ -1318,13 +1318,27 @@
       <div id="extraSummaryWrap" class="hidden">
         <div class="sec-head" id="secLearningHead" style="margin-top:12px;">
           <div class="sec-title" id="secLearningTitle">지식 · 학습 내역</div>
+          <div class="sec-sub" id="secLearningCount"></div>
+        </div>
+        <div class="filter-row" id="learningFilterRow" style="margin-bottom:8px;">
+          <button type="button" class="chip active" data-lcat="all" id="lFltAll">전체</button>
+          <button type="button" class="chip" data-lcat="bible" id="lFltBible">📖 말씀·묵상</button>
+          <button type="button" class="chip" data-lcat="lang" id="lFltLang">🗣️ 언어·표현</button>
         </div>
         <div class="card-list" id="learningList"></div>
+        <button type="button" class="collapse-btn hidden" id="btnMoreLearning" style="margin-top:8px; justify-content:center;"></button>
 
         <div class="sec-head" id="secTaskHead" style="margin-top:14px;">
           <div class="sec-title" id="secTaskTitle">진행 Task</div>
+          <div class="sec-sub" id="secTaskCount"></div>
+        </div>
+        <div class="filter-row" id="taskFilterRow" style="margin-bottom:8px;">
+          <button type="button" class="chip active" data-tstat="all" id="tFltAll">전체</button>
+          <button type="button" class="chip" data-tstat="in_progress" id="tFltProg">🚀 진행</button>
+          <button type="button" class="chip" data-tstat="done" id="tFltDone">✅ 완료</button>
         </div>
         <div class="card-list" id="taskList"></div>
+        <button type="button" class="collapse-btn hidden" id="btnMoreTasks" style="margin-top:8px; justify-content:center;"></button>
       </div>
     </main>
 
@@ -1600,6 +1614,18 @@
       document.getElementById('secProjectsSub').textContent = t('secProjectsSub');
       document.getElementById('secLearningTitle').textContent = t('secLearning');
       document.getElementById('secTaskTitle').textContent = t('secTasks');
+      const lAll = document.getElementById('lFltAll');
+      const lBible = document.getElementById('lFltBible');
+      const lLang = document.getElementById('lFltLang');
+      if (lAll) lAll.textContent = lang === 'en' ? 'All' : '전체';
+      if (lBible) lBible.textContent = lang === 'en' ? '📖 Bible' : '📖 말씀·묵상';
+      if (lLang) lLang.textContent = lang === 'en' ? '🗣️ Language' : '🗣️ 언어·표현';
+      const tAll = document.getElementById('tFltAll');
+      const tProg = document.getElementById('tFltProg');
+      const tDone = document.getElementById('tFltDone');
+      if (tAll) tAll.textContent = lang === 'en' ? 'All' : '전체';
+      if (tProg) tProg.textContent = lang === 'en' ? '🚀 Active' : '🚀 진행';
+      if (tDone) tDone.textContent = lang === 'en' ? '✅ Done' : '✅ 완료';
       document.getElementById('fltAll').textContent = t('fltAll');
       document.getElementById('fltProject').textContent = t('fltProject');
       document.getElementById('fltLearning').textContent = t('fltLearning');
@@ -1696,56 +1722,65 @@
       renderCalendarCard();
       renderWeeklyChart();
 
-      // Learning
-      const learnList = document.getElementById('learningList');
-      learnList.innerHTML = '';
-      const matchedLearning = (dashData.learning || []).filter((item) =>
-        matchesQuery([pick(item.title), pick(item.detail), (item.tags || []).join(' '), item.date])
-      );
-      matchedLearning.forEach((item) => {
-        const el = document.createElement('div');
-        el.className = 'simple-item';
-        const titleTxt = pick(item.title);
-        el.innerHTML = `
-          <div class="row-head">
-            <div class="simple-title">📘 ${escapeHtml(titleTxt)}</div>
-            <button type="button" class="btn-key-mini" aria-label="Copy Key" title="Copy Key">📋</button>
-          </div>
-          <div class="simple-desc">${escapeHtml(pick(item.detail))}</div>
-        `;
-        el.querySelector('.btn-key-mini').addEventListener('click', () => copyPickleKey('LRN', item.id, titleTxt));
-        learnList.appendChild(el);
-      });
+      // Lazy render Learning & Tasks (only when expanded or searching)
+      renderExtraLists(true);
 
-      // Tasks
-      const taskList = document.getElementById('taskList');
-      taskList.innerHTML = '';
-      const matchedTasks = (dashData.tasks || []).filter((tk) =>
-        matchesQuery([pick(tk.title), tk.status])
-      );
-      matchedTasks.forEach((tk) => {
-        const el = document.createElement('div');
-        el.className = 'simple-item';
-        const icon = (I18N[lang].taskIcon && I18N[lang].taskIcon[tk.status]) || '•';
-        const titleTxt = pick(tk.title);
-        el.innerHTML = `
-          <div class="row-head">
-            <div class="simple-title">${icon} ${escapeHtml(titleTxt)}</div>
-            <button type="button" class="btn-key-mini" aria-label="Copy Key" title="Copy Key">📋</button>
-          </div>
-        `;
-        el.querySelector('.btn-key-mini').addEventListener('click', () => copyPickleKey('TSK', tk.id, titleTxt));
-        taskList.appendChild(el);
-      });
+      renderTimeline();
+    }
 
+    const EXTRA_PAGE_SIZE = 20;
+    let learnLimit = EXTRA_PAGE_SIZE;
+    let taskLimit = EXTRA_PAGE_SIZE;
+    let learnCatFilter = 'all';
+    let taskStatusFilter = 'all';
+
+    function renderExtraLists(resetLimits = false) {
+      if (!dashData) return;
+      if (resetLimits) {
+        learnLimit = EXTRA_PAGE_SIZE;
+        taskLimit = EXTRA_PAGE_SIZE;
+      }
       const isSearching = Boolean(searchQuery.trim());
       const toggleBtn = document.getElementById('btnToggleExtra');
       const learnHead = document.getElementById('secLearningHead');
+      const learnFilterRow = document.getElementById('learningFilterRow');
       const taskHead = document.getElementById('secTaskHead');
+      const taskFilterRow = document.getElementById('taskFilterRow');
       const extraWrap = document.getElementById('extraSummaryWrap');
+      const learnList = document.getElementById('learningList');
+      const taskList = document.getElementById('taskList');
+      const moreLearnBtn = document.getElementById('btnMoreLearning');
+      const moreTaskBtn = document.getElementById('btnMoreTasks');
+
+      if (!extraOpen && !isSearching) {
+        if (toggleBtn) toggleBtn.classList.remove('hidden');
+        if (extraWrap) extraWrap.classList.add('hidden');
+        if (learnList) learnList.innerHTML = '';
+        if (taskList) taskList.innerHTML = '';
+        if (moreLearnBtn) moreLearnBtn.classList.add('hidden');
+        if (moreTaskBtn) moreTaskBtn.classList.add('hidden');
+        return;
+      }
+
+      const matchedLearning = (dashData.learning || []).filter((item) => {
+        const catKey = item.categoryKey || 'bible';
+        if (learnCatFilter !== 'all' && catKey !== learnCatFilter) return false;
+        return matchesQuery([pick(item.title), pick(item.detail), pick(item.category), (item.tags || []).join(' '), item.date]);
+      });
+      const matchedTasks = (dashData.tasks || []).filter((tk) => {
+        if (taskStatusFilter !== 'all' && tk.status !== taskStatusFilter) return false;
+        return matchesQuery([pick(tk.title), tk.status]);
+      });
+
+      const lcEl = document.getElementById('secLearningCount');
+      const tcEl = document.getElementById('secTaskCount');
+      if (lcEl) lcEl.textContent = `${matchedLearning.length}`;
+      if (tcEl) tcEl.textContent = `${matchedTasks.length}`;
 
       if (learnHead) learnHead.classList.toggle('hidden', isSearching && matchedLearning.length === 0);
+      if (learnFilterRow) learnFilterRow.classList.toggle('hidden', isSearching && matchedLearning.length === 0 && learnCatFilter === 'all');
       if (taskHead) taskHead.classList.toggle('hidden', isSearching && matchedTasks.length === 0);
+      if (taskFilterRow) taskFilterRow.classList.toggle('hidden', isSearching && matchedTasks.length === 0 && taskStatusFilter === 'all');
 
       if (isSearching) {
         const hasAnyExtra = matchedLearning.length > 0 || matchedTasks.length > 0;
@@ -1753,10 +1788,66 @@
         if (extraWrap) extraWrap.classList.toggle('hidden', !hasAnyExtra);
       } else {
         if (toggleBtn) toggleBtn.classList.remove('hidden');
-        if (extraWrap) extraWrap.classList.toggle('hidden', !extraOpen);
+        if (extraWrap) extraWrap.classList.remove('hidden');
       }
 
-      renderTimeline();
+      learnList.innerHTML = '';
+      if (!matchedLearning.length && !(isSearching && matchedLearning.length === 0)) {
+        learnList.innerHTML = `<div class="empty-msg">${lang === 'en' ? 'No matching learning items' : '해당 분류의 학습 내역이 없어요'}</div>`;
+      } else {
+        matchedLearning.slice(0, learnLimit).forEach((item) => {
+          const el = document.createElement('div');
+          el.className = 'simple-item';
+          const titleTxt = pick(item.title);
+          el.innerHTML = `
+            <div class="row-head">
+              <div class="simple-title">📘 ${escapeHtml(titleTxt)}</div>
+              <button type="button" class="btn-key-mini" aria-label="Copy Key" title="Copy Key">📋</button>
+            </div>
+            <div class="simple-desc">${escapeHtml(pick(item.detail))}</div>
+          `;
+          el.querySelector('.btn-key-mini').addEventListener('click', () => copyPickleKey('LRN', item.id, titleTxt));
+          learnList.appendChild(el);
+        });
+      }
+      if (moreLearnBtn) {
+        const remL = matchedLearning.length - learnLimit;
+        moreLearnBtn.classList.toggle('hidden', remL <= 0);
+        if (remL > 0) {
+          moreLearnBtn.textContent = lang === 'en'
+            ? `Show more (${Math.min(learnLimit, matchedLearning.length)} / ${matchedLearning.length})`
+            : `더 보기 (${Math.min(learnLimit, matchedLearning.length)} / ${matchedLearning.length})`;
+        }
+      }
+
+      taskList.innerHTML = '';
+      if (!matchedTasks.length && !(isSearching && matchedTasks.length === 0)) {
+        taskList.innerHTML = `<div class="empty-msg">${lang === 'en' ? 'No matching tasks' : '해당 상태의 Task가 없어요'}</div>`;
+      } else {
+        matchedTasks.slice(0, taskLimit).forEach((tk) => {
+          const el = document.createElement('div');
+          el.className = 'simple-item';
+          const icon = (I18N[lang].taskIcon && I18N[lang].taskIcon[tk.status]) || '•';
+          const titleTxt = pick(tk.title);
+          el.innerHTML = `
+            <div class="row-head">
+              <div class="simple-title">${icon} ${escapeHtml(titleTxt)}</div>
+              <button type="button" class="btn-key-mini" aria-label="Copy Key" title="Copy Key">📋</button>
+            </div>
+          `;
+          el.querySelector('.btn-key-mini').addEventListener('click', () => copyPickleKey('TSK', tk.id, titleTxt));
+          taskList.appendChild(el);
+        });
+      }
+      if (moreTaskBtn) {
+        const remT = matchedTasks.length - taskLimit;
+        moreTaskBtn.classList.toggle('hidden', remT <= 0);
+        if (remT > 0) {
+          moreTaskBtn.textContent = lang === 'en'
+            ? `Show more (${Math.min(taskLimit, matchedTasks.length)} / ${matchedTasks.length})`
+            : `더 보기 (${Math.min(taskLimit, matchedTasks.length)} / ${matchedTasks.length})`;
+        }
+      }
     }
 
     const TL_PAGE_SIZE = 10;
@@ -2042,7 +2133,7 @@
         goalBox.classList.remove('hidden');
         const pct = gp.target ? Math.min(100, Math.round((gp.current / gp.target) * 100)) : 0;
         document.getElementById('detailGoalName').textContent = pick(gp.label);
-        document.getElementById('detailGoalStat').textContent = `${gp.current}/${gp.target}${pick(gp.unit)} (${pct}%)`;
+        document.getElementById('detailGoalStat').textContent = `${gp.current}/${gp.target}${lang === 'en' ? ' ' : ''}${pick(gp.unit)} (${pct}%)`;
         const fillEl = document.getElementById('detailGoalFill');
         fillEl.style.width = '0%';
         requestAnimationFrame(() => { fillEl.style.width = `${pct}%`; });
@@ -2269,6 +2360,35 @@
     document.getElementById('btnToggleExtra').addEventListener('click', () => {
       extraOpen = !extraOpen;
       updateExtraToggleLabel();
+      renderExtraLists(true);
+    });
+
+    document.getElementById('btnMoreLearning').addEventListener('click', () => {
+      learnLimit += EXTRA_PAGE_SIZE;
+      renderExtraLists(false);
+    });
+
+    document.getElementById('btnMoreTasks').addEventListener('click', () => {
+      taskLimit += EXTRA_PAGE_SIZE;
+      renderExtraLists(false);
+    });
+
+    document.querySelectorAll('#learningFilterRow .chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        learnCatFilter = btn.dataset.lcat || 'all';
+        document.querySelectorAll('#learningFilterRow .chip').forEach((b) => b.classList.toggle('active', b === btn));
+        learnLimit = EXTRA_PAGE_SIZE;
+        renderExtraLists(false);
+      });
+    });
+
+    document.querySelectorAll('#taskFilterRow .chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        taskStatusFilter = btn.dataset.tstat || 'all';
+        document.querySelectorAll('#taskFilterRow .chip').forEach((b) => b.classList.toggle('active', b === btn));
+        taskLimit = EXTRA_PAGE_SIZE;
+        renderExtraLists(false);
+      });
     });
 
     document.querySelectorAll('#filterRow .chip').forEach((btn) => {
