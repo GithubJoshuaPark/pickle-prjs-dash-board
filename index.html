@@ -2635,6 +2635,7 @@
     init();
   </script>
   <script src="assets/font-size-toggle.js"></script>
+  <script src="assets/prj-btn-style.js"></script>
   <script>
     if (window.PickleFontSize) {
       window.pklFontSizeCtrl = window.PickleFontSize.mount('.top-actions', {
@@ -2643,6 +2644,14 @@
         storageKey: 'pickle-dash:font-size-step',
         exclude: ['.top-bar', '.tab-bar', '.btn-key-mini', '.btn-like-mini'],
         getLang: function () { return typeof lang !== 'undefined' ? lang : 'ko'; }
+      });
+    }
+    if (window.PrjBtnStyle) {
+      window.PrjBtnStyle.init({
+        selector: 'button, .btn-primary',
+        primarySelector: '.btn-primary',
+        iconSelector: '.btn-like-mini, .btn-key-mini, .btn-close, .search-clear, .btn-more',
+        soundEnabled: function () { return true; }
       });
     }
   </script>
