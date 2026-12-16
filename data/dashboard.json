@@ -17,8 +17,8 @@
       "liveUrl": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/",
       "status": "active",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-15",
-      "commitsCount": 87,
+      "updatedAt": "2026-12-16",
+      "commitsCount": 88,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -61,15 +61,15 @@
       "liveUrl": "https://githubjoshuapark.github.io/DailyEnglishExpress/",
       "status": "active",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-15",
-      "commitsCount": 110,
+      "updatedAt": "2026-12-16",
+      "commitsCount": 112,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "영어 133 · 일본어 40 · 신경망 MP3 346 · 통합 토큰 조회",
-        "en": "EN 133 · JA 40 · Neural MP3 346 · Unified Token Search"
+        "ko": "영어 135 · 일본어 42 · 신경망 MP3 354 · 말씀 연계",
+        "en": "135 EN · 42 JA · 354 neural MP3 · Bible-linked"
       },
       "highlights": {
         "ko": [
@@ -401,6 +401,20 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1216-de-bible-rom3-23-vocab",
+      "key": "PKL:TL:tl-1216-de-bible-rom3-23-vocab",
+      "date": "2026-12-16",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "롬 3:23 말씀 연계 · 영어 135 · 일본어 42 확장",
+        "en": "Rom 3:23 Bible-linked · EN 135 · JA 42"
+      },
+      "detail": {
+        "ko": "오늘 말씀(로마서 3:23 영문·일본어)에서 뽑은 현대 일상 표현 영어 2개(Fall short of · Own up to)와 일본어 2개(一歩及ばない · 失敗は誰にでもある) 및 신경망 MP3 8개 추가, 매일 아침 07:00 루틴 연동",
+        "en": "Added 2 EN (Fall short of, Own up to) and 2 JA (ippo oyobanai, shippai wa dare ni demo aru) everyday expressions from Rom 3:23 with 8 neural MP3s, linked to daily 07:00 routine"
+      }
+    },
     {
       "id": "tl-1216-de-study-lang-toggle",
       "date": "2026-12-16",
