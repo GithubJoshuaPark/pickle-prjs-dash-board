@@ -475,6 +475,21 @@
   ],
   "timeline": [
     {
+      "id": "tl-1217-dash-extreme-simple-ui",
+      "date": "2026-12-17",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "대시보드 극단적 UI 단순화 · 1줄 KPI · 보조영역 접기",
+        "en": "Extreme UI Simplification · 1-Line KPI & Collapsible Extras"
+      },
+      "detail": {
+        "ko": "첫 화면에 1줄 KPI와 프로젝트 3개만 남기고 검색 토글, 언어·글자크기는 더보기 메뉴로, 일정·주간통계는 접기 바 안으로 정리했습니다.",
+        "en": "Simplified initial view to a 1-line KPI pill and 3 project cards; moved language/font controls to More menu and folded charts/search."
+      },
+      "url": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/"
+    },
+    {
       "id": "tl-1217-dash-pager-prjbtn",
       "date": "2026-12-17",
       "category": "project",
