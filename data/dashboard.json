@@ -4,11 +4,12 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-17T00:14:00+09:00",
+    "updatedAt": "2026-12-17T02:15:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
-    }
+    },
+    "calendarSyncedAt": "2026-12-17T02:14:00+09:00"
   },
   "projects": [
     {
@@ -18,7 +19,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-17",
-      "commitsCount": 108,
+      "commitsCount": 109,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -53,7 +54,49 @@
       "tags": [
         "pickle-prjs-dash-board",
         "pickle-prjs-dash-board"
-      ]
+      ],
+      "commitSeries": [
+        {
+          "date": "12-11",
+          "count": 18
+        },
+        {
+          "date": "12-12",
+          "count": 24
+        },
+        {
+          "date": "12-13",
+          "count": 16
+        },
+        {
+          "date": "12-14",
+          "count": 14
+        },
+        {
+          "date": "12-15",
+          "count": 19
+        },
+        {
+          "date": "12-16",
+          "count": 15
+        },
+        {
+          "date": "12-17",
+          "count": 3
+        }
+      ],
+      "goalProgress": {
+        "label": {
+          "ko": "허브 고도화 마일스톤",
+          "en": "Hub Upgrade Milestone"
+        },
+        "current": 4,
+        "target": 4,
+        "unit": {
+          "ko": "단계",
+          "en": "steps"
+        }
+      }
     },
     {
       "id": "daily-english-express",
@@ -121,7 +164,49 @@
       "tags": [
         "daily-english-express",
         "DailyEnglishExpress"
-      ]
+      ],
+      "commitSeries": [
+        {
+          "date": "12-11",
+          "count": 22
+        },
+        {
+          "date": "12-12",
+          "count": 31
+        },
+        {
+          "date": "12-13",
+          "count": 12
+        },
+        {
+          "date": "12-14",
+          "count": 18
+        },
+        {
+          "date": "12-15",
+          "count": 25
+        },
+        {
+          "date": "12-16",
+          "count": 39
+        },
+        {
+          "date": "12-17",
+          "count": 0
+        }
+      ],
+      "goalProgress": {
+        "label": {
+          "ko": "핵심 표현 500개 목표",
+          "en": "500 Expressions Goal"
+        },
+        "current": 419,
+        "target": 500,
+        "unit": {
+          "ko": "개",
+          "en": "items"
+        }
+      }
     },
     {
       "id": "joshua-run",
@@ -170,7 +255,49 @@
       "tags": [
         "joshua-run",
         "JoshuaRun"
-      ]
+      ],
+      "commitSeries": [
+        {
+          "date": "12-11",
+          "count": 11
+        },
+        {
+          "date": "12-12",
+          "count": 5
+        },
+        {
+          "date": "12-13",
+          "count": 0
+        },
+        {
+          "date": "12-14",
+          "count": 0
+        },
+        {
+          "date": "12-15",
+          "count": 0
+        },
+        {
+          "date": "12-16",
+          "count": 0
+        },
+        {
+          "date": "12-17",
+          "count": 0
+        }
+      ],
+      "goalProgress": {
+        "label": {
+          "ko": "모바일 러너 완성도",
+          "en": "Mobile Runner Polish"
+        },
+        "current": 16,
+        "target": 20,
+        "unit": {
+          "ko": "항목",
+          "en": "items"
+        }
+      }
     }
   ],
   "learning": [
@@ -315,6 +442,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1217-dash-cal-charts",
+      "date": "2026-12-17",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "Apple 캘린더 · 주간 학습 통계 · 프로젝트 커밋·목표 차트 고도화",
+        "en": "Apple Calendar, Weekly Learning & Project Commit/Goal Charts"
+      },
+      "detail": {
+        "ko": "요약 탭에 Apple 캘린더 일정 카드와 7일 주간 학습 통계 SVG 차트를 추가하고, 프로젝트 상세 시트에 7일 커밋 추이 그래프와 목표 진척 바를 구현했습니다.",
+        "en": "Added Apple Calendar schedule card and 7-day weekly learning SVG chart to Summary, plus commit trend sparkline and goal progress bar in project detail sheet."
+      },
+      "url": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/"
+    },
     {
       "id": "tl-1216-de-back-listen-prjbtn",
       "date": "2026-12-16",
@@ -1364,6 +1506,87 @@
         "en": "Built 15-slide seminar deck on Day 1 and codified GitHub Pages workflow."
       },
       "url": "https://githubjoshuapark.github.io/openRepoForPickle/"
+    }
+  ],
+  "calendarEvents": [
+    {
+      "id": "485fa0bcc15f@1798038000",
+      "date": "2026-12-24",
+      "allDay": true,
+      "time": {
+        "ko": "종일",
+        "en": "All Day"
+      },
+      "title": {
+        "ko": "크리스마스 이브 · 공휴일",
+        "en": "Christmas Eve · Holiday"
+      },
+      "calendar": "Holidays in South Korea"
+    }
+  ],
+  "weeklyLearning": [
+    {
+      "date": "12-11",
+      "day": {
+        "ko": "금",
+        "en": "Fri"
+      },
+      "bible": 1,
+      "expr": 112
+    },
+    {
+      "date": "12-12",
+      "day": {
+        "ko": "토",
+        "en": "Sat"
+      },
+      "bible": 1,
+      "expr": 37
+    },
+    {
+      "date": "12-13",
+      "day": {
+        "ko": "일",
+        "en": "Sun"
+      },
+      "bible": 1,
+      "expr": 0
+    },
+    {
+      "date": "12-14",
+      "day": {
+        "ko": "월",
+        "en": "Mon"
+      },
+      "bible": 1,
+      "expr": 0
+    },
+    {
+      "date": "12-15",
+      "day": {
+        "ko": "화",
+        "en": "Tue"
+      },
+      "bible": 1,
+      "expr": 4
+    },
+    {
+      "date": "12-16",
+      "day": {
+        "ko": "수",
+        "en": "Wed"
+      },
+      "bible": 1,
+      "expr": 246
+    },
+    {
+      "date": "12-17",
+      "day": {
+        "ko": "목",
+        "en": "Thu"
+      },
+      "bible": 0,
+      "expr": 0
     }
   ]
 }
