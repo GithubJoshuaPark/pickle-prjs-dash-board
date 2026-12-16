@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 95,
+      "commitsCount": 96,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -62,7 +62,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 123,
+      "commitsCount": 124,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -401,6 +401,20 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1216-de-all-cards-source",
+      "key": "PKL:TL:tl-1216-de-all-cards-source",
+      "date": "2026-12-16",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "전체 177개 카드 출처 표기 통일 · 누락 방지",
+        "en": "Source Footer Shown on All 177 Cards"
+      },
+      "detail": {
+        "ko": "기본 영어 95개·일본어 29개 카드에도 Daily Express · Core 출처를 채우고 빈 값 기본 표기 fallback을 추가해 모든 카드에서 출처가 표시되도록 보완",
+        "en": "Populated source on all 124 base cards and added fallback display so every card shows its source footer"
+      }
+    },
     {
       "id": "tl-1216-de-slim-card-bands",
       "key": "PKL:TL:tl-1216-de-slim-card-bands",
