@@ -621,12 +621,25 @@
     /* Timeline */
     .filter-row {
       display: flex;
+      align-items: center;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 2px;
+      padding: 2px 2px 4px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .filter-row::-webkit-scrollbar {
+      display: none;
     }
 
-    .chip {
+    .chip,
+    .chip.prj-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-align: center;
+      line-height: 1.2;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--muted);
@@ -636,6 +649,7 @@
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .chip.active {
