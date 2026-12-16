@@ -82,6 +82,7 @@ def validate_dashboard(data: dict) -> list[dict]:
         ("learning", "title", 60),
         ("timeline", "title", 60),
         ("tasks", "title", 60),
+        ("calendarEvents", "title", 60),
     ]
     findings: list[dict] = []
     for section, field, max_len in targets:
@@ -106,6 +107,30 @@ def validate_dashboard(data: dict) -> list[dict]:
                             "suggested": normalize_token_text(text, lang=lang),
                         }
                     )
+    for idx, item in enumerate(data.get("projects", [])):
+        gp = item.get("goalProgress")
+        if not isinstance(gp, dict):
+            continue
+        val = gp.get("label")
+        if not isinstance(val, dict):
+            continue
+        item_id = item.get("id", f"projects[{idx}]")
+        for lang in ("ko", "en"):
+            text = val.get(lang)
+            if text is None:
+                continue
+            issues = check_token_text(text, lang=lang, max_len=60)
+            if issues:
+                findings.append(
+                    {
+                        "section": "projects.goalProgress",
+                        "id": item_id,
+                        "field": "label",
+                        "lang": lang,
+                        "text": text,
+                        "issues": issues,
+                    }
+                )
     return findings
 
 
