@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 107,
+      "commitsCount": 108,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -62,14 +62,14 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 138,
+      "commitsCount": 144,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "영어 135 · 일본어 50 · 신경망 MP3 370 · 3D 지식맵·휠 피커",
-        "en": "EN 135 · JA 50 · Neural MP3 370 · 3D Knowledge Map"
+        "ko": "영어 135 · 일본어 284 · 신경망 MP3 838 · 3D 지식맵·휠 피커",
+        "en": "EN 135 · JA 284 · Neural MP3 838 · 3D Knowledge Map"
       },
       "highlights": {
         "ko": [
@@ -401,6 +401,26 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1216-de-ja-284-action-verbs",
+      "date": "2026-12-16",
+      "projectId": "daily-english-express",
+      "type": "content",
+      "title": {
+        "ko": "일본어 기본 동작 동사 234개 추가 · 총 419개 · MP3 838개",
+        "en": "JA Action Verbs +234 · Total 419 · Neural MP3 838"
+      },
+      "detail": {
+        "ko": "Welcome to Japan 240 필수 동작 동사 중 미중복 234개(51~284번)와 예문·출처·명사형 키워드·교차 cosSimilarity Top-5·신경망 MP3 468개 추가",
+        "en": "Added 234 unique Japanese action verbs (51~284), examples, sources, tokenized keywords, cross-track cosSimilarity Top-5, and 468 neural MP3s"
+      },
+      "tags": [
+        "Daily Express",
+        "일본어 284",
+        "기본 동사",
+        "신경망 MP3"
+      ]
+    },
     {
       "id": "tl-1216-de-ja-50-wearing",
       "date": "2026-12-16",
