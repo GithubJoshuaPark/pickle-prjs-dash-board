@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 103,
+      "commitsCount": 107,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -62,14 +62,14 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 129,
+      "commitsCount": 138,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "통합 expressions.json · 유사 표현 Top-5 · 표현 숲 WordCloud",
-        "en": "Unified expressions.json · Top-5 Similar · WordCloud"
+        "ko": "영어 135 · 일본어 50 · 신경망 MP3 370 · 3D 지식맵·휠 피커",
+        "en": "EN 135 · JA 50 · Neural MP3 370 · 3D Knowledge Map"
       },
       "highlights": {
         "ko": [
@@ -401,6 +401,26 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1216-de-ja-50-wearing",
+      "date": "2026-12-16",
+      "projectId": "daily-english-express",
+      "type": "content",
+      "title": {
+        "ko": "일본어 착용 동사 8개 추가 · 총 185개 · 신경망 MP3 370개",
+        "en": "JA Wearing Verbs +8 · Total 185 · Neural MP3 370"
+      },
+      "detail": {
+        "ko": "일본어 착용 동사 8개(かける·きる·かぶる·つける·まく·しめる·はめる·はおる)와 예문·출처·명사형 키워드·교차 cosSimilarity Top-5·신경망 MP3 16개 추가",
+        "en": "Added 8 Japanese wearing verbs (43~50), examples, sources, tokenized keywords, cross-track cosSimilarity Top-5, and 16 neural MP3s"
+      },
+      "tags": [
+        "Daily Express",
+        "일본어 50",
+        "착용 동사",
+        "신경망 MP3"
+      ]
+    },
     {
       "id": "tl-1216-de-3d-sphere-wordcloud",
       "key": "PKL:TL:tl-1216-de-3d-sphere-wordcloud",
