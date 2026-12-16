@@ -62,7 +62,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 146,
+      "commitsCount": 147,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -407,12 +407,12 @@
       "projectId": "daily-english-express",
       "type": "ui",
       "title": {
-        "ko": "카드 뒷면 예문 듣기 버튼 PrjBtnStyle 유리 질감 적용",
-        "en": "Card Back Example Listen Button · PrjBtnStyle Glass"
+        "ko": "카드 앞·뒷면 듣기 버튼 PrjBtnStyle 유리 질감 적용",
+        "en": "Card Front & Back Listen Buttons · PrjBtnStyle Glass"
       },
       "detail": {
-        "ko": "카드 뒷면 예문 듣기 버튼(#btnSpeakExample) 기본·재생 중(.speaking)·다크 모드 모두 PrjBtnStyle 유리 질감 적용",
-        "en": "Applied PrjBtnStyle glassmorphism to #btnSpeakExample across idle, active (.speaking), and dark modes"
+        "ko": "카드 앞면·뒷면 듣기 버튼(.btn-listen) 기본·재생 중(.speaking)·다크 모드 모두 PrjBtnStyle 유리 질감 적용",
+        "en": "Applied PrjBtnStyle glassmorphism to both front and back .btn-listen buttons across idle, speaking, and dark modes"
       },
       "tags": [
         "Daily Express",
