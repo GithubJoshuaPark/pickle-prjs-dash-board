@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 97,
+      "commitsCount": 100,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -401,6 +401,20 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1216-dash-pwa-dancing-splash",
+      "key": "PKL:TL:tl-1216-dash-pwa-dancing-splash",
+      "date": "2026-12-16",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "대시보드 PWA 2단 스플래시 · 런치 이미지 + 춤추는 아이콘",
+        "en": "Dashboard PWA 2-Stage Splash · Launch Image + Dancing Icon"
+      },
+      "detail": {
+        "ko": "대시보드 전용 iOS 런치 이미지 12종과 로딩 중 가운데 아이콘이 춤추는 애니메이션 웹 스플래시를 적용",
+        "en": "Added 12 light/dark iOS launch images and a dancing-icon splash overlay for Pickle Projects Dashboard"
+      }
+    },
     {
       "id": "tl-1216-de-pwa-dancing-splash",
       "key": "PKL:TL:tl-1216-de-pwa-dancing-splash",
