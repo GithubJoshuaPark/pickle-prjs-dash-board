@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 91,
+      "commitsCount": 92,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -62,7 +62,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 118,
+      "commitsCount": 119,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -401,6 +401,20 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1216-de-similar-2row-scroll",
+      "key": "PKL:TL:tl-1216-de-similar-2row-scroll",
+      "date": "2026-12-16",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "비슷한 표현 영역 2행 스크롤 압축 · 본문 가시성 확보",
+        "en": "2-Row Scrollable Similar Box · More Content Visible"
+      },
+      "detail": {
+        "ko": "비슷한 표현 영역을 2행(58px) 세로 스크롤로 압축해 Top-5 전체 탐색을 지원하고 예문 등 카드 본문 가시 영역을 확대",
+        "en": "Compressed similar chips to a 2-row (58px) vertical scroll container for Top-5 browsing, freeing card body space"
+      }
+    },
     {
       "id": "tl-1216-de-card-bottom-back",
       "key": "PKL:TL:tl-1216-de-card-bottom-back",
