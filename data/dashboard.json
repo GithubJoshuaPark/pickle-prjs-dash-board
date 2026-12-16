@@ -62,7 +62,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 144,
+      "commitsCount": 145,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -401,6 +401,25 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1216-de-back-listen-prjbtn",
+      "date": "2026-12-16",
+      "projectId": "daily-english-express",
+      "type": "ui",
+      "title": {
+        "ko": "카드 뒷면 예문 듣기 버튼 PrjBtnStyle 유리 질감 적용",
+        "en": "Card Back Example Listen Button · PrjBtnStyle Glass"
+      },
+      "detail": {
+        "ko": "카드 뒷면 예문 듣기 버튼(#btnSpeakExample)에 PrjBtnStyle 반투명 유리 질감·입체 눌림·다크 모드 스타일 적용",
+        "en": "Applied PrjBtnStyle translucent glassmorphism, tactile press, and dark mode styling to #btnSpeakExample"
+      },
+      "tags": [
+        "Daily Express",
+        "PrjBtnStyle",
+        "UI 개선"
+      ]
+    },
     {
       "id": "tl-1216-de-ja-284-action-verbs",
       "date": "2026-12-16",
