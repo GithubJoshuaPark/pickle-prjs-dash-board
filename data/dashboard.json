@@ -19,7 +19,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-17",
-      "commitsCount": 109,
+      "commitsCount": 110,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -304,106 +304,138 @@
     {
       "id": "lrn-1216-bible-rom3-23",
       "date": "2026-12-16",
+      "categoryKey": "bible",
       "category": {
-        "ko": "매일 말씀 & 영어",
-        "en": "Daily Bible & English"
+        "ko": "말씀 · 묵상",
+        "en": "Bible & Faith"
       },
       "title": {
-        "ko": "로마서 3:23 (모든 사람이 죄를 범함) · 영어 묵상",
-        "en": "Romans 3:23 (All Have Sinned) · Morning Verse"
+        "ko": "로마서 3:23 · 하나님의 영광과 은혜 묵상",
+        "en": "Romans 3:23 · Grace & Glory Meditation"
       },
       "tags": [
-        "Romans 3:23",
-        "All Have Sinned",
-        "Daily Bible",
-        "Gospel MP3"
+        "로마서 3:23",
+        "영어 묵상",
+        "가스펠 MP3",
+        "일상 어휘"
       ],
       "detail": {
-        "ko": "\"모든 사람이 죄를 범하였으매 하나님의 영광에 이르지 못하더니\" — 인간의 연약함과 하나님의 은혜를 묵상하는 가스펠 MP3와 영어 스피킹 카드",
-        "en": "\"for all have sinned and fall short of the glory of God,\" — Prepared morning gospel MP3 & 1:1 English speaking card."
+        "ko": "인간의 연약함 · 하나님의 은혜 · 가스펠 MP3 · 영어 스피킹",
+        "en": "Human weakness · God’s grace · Gospel MP3 · English speaking"
       }
     },
     {
       "id": "lrn-1215-bible-rom1-16",
       "date": "2026-12-15",
+      "categoryKey": "bible",
       "category": {
-        "ko": "매일 말씀 & 영어",
-        "en": "Daily Bible & English"
+        "ko": "말씀 · 묵상",
+        "en": "Bible & Faith"
       },
       "title": {
-        "ko": "로마서 1:16 (증거) · 영어 묵상",
-        "en": "Romans 1:16 (Witnessing) · Morning Verse"
+        "ko": "로마서 1:16 · 복음의 능력과 증거 묵상",
+        "en": "Romans 1:16 · Power of the Gospel"
       },
       "tags": [
-        "Romans 1:16",
-        "Witnessing",
-        "Daily Bible",
-        "Gospel MP3"
+        "로마서 1:16",
+        "증거",
+        "가스펠 MP3",
+        "영어 묵상"
       ],
       "detail": {
-        "ko": "\"내가 복음을 부끄러워하지 아니하노니 이 복음은 모든 믿는 자에게 구원을 주시는 하나님의 능력이 됨이라 첫째는 유대인에게요 또한 헬라인에게로다\" — 복음의 능력과 증거의 삶을 묵상하는 가스펠 MP3와 영어 스피킹 카드",
-        "en": "\"I am not ashamed of the gospel, because it is the power of God for the salvation of everyone who believes: first for the Jew, then for the Gentile.\" — Prepared morning gospel MP3 & 1:1 English speaking card."
+        "ko": "구원의 능력 · 증거의 삶 · 가스펠 MP3 · 영어 스피킹",
+        "en": "Power of salvation · Witnessing life · Gospel MP3 · Speaking"
       }
     },
     {
       "id": "lrn-1214-bible-mat4-19",
       "date": "2026-12-14",
+      "categoryKey": "bible",
       "category": {
-        "ko": "매일 말씀 & 영어",
-        "en": "Daily Bible & English"
+        "ko": "말씀 · 묵상",
+        "en": "Bible & Faith"
       },
       "title": {
-        "ko": "마태복음 4:19 (증거) · 영어 묵상",
-        "en": "Matthew 4:19 (Witnessing) · Morning Verse"
+        "ko": "마태복음 4:19 · 부르심과 증거 묵상",
+        "en": "Matthew 4:19 · Fishers of Men"
       },
       "tags": [
-        "Matthew 4:19",
-        "Witnessing",
-        "Daily Bible",
-        "Gospel MP3"
+        "마태복음 4:19",
+        "부르심",
+        "가스펠 MP3",
+        "영어 묵상"
       ],
       "detail": {
-        "ko": "\"말씀하시되 나를 따라오라 내가 너희로 사람을 낚는 어부가 되게 하리라 하시니\" — 주님의 부르심과 증거의 삶을 묵상하는 가스펠 MP3와 영어 스피킹 카드",
-        "en": "\"Come, follow me,\" Jesus said, \"and I will make you fishers of men.\" — Prepared morning gospel MP3 & 1:1 English speaking card."
+        "ko": "주님의 부르심 · 사람 낚는 어부 · 가스펠 MP3 · 영어 스피킹",
+        "en": "Lord’s calling · Witnessing life · Gospel MP3 · Speaking"
       }
     },
     {
       "id": "daily-bible-routine",
       "date": "2026-12-13",
-      "type": "faith-english",
-      "title": {
-        "ko": "매일 아침 7시 말씀 · 가스펠 · 영어 스피킹 (히 10:24-25 · 교제)",
-        "en": "Daily 7AM Bible · Gospel & Speaking (Heb 10:24-25)"
+      "categoryKey": "bible",
+      "category": {
+        "ko": "말씀 · 묵상",
+        "en": "Bible & Faith"
       },
+      "title": {
+        "ko": "매일 아침 7시 말씀 · 가스펠 · 영어 스피킹",
+        "en": "Daily 7 AM Bible · Gospel · English"
+      },
+      "tags": [
+        "히 10:24-25",
+        "아침 7시 루틴",
+        "가스펠",
+        "영어 회화"
+      ],
       "detail": {
-        "ko": "오늘 구절(히브리서 10:24-25, 서로 돌아보아 사랑과 선행을 격려하며 모이기를 힘쓰자) 한국어 가스펠 MP3 제작 및 묵상·영어 회화 준비",
-        "en": "Generated Korean gospel MP3 for Hebrews 10:24-25 (Fellowship) and prepared daily English reflection."
+        "ko": "히 10:24-25 묵상 · 한국어 가스펠 MP3 · 1:1 영어 스피킹",
+        "en": "Hebrews 10:24-25 · Korean Gospel MP3 · 1:1 English speaking"
       }
     },
     {
       "id": "english-idioms-48",
-      "date": "2026-12-11",
-      "type": "english",
-      "title": {
-        "ko": "일상 영어 표현 58개 + 원어민 신경망 음성 학습",
-        "en": "58 Everyday English Idioms + Neural Native Audio"
+      "date": "2026-12-16",
+      "categoryKey": "lang",
+      "category": {
+        "ko": "언어 · 표현",
+        "en": "Language"
       },
+      "title": {
+        "ko": "한·영·일 핵심 표현 419개 · 신경망 음성 838개",
+        "en": "419 EN/JA Expressions · 838 Neural MP3s"
+      },
+      "tags": [
+        "Daily Express",
+        "영어 135개",
+        "일본어 284개",
+        "신경망 MP3"
+      ],
       "detail": {
-        "ko": "기존 48개 표현에 릴스 10개 표현 추가(58개), 116개 원어민 MP3 및 IndexedDB 오프라인 캐시 구축",
-        "en": "Expanded to 58 idioms with 116 neural MP3 tracks and IndexedDB offline audio cache."
+        "ko": "영어 135개 · 일본어 284개 · 코사인 유사도 · 3D 지식맵",
+        "en": "135 English · 284 Japanese · Cosine similarity · 3D Knowledge Map"
       }
     },
     {
       "id": "corinthians-testimony",
       "date": "2026-12-04",
-      "type": "faith-english",
-      "title": {
-        "ko": "고후 5:17 영어 간증 초안 완성",
-        "en": "2 Corinthians 5:17 English Testimony Draft"
+      "categoryKey": "bible",
+      "category": {
+        "ko": "말씀 · 묵상",
+        "en": "Bible & Faith"
       },
+      "title": {
+        "ko": "고후 5:17 · 영어 간증 초안",
+        "en": "2 Cor 5:17 · English Testimony Draft"
+      },
+      "tags": [
+        "고후 5:17",
+        "영어 간증",
+        "화해의 직분"
+      ],
       "detail": {
-        "ko": "1991년 몽산포 수련회 결신과 어머니의 신앙을 담은 1분 영어 간증 초안 작성 및 암송",
-        "en": "Crafted personal English testimony sharing faith journey from 1991 Mongsanpo retreat."
+        "ko": "새로운 피조물 · 화해의 직분 · 공동체 영어 간증 연습",
+        "en": "New creation · Ministry of reconciliation · Testimony practice"
       }
     }
   ],
@@ -442,6 +474,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1217-dash-10k-lazy-filter",
+      "date": "2026-12-17",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "학습·Task 지연 렌더링 · 20건 페이징 · 조회필터 · 토큰화",
+        "en": "Lazy Render · 20-Item Paging · Filters · Noun Tokenization"
+      },
+      "detail": {
+        "ko": "10,000건 확장에 대비해 학습·Task 지연 렌더링, 20건씩 더 보기, 카테고리·상태 조회필터와 명사형 토큰화를 적용했습니다.",
+        "en": "Added lazy rendering, 20-item chunking, category/status filters, and noun tokenization for 10,000+ item scalability."
+      },
+      "url": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/"
+    },
     {
       "id": "tl-1217-dash-cal-charts",
       "date": "2026-12-17",
