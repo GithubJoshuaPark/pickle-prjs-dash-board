@@ -1,0 +1,65 @@
+# AGENTS.md — Pickle Projects Dashboard 작업 지침서 (전역 + 특화 규칙)
+
+이 문서는 로컬 PC에서 `git clone` 후 LLM 코딩 에이전트(Codex, Claude Code, Cursor 등)가 즉시 연속 작업을 수행할 수 있도록 정리한 정본 지침서입니다.
+
+---
+
+## 1. 프로젝트 개요 & 현재 상태
+
+- **프로젝트명**: 《Pickle Projects Dashboard》 (`[PKL:PRJ:pickle-prjs-dash-board]`)
+- **라이브 URL**: https://githubjoshuapark.github.io/pickle-prjs-dash-board/
+- **GitHub 저장소**: `GithubJoshuaPark/pickle-prjs-dash-board` (`main` 브랜치 · GitHub Pages 루트 배포)
+- **역할**: 사용자의 모든 GitHub 웹 프로젝트 · 학습 내역 · Task · 타임라인을 한눈에 보고, `[PKL:PRJ|LRN|TSK|TL|CMT:...]` 식별자 키를 복사해 에이전트와 맥락을 잇는 허브 대시보드
+
+---
+
+## 2. 전역규칙 (Global Rules)
+
+1. **단계적 원자적 개발**: 수정 전 원인 분석과 단계 표를 먼저 정리하고, 한 단계에 하나의 변경·검증만 수행합니다.
+2. **극단적 UI 단순화 & 390×844 모바일 우선**: 상단 바·72px Hero·1줄 프로젝트 카드·접이식 섹션(`요약` / `시계열` 2탭)을 유지하고, 항상 390×844 뷰포트 넘침 0px·콘솔 에러 0건을 확인합니다.
+3. **iOS Safari & PWA**: OG 메타태그, 홈 화면 아이콘(`180/192/512/32`), 2단 PWA 스플래시(`assets/splash/` 12종), 더블 탭 확대 방지(`touch-action: manipulation`, `user-scalable=no`), `Aa` 폰트 크기 토글을 유지합니다.
+4. **명사형 토큰화 규칙**: `data/dashboard.json`의 모든 제목·요약·하이라이트는 서술형 종결어미(`~다`, `~요`, `~함`)를 금지하고 명사형 구문(`·` 구분)·백틱(`` ` ``) 금지를 지킵니다.
+5. **로컬 연속 작업 & 이중 검증**: 상위 워크스페이스 의존 없이 저장소 단독 실행 가능해야 하며, 배포 후 원격 MD5 일치 + 라이브 HTTP 200 + 390×844 검증을 확인합니다.
+
+---
+
+## 3. 《Pickle Projects Dashboard》 특화 규칙
+
+### 3.1 데이터 구조 (`data/dashboard.json`)
+- 단일 JSON 파일에 `meta`, `projects`, `learning`, `tasks`, `timeline` 5개 섹션을 보관합니다.
+- **실시간 커밋 수 동기화**: `commitsCount`는 GitHub REST API 실제 `main` 커밋 수(10분 TTL 캐시와 일관되게)를 기준으로 최신화합니다.
+- **식별자 키 체계**: `[PKL:{PRJ|LRN|TSK|TL|CMT}:id] 제목` 형식을 유지합니다.
+- **빈 저장소 필터**: `Joshua-run-by-gemini` 등 빈 저장소는 `if (!r.size) continue;`로 건너뛰는 규칙을 유지합니다.
+
+### 3.2 `dashboard.json` 수정 후 필수 검증
+`data/dashboard.json`을 수정하거나 타 프로젝트 배포 후 동기화할 때는 반드시 아래 명령으로 **명사형 토큰화 규칙 위반 0건**을 확인합니다:
+```bash
+python3 scripts/validate_tokens.py data/dashboard.json
+# 자동 정리가 필요할 때:
+python3 scripts/validate_tokens.py data/dashboard.json --fix
+```
+
+### 3.3 UI 디자인 규칙
+- `PrjBtnStyle` 투명 유리 버튼 톤과 다크/라이트 모드(`localStorage`), 프로젝트·시계열 좋아요 ❤️(`❤️ 좋아요 (N)` 필터), 실시간 검색, 시계열 10건 페이지네이션, 다크모드 바텀 시트 블러 스타일을 유지합니다.
+
+---
+
+## 4. 디렉터리 구조 & 빠른 시작
+
+```text
+pickle-prjs-dash-board/
+├── AGENTS.md / CLAUDE.md
+├── README.md
+├── index.html                    # 대시보드 단일 앱 (요약 · 시계열 · 상세 시트)
+├── data/dashboard.json           # 프로젝트·학습·Task·타임라인 정본 데이터
+├── scripts/validate_tokens.py    # 명사형 토큰화 검증·정규화 스크립트 (표준 라이브러리)
+├── assets/splash/                # iOS PWA 런치 이미지 12종
+└── icon-192.png / icon-512.png ...
+```
+
+```bash
+git clone https://github.com/GithubJoshuaPark/pickle-prjs-dash-board.git
+cd pickle-prjs-dash-board
+python3 scripts/validate_tokens.py data/dashboard.json
+python3 -m http.server 8080
+```
