@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 96,
+      "commitsCount": 97,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -62,7 +62,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 124,
+      "commitsCount": 126,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -401,6 +401,20 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1216-de-pwa-dancing-splash",
+      "key": "PKL:TL:tl-1216-de-pwa-dancing-splash",
+      "date": "2026-12-16",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "PWA 2단 스플래시 · iOS 런치 이미지 + 춤추는 아이콘",
+        "en": "PWA 2-Stage Splash · iOS Launch Image + Dancing Icon"
+      },
+      "detail": {
+        "ko": "iOS 해상도별 정적 런치 이미지 12종(라이트·다크)으로 검은 화면을 제거하고, 웹 로딩 중 가운데 아이콘이 춤추는 애니메이션 스플래시 오버레이를 연결",
+        "en": "Added 12 light/dark iOS launch images to eliminate black screen plus an inline dancing-icon splash overlay during data load"
+      }
+    },
     {
       "id": "tl-1216-de-all-cards-source",
       "key": "PKL:TL:tl-1216-de-all-cards-source",
