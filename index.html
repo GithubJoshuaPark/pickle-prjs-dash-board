@@ -1824,7 +1824,7 @@
         });
       }
       if (learnPager) {
-        learnPager.classList.toggle('hidden', lTotalPages <= 1);
+        learnPager.classList.toggle('hidden', matchedLearning.length === 0);
         document.getElementById('btnLearnPrev').textContent = lang === 'en' ? '‹ Prev' : '‹ 이전';
         document.getElementById('btnLearnNext').textContent = lang === 'en' ? 'Next ›' : '다음 ›';
         document.getElementById('btnLearnPrev').disabled = learnPage <= 1;
@@ -1857,7 +1857,7 @@
         });
       }
       if (taskPager) {
-        taskPager.classList.toggle('hidden', tTotalPages <= 1);
+        taskPager.classList.toggle('hidden', matchedTasks.length === 0);
         document.getElementById('btnTaskPrev').textContent = lang === 'en' ? '‹ Prev' : '‹ 이전';
         document.getElementById('btnTaskNext').textContent = lang === 'en' ? 'Next ›' : '다음 ›';
         document.getElementById('btnTaskPrev').disabled = taskPage <= 1;
