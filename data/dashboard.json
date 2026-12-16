@@ -18,7 +18,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 92,
+      "commitsCount": 93,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -62,7 +62,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 119,
+      "commitsCount": 120,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -401,6 +401,20 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1216-de-wc-popover-highlight",
+      "key": "PKL:TL:tl-1216-de-wc-popover-highlight",
+      "date": "2026-12-16",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "표현 숲 팝업 유사표현 스크롤·나무 하이라이트 개선",
+        "en": "WordCloud Popover Scroll & In-Tree Highlight"
+      },
+      "detail": {
+        "ko": "표현 숲 팝업 내 유사 표현 Top-5를 2행 세로 스크롤로 두고, 선택 시 카드로 즉시 이탈하지 않고 나무 위 노드·연결 고리 하이라이트와 듣기·카드로 가기 버튼을 유지",
+        "en": "Made WordCloud popover links 2-row scrollable (Top-5); tapping highlights node & edges on tree without leaving WordCloud"
+      }
+    },
     {
       "id": "tl-1216-de-similar-2row-scroll",
       "key": "PKL:TL:tl-1216-de-similar-2row-scroll",
