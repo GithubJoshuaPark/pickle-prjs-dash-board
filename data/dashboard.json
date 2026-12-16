@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-16T09:27:00+09:00",
+    "updatedAt": "2026-12-16T14:50:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -62,14 +62,14 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-16",
-      "commitsCount": 120,
+      "commitsCount": 121,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "통합 expressions.json · 유사 표현 Top-3 · 표현 숲 WordCloud",
-        "en": "Unified expressions.json · Top-3 Similar · WordCloud"
+        "ko": "통합 expressions.json · 유사 표현 Top-5 · 표현 숲 WordCloud",
+        "en": "Unified expressions.json · Top-5 Similar · WordCloud"
       },
       "highlights": {
         "ko": [
