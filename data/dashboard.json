@@ -197,11 +197,11 @@
       ],
       "goalProgress": {
         "label": {
-          "ko": "핵심 표현 500개 목표",
-          "en": "500 Expressions Goal"
+          "ko": "핵심 표현 1,000개 1차 목표",
+          "en": "1,000 Expressions Goal (Phase 1)"
         },
         "current": 427,
-        "target": 500,
+        "target": 1000,
         "unit": {
           "ko": "개",
           "en": "items"
