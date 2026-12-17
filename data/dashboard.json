@@ -111,8 +111,8 @@
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "영어 137 · 일본어 286 · 신경망 MP3 846 · 3D 지식맵·휠 피커",
-        "en": "EN 137 · JA 286 · Neural MP3 846 · 3D Knowledge Map"
+        "ko": "영어 139 · 일본어 288 · 신경망 MP3 854 · 3D 지식맵·휠 피커",
+        "en": "EN 139 · JA 288 · Neural MP3 854 · 3D Knowledge Map"
       },
       "highlights": {
         "ko": [
@@ -200,7 +200,7 @@
           "ko": "핵심 표현 500개 목표",
           "en": "500 Expressions Goal"
         },
-        "current": 423,
+        "current": 427,
         "target": 500,
         "unit": {
           "ko": "개",
@@ -387,6 +387,29 @@
     }
   ],
   "learning": [
+    {
+      "id": "lrn-1218-bible-rom6-23",
+      "date": "2026-12-18",
+      "categoryKey": "bible",
+      "category": {
+        "ko": "말씀 · 묵상",
+        "en": "Bible & Faith"
+      },
+      "title": {
+        "ko": "로마서 6:23 · 은혜의 선물 묵상",
+        "en": "Romans 6:23 · Gift of Eternal Life"
+      },
+      "tags": [
+        "로마서 6:23",
+        "가스펠 MP3",
+        "일상 어휘 4건",
+        "영어 묵상"
+      ],
+      "detail": {
+        "ko": "죄의 삯과 은혜의 선물 · 가스펠 MP3 · 일상 표현 4건",
+        "en": "Wages of sin vs gift of God · Gospel MP3 · 4 daily phrases"
+      }
+    },
     {
       "id": "lrn-1217-bible-isa53-6",
       "date": "2026-12-17",
@@ -583,6 +606,20 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1218-bible-rom6-23",
+      "date": "2026-12-18",
+      "category": "learning",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "롬 6:23 아침 말씀 · 일상 표현 4건 추가",
+        "en": "Romans 6:23 Devotion & 4 Daily Phrases"
+      },
+      "detail": {
+        "ko": "영어 2건·일본어 2건 추가 · 총 427표현·854 MP3 동기화",
+        "en": "Added 2 EN & 2 JA phrases · Synced 427 items & 854 MP3s"
+      }
+    },
     {
       "id": "tl-1217-bible-isa53-6",
       "date": "2026-12-17",
@@ -1741,15 +1778,6 @@
   ],
   "weeklyLearning": [
     {
-      "date": "12-11",
-      "day": {
-        "ko": "금",
-        "en": "Fri"
-      },
-      "bible": 1,
-      "expr": 112
-    },
-    {
       "date": "12-12",
       "day": {
         "ko": "토",
@@ -1799,6 +1827,15 @@
       "day": {
         "ko": "목",
         "en": "Thu"
+      },
+      "bible": 1,
+      "expr": 4
+    },
+    {
+      "date": "12-18",
+      "day": {
+        "ko": "금",
+        "en": "Fri"
       },
       "bible": 1,
       "expr": 4
