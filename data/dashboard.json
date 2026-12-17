@@ -384,6 +384,80 @@
           "en": "commits"
         }
       }
+    },
+    {
+      "id": "three-lines-diary",
+      "repo": "ThreeLinesDiary",
+      "liveUrl": "https://githubjoshuapark.github.io/ThreeLinesDiary/",
+      "status": "active",
+      "createdAt": "2026-12-18",
+      "updatedAt": "2026-12-18",
+      "commitsCount": 1,
+      "title": {
+        "ko": "세 줄 일기",
+        "en": "Three Lines Diary"
+      },
+      "summary": {
+        "ko": "유리판 UI · 매일 세 줄 기록 · 극단적 단순 일기 앱",
+        "en": "Glassmorphism UI · Daily 3-Line Journal · Minimalist"
+      },
+      "highlights": {
+        "ko": [
+          "반투명 유리판 카드 · 빛망울 모션 · 라이트·다크 자동 전환",
+          "날짜별 로컬 저장(j|YYYY-MM-DD|1~3) · 지난 일기 펼침",
+          "390px 우선 설계 · 외부 요청 0건 · 홈 화면 PWA 아이콘"
+        ],
+        "en": [
+          "Frosted glass card · drifting light orbs · auto light/dark mode",
+          "Per-date localStorage keys · collapsible past entries",
+          "390px mobile-first · zero external requests · PWA icons"
+        ]
+      },
+      "nextUpgrades": {
+        "ko": [
+          "음성 입력 또는 주간 회고 요약 보기 추가"
+        ],
+        "en": [
+          "Voice input or weekly reflection summary view"
+        ]
+      },
+      "lastUpdated": "2026-12-18",
+      "tags": [
+        "HTML5",
+        "Glassmorphism",
+        "PWA",
+        "LocalStorage"
+      ],
+      "commitSeries": [
+        {
+          "date": "12-12",
+          "count": 0
+        },
+        {
+          "date": "12-13",
+          "count": 0
+        },
+        {
+          "date": "12-14",
+          "count": 0
+        },
+        {
+          "date": "12-15",
+          "count": 0
+        },
+        {
+          "date": "12-16",
+          "count": 0
+        },
+        {
+          "date": "12-17",
+          "count": 0
+        },
+        {
+          "date": "12-18",
+          "count": 1
+        }
+      ]
     }
   ],
   "learning": [
@@ -606,6 +680,35 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1218-three-lines-diary",
+      "date": "2026-12-18",
+      "project": "three-lines-diary",
+      "category": {
+        "ko": "신규 프로젝트",
+        "en": "New Project"
+      },
+      "title": {
+        "ko": "세 줄 일기(ThreeLinesDiary) 신규 제작·공개 배포",
+        "en": "Three Lines Diary launch & GitHub Pages deploy"
+      },
+      "summary": {
+        "ko": "유리판 룩 세 줄 일기 미니앱·공개 저장소 배포 · 대시보드 편입 완료",
+        "en": "Glassmorphism 3-line journal mini-app & public deploy · dashboard added"
+      },
+      "details": {
+        "ko": [
+          "유리판 UI · 빛망울 모션 · 날짜별 로컬 저장 · 지난 일기 펼침 구현",
+          "OG 이미지 · 홈 아이콘 · README · AGENTS.md · CLAUDE.md 구성",
+          "Pickle Projects Dashboard 관리 목록 추가"
+        ],
+        "en": [
+          "Frosted glass UI · light orbs · localStorage persistence · past entries",
+          "OG image · PWA icons · README · AGENTS.md · CLAUDE.md setup",
+          "Added to Pickle Projects Dashboard project list"
+        ]
+      }
+    },
     {
       "id": "tl-1218-bible-rom6-23",
       "date": "2026-12-18",
