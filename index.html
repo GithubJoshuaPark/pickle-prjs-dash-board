@@ -990,6 +990,41 @@
       transform: scale(0.95);
     }
 
+    .detail-footer {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+    }
+
+    .detail-footer .btn-primary {
+      margin-top: 0;
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 12px 8px;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .detail-footer .btn-key-pill {
+      padding: 0 10px;
+      font-size: 12.5px;
+    }
+
+    .detail-git-link {
+      text-decoration: none;
+      font-family: inherit;
+      gap: 4px;
+    }
+
+    .detail-git-link svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
     .btn-subtle-more {
       width: 100%;
       margin-top: 6px;
@@ -1487,8 +1522,13 @@
         <div class="sheet-label" id="detailNextLabel">다음 고도화 포인트</div>
         <ul class="sheet-ul" id="detailNextList"></ul>
       </div>
-      <div style="display:flex; align-items:center; gap:8px; margin-top:16px;">
+      <div class="detail-footer">
         <a class="btn-primary" id="detailOpenBtn" href="#" target="_blank" rel="noopener noreferrer" style="margin-top:0; flex:1;">공개 페이지 열기 →</a>
+        <a class="btn-key-pill detail-git-link hidden" id="detailGitLink" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub 저장소 열기">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.34.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.47.11-3.06 0 0 .96-.31 3.16 1.18a11 11 0 0 1 2.88-.39c.98 0 1.96.13 2.88.39 2.2-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.77.11 3.06.73.81 1.18 1.84 1.18 3.1 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+          </svg>Git
+        </a>
         <button type="button" class="btn-key-pill" id="detailLikeBtn" style="min-width:44px; padding:11px 12px;" aria-label="좋아요">🤍</button>
         <button type="button" class="btn-key-pill" id="detailCopyKeyBtn">📋 키 복사</button>
       </div>
@@ -1777,6 +1817,8 @@
       document.getElementById('detailCopyKeyBtn').textContent = t('detailCopyKey');
       document.getElementById('detailCopyKeyBtn').setAttribute('aria-label', t('detailCopyKey'));
       document.getElementById('detailCopyKeyBtn').setAttribute('title', t('detailCopyKey'));
+      const gitLinkEl = document.getElementById('detailGitLink');
+      if (gitLinkEl) gitLinkEl.setAttribute('aria-label', lang === 'en' ? 'Open GitHub repository' : 'GitHub 저장소 열기');
       document.getElementById('moreTitle').textContent = t('moreTitle');
       document.getElementById('menuShare').textContent = t('menuShare');
       const shareBtnEl = document.getElementById('shareBtn');
@@ -2322,6 +2364,18 @@
       const nextList = document.getElementById('detailNextList');
       nextList.innerHTML = (pick(p.nextUpgrades) || []).map((x) => `<li>${escapeHtml(x)}</li>`).join('');
       document.getElementById('detailOpenBtn').href = p.liveUrl;
+      const gitLink = document.getElementById('detailGitLink');
+      if (gitLink) {
+        const isPrivateRepo = p.visibility === 'private';
+        const ghUser = (dashData && dashData.meta && dashData.meta.githubUser) || 'GithubJoshuaPark';
+        if (!isPrivateRepo && p.repo) {
+          gitLink.href = 'https://github.com/' + ghUser + '/' + p.repo;
+          gitLink.classList.remove('hidden');
+        } else {
+          gitLink.classList.add('hidden');
+          gitLink.removeAttribute('href');
+        }
+      }
       syncDetailLikeBtn();
       document.getElementById('detailOverlay').classList.add('open');
       animatePop(document.querySelector('#detailOverlay .sheet'));
@@ -2805,7 +2859,7 @@
     }
     if (window.PrjBtnStyle) {
       window.PrjBtnStyle.init({
-        selector: 'button, .btn-primary',
+        selector: 'button, .btn-primary, .detail-git-link',
         primarySelector: '.btn-primary',
         iconSelector: '.btn-like-mini, .btn-key-mini, .btn-close, .search-clear, .btn-more, .btn-share',
         soundEnabled: function () { return true; }
