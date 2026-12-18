@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-18T22:20:04+09:00",
+    "updatedAt": "2026-12-18T22:50:08+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -215,17 +215,22 @@
       "status": "active",
       "createdAt": "2026-12-10",
       "updatedAt": "2026-12-18",
-      "commitsCount": 22,
+      "commitsCount": 23,
       "title": {
         "ko": "Joshua Run",
         "en": "Joshua Run"
       },
       "summary": {
-        "ko": "좀비 추격전·신규 아이템 4종·상황별 SFX·자동 이어하기·부활",
-        "en": "Zombie Chase · 4 Powerups · SFX · Resume · Revive"
+        "ko": "5레벨 주기 2D↔3D Z축 레이싱 · 낮·밤·사막·겨울 · 비·우박·눈 날씨",
+        "en": "5-Level 2D↔3D Z-Run · 4 Biomes · Rain/Hail/Snow"
       },
       "highlights": {
         "ko": [
+          "레벨 5주기 2D↔3D 시점 전환 · Lv6/16/26 3D Z-RUN · Lv11/21 2D SIDE-RUN · 🌀 VIEW SHIFT 배너+0.6초 줌·페이드 · 1.5초 무적",
+          "Z축 원근 3레인 도로 캔버스 — 애니메이션 차선·네온 레일·터보/부스트 FOV 확대+방사형 속도선 · 뒷모습 러너(얼굴 팔레트·모자·얼굴 엠블럼·그림자 축소)",
+          "Z런 조작 — 좌우 스와이프·←/→/A/D·하단 ◀/▲ 점프/▶ 터치 버튼 · 부드러운 3레인 보간 · 점프·더블 점프",
+          "3D 지상/공중(Y) 장애물·코인 아치 · 점프 전용 공중 파워업(⚡❄️💣💖🧲🛡️) · 3D STOMP +300/350·SMASH +200 · 좀비 떼·자석·동결·부활 유지",
+          "낮/밤/사막/겨울 4환경(해·달·모래언덕·설산) · 비(빗줄기·물결)·우박(지면 바운스)·눈(부유) 날씨 캔버스(2D·3D 공통) · jr_resume_v1에 viewMode·biomeEnv·weatherType·lane 저장",
           "뒤에서 쫓아오는 좀비 떼 4마리(좌측 엣지) · zombieDistance 추격 미터 · 30 이하 시 붉은 위험 비네트+⚠️ ZOMBIE! · 앞 좀비 워커 STOMP +350",
           "⚡ 부스트(2.5초 무적 돌진·좀비 +35) · ❄️ 좀비 동결(4초 빙결 틴트) · 💣 전방 폭파(+400) · 💖 하트 회복(+1 또는 +250)",
           "Web Audio 상황별 합성음 5종 — zombieWarn·freeze·bomb·boost·heal(외부 파일 0)",
@@ -246,6 +251,11 @@
           "오른손 엄지 점프 버튼 & iOS Safari 모션·오디오 잠금 우회"
         ],
         "en": [
+          "5-level 2D↔3D view shift · Lv6/16/26 3D Z-RUN · Lv11/21 2D SIDE-RUN · 🌀 VIEW SHIFT banner + 0.6s zoom/fade · 1.5s invulnerability",
+          "Z-axis perspective 3-lane road canvas — animated dashes · neon rails · Turbo/Boost FOV + radial speed lines · back-view runner (face palette · cap · face emblem · shrinking shadow)",
+          "Z-Run controls — swipe left/right · ←/→/A/D · bottom ◀ / ▲ JUMP / ▶ touch buttons · smooth 3-lane interpolation · jump & double jump",
+          "3D ground/airborne (Y) obstacles & coin arcs · jump-only airborne powerups (⚡❄️💣💖🧲🛡️) · 3D STOMP +300/350 · SMASH +200 · zombie pack, magnet, freeze, revive kept",
+          "Day/Night/Desert/Winter environments (sun·moon·dunes·snow peaks) · rain (streaks·splashes)·hail (ground bounce)·snow (drift) weather canvas in 2D & 3D · jr_resume_v1 persists viewMode·biomeEnv·weatherType·lane",
           "Chasing zombie pack (4 sprites at left edge) · zombieDistance meter · ≤30 red danger vignette + ⚠️ ZOMBIE! · front zombie walker STOMP +350",
           "⚡ Boost (2.5s invincible dash, zombies +35) · ❄️ Freeze (4s icy tint) · 💣 Bomb (+400 clears obstacles) · 💖 Heart (+1 or +250)",
           "Web Audio SFX x5 — zombieWarn·freeze·bomb·boost·heal (zero external files)",
@@ -268,10 +278,10 @@
       },
       "nextUpgrades": {
         "ko": [
-          "좀비 종류·보스 웨이브 · 아이템 콤보 배지"
+          "Z런 보스 질주 · 환경별 전용 장애물·아이템"
         ],
         "en": [
-          "Zombie variants & boss wave · powerup combo badges"
+          "Z-Run boss sprint · biome-specific obstacles & items"
         ]
       },
       "tags": [
@@ -280,7 +290,9 @@
         "2.0",
         "Reboot",
         "3.0",
-        "Zombie"
+        "Zombie",
+        "4.0",
+        "Z-Run"
       ],
       "commitSeries": [
         {
@@ -309,7 +321,7 @@
         },
         {
           "date": "12-18",
-          "count": 4
+          "count": 5
         }
       ],
       "goalProgress": {
@@ -720,6 +732,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1218-jrun-zrun4",
+      "date": "2026-12-18",
+      "category": "project",
+      "projectId": "joshua-run",
+      "title": {
+        "ko": "《Joshua Run》 4.0 Z축 레이싱·환경·날씨 통합 배포",
+        "en": "Joshua Run 4.0 Z-Axis Racing · Biomes · Weather Deployed"
+      },
+      "detail": {
+        "ko": "레벨 5주기 2D↔3D VIEW SHIFT(배너·0.6초 줌·1.5초 무적) · Z런 원근 3레인 도로·뒷모습 러너·◀▲▶ 터치/키/스와이프 · 공중(Y) 코인·점프 전용 파워업·STOMP/SMASH · 낮/밤/사막/겨울+비/우박/눈 날씨(2D·3D) · jr_resume_v1에 viewMode·biomeEnv·weatherType·lane 저장 · 풀 322노드 유지·플레이 중 DOM 0건",
+        "en": "5-level 2D↔3D VIEW SHIFT (banner·0.6s zoom·1.5s invuln) · Z-Run perspective 3-lane road·back-view runner·◀▲▶ touch/key/swipe · airborne (Y) coins & jump-only powerups·STOMP/SMASH · Day/Night/Desert/Winter + rain/hail/snow (2D & 3D) · jr_resume_v1 viewMode·biomeEnv·weatherType·lane · 322-node pool, zero DOM in play"
+      },
+      "url": "https://githubjoshuapark.github.io/JoshuaRun/?v=zrun4"
+    },
     {
       "id": "tl-1218-three-lines-diary-monthly",
       "date": "2026-12-18",
