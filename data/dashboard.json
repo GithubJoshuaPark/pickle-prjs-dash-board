@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-18T21:56:31+09:00",
+    "updatedAt": "2026-12-18T22:20:04+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -419,17 +419,19 @@
       "status": "active",
       "createdAt": "2026-12-18",
       "updatedAt": "2026-12-18",
-      "commitsCount": 26,
+      "commitsCount": 27,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
       },
       "summary": {
-        "ko": "유리판 세 줄 일기 · 프랭클린 플래너",
-        "en": "Glass 3-line diary · Franklin planner"
+        "ko": "유리판 세 줄 일기 · 프랭클린 플래너 · 월간 회고",
+        "en": "Glass 3-line diary · Franklin planner · monthly review"
       },
       "highlights": {
         "ko": [
+          "월간 회고 카드 — 1080×1350 유리 캔버스 · 작성일·연속·실행 통계·A등급·대표 3줄 · 공유·PNG 저장",
+          "연속 기록 마일스톤 배지 5종(🌱3·🔥7·💎14·👑30·🏆60일) · 최고 연속 집계 · 달력 시트 배지 스트립",
           "프랭클린 플래너 — A/B/C 등급 알약 · 실행 기호 순환토글(○✓●→×) · → 이월",
           "내 가치관(사명) 한 문장 — 달력 상단 🧭 바 · 메인 제목 아래 은은한 한 줄",
           "주간 회고 요약(📊 이번 주 N/7 · ✓ · → · ●) · 상태별 색 점(황금·에메랄드·라벤더·민트)",
@@ -439,6 +441,8 @@
           "반투명 유리판 카드 · 빛망울 모션 · 라이트·다크 자동 전환 · 390px 우선"
         ],
         "en": [
+          "Monthly review card — 1080×1350 glass canvas · written days, streak, execution stats, A-rank, highlight entry · share & PNG save",
+          "Streak milestone badges ×5 (🌱3·🔥7·💎14·👑30·🏆60d) · best streak · badge strip in calendar sheet",
           "Franklin planner — A/B/C rank pill · status cycle toggle (○✓●→×) · → carry-over",
           "Mission statement — 🧭 bar on calendar sheet · faint one-line under main title",
           "Weekly reflection (📊 this week N/7 · ✓ · → · ●) · state-colored dots (gold·emerald·lavender·mint)",
@@ -450,10 +454,10 @@
       },
       "nextUpgrades": {
         "ko": [
-          "월간 회고 카드 · 연속 기록 배지 보기"
+          "연간 회고 카드 · 월간 기록 비교"
         ],
         "en": [
-          "Monthly reflection card & streak badges"
+          "Annual review card · month-over-month comparison"
         ]
       },
       "lastUpdated": "2026-12-18",
@@ -491,7 +495,7 @@
         },
         {
           "date": "12-18",
-          "count": 26
+          "count": 27
         }
       ]
     }
@@ -716,6 +720,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1218-three-lines-diary-monthly",
+      "date": "2026-12-18",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "《세 줄 일기》 월간 회고 카드·연속 기록 배지 배포",
+        "en": "Three Lines Diary Monthly Review · Streak Badges Deployed"
+      },
+      "detail": {
+        "ko": "연속 마일스톤 배지 5종(🌱3·🔥7·💎14·👑30·🏆60일) · 최고 연속 집계 · 1080×1350 유리 회고 카드(작성일·실행 통계·A등급·대표 3줄) · 미리보기·공유·PNG 저장 · sw tld-v20",
+        "en": "5 streak milestone badges (🌱3·🔥7·💎14·👑30·🏆60d) · best streak · 1080×1350 glass review card (days, execution stats, A-rank, highlight entry) · preview, share & PNG save · sw tld-v20"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/?v=monthly1"
+    },
     {
       "id": "tl-1218-jrun-zombie3",
       "date": "2026-12-18",
