@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-19T00:42:00+09:00",
+    "updatedAt": "2026-12-19T00:44:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -106,18 +106,20 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-17",
-      "commitsCount": 147,
+      "updatedAt": "2026-12-19",
+      "commitsCount": 165,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "영어 139 · 일본어 288 · 신경망 MP3 854 · 3D 지식맵·휠 피커",
-        "en": "EN 139 · JA 288 · Neural MP3 854 · 3D Knowledge Map"
+        "ko": "영어 139 · 일본어 288 · 신경망 MP3 854 · 3D 지식맵 · 학습 회고",
+        "en": "EN 139 · JA 288 · MP3 854 · 3D Knowledge Map · Review"
       },
       "highlights": {
         "ko": [
+          "월간 비교·연간 회고(더보기 📊) — 이번 달 vs 지난 달 4지표 델타 배지 · 12개월 막대 그래프 · 1080×1350 연간 회고 카드 공유·PNG 저장",
+          "상단 바 정리 — 139 Eng + ··· 더보기만 남기고 테마·글자 크기(Aa)·UI 언어(한/En/日)·공유를 더보기 메뉴로 통합",
           "PrjBtnStyle(Glassmorphism·물 수제비·솔 음) 및 다음 화살표 제거",
           "상단 HUD 첫 줄 ☀️/🌙 화이트·블랙 테마 토글 — data-theme 라이트/다크 전환·localStorage 유지(새로고침 후 유지), 390×844 1줄 유지·가로 넘침 0건",
           "더보기 메뉴 슬림화(11→4개: 퀴즈·종이 소리·PDF 다운·본 기록 초기화) + 카드 앞·뒷면 상단 60px 구분 헤더 밴드와 좋아요·알아요·섞기 공통 버튼 배치, 뒷면 긴 제목(영어 43자·일본어 31자)의 버튼 겹침 0건 수정·재배포",
@@ -136,6 +138,8 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "Monthly compare & yearly review (More → 📊) — this month vs last month 4-metric delta badges, 12-month bar chart, 1080×1350 yearly review card share & PNG save",
+          "Clean topbar — 139 Eng + ··· More only; theme, font size (Aa), UI language (한/En/日) and share moved into the More menu",
           "PrjBtnStyle glassmorphism, water-skip ripple, and Sol tone",
           "☀️/🌙 light-dark theme toggle in the first HUD row — data-theme switch with localStorage persistence (survives reload), verified at 390×844 with a single row and zero horizontal overflow",
           "Slim More menu (11→4: Quiz, Page sound, PDF, Reset seen) + 60px card top header band with shared Like/Know/Shuffle buttons on both faces; back-title overlap with those buttons fixed for long expressions (43-char EN, 31-char JA)",
@@ -162,7 +166,7 @@
           "Chinese (🇨🇳) deck & Pinyin expansion with ZH neural audio"
         ]
       },
-      "lastUpdated": "2026-12-15",
+      "lastUpdated": "2026-12-19",
       "tags": [
         "daily-english-express",
         "DailyEnglishExpress"
@@ -170,11 +174,11 @@
       "commitSeries": [
         {
           "date": "12-11",
-          "count": 22
+          "count": 35
         },
         {
           "date": "12-12",
-          "count": 31
+          "count": 26
         },
         {
           "date": "12-13",
@@ -182,19 +186,27 @@
         },
         {
           "date": "12-14",
-          "count": 18
+          "count": 0
         },
         {
           "date": "12-15",
-          "count": 25
+          "count": 29
         },
         {
           "date": "12-16",
-          "count": 39
+          "count": 52
         },
         {
           "date": "12-17",
-          "count": 0
+          "count": 4
+        },
+        {
+          "date": "12-18",
+          "count": 5
+        },
+        {
+          "date": "12-19",
+          "count": 2
         }
       ],
       "goalProgress": {
@@ -743,6 +755,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1219-daily-express-review-topbar",
+      "date": "2026-12-19",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "《Daily Express》 연간 회고·월간 비교 · 상단 바 더보기 통합",
+        "en": "Daily Express Yearly Review, Monthly Compare & Clean Topbar"
+      },
+      "detail": {
+        "ko": "더보기 → 📊 학습 회고 · 월간 비교 · 연도 선택(‹ 2026 ›) · 이번 달 vs 지난 달 4지표(학습 표현·암기·퀴즈·활동 일수) 델타 배지(▲ +N/▼ -N/—) · 12개월 막대 그래프(탭 월 선택) · 1080×1350 연간 회고 카드 공유·PNG 저장 · 일일 학습 로그(de_daily_log_v1) 백필 · 상단 바는 139 Eng와 ··· 더보기만 남기고 테마·글자 크기(Aa)·UI 언어(한/En/日)·공유를 더보기 메뉴로 이동 · sw daily-express-sw-v13",
+        "en": "More → 📊 Study Review · monthly compare · year nav (‹ 2026 ›) · this month vs last month 4-metric delta badges (▲ +N/▼ -N/—) · 12-month bar chart (tap to pick month) · 1080×1350 yearly review card share & PNG save · daily activity log (de_daily_log_v1) backfill · clean topbar keeps 139 Eng + ··· More only; theme, font size (Aa), UI language (한/En/日) and share moved into More menu · sw daily-express-sw-v13"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/?v=review1"
+    },
     {
       "id": "tl-1219-three-lines-diary-annual",
       "date": "2026-12-19",
