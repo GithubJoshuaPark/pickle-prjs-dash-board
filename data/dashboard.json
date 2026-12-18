@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-17",
-      "commitsCount": 135,
+      "commitsCount": 151,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -448,7 +448,7 @@
       "visibility": "public",
       "createdAt": "2026-12-18",
       "updatedAt": "2026-12-19",
-      "commitsCount": 31,
+      "commitsCount": 32,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
@@ -459,6 +459,7 @@
       },
       "highlights": {
         "ko": [
+          "🪶 더보기 → 여백의 기록 (긴 글) — SimpleLife 블로그 새 탭 연결·시트 닫힘, sw tld-v23",
           "📊 월간 비교 · 연간 회고 — 더보기에서 연도 선택·이번 달 vs 지난 달 4지표 델타·12개월 막대 그래프·1080×1350 연간 회고 카드 공유·PNG 저장",
           "··· 더보기 메뉴 통합 — 공유하기·글씨체 고르기·글자 크기(기본/+2/+4/+6px)·테마 전환",
           "PickleFontSize 공통 컴포넌트 — 글씨체 시트 헤더·더보기 4단계 동기화·날짜 한 줄 고정",
@@ -473,6 +474,7 @@
           "반투명 유리판 카드 · 빛망울 모션 · 라이트·다크 자동 전환 · 390px 우선"
         ],
         "en": [
+          "🪶 More sheet → 여백의 기록 (긴 글) — opens SimpleLife blog in a new tab and closes the sheet, sw tld-v23",
           "📊 Monthly compare & annual review — year nav, this month vs last month 4-metric deltas, 12-month bar chart, 1080×1350 annual review card share & PNG save",
           "··· More menu — share · font picker · text size (0/+2/+4/+6px) · light/dark theme",
           "PickleFontSize shared component — font-sheet header · More-menu 4-step sync · single-line date",
@@ -530,9 +532,82 @@
         },
         {
           "date": "12-19",
-          "count": 2
+          "count": 3
         }
       ]
+    },
+    {
+      "id": "simple-life",
+      "repo": "SimpleLife",
+      "repoUrl": "https://github.com/GithubJoshuaPark/SimpleLife",
+      "liveUrl": "https://githubjoshuapark.github.io/SimpleLife/",
+      "status": "active",
+      "visibility": "public",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "commitsCount": 4,
+      "title": {
+        "ko": "여백의 기록 (SimpleLife)",
+        "en": "SimpleLife · 여백의 기록"
+      },
+      "summary": {
+        "ko": "《세 줄 일기》 짝꿍 장문 블로그 · 글과 여백만 남긴 극단적 단순 UI",
+        "en": "Long-form blog paired with 3-line diary · minimalist UI"
+      },
+      "highlights": {
+        "ko": [
+          "📝 장문 블로그 《여백의 기록》 — 첫 글 〈아직 바닥이 완성되지 않은 집〉(2026-12-19, 인천) 원문 수록",
+          "극단적 단순 UI — 첫 화면 여백의 기록 · ··· 더보기 · 글 카드 1장, 읽기 화면 ← · ··· 더보기 · ✨ 공유 카드",
+          "✨ 공유 카드 — 1080×1350 4계층 유리 카드 미리보기 · 공유하기 · PNG 저장",
+          "··· 더보기 — 글씨체 7종(FontSelect) · 글자 크기 4단계(PickleFontSize) · 화이트/다크 테마 · 《세 줄 일기》 열기",
+          "《세 줄 일기》 양방향 연결 — 블로그 더보기 ↔ 일기 더보기의 🪶 여백의 기록 (긴 글) (일기 sw tld-v23)",
+          "오프라인 PWA(blog-v1) · 3D 파스텔 홈 아이콘 4종 · OG 1200×630 절대 주소 · MIT LICENSE"
+        ],
+        "en": [
+          "Long-form blog 여백의 기록 — first essay 〈아직 바닥이 완성되지 않은 집〉 (Dec 19, 2026, Incheon) in original text",
+          "Extreme minimal UI — list screen with title, ··· More and one post card; reading screen with back, ··· More and ✨ Share card",
+          "✨ Share card — 1080×1350 four-layer glass card preview, share and PNG save",
+          "··· More sheet — 7 fonts (FontSelect), 4 text sizes (PickleFontSize), light/dark theme, open Three Lines Diary",
+          "Two-way link with Three Lines Diary — 🪶 여백의 기록 (긴 글) in the diary More sheet (sw tld-v23)",
+          "Offline PWA (blog-v1) · 3D pastel home icons ×4 · 1200×630 OG image · MIT LICENSE"
+        ]
+      },
+      "nextUpgrades": {
+        "ko": [
+          "둘째 글 추가와 2편 이상일 때 이전·다음 글 탐색",
+          "《세 줄 일기》 최근 기록을 블로그에 함께 보여 주기"
+        ],
+        "en": [
+          "Second essay with previous/next navigation for 2+ posts",
+          "Show recent diary entries beside the blog"
+        ]
+      },
+      "lastUpdated": "2026-12-19",
+      "tags": [
+        "SimpleLife",
+        "여백의 기록",
+        "HTML5",
+        "PWA",
+        "Vanilla JS"
+      ],
+      "commitSeries": [
+        {
+          "date": "12-19",
+          "count": 4
+        }
+      ],
+      "goalProgress": {
+        "label": {
+          "ko": "첫 글 발행 · 《세 줄 일기》 연결",
+          "en": "First Essay & Diary Link"
+        },
+        "current": 1,
+        "target": 1,
+        "unit": {
+          "ko": "단계",
+          "en": "steps"
+        }
+      }
     }
   ],
   "learning": [
@@ -778,6 +853,51 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1219-simplelife-deploy",
+      "date": "2026-12-19",
+      "category": "project",
+      "projectId": "simple-life",
+      "title": {
+        "ko": "《여백의 기록》 SimpleLife 블로그 첫 공개 배포",
+        "en": "Launched 여백의 기록 (SimpleLife) Blog"
+      },
+      "detail": {
+        "ko": "GithubJoshuaPark/SimpleLife 새 공개 저장소 · 첫 글 〈아직 바닥이 완성되지 않은 집〉 원문 수록 · 극단적 단순 목록·읽기 화면 · ✨ 공유 카드(1080×1350) · 글씨체 7종·글자 크기 4단계·화이트/다크 · OG 1200×630 절대 주소 · PWA blog-v1 · MIT LICENSE (커밋 4건)",
+        "en": "New public repo GithubJoshuaPark/SimpleLife — first essay in original text, minimal list/reading screens, 1080×1350 glass share card, 7 fonts & 4 text sizes, light/dark, absolute OG URLs, PWA blog-v1, MIT LICENSE (4 commits)."
+      },
+      "url": "https://githubjoshuapark.github.io/SimpleLife/"
+    },
+    {
+      "id": "tl-1219-three-lines-diary-simplelife-link",
+      "date": "2026-12-19",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "《세 줄 일기》 더보기 → 🪶 여백의 기록 양방향 연결",
+        "en": "Three Lines Diary More Sheet → 여백의 기록 Link"
+      },
+      "detail": {
+        "ko": "··· 더보기 시트에 🪶 여백의 기록 (긴 글) 링크 추가(새 탭, 시트 닫힘) · 첫 화면 버튼 0개 유지 · sw 캐시 tld-v22 → tld-v23 · 커밋 8e47a3d (총 32커밋)",
+        "en": "Added 🪶 여백의 기록 (긴 글) link to the More sheet (new tab, sheet closes), zero new first-screen buttons, SW cache tld-v22 → tld-v23, commit 8e47a3d (32 commits)."
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1219-dash-simplelife-sync",
+      "date": "2026-12-19",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "대시보드 simple-life 프로젝트·타임라인 동기화",
+        "en": "Dashboard simple-life Project & Timeline Sync"
+      },
+      "detail": {
+        "ko": "projects에 simple-life(여백의 기록, public) 추가 · ThreeLinesDiary 커밋 32건·SimpleLife 4건 반영 · 명사형 토큰화 검증 0건",
+        "en": "Added simple-life (여백의 기록, public) to projects, reflected ThreeLinesDiary 32 commits and SimpleLife 4 commits, noun-token validation 0 issues."
+      },
+      "url": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/"
+    },
     {
       "id": "tl-1219-bible-heb9-27",
       "date": "2026-12-19",
