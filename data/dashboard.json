@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-17T07:05:00+09:00",
+    "updatedAt": "2026-12-18T18:09:25+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -214,8 +214,8 @@
       "liveUrl": "https://githubjoshuapark.github.io/JoshuaRun/",
       "status": "active",
       "createdAt": "2026-12-10",
-      "updatedAt": "2026-12-12",
-      "commitsCount": 16,
+      "updatedAt": "2026-12-18",
+      "commitsCount": 19,
       "title": {
         "ko": "Joshua Run",
         "en": "Joshua Run"
@@ -226,6 +226,7 @@
       },
       "highlights": {
         "ko": [
+          "오브젝트 풀링(토큰·장애물·이펙트) & translate3d · 플레이 중 신규 DOM 생성 0건",
           "가로 모드(844×390) 2열 적응형 설정 화면 · 충돌/축하 카드 가려짐 0건",
           "장애물 z-index(18) 분리 & 토큰 자동 회피·아치 상향으로 시야 가림 0건",
           "커스텀 얼굴·이름(localStorage) 및 우쭈쭈 축하 보간",
@@ -233,6 +234,7 @@
           "오른손 엄지 점프 버튼 & iOS Safari 모션·오디오 잠금 우회"
         ],
         "en": [
+          "DOM object pools (tokens/obstacles/effects) & translate3d · zero DOM creation during play",
           "Landscape (844×390) 2-column setup grid & fitted crash/celebration cards",
           "Obstacle z-index(18) split & tokens auto-lifted clear of obstacles (zero sight blocking)",
           "Custom face & runner name persisted in localStorage",
@@ -243,13 +245,11 @@
       "nextUpgrades": {
         "ko": [
           "배경 사진 저장 용량(quota) 초과 시 사용자 안내 토스트",
-          "앱 전환(visibilitychange) 시 자동 일시정지",
-          "오브젝트 풀링으로 프레임 안정성 향상"
+          "앱 전환(visibilitychange) 시 자동 일시정지"
         ],
         "en": [
           "Toast notice on localStorage wallpaper quota error",
-          "Auto-pause on tab/app switch (visibilitychange)",
-          "DOM entity pooling for smoother frame pacing"
+          "Auto-pause on tab/app switch (visibilitychange)"
         ]
       },
       "tags": [
@@ -258,12 +258,8 @@
       ],
       "commitSeries": [
         {
-          "date": "12-11",
-          "count": 11
-        },
-        {
           "date": "12-12",
-          "count": 5
+          "count": 2
         },
         {
           "date": "12-13",
@@ -279,11 +275,15 @@
         },
         {
           "date": "12-16",
-          "count": 0
+          "count": 1
         },
         {
           "date": "12-17",
-          "count": 0
+          "count": 1
+        },
+        {
+          "date": "12-18",
+          "count": 1
         }
       ],
       "goalProgress": {
@@ -291,7 +291,7 @@
           "ko": "모바일 러너 완성도",
           "en": "Mobile Runner Polish"
         },
-        "current": 16,
+        "current": 17,
         "target": 20,
         "unit": {
           "ko": "항목",
@@ -680,6 +680,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1218-jrun-pool",
+      "date": "2026-12-18",
+      "category": "project",
+      "projectId": "joshua-run",
+      "title": {
+        "ko": "《Joshua Run》 오브젝트 풀링 고도화 Step 1~5 배포",
+        "en": "Joshua Run Object Pooling Steps 1–5 Deployed"
+      },
+      "detail": {
+        "ko": "스테이지 치수 캐시 · translate3d 이동 · 토큰·장애물·이펙트 풀 · 플레이 중 신규 DOM 생성 0건 · 세로/가로 검증",
+        "en": "Stage metric cache · translate3d · token/obstacle/effect pools · zero DOM creation in play · portrait/landscape verified"
+      },
+      "url": "https://githubjoshuapark.github.io/JoshuaRun/"
+    },
     {
       "id": "tl-1218-three-lines-diary",
       "date": "2026-12-18",
