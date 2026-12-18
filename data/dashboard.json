@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-18T20:21:06+09:00",
+    "updatedAt": "2026-12-18T21:56:31+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -215,17 +215,22 @@
       "status": "active",
       "createdAt": "2026-12-10",
       "updatedAt": "2026-12-18",
-      "commitsCount": 21,
+      "commitsCount": 22,
       "title": {
         "ko": "Joshua Run",
         "en": "Joshua Run"
       },
       "summary": {
-        "ko": "Stomp·Smash·리듬 코인·4단계 테마·골드러시·도전장 링크",
-        "en": "Stomp·Smash · Rhythm Coins · Biomes · Gold Rush"
+        "ko": "좀비 추격전·신규 아이템 4종·상황별 SFX·자동 이어하기·부활",
+        "en": "Zombie Chase · 4 Powerups · SFX · Resume · Revive"
       },
       "highlights": {
         "ko": [
+          "뒤에서 쫓아오는 좀비 떼 4마리(좌측 엣지) · zombieDistance 추격 미터 · 30 이하 시 붉은 위험 비네트+⚠️ ZOMBIE! · 앞 좀비 워커 STOMP +350",
+          "⚡ 부스트(2.5초 무적 돌진·좀비 +35) · ❄️ 좀비 동결(4초 빙결 틴트) · 💣 전방 폭파(+400) · 💖 하트 회복(+1 또는 +250)",
+          "Web Audio 상황별 합성음 5종 — zombieWarn·freeze·bomb·boost·heal(외부 파일 0)",
+          "중간 자동 저장(jr_resume_v1) ▶ 이어서 하기(레벨·점수) · 게임오버 💖 이어하기 부활(1회·2하트·거리 65·2초 무적)",
+          "오브젝트 풀 322노드 고정(좀비 4·워커 4·파워업 18) · 플레이 중 신규 DOM 0건",
           "밟기 STOMP +300(자동 튕김·2단 점프) · 터보 무적 SMASH +200(하트 무손실) · 속도선 오버레이",
           "코인 리듬 유도선 — 장애물 점프 포물선 · 공중 2단 라인 · 5연 지그재그 · 0.68~1.05초 간격",
           "4단계 테마 변신(새벽→노을→네온 밤→우주, data-biome) · 레벨 완료 직전 4.5초 🔥 GOLD RUSH",
@@ -241,6 +246,11 @@
           "오른손 엄지 점프 버튼 & iOS Safari 모션·오디오 잠금 우회"
         ],
         "en": [
+          "Chasing zombie pack (4 sprites at left edge) · zombieDistance meter · ≤30 red danger vignette + ⚠️ ZOMBIE! · front zombie walker STOMP +350",
+          "⚡ Boost (2.5s invincible dash, zombies +35) · ❄️ Freeze (4s icy tint) · 💣 Bomb (+400 clears obstacles) · 💖 Heart (+1 or +250)",
+          "Web Audio SFX x5 — zombieWarn·freeze·bomb·boost·heal (zero external files)",
+          "Auto-save jr_resume_v1 ▶ 이어서 하기 (level · score) · Game Over 💖 Revive (once per run, 2 hearts, distance 65, 2s invulnerability)",
+          "Fixed 322-node object pool (4 zombies·4 walkers·18 powerups) · zero new DOM during play",
           "Stomp (+300, auto-bounce, extra double jump) · Turbo Smash (+200, no heart loss) · speed lines overlay",
           "Rhythm-guide coin spawner — obstacle jump parabola · double-jump line · 5-token zigzag · 0.68~1.05s cadence",
           "4-stage biome themes (dawn→sunset→neon→cosmos via data-biome) · 4.5s GOLD RUSH before each level ends",
@@ -258,17 +268,19 @@
       },
       "nextUpgrades": {
         "ko": [
-          "골드 러시 전용 골드 코인 스킨 · 연속 STOMP 콤보 배지"
+          "좀비 종류·보스 웨이브 · 아이템 콤보 배지"
         ],
         "en": [
-          "Gold Rush coin skin & stomp-chain combo badge"
+          "Zombie variants & boss wave · powerup combo badges"
         ]
       },
       "tags": [
         "joshua-run",
         "JoshuaRun",
         "2.0",
-        "Reboot"
+        "Reboot",
+        "3.0",
+        "Zombie"
       ],
       "commitSeries": [
         {
@@ -297,7 +309,7 @@
         },
         {
           "date": "12-18",
-          "count": 3
+          "count": 4
         }
       ],
       "goalProgress": {
@@ -704,6 +716,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1218-jrun-zombie3",
+      "date": "2026-12-18",
+      "category": "project",
+      "projectId": "joshua-run",
+      "title": {
+        "ko": "《Joshua Run》 3.0 좀비·아이템·사운드·이어하기 배포",
+        "en": "Joshua Run 3.0 Zombies · Items · SFX · Resume Deployed"
+      },
+      "detail": {
+        "ko": "좀비 떼 4마리 추격 미터 · 위험 비네트+⚠️ ZOMBIE! · 앞 좀비 STOMP +350 · 부스트·동결·폭파·하트 4종 아이템 · SFX 5종 · 자동 저장 ▶ 이어서 하기 · 게임오버 💖 부활 · 322노드 풀 고정·플레이 중 DOM 0건",
+        "en": "4-zombie chaser pack & meter · danger vignette + ⚠️ ZOMBIE! · walker STOMP +350 · boost/freeze/bomb/heart · 5 SFX · auto-save ▶ resume · game over 💖 revive · 322 fixed pool nodes, zero DOM in play"
+      },
+      "url": "https://githubjoshuapark.github.io/JoshuaRun/?v=zombie1"
+    },
     {
       "id": "tl-1218-jrun-reboot",
       "date": "2026-12-18",
