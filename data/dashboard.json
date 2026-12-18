@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-18T23:05:00+09:00",
+    "updatedAt": "2026-12-18T23:39:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -17,6 +17,7 @@
       "repo": "pickle-prjs-dash-board",
       "liveUrl": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/",
       "status": "active",
+      "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-17",
       "commitsCount": 135,
@@ -103,6 +104,7 @@
       "repo": "DailyEnglishExpress",
       "liveUrl": "https://githubjoshuapark.github.io/DailyEnglishExpress/",
       "status": "active",
+      "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-17",
       "commitsCount": 147,
@@ -213,6 +215,7 @@
       "repo": "JoshuaRun",
       "liveUrl": "https://githubjoshuapark.github.io/JoshuaRun/",
       "status": "active",
+      "visibility": "public",
       "createdAt": "2026-12-10",
       "updatedAt": "2026-12-18",
       "commitsCount": 23,
@@ -343,6 +346,7 @@
       "repo": "DailyBibleTouch60",
       "liveUrl": "https://dailybibletouch60.web.app/",
       "status": "active",
+      "visibility": "private",
       "createdAt": "2025-11-01",
       "updatedAt": "2026-12-17",
       "commitsCount": 868,
@@ -429,6 +433,7 @@
       "repo": "ThreeLinesDiary",
       "liveUrl": "https://githubjoshuapark.github.io/ThreeLinesDiary/",
       "status": "active",
+      "visibility": "public",
       "createdAt": "2026-12-18",
       "updatedAt": "2026-12-18",
       "commitsCount": 29,
@@ -736,6 +741,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1218-dash-private-border",
+      "date": "2026-12-18",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "대시보드 비공개 저장소 빨강 테두리 · 🔒 표시 · KPI 라벨 개선",
+        "en": "Dashboard Private Red Border, Lock Badge & KPI Label"
+      },
+      "detail": {
+        "ko": "Daily Bible Touch 60(비공개 저장소) 카드 빨강 테두리·🔒 배지 표시 · KPI 라벨 공개 프로젝트 → 프로젝트 · 프로젝트 visibility 필드 추가",
+        "en": "Red border and 🔒 badge for Daily Bible Touch 60 (private repo) · KPI label changed from Live Projects to Projects · added project visibility field"
+      },
+      "url": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/?v=private1"
+    },
     {
       "id": "tl-1218-three-lines-diary-more-fontsize",
       "date": "2026-12-18",
