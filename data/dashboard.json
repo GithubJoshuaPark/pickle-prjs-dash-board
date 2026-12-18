@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-18T19:57:44+09:00",
+    "updatedAt": "2026-12-18T20:21:06+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -215,17 +215,21 @@
       "status": "active",
       "createdAt": "2026-12-10",
       "updatedAt": "2026-12-18",
-      "commitsCount": 20,
+      "commitsCount": 21,
       "title": {
         "ko": "Joshua Run",
         "en": "Joshua Run"
       },
       "summary": {
-        "ko": "3하트·공중장애물·급강하·자석쉴드·점수카드 얼굴 러너",
-        "en": "3 Hearts · Aerial · Magnet · Score Card · Face Runner"
+        "ko": "Stomp·Smash·리듬 코인·4단계 테마·골드러시·도전장 링크",
+        "en": "Stomp·Smash · Rhythm Coins · Biomes · Gold Rush"
       },
       "highlights": {
         "ko": [
+          "밟기 STOMP +300(자동 튕김·2단 점프) · 터보 무적 SMASH +200(하트 무손실) · 속도선 오버레이",
+          "코인 리듬 유도선 — 장애물 점프 포물선 · 공중 2단 라인 · 5연 지그재그 · 0.68~1.05초 간격",
+          "4단계 테마 변신(새벽→노을→네온 밤→우주, data-biome) · 레벨 완료 직전 4.5초 🔥 GOLD RUSH",
+          "도전장 링크(?beat=&who=) 추격 바·기록 격파 팝업·⚔️ 링크 복사 버튼 · 0.5초 GO! 즉시 재시작",
           "3하트 HUD · 공중 장애물(드론·새) · 급강하(▼·스와이프) · Near Miss +150",
           "자석·쉴드 파워업 풀(각 3개) · 코인·별 흡입 · 쉴드 1회 방어",
           "얼굴 리액션(😎·😮·😵)+황금 오라 · 피버 네온 · 8마디 신스 BGM(터보 템포 업)",
@@ -234,10 +238,13 @@
           "가로 모드(844×390) 2열 적응형 설정 화면 · 충돌/축하 카드 가려짐 0건",
           "장애물 z-index(18) 분리 & 토큰 자동 회피·아치 상향으로 시야 가림 0건",
           "커스텀 얼굴·이름(localStorage) 및 우쭈쭈 축하 보간",
-          "7종 풍성 토큰 웨이브(이중 아치·물결·소나기) & 터보 피버 1.35×",
           "오른손 엄지 점프 버튼 & iOS Safari 모션·오디오 잠금 우회"
         ],
         "en": [
+          "Stomp (+300, auto-bounce, extra double jump) · Turbo Smash (+200, no heart loss) · speed lines overlay",
+          "Rhythm-guide coin spawner — obstacle jump parabola · double-jump line · 5-token zigzag · 0.68~1.05s cadence",
+          "4-stage biome themes (dawn→sunset→neon→cosmos via data-biome) · 4.5s GOLD RUSH before each level ends",
+          "Beat challenge link (?beat=&who=) chase bar · record-break popup · ⚔️ link copy button · 0.5s GO! restart",
           "3-heart HUD · aerial obstacles (drone/bird) · fast fall (▼/swipe) · Near Miss +150",
           "Magnet & Shield powerup pools (3 each) · coin/star pull · one-hit shield block",
           "Face reactions (😎·😮·😵) + golden aura · fever neon · 8-bar synth BGM (turbo tempo up)",
@@ -246,23 +253,22 @@
           "Landscape (844×390) 2-column setup grid & fitted crash/celebration cards",
           "Obstacle z-index(18) split & tokens auto-lifted clear of obstacles (zero sight blocking)",
           "Custom face & runner name persisted in localStorage",
-          "7 rich token waves (double arc, sine ribbon, shower) & 1.35× Turbo Fever",
           "Right-thumb jump pad & iOS Safari motion/audio workarounds"
         ]
       },
       "nextUpgrades": {
         "ko": [
-          "배경 사진 저장 용량(quota) 초과 시 사용자 안내 토스트",
-          "앱 전환(visibilitychange) 시 자동 일시정지"
+          "골드 러시 전용 골드 코인 스킨 · 연속 STOMP 콤보 배지"
         ],
         "en": [
-          "Toast notice on localStorage wallpaper quota error",
-          "Auto-pause on tab/app switch (visibilitychange)"
+          "Gold Rush coin skin & stomp-chain combo badge"
         ]
       },
       "tags": [
         "joshua-run",
-        "JoshuaRun"
+        "JoshuaRun",
+        "2.0",
+        "Reboot"
       ],
       "commitSeries": [
         {
@@ -291,7 +297,7 @@
         },
         {
           "date": "12-18",
-          "count": 2
+          "count": 3
         }
       ],
       "goalProgress": {
@@ -299,13 +305,14 @@
           "ko": "모바일 러너 완성도",
           "en": "Mobile Runner Polish"
         },
-        "current": 18,
+        "current": 20,
         "target": 20,
         "unit": {
           "ko": "항목",
           "en": "items"
         }
-      }
+      },
+      "lastUpdated": "2026-12-18"
     },
     {
       "id": "daily-bible-touch-60",
@@ -697,6 +704,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1218-jrun-reboot",
+      "date": "2026-12-18",
+      "category": "project",
+      "projectId": "joshua-run",
+      "title": {
+        "ko": "《Joshua Run》 2.0 리부트 Step 1~4 배포",
+        "en": "Joshua Run 2.0 Reboot Steps 1–4 Deployed"
+      },
+      "detail": {
+        "ko": "밟기 STOMP +300 · 터보 무적 SMASH +200 · 속도선 · 리듬 코인 유도선(0.68~1.05초) · 4단계 바이옴 테마 · 4.5초 골드 러시 · 도전장 링크(?beat=&who=) · 0.5초 즉시 재시작 · 플레이 중 신규 DOM 0건·302노드 고정",
+        "en": "Stomp +300 · Turbo Smash +200 · speed lines · rhythm coin guide (0.68~1.05s) · 4 biome themes · 4.5s Gold Rush · beat challenge link (?beat=&who=) · 0.5s GO! restart · zero new DOM in play, 302 fixed pool nodes"
+      },
+      "url": "https://githubjoshuapark.github.io/JoshuaRun/?v=reboot1"
+    },
     {
       "id": "tl-1218-three-lines-diary-franklin",
       "date": "2026-12-18",
