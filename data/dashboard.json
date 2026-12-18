@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-18T19:28:11+09:00",
+    "updatedAt": "2026-12-18T19:38:17+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -19,7 +19,7 @@
       "status": "active",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-17",
-      "commitsCount": 110,
+      "commitsCount": 135,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -215,17 +215,21 @@
       "status": "active",
       "createdAt": "2026-12-10",
       "updatedAt": "2026-12-18",
-      "commitsCount": 19,
+      "commitsCount": 20,
       "title": {
         "ko": "Joshua Run",
         "en": "Joshua Run"
       },
       "summary": {
-        "ko": "얼굴 스티커 엔드리스 러너 · 터보·콤보 · iOS Safari 우회",
-        "en": "Face Runner · Turbo & Combo · iOS Safari"
+        "ko": "3하트·공중장애물·급강하·자석쉴드·점수카드 얼굴 러너",
+        "en": "3 Hearts · Aerial · Magnet · Score Card · Face Runner"
       },
       "highlights": {
         "ko": [
+          "3하트 HUD · 공중 장애물(드론·새) · 급강하(▼·스와이프) · Near Miss +150",
+          "자석·쉴드 파워업 풀(각 3개) · 코인·별 흡입 · 쉴드 1회 방어",
+          "얼굴 리액션(😎·😮·😵)+황금 오라 · 피버 네온 · 8마디 신스 BGM(터보 템포 업)",
+          "내 얼굴 점수 카드 1080×1350 PNG 공유(share 우선·다운로드 폴백)",
           "오브젝트 풀링(토큰·장애물·이펙트) & translate3d · 플레이 중 신규 DOM 생성 0건",
           "가로 모드(844×390) 2열 적응형 설정 화면 · 충돌/축하 카드 가려짐 0건",
           "장애물 z-index(18) 분리 & 토큰 자동 회피·아치 상향으로 시야 가림 0건",
@@ -234,6 +238,10 @@
           "오른손 엄지 점프 버튼 & iOS Safari 모션·오디오 잠금 우회"
         ],
         "en": [
+          "3-heart HUD · aerial obstacles (drone/bird) · fast fall (▼/swipe) · Near Miss +150",
+          "Magnet & Shield powerup pools (3 each) · coin/star pull · one-hit shield block",
+          "Face reactions (😎·😮·😵) + golden aura · fever neon · 8-bar synth BGM (turbo tempo up)",
+          "Face score card 1080×1350 PNG share (Web Share first, download fallback)",
           "DOM object pools (tokens/obstacles/effects) & translate3d · zero DOM creation during play",
           "Landscape (844×390) 2-column setup grid & fitted crash/celebration cards",
           "Obstacle z-index(18) split & tokens auto-lifted clear of obstacles (zero sight blocking)",
@@ -283,7 +291,7 @@
         },
         {
           "date": "12-18",
-          "count": 1
+          "count": 2
         }
       ],
       "goalProgress": {
@@ -291,7 +299,7 @@
           "ko": "모바일 러너 완성도",
           "en": "Mobile Runner Polish"
         },
-        "current": 17,
+        "current": 18,
         "target": 20,
         "unit": {
           "ko": "항목",
@@ -688,6 +696,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1218-jrun-fun",
+      "date": "2026-12-18",
+      "category": "project",
+      "projectId": "joshua-run",
+      "title": {
+        "ko": "《Joshua Run》 재미 고도화 Step 1~4 배포",
+        "en": "Joshua Run Fun Upgrade Steps 1–4 Deployed"
+      },
+      "detail": {
+        "ko": "3하트 · 공중 장애물(드론·새) · 급강하 · Near Miss · 자석·쉴드 파워업 · 얼굴 리액션·피버 네온·8마디 신스 BGM · 1080×1350 점수 카드 PNG · 플레이 중 신규 DOM 0건·풀 302개 고정 검증",
+        "en": "3 hearts · aerial drone/bird · fast fall · Near Miss · magnet/shield powerups · face reactions, fever neon, 8-bar synth BGM · 1080×1350 score card PNG · 302 fixed pool nodes & zero new DOM in play verified"
+      },
+      "url": "https://githubjoshuapark.github.io/JoshuaRun/"
+    },
     {
       "id": "tl-1218-three-lines-diary-calendar",
       "date": "2026-12-18",
