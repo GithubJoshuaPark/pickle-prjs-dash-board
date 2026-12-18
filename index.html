@@ -263,6 +263,37 @@
       place-items: center;
     }
 
+    /* Share button (borrowed from Daily Express) */
+    .btn-share {
+      border: 1px solid rgba(11, 143, 122, 0.22);
+      background: var(--accent-soft);
+      color: var(--accent);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn-share:active { transform: scale(0.93); }
+
+    .btn-share svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    html[data-theme="dark"] .btn-share {
+      border-color: rgba(77, 224, 198, 0.30);
+      color: var(--accent-dark);
+    }
+
     /* Segment Tabs */
     .tab-bar {
       display: grid;
@@ -1309,6 +1340,13 @@
       </div>
       <div class="top-actions">
         <button type="button" class="btn-more" id="btnToggleSearch" aria-label="검색" title="검색">🔍</button>
+        <button type="button" class="btn-share" id="shareBtn" aria-label="공유하기" title="공유하기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/>
+            <polyline points="16 6 12 2 8 6"/>
+            <line x1="12" y1="2" x2="12" y2="15"/>
+          </svg>
+        </button>
         <button type="button" class="btn-more" id="btnMore" aria-label="More">···</button>
       </div>
     </header>
@@ -1741,6 +1779,12 @@
       document.getElementById('detailCopyKeyBtn').setAttribute('title', t('detailCopyKey'));
       document.getElementById('moreTitle').textContent = t('moreTitle');
       document.getElementById('menuShare').textContent = t('menuShare');
+      const shareBtnEl = document.getElementById('shareBtn');
+      if (shareBtnEl) {
+        const shareLabel = lang === 'en' ? 'Share dashboard' : '대시보드 공유하기';
+        shareBtnEl.setAttribute('aria-label', shareLabel);
+        shareBtnEl.setAttribute('title', shareLabel);
+      }
       document.getElementById('menuRefresh').textContent = t('menuRefresh');
       document.getElementById('menuExport').textContent = t('menuExport');
       document.getElementById('menuClearCache').textContent = t('menuClear');
@@ -2631,6 +2675,18 @@
       }
     });
 
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      const isKo = lang !== 'en';
+      const shareUrl = 'https://githubjoshuapark.github.io/pickle-prjs-dash-board/';
+      const ok = await copyTextSafe(shareUrl);
+      if (ok) {
+        playChime();
+        showShareToast(isKo ? '대시보드 링크를 복사했어요! 🔗' : 'Dashboard link copied! 🔗');
+      } else {
+        showShareToast(isKo ? '복사에 실패했어요. 주소를 직접 복사해 주세요.' : 'Copy failed. Please copy the URL.');
+      }
+    });
+
     document.getElementById('menuRefresh').addEventListener('click', () => {
       document.getElementById('moreOverlay').classList.remove('open');
       syncGitHubLive(true);
@@ -2751,7 +2807,7 @@
       window.PrjBtnStyle.init({
         selector: 'button, .btn-primary',
         primarySelector: '.btn-primary',
-        iconSelector: '.btn-like-mini, .btn-key-mini, .btn-close, .search-clear, .btn-more',
+        iconSelector: '.btn-like-mini, .btn-key-mini, .btn-close, .search-clear, .btn-more, .btn-share',
         soundEnabled: function () { return true; }
       });
     }
