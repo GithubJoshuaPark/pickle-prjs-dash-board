@@ -99,7 +99,7 @@
       overflow-x: hidden;
       background: var(--bg);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      font-family: var(--app-font, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif);
       -webkit-font-smoothing: antialiased;
       touch-action: manipulation;
       transition: background-color 0.25s ease, color 0.25s ease;
@@ -1450,6 +1450,7 @@
           </div>
         </div>
       </div>
+      <button type="button" class="menu-btn" id="menuFontSelect">✍️ <span id="menuFontLabel">글씨체 변경</span> · <strong id="menuFontCurrent" style="color:var(--accent);">개구쟁이</strong></button>
       <button type="button" class="menu-btn" id="menuTheme">🌙 다크 모드로 전환</button>
       <button type="button" class="menu-btn" id="menuShare">🔗 대시보드 공유하기 (링크 복사)</button>
       <button type="button" class="menu-btn" id="menuRefresh">🔄 GitHub 실시간 커밋 다시 불러오기</button>
@@ -2724,6 +2725,30 @@
         iconSelector: '.btn-like-mini, .btn-key-mini, .btn-close, .search-clear, .btn-more',
         soundEnabled: function () { return true; }
       });
+    }
+  </script>
+  <script src="assets/font-select.js"></script>
+  <script>
+    if (window.FontSelect) {
+      var fontCurEl = document.getElementById('menuFontCurrent');
+      FontSelect.init({
+        button: document.getElementById('menuFontSelect'),
+        storageKey: 'pickle-dash:font-v1',
+        defaultFontId: 'gaegu',
+        cssVar: '--app-font',
+        onChange: function (font) {
+          if (fontCurEl && font && font.name) fontCurEl.textContent = font.name;
+          var mo = document.getElementById('moreOverlay');
+          if (mo) mo.classList.remove('open');
+        }
+      });
+      var moreBtnDash = document.getElementById('menuFontSelect');
+      if (moreBtnDash) {
+        moreBtnDash.addEventListener('click', function () {
+          var mo = document.getElementById('moreOverlay');
+          if (mo) mo.classList.remove('open');
+        });
+      }
     }
   </script>
 </body>
