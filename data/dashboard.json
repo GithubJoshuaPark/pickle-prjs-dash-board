@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-18T23:39:00+09:00",
+    "updatedAt": "2026-12-19T00:42:00+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -435,8 +435,8 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-18",
-      "updatedAt": "2026-12-18",
-      "commitsCount": 29,
+      "updatedAt": "2026-12-19",
+      "commitsCount": 31,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
@@ -447,6 +447,7 @@
       },
       "highlights": {
         "ko": [
+          "📊 월간 비교 · 연간 회고 — 더보기에서 연도 선택·이번 달 vs 지난 달 4지표 델타·12개월 막대 그래프·1080×1350 연간 회고 카드 공유·PNG 저장",
           "··· 더보기 메뉴 통합 — 공유하기·글씨체 고르기·글자 크기(기본/+2/+4/+6px)·테마 전환",
           "PickleFontSize 공통 컴포넌트 — 글씨체 시트 헤더·더보기 4단계 동기화·날짜 한 줄 고정",
           "월간 회고 카드 — 1080×1350 유리 캔버스 · 작성일·연속·실행 통계·A등급·대표 3줄 · 공유·PNG 저장",
@@ -460,6 +461,7 @@
           "반투명 유리판 카드 · 빛망울 모션 · 라이트·다크 자동 전환 · 390px 우선"
         ],
         "en": [
+          "📊 Monthly compare & annual review — year nav, this month vs last month 4-metric deltas, 12-month bar chart, 1080×1350 annual review card share & PNG save",
           "··· More menu — share · font picker · text size (0/+2/+4/+6px) · light/dark theme",
           "PickleFontSize shared component — font-sheet header · More-menu 4-step sync · single-line date",
           "Monthly review card — 1080×1350 glass canvas · written days, streak, execution stats, A-rank, highlight entry · share & PNG save",
@@ -474,14 +476,10 @@
         ]
       },
       "nextUpgrades": {
-        "ko": [
-          "연간 회고 카드 · 월간 기록 비교"
-        ],
-        "en": [
-          "Annual review card · month-over-month comparison"
-        ]
+        "ko": [],
+        "en": []
       },
-      "lastUpdated": "2026-12-18",
+      "lastUpdated": "2026-12-19",
       "tags": [
         "HTML5",
         "Glassmorphism",
@@ -517,6 +515,10 @@
         {
           "date": "12-18",
           "count": 29
+        },
+        {
+          "date": "12-19",
+          "count": 2
         }
       ]
     }
@@ -741,6 +743,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1219-three-lines-diary-annual",
+      "date": "2026-12-19",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "《세 줄 일기》 월간 비교·연간 회고 시트·연간 카드 배포",
+        "en": "Three Lines Diary Monthly Compare & Annual Review Deployed"
+      },
+      "detail": {
+        "ko": "더보기 → 📊 월간 비교 · 연간 회고 · 연도 선택(‹ 2026 ›) · 이번 달 vs 지난 달 4지표(작성 일수·줄·프랭클린 ✓·최장 연속) 델타 배지(▲ +N/▼ -N/—) · 12개월 막대 그래프(탭 월 선택) · 1080×1350 연간 회고 카드(작성일·총 줄·🔥 최장 연속·완료율·🧭 가치관·월별 그래프) 공유·PNG 저장 · sw tld-v22",
+        "en": "More → 📊 Monthly compare · annual review · year nav (‹ 2026 ›) · this month vs last month 4-metric delta badges · 12-month bar chart (tap to pick month) · 1080×1350 annual review glass card with share & PNG save · sw tld-v22"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/?v=annual1"
+    },
     {
       "id": "tl-1218-dash-private-border",
       "date": "2026-12-18",
