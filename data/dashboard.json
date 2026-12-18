@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-18T18:09:25+09:00",
+    "updatedAt": "2026-12-18T19:28:11+09:00",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -392,33 +392,41 @@
       "status": "active",
       "createdAt": "2026-12-18",
       "updatedAt": "2026-12-18",
-      "commitsCount": 1,
+      "commitsCount": 24,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
       },
       "summary": {
-        "ko": "유리판 UI · 매일 세 줄 기록 · 극단적 단순 일기 앱",
-        "en": "Glassmorphism UI · Daily 3-Line Journal · Minimalist"
+        "ko": "유리판 세 줄 일기 · 달력 · 프랭클린 실행 고리",
+        "en": "Glass 3-line diary · calendar · Franklin loop"
       },
       "highlights": {
         "ko": [
+          "달력·프랭클린 고도화 — 어제 우선순위 체크 칩 · 미니 월간 달력(민트·황금 점)",
+          "내일 캘린더에 넣기 — Apple .ics · Google 캘린더 선택 시트 · 서버 전송 0",
+          "타이핑 도레미파솔파미레도 음계 · 아바타 황금빛 백라이트·물수제비",
+          "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle",
           "반투명 유리판 카드 · 빛망울 모션 · 라이트·다크 자동 전환",
-          "날짜별 로컬 저장(j|YYYY-MM-DD|1~3) · 지난 일기 펼침",
+          "날짜별 로컬 저장(j|YYYY-MM-DD|1~3 · done) · 지난 일기 펼침",
           "390px 우선 설계 · 외부 요청 0건 · 홈 화면 PWA 아이콘"
         ],
         "en": [
+          "Calendar & Franklin loop — yesterday priority chip · mini month calendar (mint/gold dots)",
+          "Add to tomorrow calendar — Apple .ics / Google Calendar picker · zero server upload",
+          "Typing do-re-mi scale · golden avatar backlight & water-skip ripples",
+          "2-stage PWA splash · 4-layer glass share card · FontSelect & PrjBtnStyle",
           "Frosted glass card · drifting light orbs · auto light/dark mode",
-          "Per-date localStorage keys · collapsible past entries",
-          "390px mobile-first · zero external requests · PWA icons"
+          "Per-date localStorage keys (j|YYYY-MM-DD|1~3 · done) · collapsible past entries",
+          "390px mobile-first · zero external requests · PWA home icons"
         ]
       },
       "nextUpgrades": {
         "ko": [
-          "음성 입력 또는 주간 회고 요약 보기 추가"
+          "주간 회고 요약 · 연속 기록 배지 보기"
         ],
         "en": [
-          "Voice input or weekly reflection summary view"
+          "Weekly reflection summary & streak badges"
         ]
       },
       "lastUpdated": "2026-12-18",
@@ -455,7 +463,7 @@
         },
         {
           "date": "12-18",
-          "count": 1
+          "count": 24
         }
       ]
     }
@@ -680,6 +688,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1218-three-lines-diary-calendar",
+      "date": "2026-12-18",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "《세 줄 일기》 달력 · 프랭클린 실행 고리 고도화 배포",
+        "en": "Three Lines Diary: Calendar & Franklin Loop Upgrade"
+      },
+      "detail": {
+        "ko": "어제 우선순위 체크 칩 · 미니 월간 달력(민트·황금 점) · Apple .ics·Google 캘린더 선택 시트 · sw v17",
+        "en": "Yesterday priority chip · mini month calendar · Apple .ics & Google Calendar picker · sw v17"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/?v=cal1"
+    },
     {
       "id": "tl-1218-jrun-pool",
       "date": "2026-12-18",
