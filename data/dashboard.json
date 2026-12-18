@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-19T00:44:00+09:00",
+    "updatedAt": "2026-12-19",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -113,8 +113,8 @@
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "영어 139 · 일본어 288 · 신경망 MP3 854 · 3D 지식맵 · 학습 회고",
-        "en": "EN 139 · JA 288 · MP3 854 · 3D Knowledge Map · Review"
+        "ko": "영어 141 · 일본어 290 · 신경망 MP3 862 · 3D 지식맵 · 학습 회고",
+        "en": "EN 141 · JA 290 · MP3 862 · 3D Knowledge Map · Review"
       },
       "highlights": {
         "ko": [
@@ -537,6 +537,29 @@
   ],
   "learning": [
     {
+      "id": "lrn-1219-bible-heb9-27",
+      "date": "2026-12-19",
+      "categoryKey": "bible",
+      "category": {
+        "ko": "말씀 · 묵상",
+        "en": "Bible & Faith"
+      },
+      "title": {
+        "ko": "히브리서 9:27 · 주어진 삶과 심판 묵상",
+        "en": "Hebrews 9:27 · Appointed Life & Judgment"
+      },
+      "tags": [
+        "히브리서 9:27",
+        "가스펠 MP3",
+        "일상 어휘 4건",
+        "영어 묵상"
+      ],
+      "detail": {
+        "ko": "주어진 한 번의 삶과 심판 · 가스펠 MP3 · 일상 표현 4건",
+        "en": "Destined to die once and face judgment · Gospel MP3 · 4 daily phrases"
+      }
+    },
+    {
       "id": "lrn-1218-bible-rom6-23",
       "date": "2026-12-18",
       "categoryKey": "bible",
@@ -755,6 +778,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1219-bible-heb9-27",
+      "date": "2026-12-19",
+      "category": "learning",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "아침 말씀(히 9:27) · 가스펠 · 일상 표현 4건 추가",
+        "en": "Morning Verse (Heb 9:27) · Gospel · 4 Daily Phrases Added"
+      },
+      "detail": {
+        "ko": "히 9:27 말씀 묵상 · 가스펠 MP3 · Daily Express EN 141·JA 290(총 431) · MP3 862개 확장",
+        "en": "Heb 9:27 meditation · Gospel MP3 · Daily Express expanded to EN 141 · JA 290 (431 total) · 862 MP3s"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1219-daily-express-review-topbar",
       "date": "2026-12-19",
