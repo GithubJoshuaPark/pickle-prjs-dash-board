@@ -383,6 +383,26 @@
       transform: scale(0.985);
     }
 
+    .proj-card.is-private {
+      border: 1.5px solid rgba(239, 68, 68, 0.78);
+      transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .proj-card.is-private:hover,
+    .proj-card.is-private:active {
+      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.14);
+    }
+
+    html[data-theme="dark"] .proj-card.is-private {
+      border-color: rgba(248, 113, 113, 0.82);
+    }
+
+    .proj-lock {
+      font-size: 12px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
     .proj-top {
       display: flex;
       align-items: center;
@@ -1487,7 +1507,8 @@
         tabTimeline: '시계열',
         eyebrow: '지식 증강 · 프로젝트 · 도파민',
         daysLabel: '여정 일수',
-        projectsLabel: '공개 프로젝트',
+        projectsLabel: '프로젝트',
+        privateRepoLabel: '비공개 저장소',
         commitsLabel: '누적 커밋',
         syncBtn: '지금 동기화',
         syncReady: '실시간 동기화 준비됨',
@@ -1525,7 +1546,8 @@
         tabTimeline: 'Timeline',
         eyebrow: 'Knowledge · Projects · Momentum',
         daysLabel: 'Days Together',
-        projectsLabel: 'Live Projects',
+        projectsLabel: 'Projects',
+        privateRepoLabel: 'Private repository',
         commitsLabel: 'Total Commits',
         syncBtn: 'Sync Now',
         syncReady: 'Live sync ready',
@@ -1753,12 +1775,15 @@
       }
       matchedProjects.forEach((p) => {
         const card = document.createElement('div');
-        card.className = 'proj-card';
+        const isPrivate = p.visibility === 'private';
+        card.className = isPrivate ? 'proj-card is-private' : 'proj-card';
         const dotCls = p.status === 'active' ? 'status-dot' : 'status-dot stable';
         const isLiked = likedPrjSet.has(p.id);
+        const lockLabel = escapeHtml(t('privateRepoLabel'));
+        const lockBadge = isPrivate ? `<span class="proj-lock" title="${lockLabel}" aria-label="${lockLabel}" role="img">🔒</span>` : '';
         card.innerHTML = `
           <div class="proj-top">
-            <div class="proj-name"><span class="${dotCls}"></span><span>${escapeHtml(pick(p.title))}</span></div>
+            <div class="proj-name"><span class="${dotCls}"></span><span>${escapeHtml(pick(p.title))}</span>${lockBadge}</div>
             <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
               <button type="button" class="btn-key-mini btn-proj-copy" aria-label="인식표 키 복사" title="인식표 키 복사">📋</button>
               <span class="proj-link-hint">›</span>

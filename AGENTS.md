@@ -37,6 +37,7 @@
 ### 3.1 데이터 구조 (`data/dashboard.json`)
 - 단일 JSON 파일에 `meta`, `projects`, `learning`, `tasks`, `timeline` 5개 섹션을 보관합니다.
 - **실시간 커밋 수 동기화**: `commitsCount`는 GitHub REST API 실제 `main` 커밋 수(10분 TTL 캐시와 일관되게)를 기준으로 최신화합니다.
+- **공개 범위(`visibility`)**: 각 프로젝트에 `"visibility": "public" | "private"`를 명시하며, 생략 시 `public`으로 간주합니다. `private`(예: `daily-bible-touch-60`)은 KPI `프로젝트` 수에는 포함하되 카드에 빨강 박스 테두리(`.proj-card.is-private`)와 🔒 배지를 표시합니다.
 - **식별자 키 체계**: `[PKL:{PRJ|LRN|TSK|TL|CMT}:id] 제목` 형식을 유지합니다.
 - **빈 저장소 필터**: `Joshua-run-by-gemini` 등 빈 저장소는 `if (!r.size) continue;`로 건너뛰는 규칙을 유지합니다.
 
@@ -50,6 +51,7 @@ python3 scripts/validate_tokens.py data/dashboard.json --fix
 
 ### 3.3 UI 디자인 규칙
 - `PrjBtnStyle` 투명 유리 버튼 톤과 다크/라이트 모드(`localStorage`), 프로젝트·시계열 좋아요 ❤️(`❤️ 좋아요 (N)` 필터), 실시간 검색, 시계열 10건 페이지네이션, 다크모드 바텀 시트 블러 스타일을 유지합니다.
+- KPI 라벨은 `프로젝트`(En: `Projects`)를 사용해 공개·비공개 프로젝트 수를 모두 정확히 셉니다. 비공개 저장소 프로젝트 카드는 라이트 `rgba(239, 68, 68, 0.78)` · 다크 `rgba(248, 113, 113, 0.82)` 1.5px 빨강 박스 테두리와 제목 옆 🔒 표시(`title`/`aria-label`: `비공개 저장소`)를 유지합니다.
 
 ---
 
