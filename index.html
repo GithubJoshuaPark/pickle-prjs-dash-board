@@ -3230,8 +3230,6 @@
           const r = await api.signInWithEmail(email, pw);
           if (r && r.ok && r.status === 'signed_in') {
             closeAuthSheet();
-            playChime();
-            showToast(authT('toastWelcome'), { type: 'success' });
           } else if (r && r.status === 'unverified') {
             authNeedsResend = true;
             renderAuthStatic();
@@ -3255,8 +3253,6 @@
         const r = await api.signInWithGoogle();
         if (r && r.ok && r.status === 'signed_in') {
           closeAuthSheet();
-          playChime();
-          showToast(authT('toastWelcome'), { type: 'success' });
         } else if (r && r.ok && r.status === 'signed_up') {
           setAuthMode('login');
           elAuth('authPw').value = '';
@@ -3290,8 +3286,6 @@
           showToast(authT('toastResendSent'), { type: 'success', duration: 3200 });
         } else if (r && r.ok && r.status === 'signed_in') {
           closeAuthSheet();
-          playChime();
-          showToast(authT('toastWelcome'), { type: 'success' });
         } else {
           showAuthMsg(authErrorText(r && r.code));
         }
@@ -3361,17 +3355,19 @@
       try {
         api.init({
           onAuthChange: (state) => {
+            const prevUser = authUser;
             authSdkReady = !!(state && state.ready);
             authUser = (state && state.user) || null;
             updateAuthUi();
             const ro = state && state.redirectOutcome;
-            if (ro && ro.ok) {
-              if (ro.status === 'signed_in') {
-                playChime();
-                showToast(authT('toastWelcome'), { type: 'success' });
-              } else if (ro.status === 'signed_up') {
-                showToast(authT('toastGoogleSignupDone'), { type: 'success', duration: 3400 });
-              }
+            if (ro && ro.ok && ro.status === 'signed_up') {
+              showToast(authT('toastGoogleSignupDone'), { type: 'success', duration: 3400 });
+            } else if (!prevUser && authUser) {
+              // 로그인 완료(이메일·Google·리디렉트·늦게 끝난 팝업 포함) — 시트를 닫고 한 번만 환영 토스트
+              const ov = elAuth('authOverlay');
+              if (ov && ov.classList.contains('open')) closeAuthSheet();
+              playChime();
+              showToast(authT('toastWelcome'), { type: 'success' });
             }
           }
         }).catch(() => {});
