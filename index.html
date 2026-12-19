@@ -1144,11 +1144,11 @@
 
     /* Toast 스타일은 공통 컴포넌트 assets/pickle-toast.js 가 자체 주입한다 (#pickleToast) */
 
-    /* Account block in More sheet (2026-12-19) */
+    /* Account block in More sheet (2026-12-19) — 실수로 로그아웃이 눌리지 않도록 시트 맨 아래 */
     .acct-block {
-      margin-bottom: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
+      margin-top: 2px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
     }
     .acct-login-btn {
       margin-bottom: 0;
@@ -1741,16 +1741,6 @@
         <div class="sheet-title" id="moreTitle">더보기</div>
         <button type="button" class="btn-close" id="btnMoreClose">✕</button>
       </div>
-      <div class="acct-block" id="acctBlock">
-        <button type="button" class="menu-btn acct-login-btn" id="acctLoginBtn">🔐 로그인 / 회원가입</button>
-        <div class="acct-user-row hidden" id="acctUserRow">
-          <div class="acct-id">
-            <span class="acct-email" id="acctEmail"></span>
-            <span class="acct-badge hidden" id="acctAdminBadge">admin</span>
-          </div>
-          <button type="button" class="acct-logout-btn" id="acctLogoutBtn">로그아웃</button>
-        </div>
-      </div>
       <div class="more-controls-row">
         <span class="more-ctrl-label" id="moreCtrlLabel">언어 · 글자 크기</span>
         <div style="display:flex; align-items:center; gap:8px;">
@@ -1767,6 +1757,17 @@
       <button type="button" class="menu-btn" id="menuRefresh">🔄 GitHub 실시간 커밋 다시 불러오기</button>
       <button type="button" class="menu-btn" id="menuExport">📥 대시보드 JSON 내려받기</button>
       <button type="button" class="menu-btn" id="menuClearCache">🧹 로컬 캐시 초기화</button>
+      <!-- 실수로 로그아웃이 눌리지 않도록 계정 블록은 시트 맨 아래 -->
+      <div class="acct-block" id="acctBlock">
+        <button type="button" class="menu-btn acct-login-btn" id="acctLoginBtn">🔐 로그인 / 회원가입</button>
+        <div class="acct-user-row hidden" id="acctUserRow">
+          <div class="acct-id">
+            <span class="acct-email" id="acctEmail"></span>
+            <span class="acct-badge hidden" id="acctAdminBadge">admin</span>
+          </div>
+          <button type="button" class="acct-logout-btn" id="acctLogoutBtn">로그아웃</button>
+        </div>
+      </div>
     </div>
   </div>
 

@@ -40,7 +40,7 @@
 - **요약 탭**: 3 KPI 알약 → 프로젝트 1줄 카드 목록(좋아요 ❤️ 필터) → `▶ 일정 · 주간 통계` 접힘(Apple 캘린더 일정 카드 + 7일 주간 학습 막대) → `▶ 학습 · Task` 접힘(학습/할 일 각각 5건 페이지네이션 + 필터).
 - **시계열 탭**: 프로젝트·학습·실시간 커밋을 한 목록(10건 페이지네이션, 필터 `전체 / 프로젝트 / 학습·묵상 / 실시간 커밋 / ❤️ 좋아요`)으로. 실시간 커밋은 GitHub REST API에서 가져와 **10분 TTL** 로 `pickle-dash:gh-live-v1`에 캐시한다.
 - **상세 시트(`#detailOverlay`)**: 카드를 누르면 열리고 `summary`, 최근 7일 커밋 추이 SVG(`#detailCommitChart`) + 목표 진척 바(`#detailGoalBox`), 핵심 구현(상위 3개 + 더보기), 다음 고도화 포인트, `공개 페이지 열기`(`#detailOpenBtn`), **공개 프로젝트에만 보이는 GitHub `Git` 링크(`#detailGitLink`)**, 좋아요(`#detailLikeBtn`), 인식표 키 복사(`#detailCopyKeyBtn`)를 보여 준다.
-- **더보기 시트(`#moreOverlay`)**: 더보기 버튼(`#btnMore`)으로 열리는 바텀 시트. 맨 위 **계정 1줄 블록(`#acctBlock`)** — 비로그인 `🔐 로그인 / 회원가입`(`#acctLoginBtn`) → `#authOverlay` 열림 / 로그인 시 이메일(`#acctEmail`) + `admin` 배지(`#acctAdminBadge`·roles에 admin 포함 시) + `로그아웃`(`#acctLogoutBtn`). 그 아래 UI 언어 `한 / En`(`#btnKo`, `#btnEn`), 글씨체(`#menuFontSelect` → `FontSelect`), 글자 크기(`.more-font-slot` → `PickleFontSize`), 테마(`#menuTheme`), 대시보드 링크 복사(`#menuShare`), GitHub 실시간 커밋 새로고침(`#menuRefresh`), dashboard.json 내려받기(`#menuExport`), 🧹 로컬 캐시 초기화(`#menuClearCache`).
+- **더보기 시트(`#moreOverlay`)**: 더보기 버튼(`#btnMore`)으로 열리는 바텀 시트. 맨 위 UI 언어 `한 / En`(`#btnKo`, `#btnEn`), 글씨체(`#menuFontSelect` → `FontSelect`), 글자 크기(`.more-font-slot` → `PickleFontSize`), 테마(`#menuTheme`), 대시보드 링크 복사(`#menuShare`), GitHub 실시간 커밋 새로고침(`#menuRefresh`), dashboard.json 내려받기(`#menuExport`), 🧹 로컬 캐시 초기화(`#menuClearCache`). 맨 아래 **계정 1줄 블록(`#acctBlock`)** — 2026-12-19 실수로 `로그아웃`이 눌리지 않도록 시트 맨 아래로 옮겼다. 비로그인 `🔐 로그인 / 회원가입`(`#acctLoginBtn`) → `#authOverlay` 열림 / 로그인 시 이메일(`#acctEmail`) + `admin` 배지(`#acctAdminBadge`·roles에 admin 포함 시) + `로그아웃`(`#acctLogoutBtn`).
 - **Auth 시트(`#authOverlay`, 2026-12-19)**: `로그인` / `회원가입` 세그먼트(`#authTabLogin` · `#authTabSignup`) + `Google로 계속하기`(`#authGoogleBtn`, 공식 4색 G SVG) + `또는` + 이메일/비밀번호(`#authEmail` · `#authPw`) + 제출(`#authSubmitBtn`) + `비밀번호를 잊으셨나요?`(`#authForgotBtn`) → 재설정 서브뷰(`#authResetView`). 미인증 로그인 시 `인증 메일 다시 보내기`(`#authResendBtn`) 노출. 동작·user_profile 규칙은 §3.5.
 - **공유 버튼(`#shareBtn`)**: 상단 바의 원형 버튼. 라이브 URL을 클립보드에 복사하고 토스트(`PickleToast` → `#pickleToast`)를 띄운다.
 - **공통 토스트(`assets/pickle-toast.js`, `window.PickleToast`)**: PrjBtnStyle 결의 반투명 유리 토스트. `PickleToast.show(msg, {type:'info'|'success'|'warning'|'error', duration})` · `PickleToast.warning/success/info/error` · `hide()`. 기존 `showShareToast`는 내부 `showToast()` → `PickleToast.show()`로 통합(다른 프로젝트에서 그대로 재사용).
@@ -207,7 +207,7 @@ pickle-prjs-dash-board/
 
 **더보기 시트 (`#moreOverlay`, `.overlay` > `.sheet` `role="dialog"`)**
 
-`moreTitle` · `btnMoreClose` · `acctBlock` · `acctLoginBtn` · `acctUserRow` · `acctEmail` · `acctAdminBadge` · `acctLogoutBtn` · `moreCtrlLabel` · `btnKo` / `btnEn` · `menuFontSelect` · `menuFontLabel` · `menuFontCurrent` · `.more-font-slot`(PickleFontSize 마운트 지점) · `menuTheme` · `menuShare` · `menuRefresh` · `menuExport` · `menuClearCache` (`.menu-btn`).
+`moreTitle` · `btnMoreClose` · `moreCtrlLabel` · `btnKo` / `btnEn` · `menuFontSelect` · `menuFontLabel` · `menuFontCurrent` · `.more-font-slot`(PickleFontSize 마운트 지점) · `menuTheme` · `menuShare` · `menuRefresh` · `menuExport` · `menuClearCache` · (맨 아래 계정 블록) `acctBlock` · `acctLoginBtn` · `acctUserRow` · `acctEmail` · `acctAdminBadge` · `acctLogoutBtn` (`.menu-btn`).
 
 **Auth 시트 (`#authOverlay`, `.overlay` > `.sheet.auth-sheet` `role="dialog"`)**
 
