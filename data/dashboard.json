@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-19",
-      "commitsCount": 159,
+      "commitsCount": 160,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -109,7 +109,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-19",
-      "commitsCount": 179,
+      "commitsCount": 181,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -202,7 +202,7 @@
         },
         {
           "date": "12-19",
-          "count": 16
+          "count": 18
         }
       ],
       "goalProgress": {
@@ -446,7 +446,7 @@
       "visibility": "public",
       "createdAt": "2026-12-18",
       "updatedAt": "2026-12-19",
-      "commitsCount": 43,
+      "commitsCount": 51,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
@@ -457,6 +457,7 @@
       },
       "highlights": {
         "ko": [
+          "🔳 공유 카드 QR·글 직링크 자동복사 — 1080×1350 유리 카드 우하단 흰 패드 순수 JS QR(ECC M·Version 1~10) · '전문 읽기 →' 꼬리말 · navigator.share와 함께 #/post/{id} 클립보드 자동 복사 · sw tld-v26",
           "로컬 에이전트 표준화 — AGENTS.md·CLAUDE.md·.agents/rules(디자인·배포)·.agents/skills(390×844 검증·일기·에세이)",
           "🪶 긴 글 children page — 하단 지난 일기 · 내보내기 · 긴 글 3버튼, blog.html에 여백의 기록 통합·더보기 중복 링크 제거, sw tld-v24",
           "📚 data/posts.json 통합 자료 — trackId threeLineDiary·simpleEssay 2트랙, embedding·embeddingModel·embeddingDim·keywords·relatedIds 자리, 블로그는 simpleEssay만 렌더",
@@ -473,6 +474,7 @@
           "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle"
         ],
         "en": [
+          "🔳 Share-card QR & direct-link auto copy — pure-JS QR encoder (ECC M, Version 1-10) on a white rounded pad at the card's bottom-right · '전문 읽기 →' footer · clipboard auto-copy of the #/post/{id} link alongside navigator.share · sw tld-v26",
           "Local-agent standardization — AGENTS.md, CLAUDE.md, .agents/rules (design, deploy) & .agents/skills (390×844 verify, diary & essay)",
           "🪶 Long-form child page — bottom 지난 일기 · 내보내기 · 긴 글 row, 여백의 기록 merged into blog.html, duplicate More link removed, sw tld-v24",
           "📚 Unified data/posts.json — trackId threeLineDiary·simpleEssay tracks, embedding·embeddingModel·embeddingDim·keywords·relatedIds slots, blog renders simpleEssay only",
@@ -528,7 +530,7 @@
         },
         {
           "date": "12-19",
-          "count": 14
+          "count": 22
         }
       ]
     }
@@ -776,6 +778,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1219-tld-share-qr-link",
+      "date": "2026-12-19",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "여백의 기록 공유 카드 QR · 글 직링크 자동복사 · 2019년 수정",
+        "en": "Blog Share Card QR · Direct-Link Auto Copy · 2019 Fix"
+      },
+      "detail": {
+        "ko": "blog-share-card.js 순수 JS QR 인코더(바이트 모드·ECC M·Version 1~10) · 1080×1350 유리 카드 우하단 흰 패드 QR · '전문 읽기 →' 꼬리말 · navigator.share와 함께 #/post/{id} 클립보드 자동 복사 · data/posts.json 1999년 → 2019년 · sw tld-v26 · raw HTTP 200·MD5 일치 · 390×844 Playwright PASS",
+        "en": "Pure-JS QR encoder in blog-share-card.js (byte mode, ECC M, Version 1-10) · white rounded QR pad at the bottom-right of the 1080×1350 glass card · '전문 읽기 →' footer · clipboard auto-copy of the #/post/{id} direct link alongside navigator.share · data/posts.json 1999 → 2019 correction · sw tld-v26 · raw HTTP 200 & MD5 match · 390×844 Playwright PASS"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/blog.html#/post/2026-12-19-unfinished-floor-house"
+    },
     {
       "id": "tl-1219-agent-docs-standardization",
       "date": "2026-12-19",
