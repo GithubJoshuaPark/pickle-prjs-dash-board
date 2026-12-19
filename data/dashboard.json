@@ -116,18 +116,19 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-19",
-      "commitsCount": 195,
+      "updatedAt": "2026-12-20",
+      "commitsCount": 196,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "영어 141 · 일본어 300 · 신경망 MP3 882 · 3D 지식맵 · 학습 회고",
-        "en": "EN 141 · JA 300 · MP3 882 · 3D Knowledge Map · Review"
+        "ko": "영어 143 · 일본어 302 · 신경망 MP3 890 · 3D 지식맵 · 학습 회고",
+        "en": "EN 143 · JA 302 · MP3 890 · 3D Knowledge Map · Review"
       },
       "highlights": {
         "ko": [
+          "롬 5:8 말씀 표현 4개 확장 — Show it through actions · Take the fall for someone(EN 142~143) · 行動で示す · 身代わりになる(JA 301~302) · JA 302(총 445) · 신경망 MP3 890개 · Firestore·Storage 동기화 · sw daily-express-sw-v24",
           "일본어 접속사 10개 확장 — Facebook Reels Gari Gari(そして·でも·だから·も·なぜなら·または·それから·ところで·例えば·実は · id 291~300) · JA 300(총 441) · 신경망 MP3 882개 · Firestore·Storage 동기화 · sw daily-express-sw-v23",
           "Firebase(joshua-24f46) 캐시 고도화 — Storage MP3 IndexedDB(de_audio_cache_v1) 영구 캐시·Firestore expressions(meta+track_en·track_ja) 1회 읽기·localStorage de_expressions_cache_v1·실패 시 data/expressions.json→내장 DATA 폴백·SW v21",
           "로컬 에이전트 표준화 — AGENTS.md·CLAUDE.md·.agents/rules(디자인·배포)·.agents/skills(390×844 검증·표현 추가)",
@@ -151,6 +152,7 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "Romans 5:8 expressions +4 — Show it through actions · Take the fall for someone (EN 142–143) · 行動で示す · 身代わりになる (JA 301–302) · JA 302 (445 total) · 890 neural MP3s · Firestore & Storage sync · sw daily-express-sw-v24",
           "Japanese connectors +10 — Facebook Reels Gari Gari (そして·でも·だから·も·なぜなら·または·それから·ところで·例えば·実は, id 291–300) · JA 300 (441 total) · 882 neural MP3s · Firestore & Storage sync · sw daily-express-sw-v23",
           "Firebase cache upgrade — IndexedDB de_audio_cache_v1 MP3 cache, Firestore expressions (meta + track_en/track_ja), localStorage de_expressions_cache_v1, static JSON → embedded DATA fallback, SW v21",
           "Local-agent standardization — AGENTS.md, CLAUDE.md, .agents/rules (design, deploy) & .agents/skills (390×844 verify, add expressions)",
@@ -182,7 +184,7 @@
           "Chinese (🇨🇳) deck & Pinyin expansion with ZH neural audio"
         ]
       },
-      "lastUpdated": "2026-12-19",
+      "lastUpdated": "2026-12-20",
       "tags": [
         "daily-english-express",
         "DailyEnglishExpress"
@@ -215,6 +217,10 @@
         {
           "date": "12-19",
           "count": 32
+        },
+        {
+          "date": "12-20",
+          "count": 1
         }
       ],
       "goalProgress": {
@@ -222,7 +228,7 @@
           "ko": "핵심 표현 1,000개 1차 목표",
           "en": "1,000 Expressions Goal (Phase 1)"
         },
-        "current": 441,
+        "current": 445,
         "target": 1000,
         "unit": {
           "ko": "개",
@@ -458,17 +464,18 @@
       "visibility": "public",
       "createdAt": "2026-12-18",
       "updatedAt": "2026-12-20",
-      "commitsCount": 109,
+      "commitsCount": 115,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
       },
       "summary": {
-        "ko": "유리판 세 줄 일기 · 여백의 기록 로그인 글쓰기(🔒/🌐 · 사진 5장) · 프랭클린 · 회고",
-        "en": "Glass diary · signed-in blog (5 photos) · Franklin"
+        "ko": "유리판 세 줄 일기 · 여백의 기록 글쓰기(🔒/🌐 · 사진 5장) · 검색·닮은 기록",
+        "en": "Glass diary · blog (5 photos) · search · similar"
       },
       "highlights": {
         "ko": [
+          "⚡ 지난 일기 1,000건+ 점진 로딩 — 초기 20건 + IntersectionObserver 센티넬 + 더 보기 · 사전 토큰화 검색(키워드·날짜 · 닮은 기록 칩 findSimilar >= 0.15 · 최대 2) · 여백의 기록 이어서 읽기 · 비슷한 여백 · 공통 모듈 text-similarity.js(역인덱스 TF-IDF · 1,200건 검색 0.2ms · findSimilar 0.7ms) · sw tld-v39",
           "📷 긴 글 사진 최대 5장 — WebP 압축(PickleImageCompress) · Storage essays/{uid}/{postId} · customMetadata.visibility · 기기 IndexedDB 캐시(tld_image_cache_v1) · 가로 갤러리·라이트박스(블러 페더·앰비언트 글로우) · sw tld-v38",
           "🔐 관리자 역할 판별 Custom Claim 전환 — getIdTokenResult().claims.admin === true → [user,admin], 이메일 하드코딩 제거 · sw tld-v36",
           "🔐 여백의 기록 Auth 모달 강제(firebase-auth · pickle-toast · auth-ui · #authOverlay) · authorUid 소유권 · PIN 모달 제거 · 🔒 비공개 글도 Firestore visibility(본인만 조회) · 원탭 🌐↔🔒 · 인앱 브라우저 가드(inapp-browser-guard) · Firestore 규칙 일원화(essays · user_profile/{uid}) · sw tld-v34",
@@ -492,6 +499,7 @@
           "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle"
         ],
         "en": [
+          "⚡ Past diary 1,000+ lazy load — first 20 + IntersectionObserver sentinel + More · pre-tokenized search (keyword/date · similar chips findSimilar >= 0.15, max 2) · blog related essays · shared text-similarity.js (inverted-index TF-IDF · 1,200-doc search 0.2ms · findSimilar 0.7ms) · sw tld-v39",
           "📷 Essay photos up to 5 — WebP (PickleImageCompress) · Storage essays/{uid}/{postId} · customMetadata.visibility · device IndexedDB cache (tld_image_cache_v1) · gallery & lightbox (blur feather · ambient glow) · sw tld-v38",
           "🔐 Admin role via Custom Claim — getIdTokenResult().claims.admin === true → [user,admin], hardcoded email removed · sw tld-v36",
           "🔐 Blog Auth modal required (firebase-auth, pickle-toast, auth-ui, #authOverlay) · authorUid ownership · PIN modal removed · 🔒 private essays stored in Firestore visibility (owner-only) · one-tap 🌐↔🔒 · in-app browser guard (inapp-browser-guard) · unified Firestore rules (essays, user_profile/{uid}) · sw tld-v34",
@@ -529,7 +537,8 @@
         "IndexedDB",
         "Firestore",
         "Firebase Auth",
-        "Firebase Storage"
+        "Firebase Storage",
+        "TF-IDF"
       ],
       "commitSeries": [
         {
@@ -562,12 +571,35 @@
         },
         {
           "date": "12-20",
-          "count": 7
+          "count": 13
         }
       ]
     }
   ],
   "learning": [
+    {
+      "id": "lrn-1220-bible-rom5-8",
+      "date": "2026-12-20",
+      "categoryKey": "bible",
+      "category": {
+        "ko": "말씀 · 묵상",
+        "en": "Bible & Faith"
+      },
+      "title": {
+        "ko": "로마서 5:8 · 그리스도가 형벌을 받음 묵상",
+        "en": "Romans 5:8 · Christ Paid the Penalty"
+      },
+      "tags": [
+        "로마서 5:8",
+        "가스펠 MP3",
+        "일상 어휘 4건",
+        "영어 묵상"
+      ],
+      "detail": {
+        "ko": "우리가 아직 죄인 되었을 때 · 그리스도가 형벌을 받음 · 가스펠 MP3 · 일상 표현 4건",
+        "en": "While we were still sinners · Christ Paid the Penalty · Gospel MP3 · 4 daily phrases"
+      }
+    },
     {
       "id": "lrn-1219-bible-heb9-27",
       "date": "2026-12-19",
@@ -810,6 +842,36 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1220-bible-rom5-8",
+      "date": "2026-12-20",
+      "category": "learning",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "롬 5:8 아침 말씀 · 일상 표현 4건 추가",
+        "en": "Romans 5:8 Devotion & 4 Daily Phrases"
+      },
+      "detail": {
+        "ko": "Daily Express — 그리스도가 형벌을 받음(롬 5:8) · 영어 2건(Show it through actions · Take the fall for someone)·일본어 2건(行動で示す · 身代わりになる) · 총 445표현(EN 143·JA 302) · 신규 신경망 MP3 8개 → 890개 · Firestore expressions/meta·track_en·track_ja(445·143·302) + Storage 8개 동기화 · sw daily-express-sw-v24 · 390×844 라이브 13/13 PASS · main 커밋 196",
+        "en": "Daily Express — Romans 5:8 (Christ Paid the Penalty) · +2 EN (Show it through actions · Take the fall for someone) & +2 JA (行動で示す · 身代わりになる) · 445 total (EN 143·JA 302) · +8 neural MP3s → 890 · Firestore expressions/meta, track_en & track_ja synced (445·143·302) + Storage 8 files · sw daily-express-sw-v24 · live 390×844 13/13 PASS · main commit 196"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1220-tld-past-search-similarity",
+      "date": "2026-12-20",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "지난 일기 1,000건+ 점진 로딩 · 사전 토큰화 검색 · 코사인 유사도 (tld-v39)",
+        "en": "Past diary lazy load · tokenized search · cosine (tld-v39)"
+      },
+      "detail": {
+        "ko": "세 줄 일기 — 지난 일기 초기 20건 + IntersectionObserver 센티넬(div.past-sentinel) + 더 보기 폴백 20건씩 점진 로딩 · 검색 1줄(#pastSearchInput · 키워드·날짜 · × · 닫히면 화면 변화 0) 즉시 필터 · flush/디바운스 저장 시 그 날짜 1건만 upsert 증분 · 닮은 기록 칩(findSimilar >= 0.15 · 최대 2 · 카드 안 + 오늘과 닮은 지난 기록 · 탭 시 해당 날짜 열기 · 없으면 숨김) · 여백의 기록 이어서 읽기 · 비슷한 여백(#postRelated · relatedIds 우선 → 온디맨드 코사인 상위 최대 2편) · 공통 모듈 assets/text-similarity.js(PickleTextSimilarity · 의존성 0 · 한국어 조사·어미 정리 + 2글자 바이그램 · 역인덱스 TF-IDF · Dashboard 사본 동일 MD5) · i18n v3(54키) · sw tld-v39 · 1,200건 실측 벤치마크: build 30.6ms · 검색 0.2~2.6ms · findSimilar 0.7ms 중앙값(최대 2ms) · 로컬/라이브 390×844 통과 · main 115커밋",
+        "en": "Three Lines Diary — past diary first 20 + IntersectionObserver sentinel (div.past-sentinel) + More fallback lazy loading · one-line search (#pastSearchInput, keyword/date, ×, hidden when closed) instant filter · single-date upsert on flush/debounced save · similar record chips (findSimilar >= 0.15, max 2, on cards and above today, tap opens that date, hidden when none) · blog 'Read next · similar margin' (#postRelated, relatedIds first then on-demand cosine top 2) · shared module assets/text-similarity.js (PickleTextSimilarity, zero deps, Korean suffix cleanup + 2-char bigrams, inverted-index TF-IDF, same MD5 as Dashboard copy) · i18n v3 (54 keys) · sw tld-v39 · 1,200-doc benchmark: build 30.6ms, search 0.2–2.6ms, findSimilar median 0.7ms (max 2ms) · local/live 390×844 pass · main 115 commits"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
     {
       "id": "tl-1220-tld-essay-photos-webp-cache",
       "date": "2026-12-20",

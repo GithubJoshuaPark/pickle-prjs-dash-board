@@ -23,6 +23,7 @@ Joshua님의 **지식 증강 → 경험·직관 기반 프로젝트 생성·고�
 - **공통 유리 토스트 (`assets/pickle-toast.js`, `window.PickleToast`)**: `PrjBtnStyle` 결의 반투명 유리(`backdrop-filter`) + 상태별 아이콘(`info` / `success` / `warning` / `error`) + 라이트/다크 자동 대응 + 하단 safe-area. 기존 토스트 호출은 모두 `PickleToast.show()`로 통합되어 다른 프로젝트에서도 그대로 재사용합니다
 - **WebP 이미지 압축 (`assets/image-compress.js`, `window.PickleImageCompress`, 2026-12-19)**: 브라우저 순수 JS(의존성 0). `compressImage(file, opts)` / `compressImages(files, opts)` — 기본 `maxDim 1600` · `mimeType image/webp` · `quality 0.82` · `maxBytes 350KB` · `minQuality 0.55`, 목표 용량을 넘으면 품질을 단계 하향하고 WebP 미지원 브라우저는 `image/jpeg` 로 폴백합니다. 반환은 `{ blob, fileName, mimeType, width, height, originalBytes, compressedBytes, ratio }`. 파일 하나만 복사해 다른 프로젝트에서 그대로 씁니다
 - **기기 IndexedDB 이미지 캐시 (`assets/image-cache.js`, `window.PickleImageCache`, 2026-12-19)**: 같은 기기에서 이미 받은 사진 Blob 을 IndexedDB(`configure({dbName, storeName, maxEntries})`)에 보관해 재방문 시 네트워크 다운로드 0으로 `URL.createObjectURL(blob)` 을 돌려줍니다. `put` · `get` · `resolve(key, fetcher, meta)` · `remove`/`removeMany` · `clear` · `stats` · `revoke`. IndexedDB 불가 환경은 메모리 Map 폴백. 《세 줄 일기》는 `tld_image_cache_v1` 로 사용합니다
+- **사전 토큰화 검색 · 코사인 유사도 (`assets/text-similarity.js`, `window.PickleTextSimilarity`, 2026-12-20)**: 의존성 0 공통 모듈 — 한국어 조사·어미 경량 정리 + 한글 2글자 바이그램 + 영문 소문자 + 숫자 토큰화, 역인덱스(`token → Map<id, tf>`) TF-IDF 검색(`search`, 키워드·날짜), 1건 증분 `upsert`/`remove`, 공통 토큰 후보만 추리는 `findSimilar(targetId, {topK, minScore})` 코사인 유사도. 《세 줄 일기》가 지난 일기 1,000건+ 점진 로딩·검색·닮은 기록 칩과 《여백의 기록》 `이어서 읽기 · 비슷한 여백`에 사용합니다(두 저장소 동일 MD5). 파일 하나만 복사해 다른 프로젝트에서 그대로 씁니다
 - **모바일 & PWA**: 390px 모바일 우선 설계, 더블 탭 확대 방지, 홈 화면 아이콘 4종, iOS 네이티브 스플래시 12종(light/dark × 6해상도) + 앱 내 2단 스플래시, `PrjBtnStyle` 투명 유리 버튼
 - **Firebase 데이터 캐시(2026-12-19)**: `localStorage` `pickle-dash:data-cache-v1`(즉시 렌더) → Firestore `dashboard/current` (metaKey 비교·1회 읽기) → 실패/미적재 시 `data/dashboard.json` 정적 폴백. 적재는 `scripts/sync_firebase_dashboard.py`(`--dry-run` 지원 · contentHash 같으면 건너뜀)
 - **UI i18n (2026-12-19)**: UI 문구 정본은 `data/pickle-prjs-dash-board_i18n.json`(ko/en 80키)이고 `assets/rtdb-i18n.js`가 ① 기기 `localStorage` 캐시(`pickle-prjs-dash-board_i18n_v1`) 동기 로드 → ② Firebase RTDB `/i18n/pickle-prjs-dash-board` 버전 비교 후 최신 strings → ③ `./data/pickle-prjs-dash-board_i18n.json` 정적 폴백 → ④ `index.html` 내장 `I18N_BUILTIN` 순으로 적용한다. 검증·RTDB 동기화 스크립트 `scripts/validate_i18n.py`·`scripts/sync_rtdb_i18n.py`(요청하신 `--validate`·`--bump`·`--diff`·`--deploy`·`--verify`·`--embed`)는 3개 프로젝트 공용이며 `DailyEnglishExpress`·`ThreeLinesDiary`에도 같은 사본이 있습니다.
@@ -91,6 +92,7 @@ pickle-prjs-dash-board/
 │   ├── inapp-browser-guard.js # InAppBrowserGuard — 인앱 브라우저 감지 · 외부 브라우저 열기 URL · 링크 복사 · 안내 배너 [공통 복사용 모듈]
 │   ├── image-compress.js      # PickleImageCompress — 브라우저 순수 JS WebP 이미지 압축 (maxDim 1600 · ≤350KB 목표 · JPEG 폴백) [공통 복사용 모듈]
 │   ├── image-cache.js         # PickleImageCache — 기기 IndexedDB 이미지 캐시 (resolve 히트 시 네트워크 0) [공통 복사용 모듈]
+│   ├── text-similarity.js     # PickleTextSimilarity — 사전 토큰화 · 역인덱스 검색 · TF-IDF 코사인 유사도 [공통 복사용 모듈]
 │   ├── font-select.js         # FontSelect 글씨체 선택
 │   ├── font-size-toggle.js    # PickleFontSize 글자 크기 4단계
 │   ├── prj-btn-style.js       # PrjBtnStyle 투명 유리 버튼
