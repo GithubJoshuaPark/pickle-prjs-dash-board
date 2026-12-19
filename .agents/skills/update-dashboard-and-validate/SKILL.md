@@ -127,6 +127,7 @@ sys.exit(1 if errs else 0)
 3. `raw.githubusercontent.com/.../main/data/dashboard.json` HTTP 200·MD5 일치 + 라이브 URL HTTP 200을 확인한다.
 4. 라이브 `verify-mobile-390`을 다시 돌린다(이전 스냅샷이 남아 있으면 새로고침/캐시 초기화 후 확인).
 5. `verify-mobile-390` 스킬 5번 절차로 스크린샷을 남기고 결과를 보고한다.
+6. **Firestore 반영(선택)**: `pip install google-cloud-firestore` + 인증(`gcloud auth application-default login` 또는 `--credentials`)이 있으면 `python3 scripts/sync_firebase_dashboard.py`로 `dashboard/current`를 갱신한다(`--dry-run`으로 먼저 확인 · contentHash가 같으면 건너뜀). 인증이 없으면 건너뛰고 보고서에 실행 명령·규칙을 적는다. 기존 `essays`·`user_profile` 규칙은 유지하고 `match /dashboard/{docId} { allow read: if true; allow write: if false; }`가 필요하다.
 
 ## 7. 복사용 체크리스트
 
@@ -137,6 +138,7 @@ sys.exit(1 if errs else 0)
 - [ ] 새 타임라인은 맨 앞, id/date/category/projectId/title/detail/url 형식이 맞다
 - [ ] meta.updatedAt(필요 시 calendarSyncedAt) 갱신
 - [ ] python3 scripts/validate_tokens.py → 위반 0건 (종료 코드 0)
+- [ ] Firestore 반영 시: sync_firebase_dashboard.py 완료(인증 없으면 건너뜀 보고) · 실패/미적재여도 앱은 정적 폴백
 - [ ] 구조 정합성 점검(중복 id, unknown projectId, 필수 필드) OK
 - [ ] 로컬 390×844: KPI·새 항목 표시, 콘솔 에러 0, 가로 넘침 0px
 - [ ] main 커밋·푸시 → raw HTTP 200 + MD5 일치 → 라이브 HTTP 200 + Playwright 재확인
