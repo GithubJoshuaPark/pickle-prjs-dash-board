@@ -30,7 +30,7 @@
 | Service Worker | **없음** (`sw.js` 없음). 캐시는 `localStorage` — 1순위 `pickle-dash:data-cache-v1`(Firebase 봉투) → Firestore `dashboard/current` → 실패/미적재 시 `data/dashboard.json` 정적 폴백(레거시 `pickle-dash:snapshot-v1` 미러 유지) |
 | Firebase (`joshua-24f46`) | Firestore `dashboard/current` `{version, updatedAt, contentHash, syncedAt, itemCount, json}` 읽기 전용 공개 · 적재는 `scripts/sync_firebase_dashboard.py`(서비스 계정/ADC, 비밀값 없음) · **Auth(Google·이메일/비밀번호) + `user_profile/{uid}`** (`assets/firebase-auth.js`, §3.5) · 보안 규칙 관리 `firebase/` + `scripts/firebase_*_rules.py`(§5.2) · 공개 웹 클라이언트 설정만 코드에 있음 |
 | UI i18n (`joshua-24f46` RTDB) | `data/pickle-prjs-dash-board_i18n.json`(정본 · `version` 1 · `langs [ko,en]` · 80키×2) → `assets/rtdb-i18n.js`가 ① localStorage `pickle-prjs-dash-board_i18n_v1` 동기 로드 → ② Firebase RTDB `/i18n/pickle-prjs-dash-board` version 비교 후 최신 `strings` → ③ 정적 JSON → ④ `index.html` 내장 `const I18N_BUILTIN` 폴백. RTDB `/i18n`은 공개 읽기 전용(`.read: true`, `.write: false`, `.validate: "false"`), 쓰기는 `scripts/sync_rtdb_i18n.py`(Admin SDK)만 · 검증 `scripts/validate_i18n.py`(§3.6·§5.3) |
-| 최신 확인 시점 데이터 | 프로젝트 5 · 학습 9 · Task 4 · 타임라인 95 · 캘린더 일정 1 · 주간 학습 7행 (2026-12-19 KST 기준 `data/dashboard.json` · Firestore `dashboard/current` 시드 전) |
+| 최신 확인 시점 데이터 | 프로젝트 5 · 학습 9 · Task 4 · 타임라인 103 · 캘린더 일정 1 · 주간 학습 7행 (2026-12-19 KST 기준 `data/dashboard.json` · Firestore `dashboard/current` 시드 전) |
 | 프로젝트 목록(5) | `pickle-prjs-dash-board`(public) · `daily-english-express`(public) · `joshua-run`(public) · `daily-bible-touch-60`(**private**) · `three-lines-diary`(public) |
 | 목표 | 상단 KPI는 `여정 일수(D+N)` · `프로젝트 (N)` · `누적 커밋` 3알약. KPI `프로젝트`는 공개·비공개를 모두 센다 |
 
@@ -263,7 +263,7 @@ pickle-prjs-dash-board/
 **`InAppBrowserGuard` (`assets/inapp-browser-guard.js`, `window.InAppBrowserGuard`, 2026-12-19)**
 
 - 프로젝트 ID·DOM 에 묶이지 않은 범용 공통 모듈(§5.4 카탈로그). `detect(ua?)` → `{isInApp, app, os, ua}`(KAKAOTALK · NAVER · Instagram · FBAN/FBAV · Line · Android `wv` WebView · iOS `KAKAOTALK`/`NAVER`/`Instagram`/`FBAN`/`Line`), `isInApp()` · `os()` · `app()` · `path()`(YouTube → `'youtube'`, 그 외 OS)·`buildExternalUrl(url, ua?)`(Android KakaoTalk `kakaotalk://web/openExternal?url=…`, 그 외 Android `intent://<host+path+query>#Intent;scheme=https;package=com.android.chrome;end`, iOS/일반 `''`) · `openExternal(url)` · `copyUrl(url, onToast?)` · `renderBanner(container, opts?)`(멱등 · `.inapp-guard` 를 컨테이너의 `.sheet-head`/`.fs-head` 뒤에 삽입, Android `🌐 외부 브라우저로 열기`+`🔗 링크 복사`, iOS `🔗 링크 복사` + `우측 하단 ··· → Safari로 열기` 힌트) · `getBanner(container)` · `removeBanner(container)` · `COPY_OK_MSG`/`COPY_FAIL_MSG`. CSS 자동 주입(`#inapp-browser-guard-css`).
-- 대시보드 연동: `openAuthSheet()` 가 인앱일 때 `InAppBrowserGuard.renderBanner(#authOverlay .auth-sheet, {url: location.href, …(En 문구)})`, `handleGoogleAuth()` 는 인앱이면 `signInWithGoogle()` 을 부르지 않고 배너로 스크롤 + 경고 토스트(`인앱 브라우저에서는 Google 로그인이 막혀요 — 외부 브라우저로 열거나 이메일·비밀번호로 로그인해 주세요`) 후 반환한다. 평소 읽기 화면에는 배너를 띄우지 않는다.
+- 대시보드 연동: `openAuthSheet()` 가 인앱일 때 `InAppBrowserGuard.renderBanner(#authOverlay .auth-sheet, {url: location.href, …(En 문구)})`, `handleGoogleAuth()` 는 인앱이면 `signInWithGoogle()` 을 부르지 않고 배너로 스크롤 + 경고 토스트(`인앱 브라우저에서는 Google 로그인이 막혀요 — 외부 브라우저로 열거나 이메일·비밀번호로 로그인해 주세요`) 후 반환한다. 평소 읽기 화면에는 배너를 띄우지 않는다. 액션 버튼 행 `.inapp-guard-actions`(`🌐 외부 브라우저로 열기` · `🔗 링크 복사`)는 `justify-content: center` 가운데 정렬(2026-12-19 · ThreeLinesDiary 와 동일 MD5).
 
 **`PickleToast` (`assets/pickle-toast.js`, `window.PickleToast`)**
 
