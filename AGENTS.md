@@ -518,7 +518,7 @@ python3 scripts/sync_rtdb_i18n.py --all --validate --verify --check-write-lock
 
 ### 5.4 공통 복사용 `assets/` 모듈 카탈로그 (2026-12-19)
 
-어느 프로젝트든 **파일 하나만 복사 + `<script src="./assets/<파일>.js"></script>` 한 줄**로 같은 기능을 그대로 쓸 수 있는 독립형 모듈 7종. 프로젝트 ID·고정 DOM ID 에 묶이지 않게 만들었고, CSS 도 모듈이 직접 주입한다(전역은 `window.<Name>` 하나). 새 프로젝트는 이 목록에서 필요한 것만 복사한다. `ThreeLinesDiary` · `DailyEnglishExpress` 등도 같은 파일을 쓴다.
+어느 프로젝트든 **파일 하나만 복사 + `<script src="./assets/<파일>.js"></script>` 한 줄**로 같은 기능을 그대로 쓸 수 있는 독립형 모듈 7종. 프로젝트 ID·고정 DOM ID 에 묶이지 않게 만들었고, CSS 도 모듈이 직접 주입한다(전역은 `window.<Name>` 하나). 새 프로젝트는 이 목록에서 필요한 것만 복사한다. 현재 `ThreeLinesDiary` 가 7종을 모두 같은 파일로 쓰고(`firebase-auth.js` 만 전역 이름 `TldFirebaseAuth`), `DailyEnglishExpress` 는 `rtdb-i18n.js` 사본을 쓴다.
 
 | 모듈 파일 | 전역 | 한 줄 요약 | 주요 API · 옵션 |
 |---|---|---|---|
