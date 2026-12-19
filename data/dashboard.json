@@ -446,7 +446,7 @@
       "visibility": "public",
       "createdAt": "2026-12-18",
       "updatedAt": "2026-12-19",
-      "commitsCount": 62,
+      "commitsCount": 67,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
@@ -457,6 +457,7 @@
       },
       "highlights": {
         "ko": [
+          "👤 작성자 프로필 IndexedDB tld_author_db · Firestore user_profile(project_keys) · 공개↔비공개 원탭 전환 #toggleVisBtn · 프로필 재사용 토글 · sw tld-v29",
           "✍️ 비밀번호 6~32자 · 오늘 글 🌐 모두보기 이관 — 공백 제외 영문·숫자·특수문자 · Firestore essays/2026-12-19-unfinished-floor-house(author Joshua) · posts.json posts [] · sw tld-v28",
           "✍️ 긴 글 쓰기 write.html · EssayStore — 6자리 비밀번호 SHA-256(salt:pin) 해시 · 🔒 나만보기 localStorage · 🌐 모두보기 Firestore essays(joshua-24f46) · 누구나 쓰기·수정·삭제 · sw tld-v27",
           "🔳 공유 카드 QR·글 직링크 자동복사 — 1080×1350 유리 카드 우하단 흰 패드 순수 JS QR(ECC M·Version 1~10) · '전문 읽기 →' 꼬리말 · navigator.share와 함께 #/post/{id} 클립보드 자동 복사 · sw tld-v26",
@@ -476,6 +477,7 @@
           "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle"
         ],
         "en": [
+          "👤 Author profile in IndexedDB tld_author_db & Firestore user_profile (project_keys) · one-tap public/private toggle · profile reuse toggle · sw tld-v29",
           "✍️ PIN 6–32 chars · today's essay moved to 🌐 public — letters, digits, symbols (no spaces) · Firestore essays/2026-12-19-unfinished-floor-house (author Joshua) · posts.json posts [] · sw tld-v28",
           "✍️ Long-form write.html · EssayStore — 6-digit PIN SHA-256(salt:pin) hash · 🔒 private localStorage · 🌐 public Firestore essays (joshua-24f46) · write/edit/delete · sw tld-v27",
           "🔳 Share-card QR & direct-link auto copy — pure-JS QR encoder (ECC M, Version 1-10) on a white rounded pad at the card's bottom-right · '전문 읽기 →' footer · clipboard auto-copy of the #/post/{id} link alongside navigator.share · sw tld-v26",
@@ -505,7 +507,9 @@
         "Glassmorphism",
         "PWA",
         "LocalStorage",
-        "Franklin"
+        "Franklin",
+        "IndexedDB",
+        "Firestore"
       ],
       "commitSeries": [
         {
@@ -534,7 +538,7 @@
         },
         {
           "date": "12-19",
-          "count": 33
+          "count": 38
         }
       ]
     }
@@ -782,6 +786,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1219-tld-author-profile-visibility-toggle",
+      "date": "2026-12-19",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "작성자 프로필 IndexedDB·user_profile · 공개↔비공개 원탭 전환",
+        "en": "Author profile · one-tap public/private toggle"
+      },
+      "detail": {
+        "ko": "IndexedDB tld_author_db profiles/current(닉네임·pinHash·salt·projectKeys) · 재방문 write.html 닉네임 자동 채움·같은 비번 재사용 토글(새 비번 전환) · ?edit 게이트 1탭 빠른 통과 · Firestore user_profile/{profileId} upsert(project_keys 합집합 · 평문 0) · verifyAuthorProfile · blog.html #toggleVisBtn 🌐 공개로↔🔒 비공개로(틀린 비번 거부 · 기기 프로필 일치 1탭 통과 · 삭제 실패 롤백 · 중복 0건 · 목록·배지 즉시 갱신) · 🧹 로컬캐시 초기화가 두 IndexedDB 보존 · sw tld-v29 · 로컬·라이브 390×844 81/81 PASS(콘솔 에러 0 · 넘침 0) · raw HTTP 200·MD5 일치 · main 커밋 67",
+        "en": "IndexedDB tld_author_db profiles/current (nickname, pinHash, salt, projectKeys) · write.html auto-fills nickname and reuses the same PIN via a toggle (new-PIN switch) · ?edit gate one-tap quick pass · Firestore user_profile/{profileId} upsert (project_keys union, no plaintext) · verifyAuthorProfile · blog.html #toggleVisBtn 🌐 public ↔ 🔒 private (wrong PIN rejected, 1-tap pass when device profile matches, rollback on delete failure, zero duplicates, list/badge refresh immediately) · 🧹 cache clear preserves both IndexedDBs · sw tld-v29 · local & live 390×844 81/81 PASS (0 console errors, 0 overflow) · raw HTTP 200 & MD5 match · main commit 67"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/blog.html"
+    },
     {
       "id": "tl-1219-tld-password-6-32-joshua-public",
       "date": "2026-12-19",
