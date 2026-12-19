@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-19",
-      "commitsCount": 202,
+      "commitsCount": 212,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -31,6 +31,7 @@
       },
       "highlights": {
         "ko": [
+          "Firebase Functions Admin 가드 — 2nd Gen Callable(adminHealth · syncAdminClaim · asia-northeast3) · requireAdmin(soromiso@gmail.com 전용) · Custom Claim {admin:true, roles:[user,admin]} · Storage CORS · GitHub Actions main 푸시 자동 배포",
           "Firebase Auth — Google·이메일 로그인/회원가입·인증 메일·비밀번호 찾기 · 이메일 가입 직후 signOut 후 로그인 화면 전환 · Google 로그인 즉시 완료(세션 유지) · 미인증 로그인 차단(이메일 인증 필요 토스트) · user_profile/{uid} isEmailVerified·joinedDt·latestLoginDt·roles(admin=soromiso@gmail.com) · PickleToast 공통 유리 토스트",
           "Firestore dashboard/current 데이터 캐시 — localStorage pickle-dash:data-cache-v1 · metaKey 비교 1회 읽기 · 실패 시 data/dashboard.json 폴백 · sync_firebase_dashboard.py",
           "로컬 에이전트 표준화 — AGENTS.md·CLAUDE.md·.agents/rules(디자인·배포)·.agents/skills(390×844 검증·대시보드 갱신)",
@@ -39,6 +40,7 @@
           "더보기 메뉴 공유 복사 & 말랑한 PWA 아이콘 4종"
         ],
         "en": [
+          "Firebase Functions admin guard — 2nd Gen callables (adminHealth, syncAdminClaim, asia-northeast3) · requireAdmin (soromiso@gmail.com only) · Custom Claim {admin:true, roles:[user,admin]} · Storage CORS · GitHub Actions auto-deploy on main push",
           "Firebase Auth — Google & email sign-in/sign-up, verification email, password reset · sign out right after email signup and show login tab · Google login completes immediately · block unverified login (Email verification required toast) · user_profile/{uid} isEmailVerified, joinedDt, latestLoginDt, roles (admin only for soromiso@gmail.com) · shared PickleToast glass toast",
           "Firestore dashboard/current data cache — localStorage pickle-dash:data-cache-v1, single metaKey check, data/dashboard.json fallback, sync_firebase_dashboard.py",
           "Local-agent standardization — AGENTS.md, CLAUDE.md, .agents/rules (design, deploy) & .agents/skills (390×844 verify, dashboard update)",
@@ -89,7 +91,7 @@
         },
         {
           "date": "12-19",
-          "count": 58
+          "count": 68
         }
       ],
       "goalProgress": {
@@ -795,6 +797,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1219-firebase-functions-admin-guard",
+      "date": "2026-12-19",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "Firebase Functions Admin 가드 · Custom Claim · Storage CORS",
+        "en": "Firebase Functions admin guard · Custom Claim · Storage CORS"
+      },
+      "detail": {
+        "ko": "Pickle Dashboard — 2nd Gen Functions(requireAdmin · adminHealth · syncAdminClaim · asia-northeast3 · nodejs20) · firebase.json · .firebaserc · soromiso@gmail.com Custom Claim {admin:true, roles:[user,admin]} · Storage CORS(https://githubjoshuapark.github.io · localhost) · scripts/firebase_set_admin_claim.py · firebase_storage_cors.py · GitHub Actions deploy-functions.yml(main 푸시 자동 배포)",
+        "en": "Pickle Dashboard — 2nd Gen Functions (requireAdmin, adminHealth, syncAdminClaim, asia-northeast3, nodejs20) · firebase.json · .firebaserc · soromiso@gmail.com Custom Claim {admin:true, roles:[user,admin]} · Storage CORS (githubjoshuapark.github.io, localhost) · scripts/firebase_set_admin_claim.py, firebase_storage_cors.py · GitHub Actions deploy-functions.yml (auto-deploy on main push)"
+      },
+      "url": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/"
+    },
     {
       "id": "tl-1219-tld-auth-modal",
       "date": "2026-12-19",
