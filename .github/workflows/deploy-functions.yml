@@ -57,11 +57,11 @@ jobs:
             echo "Repository secret FIREBASE_SERVICE_ACCOUNT_JOSHUA_24F46 확인됨 — 값은 출력하지 않습니다."
           fi
 
-      - name: Setup Node.js 20
+      - name: "Setup Node.js 22 (Firebase CLI 요구: >=22 · Functions 런타임은 nodejs20)"
         if: steps.secret.outputs.available == 'true'
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
           cache-dependency-path: functions/package-lock.json
 
