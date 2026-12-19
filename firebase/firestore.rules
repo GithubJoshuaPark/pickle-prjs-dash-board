@@ -1,30 +1,38 @@
-
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // 《여백의 기록》 긴 글(essays) — 2026-12-19 Firebase Auth · authorUid 소유권 일원화
+    //  · 🌐 모두보기(visibility != 'private') : 누구나 읽기
+    //  · 🔒 나만보기(visibility == 'private') : 로그인한 작성자 본인만 읽기
+    //  · 쓰기(create/update/delete) : 로그인한 작성자 본인(authorUid == auth.uid)만
     match /essays/{essayId} {
-      allow read: if true;
-      allow create, update: if request.resource.data.trackId == 'simpleEssay'
-        && request.resource.data.body is string && request.resource.data.body.size() <= 20000
-        && request.resource.data.title is string && request.resource.data.title.size() <= 120
-        && request.resource.data.author is string && request.resource.data.author.size() <= 30
-        && request.resource.data.pinHash is string && request.resource.data.pinHash.size() == 64
-        && request.resource.data.visibility == 'public'
-        && request.resource.data.id == essayId;
-      allow delete: if true;
+      function isValidEssay(d) {
+        return d.id == essayId
+          && d.trackId == 'simpleEssay'
+          && d.body is string && d.body.size() <= 20000
+          && d.title is string && d.title.size() <= 120
+          && d.author is string && d.author.size() <= 30
+          && d.authorUid is string && d.authorUid == request.auth.uid
+          && d.visibility in ['public', 'private'];
+      }
+      allow read: if (resource.data.visibility != 'private')
+        || (request.auth != null && request.auth.uid == resource.data.authorUid);
+      allow create: if request.auth != null
+        && isValidEssay(request.resource.data);
+      allow update: if request.auth != null
+        && resource.data.authorUid == request.auth.uid
+        && request.resource.data.authorUid == request.auth.uid
+        && isValidEssay(request.resource.data);
+      allow delete: if request.auth != null
+        && resource.data.authorUid == request.auth.uid;
     }
-    match /user_profile/{profileId} {
-      allow read: if true;
-      allow create, update: if request.resource.data.id == profileId
-        && request.resource.data.nickname is string && request.resource.data.nickname.size() >= 1 && request.resource.data.nickname.size() <= 30
-        && request.resource.data.pinHash is string && request.resource.data.pinHash.size() == 64
-        && request.resource.data.salt is string;
-    }
-    match /expressions/{docId} { allow read: if true; allow write: if false; }
-    match /dashboard/{docId}   { allow read: if true; allow write: if false; }
-    match /user_profile/{profileId} {
+
+    // 사용자 프로필 = Firebase Auth 계정 문서(user_profile/{uid}) — 단일 통합 규칙
+    //  · 본인만 읽고 쓴다(이메일·역할 같은 계정 정보 공개 읽기 금지)
+    //  · 예전 ThreeLinesDiary PIN 프로필(nickname·pinHash·salt) 중복 블록은 제거됐다
+    match /user_profile/{uid} {
       function isSelf() {
-        return request.auth != null && request.auth.uid == profileId;
+        return request.auth != null && request.auth.uid == uid;
       }
       function expectedRoles() {
         return request.auth.token.email == 'soromiso@gmail.com' ? ['user', 'admin'] : ['user'];
@@ -39,31 +47,16 @@ service cloud.firestore {
           && d.roles is list
           && d.roles == expectedRoles();
       }
-      function isAuthDoc() {
-        return exists(/databases/$(database)/documents/user_profile/$(profileId))
-          && resource.data.keys().hasAny(['roles', 'isEmailVerified']);
-      }
-      function isDiaryProfile(d) {
-        return d.id == profileId
-          && d.nickname is string && d.nickname.size() >= 1 && d.nickname.size() <= 30
-          && d.pinHash is string && d.pinHash.size() == 64
-          && d.salt is string
-          && !d.keys().hasAny(['roles', 'isEmailVerified']);
-      }
-
-      allow read: if resource == null
-        || !resource.data.keys().hasAny(['roles', 'isEmailVerified'])
-        || (request.auth != null && request.auth.uid == profileId);
-
-      allow create: if (isSelf() && isAuthShape(request.resource.data))
-        || (isDiaryProfile(request.resource.data) && !isAuthDoc());
-
-      allow update: if (isSelf()
-          && isAuthShape(request.resource.data)
-          && request.resource.data.email == resource.data.email
-          && request.resource.data.roles == resource.data.roles
-          && request.resource.data.joinedDt == resource.data.joinedDt)
-        || (isDiaryProfile(request.resource.data) && !isAuthDoc());
+      allow read: if isSelf();
+      allow create: if isSelf() && isAuthShape(request.resource.data);
+      allow update: if isSelf()
+        && isAuthShape(request.resource.data)
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.roles == resource.data.roles
+        && request.resource.data.joinedDt == resource.data.joinedDt;
     }
+
+    match /expressions/{docId} { allow read: if true; allow write: if false; }
+    match /dashboard/{docId}   { allow read: if true; allow write: if false; }
   }
 }
