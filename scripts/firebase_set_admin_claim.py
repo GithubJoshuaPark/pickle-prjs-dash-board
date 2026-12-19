@@ -2,11 +2,12 @@
 """
 Firebase Auth Custom Claim(Admin) 관리 (`scripts/firebase_set_admin_claim.py`)
 
-Firebase 프로젝트 `joshua-24f46` 의 Admin 계정(`soromiso@gmail.com`)에
+Firebase 프로젝트 `joshua-24f46` 의 Admin 계정에
 `{ "admin": true, "roles": ["user", "admin"] }` Custom Claim 을 조회·설정·검증한다.
+대상 이메일은 소스에 하드코딩하지 않고 `--email` 또는 환경변수 `ADMIN_EMAIL` 로 받는다.
 
     --get     현재 Custom Claim(uid · emailVerified · customAttributes 파싱 결과)
-    --set     soromiso@gmail.com 에 admin·roles claim 보장(기존 다른 claim 은 유지)
+    --set     대상 계정에 admin·roles claim 보장(기존 다른 claim 은 유지)
               실행 후 accounts:lookup 으로 재조회해 반영을 확인한다.
     --verify  admin === true && roles 에 'admin' 포함 여부 확인 (exit 0 / 1)
     --dry-run --set 과 함께 쓰면 변경 예정 claim 만 보여 주고 실제 변경은 하지 않는다.
@@ -17,18 +18,18 @@ Firebase 프로젝트 `joshua-24f46` 의 Admin 계정(`soromiso@gmail.com`)에
 API: Identity Toolkit v1 `projects/joshua-24f46/accounts:lookup` · `accounts:update` (REST)
 
 사용 예 (저장소 루트에서):
-    python3 scripts/firebase_set_admin_claim.py --get
-    python3 scripts/firebase_set_admin_claim.py --set --dry-run
-    python3 scripts/firebase_set_admin_claim.py --set --email soromiso@gmail.com
-    python3 scripts/firebase_set_admin_claim.py --get
-    python3 scripts/firebase_set_admin_claim.py --verify
-    python3 scripts/firebase_set_admin_claim.py --get --json-out /tmp/admin-claim.json
+    python3 scripts/firebase_set_admin_claim.py --get --email admin@example.com
+    python3 scripts/firebase_set_admin_claim.py --set --dry-run --email admin@example.com
+    python3 scripts/firebase_set_admin_claim.py --set --email admin@example.com
+    python3 scripts/firebase_set_admin_claim.py --verify --email admin@example.com
+    ADMIN_EMAIL=admin@example.com python3 scripts/firebase_set_admin_claim.py --get --json-out /tmp/admin-claim.json
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -45,7 +46,7 @@ from firebase_rules_common import (  # noqa: E402
 )
 
 # ── 대상 ────────────────────────────────────────────────────────────────────────
-ADMIN_EMAIL = "soromiso@gmail.com"
+# 대상 이메일은 소스에 두지 않는다 — --email 인자 또는 환경변수 ADMIN_EMAIL 로 받는다.
 ADMIN_CLAIMS = {"admin": True, "roles": ["user", "admin"]}
 IDENTITY_TOOLKIT_BASE = "https://identitytoolkit.googleapis.com/v1"
 LOOKUP_URL = f"{IDENTITY_TOOLKIT_BASE}/projects/{PROJECT_ID}/accounts:lookup"
@@ -166,21 +167,24 @@ def main() -> int:
         description="Firebase Auth(joshua-24f46) Admin Custom Claim 조회·설정·검증",
         epilog=(
             "예시:\n"
-            "  python3 scripts/firebase_set_admin_claim.py --get\n"
-            "  python3 scripts/firebase_set_admin_claim.py --set --dry-run\n"
-            "  python3 scripts/firebase_set_admin_claim.py --set --email soromiso@gmail.com\n"
-            "  python3 scripts/firebase_set_admin_claim.py --verify\n"
+            "  python3 scripts/firebase_set_admin_claim.py --get --email admin@example.com\n"
+            "  python3 scripts/firebase_set_admin_claim.py --set --dry-run --email admin@example.com\n"
+            "  python3 scripts/firebase_set_admin_claim.py --set --email admin@example.com\n"
+            "  python3 scripts/firebase_set_admin_claim.py --verify --email admin@example.com\n"
         ),
     )
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument("--get", action="store_true", help="현재 Custom Claim 조회")
     mode.add_argument("--set", action="store_true", help="admin·roles claim 설정(기존 다른 claim 유지)")
     mode.add_argument("--verify", action="store_true", help="admin === true && roles 에 admin 포함 확인")
-    ap.add_argument("--email", default=ADMIN_EMAIL, help=f"대상 이메일(기본 {ADMIN_EMAIL})")
+    ap.add_argument("--email", default=os.environ.get("ADMIN_EMAIL", ""), help="대상 이메일(또는 환경변수 ADMIN_EMAIL)")
     ap.add_argument("--dry-run", action="store_true", help="--set 과 함께: 변경 예정 claim 만 출력(실제 변경 없음)")
     ap.add_argument("--credentials", default=None, help="서비스 계정 JSON 경로(선택)")
     ap.add_argument("--json-out", default="", help="결과 요약 JSON 저장 경로(선택)")
     args = ap.parse_args()
+    if not str(args.email).strip():
+        raise RulesToolError("대상 이메일이 필요합니다: --email <이메일> 또는 환경변수 ADMIN_EMAIL 을 지정하세요.")
+    args.email = str(args.email).strip()
 
     credentials_path = find_credentials(args.credentials)
     token = get_access_token(credentials_path)
