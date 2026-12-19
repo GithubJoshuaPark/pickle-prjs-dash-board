@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-19",
-      "commitsCount": 160,
+      "commitsCount": 171,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -31,12 +31,14 @@
       },
       "highlights": {
         "ko": [
+          "Firestore dashboard/current 데이터 캐시 — localStorage pickle-dash:data-cache-v1 · metaKey 비교 1회 읽기 · 실패 시 data/dashboard.json 폴백 · sync_firebase_dashboard.py",
           "로컬 에이전트 표준화 — AGENTS.md·CLAUDE.md·.agents/rules(디자인·배포)·.agents/skills(390×844 검증·대시보드 갱신)",
           "요약 · 시계열 2탭 극단적 단순 UI & Dark/White 토글",
           "data/dashboard.json + GitHub 라이브 커밋 2중 동기화",
           "더보기 메뉴 공유 복사 & 말랑한 PWA 아이콘 4종"
         ],
         "en": [
+          "Firestore dashboard/current data cache — localStorage pickle-dash:data-cache-v1, single metaKey check, data/dashboard.json fallback, sync_firebase_dashboard.py",
           "Local-agent standardization — AGENTS.md, CLAUDE.md, .agents/rules (design, deploy) & .agents/skills (390×844 verify, dashboard update)",
           "2-tab Summary & Timeline UI with Dark/White theme toggle",
           "Dual sync: data/dashboard.json + live GitHub commits",
@@ -85,7 +87,7 @@
         },
         {
           "date": "12-19",
-          "count": 15
+          "count": 27
         }
       ],
       "goalProgress": {
@@ -109,7 +111,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-19",
-      "commitsCount": 181,
+      "commitsCount": 186,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -120,6 +122,7 @@
       },
       "highlights": {
         "ko": [
+          "Firebase(joshua-24f46) 캐시 고도화 — Storage MP3 IndexedDB(de_audio_cache_v1) 영구 캐시·Firestore expressions(meta+track_en·track_ja) 1회 읽기·localStorage de_expressions_cache_v1·실패 시 data/expressions.json→내장 DATA 폴백·SW v21",
           "로컬 에이전트 표준화 — AGENTS.md·CLAUDE.md·.agents/rules(디자인·배포)·.agents/skills(390×844 검증·표현 추가)",
           "월간 비교·연간 회고(더보기 📊) — 이번 달 vs 지난 달 4지표 델타 배지 · 12개월 막대 그래프 · 1080×1350 연간 회고 카드 공유·PNG 저장",
           "상단 바 정리 — 139 Eng + ··· 더보기만 남기고 테마·글자 크기(Aa)·UI 언어(한/En/日)·공유를 더보기 메뉴로 통합",
@@ -141,6 +144,7 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "Firebase cache upgrade — IndexedDB de_audio_cache_v1 MP3 cache, Firestore expressions (meta + track_en/track_ja), localStorage de_expressions_cache_v1, static JSON → embedded DATA fallback, SW v21",
           "Local-agent standardization — AGENTS.md, CLAUDE.md, .agents/rules (design, deploy) & .agents/skills (390×844 verify, add expressions)",
           "Monthly compare & yearly review (More → 📊) — this month vs last month 4-metric delta badges, 12-month bar chart, 1080×1350 yearly review card share & PNG save",
           "Clean topbar — 139 Eng + ··· More only; theme, font size (Aa), UI language (한/En/日) and share moved into the More menu",
@@ -202,7 +206,7 @@
         },
         {
           "date": "12-19",
-          "count": 18
+          "count": 23
         }
       ],
       "goalProgress": {
@@ -210,7 +214,7 @@
           "ko": "핵심 표현 1,000개 1차 목표",
           "en": "1,000 Expressions Goal (Phase 1)"
         },
-        "current": 427,
+        "current": 431,
         "target": 1000,
         "unit": {
           "ko": "개",
@@ -786,6 +790,36 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1219-dee-firebase-storage-firestore-cache",
+      "date": "2026-12-19",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "Firebase Storage MP3 · Firestore 표현 · IndexedDB 캐시 (SW v21)",
+        "en": "Firebase Storage MP3 · Firestore expressions · IDB cache"
+      },
+      "detail": {
+        "ko": "IndexedDB de_audio_cache_v1(store audio · keyPath path) MP3 영구 캐시 · Storage daily-express/audio → GitHub ./audio 폴백 · Firestore expressions/meta+track_en·track_ja(재방문 1회 · 변경 3회) · localStorage de_expressions_cache_v1 · 실패 시 data/expressions.json → 내장 DATA 폴백 · sync_firebase_data.py · sync_firebase_media.py(862 MP3 MD5 중복 스킵) · sw daily-express-sw-v21 외부 요청 제외 · 390×844 55/55 PASS · main 커밋 186",
+        "en": "IndexedDB de_audio_cache_v1 (store audio, keyPath path) MP3 cache · Storage daily-express/audio → GitHub ./audio fallback · Firestore expressions/meta + track_en/track_ja (1 read on revisit, 3 on change) · localStorage de_expressions_cache_v1 · static JSON → embedded DATA fallback · sync_firebase_data.py · sync_firebase_media.py (862 MP3, MD5 skip) · sw daily-express-sw-v21 bypasses external requests · 390×844 55/55 PASS · main commit 186"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1219-dash-firestore-data-cache",
+      "date": "2026-12-19",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "Firestore dashboard/current · localStorage 데이터 캐시",
+        "en": "Firestore dashboard/current · localStorage data cache"
+      },
+      "detail": {
+        "ko": "pickle-dash:data-cache-v1 봉투 · Firestore dashboard/current(metaKey 비교 1회 읽기) · 실패/미적재 시 data/dashboard.json 폴백 · sync_firebase_dashboard.py(--dry-run) · 🧹 로컬 캐시 초기화 세 키 보존 · 390×844 31/31 PASS · main 커밋 171",
+        "en": "pickle-dash:data-cache-v1 envelope · Firestore dashboard/current (single metaKey check) · data/dashboard.json fallback · sync_firebase_dashboard.py (--dry-run) · clear-cache keeps settings, removes three cache keys · 390×844 31/31 PASS · main commit 171"
+      },
+      "url": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/"
+    },
     {
       "id": "tl-1219-tld-author-profile-visibility-toggle",
       "date": "2026-12-19",
