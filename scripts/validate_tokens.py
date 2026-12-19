@@ -136,11 +136,12 @@ def validate_dashboard(data: dict) -> list[dict]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate noun-form tokenization in dashboard.json")
+    default_path = Path(__file__).resolve().parent.parent / "data" / "dashboard.json"
     parser.add_argument(
         "json_path",
         nargs="?",
-        default="pickle-prjs-dash-board/data/dashboard.json",
-        help="Path to dashboard.json",
+        default=str(default_path),
+        help="Path to dashboard.json (기본값: 저장소 루트 기준 data/dashboard.json)",
     )
     parser.add_argument("--fix", action="store_true", help="Auto-normalize simple issues (backticks, endings)")
     args = parser.parse_args()
@@ -159,6 +160,7 @@ def main() -> int:
             ("learning", "title", 60),
             ("timeline", "title", 60),
             ("tasks", "title", 60),
+            ("calendarEvents", "title", 60),
         ]:
             for item in data.get(section, []):
                 val = item.get(field)
