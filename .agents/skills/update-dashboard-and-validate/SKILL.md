@@ -144,3 +144,15 @@ sys.exit(1 if errs else 0)
 - [ ] main 커밋·푸시 → raw HTTP 200 + MD5 일치 → 라이브 HTTP 200 + Playwright 재확인
 - [ ] 스크린샷은 저장소 밖에만 있다
 ```
+
+---
+
+## UI i18n 후속 절차 (2026-12-19~ · 필수)
+
+UI 문구·라벨을 추가·수정하면 같은 작업에서 반드시 함께 처리한다(`00-design-ui.md` §12 · `AGENTS.md` §3.6·§5.3):
+
+1. `data/pickle-prjs-dash-board_i18n.json`의 `strings.ko`·`strings.en` **두 언어 모두** 키를 채운다(빈 값 금지·`{placeholder}` 동일·평탄 키). `index.html`에서 `t('key')`로 참조한다.
+2. `python3 scripts/sync_rtdb_i18n.py --project pickle-prjs-dash-board --validate --bump --embed --deploy --verify` → (변경 시 `version` +1·`updatedAt` 갱신) `index.html` 내장 `I18N_BUILTIN` 갱신 → RTDB `/i18n/pickle-prjs-dash-board` 반영 → 공개 GET HTTP 200·version·본문 일치.
+3. `python3 scripts/validate_i18n.py --all` PASS(exit 0): 스키마·언어 정합성·`{placeholder}`·`t('key')` 미등록 참조·내장 사본 일치.
+4. 배포 후 라이브 390×844에서 `localStorage['pickle-prjs-dash-board_i18n_v1']` 기록·RTDB `version.json` HTTP 200을 확인한다. `🧹 로컬 캐시 초기화`는 이 키를 지우지 않는다.
+5. 인증 키·토큰은 저장소에 넣지 않는다. 정본 스크립트는 이 저장소 `scripts/`, `DailyEnglishExpress`·`ThreeLinesDiary`에도 같은 사본을 둔다.
