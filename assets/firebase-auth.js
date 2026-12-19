@@ -117,6 +117,9 @@
 
   function handleAuthState(user) {
     if (flowDepth > 0) return;   // 진행 중인 흐름이 끝날 때 settle() 이 상태를 확정한다
+    /* 가입 직후 signOut 처럼 빠르게 바뀐 뒤 뒤늦게 도착한 이벤트는 SDK 의 실제 currentUser 를 기준으로 판단한다 */
+    var actual = (ctx && ctx.auth) ? ctx.auth.currentUser : user;
+    if (actual !== user) user = actual;
     if (!user) {
       settled = null;
       pendingRoles = null;
@@ -482,6 +485,44 @@
     });
   }
 
+  /* Chrome 에서 팝업이 accounts.google.com(COOP) 으로 넘어가면 SDK 의 popup.closed 확인이 막혀
+   * 사용자가 팝업을 닫아도 signInWithPopup Promise 가 끝나지 않는다.
+   * → 메인 창 포커스 복귀 + 4초 유예, 또는 150초 상한으로 취소 처리한다(팝업 차단·닫힘과 같은 cancelled). */
+  function signInWithPopupGuarded(c, provider) {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var focusTimer = null;
+      var maxTimer = null;
+      function cleanup() {
+        try { if (global.removeEventListener) global.removeEventListener('focus', onFocus); } catch (_) {}
+        if (focusTimer) { clearTimeout(focusTimer); focusTimer = null; }
+        if (maxTimer) { clearTimeout(maxTimer); maxTimer = null; }
+      }
+      function settle(fn, val) {
+        if (done) return;
+        done = true;
+        cleanup();
+        fn(val);
+      }
+      function onFocus() {
+        if (done) return;
+        if (focusTimer) clearTimeout(focusTimer);
+        focusTimer = setTimeout(function () {
+          if (done) return;
+          settle(reject, makeErr('auth/popup-closed-by-user'));
+        }, 4000);
+      }
+      maxTimer = setTimeout(function () {
+        settle(reject, makeErr('auth/popup-timeout'));
+      }, 150000);
+      try { if (global.addEventListener) global.addEventListener('focus', onFocus); } catch (_) {}
+      c.authMod.signInWithPopup(c.auth, provider).then(
+        function (r) { settle(resolve, r); },
+        function (e) { settle(reject, e); }
+      );
+    });
+  }
+
   function signInWithGoogle() {
     return runFlow(async function () {
       var c = await ensureCtx();
@@ -493,7 +534,7 @@
       } catch (_) {}
       var cred;
       try {
-        cred = await c.authMod.signInWithPopup(c.auth, provider);
+        cred = await signInWithPopupGuarded(c, provider);
       } catch (e) {
         var code = codeOf(e);
         if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
@@ -504,7 +545,7 @@
             return { ok: false, status: 'error', code: codeOf(e2) };
           }
         }
-        if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request' || code === 'auth/user-cancelled') {
+        if (code.indexOf('popup-closed-by-user') >= 0 || code === 'auth/cancelled-popup-request' || code === 'auth/user-cancelled' || code === 'auth/popup-timeout') {
           return { ok: false, status: 'cancelled', code: 'cancelled' };
         }
         throw e;
