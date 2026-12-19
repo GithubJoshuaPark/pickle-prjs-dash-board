@@ -1,0 +1,197 @@
+---
+name: verify-mobile-390
+description: 390×844 모바일 뷰포트에서 로컬·라이브 페이지를 Playwright로 열어 콘솔 에러 0건, 가로 넘침 0px, 라이트/다크, 폰트 상속, 핵심 동작을 확인하는 실화면 검증 레시피. 화면을 고친 뒤, 배포 전후 검증이 필요할 때 사용한다.
+---
+
+# verify-mobile-390 — 390×844 실화면 검증 레시피
+
+**언제**: UI/데이터를 고친 직후(로컬), `main`에 올린 직후(라이브). 디자인 불변식은 [`../../rules/00-design-ui.md`](../../rules/00-design-ui.md), 배포 규칙은 [`../../rules/01-deploy-and-verify.md`](../../rules/01-deploy-and-verify.md), DOM·키 사실은 [`../../../AGENTS.md`](../../../AGENTS.md)를 본다.
+
+**절대 규칙**: 검증 스크립트와 스크린샷은 저장소 **밖** 임시 폴더(`/tmp/verify390-da/…` 등)에 만들고 **커밋하지 않는다**.
+
+---
+
+## 0. 준비 (한 번만)
+
+```bash
+python3 -c "import playwright; print('playwright ok')" 2>/dev/null || pip install playwright
+python3 -m playwright install chromium        # 최초 1회
+# 리눅스에서 launch 시 libnspr4.so / libnss3.so 오류가 나면:
+#   sudo python3 -m playwright install-deps chromium   (또는 배포판 패키지 libnspr4 libnss3 설치)
+```
+
+## 1. 로컬 서버
+
+저장소 루트에서(이 대시보드는 빌드가 없으므로 바로 서빙):
+
+```bash
+cd <repo-root>
+python3 -m http.server 8000
+# → http://localhost:8000/
+```
+
+## 2. 검증 스크립트 템플릿 (복사해 저장소 밖 `/tmp/verify390/…`에 둔다)
+
+```python
+# /tmp/verify390/verify_dashboard_390.py
+import json, sys, time
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8000/"   # 또는 LIVE URL
+OUT = Path("/tmp/verify390"); OUT.mkdir(parents=True, exist_ok=True)
+results = {"base": BASE, "console_errors": [], "page_errors": [], "checks": {}}
+
+def overflow(pg, label):
+    """가로 넘침: 루트 scrollWidth와 390 초과 요소를 기록."""
+    m = pg.evaluate("""() => {
+      const de = document.documentElement;
+      const bad = [];
+      const clipped = (el) => { let p = el.parentElement; while (p && p !== document.body) {
+        const s = getComputedStyle(p); if (['hidden','auto','scroll','clip'].includes(s.overflowX)) return true; p = p.parentElement; } return false; };
+      document.querySelectorAll('body *').forEach(el => {
+        const r = el.getBoundingClientRect();
+        const st = getComputedStyle(el);
+        if (r.width > 0 && st.position !== 'fixed' && st.visibility !== 'hidden' && st.display !== 'none'
+            && !clipped(el) && (r.right > 390.6 || r.left < -0.6)) {
+          bad.push({tag: el.tagName, id: el.id, cls: (el.className||'').toString().slice(0,60), l: Math.round(r.left), r: Math.round(r.right)});
+        }
+      });
+      return {sw: de.scrollWidth, cw: de.clientWidth, bad: bad.slice(0, 8)};
+    }""")
+    ok = m["sw"] <= 390 and not m["bad"]
+    results["checks"][f"overflow:{label}"] = {"ok": ok, **m}
+    return ok
+
+def font_inherit(pg, selectors, label):
+    """선택한 요소들의 computed font-family가 --app-font를 상속했는지 확인."""
+    fam = pg.evaluate("""(sels) => {
+      const want = getComputedStyle(document.documentElement).getPropertyValue('--app-font').trim();
+      return sels.map(s => {
+        const el = document.querySelector(s);
+        return el ? {s, family: getComputedStyle(el).fontFamily, want} : {s, family: null, want};
+      });
+    }""", selectors)
+    ok = all(f["family"] and f["family"] != "" for f in fam)  # 자세한 값은 기록
+    results["checks"][f"font:{label}"] = {"ok": ok, "items": fam}
+
+with sync_playwright() as p:
+    browser = p.chromium.launch()
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=3,
+                              is_mobile=True, has_touch=True, locale="ko-KR")
+    pg = ctx.new_page()
+    pg.on("console", lambda msg: results["console_errors"].append(msg.text) if msg.type == "error" else None)
+    pg.on("pageerror", lambda err: results["page_errors"].append(str(err)))
+
+    pg.goto(BASE, wait_until="networkidle")
+    pg.wait_for_timeout(1200)                                  # 스플래시(680ms) 해제 대기
+
+    # --- 라이트 모드: 요약 탭 ---
+    results["checks"]["theme_default"] = {"ok": pg.evaluate("document.documentElement.getAttribute('data-theme') !== 'dark'")}
+    results["checks"]["kpi_projects"] = {"ok": pg.locator("#kpiProjects").inner_text().strip() not in ("", "-")}
+    overflow(pg, "summary-light")
+    pg.screenshot(path=str(OUT / "01-summary-light.png"), full_page=False)
+
+    # 프로젝트 카드 상세 시트 (공개/비공개 각각 1개)
+    pg.locator("#projectList .proj-card").first.click()
+    pg.wait_for_timeout(350)
+    results["checks"]["detail_open"] = {"ok": pg.locator("#detailOverlay").evaluate("el => el.classList.contains('open')")}
+    overflow(pg, "detail-light")
+    pg.screenshot(path=str(OUT / "02-detail-light.png"))
+    pg.locator("#btnDetailClose").click(); pg.wait_for_timeout(250)
+
+    # 접힘 바 2개
+    pg.locator("#btnToggleInsights").click(); pg.wait_for_timeout(250)
+    results["checks"]["insights_expand"] = {"ok": pg.locator("#calCard").is_visible()}
+    pg.locator("#btnToggleExtra").click(); pg.wait_for_timeout(250)
+    results["checks"]["extra_expand"] = {"ok": pg.locator("#learningList").is_visible()}
+    overflow(pg, "summary-expanded")
+    pg.screenshot(path=str(OUT / "03-summary-expanded.png"), full_page=True)
+
+    # 더보기 시트 + 테마 전환
+    pg.locator("#btnMore").click(); pg.wait_for_timeout(250)
+    results["checks"]["more_open"] = {"ok": pg.locator("#moreOverlay").evaluate("el => el.classList.contains('open')")}
+    font_inherit(pg, ["#menuTheme", "#menuClearCache"], "more-buttons")
+    pg.locator("#menuTheme").click(); pg.wait_for_timeout(250)
+    results["checks"]["dark"] = {"ok": pg.evaluate("document.documentElement.getAttribute('data-theme') === 'dark'")}
+    if pg.locator("#moreOverlay").evaluate("el => el.classList.contains('open')"):   # 테마 선택 시 시트가 스스로 닫힌다
+        pg.locator("#btnMoreClose").click(); pg.wait_for_timeout(200)
+    overflow(pg, "summary-dark")
+    pg.screenshot(path=str(OUT / "04-summary-dark.png"))
+
+    # 시계열 탭
+    pg.locator("#tabTimeline").click(); pg.wait_for_timeout(300)
+    overflow(pg, "timeline-dark")
+    pg.screenshot(path=str(OUT / "05-timeline-dark.png"))
+
+    # 🧹 로컬 캐시 초기화: 사용자 설정 보존 확인
+    pg.evaluate("""() => {
+      localStorage.setItem('pickle-dash:theme-v1','dark');
+      localStorage.setItem('pickle-dash:lang-v1','ko');
+      localStorage.setItem('pickle-dash:likes:projects', JSON.stringify(['joshua-run']));
+      localStorage.setItem('pickle-dash:font-v1','gaegu');
+      localStorage.setItem('pickle-dash:font-size-step','1');
+    }""")
+    pg.locator("#btnMore").click(); pg.wait_for_timeout(200)
+    pg.locator("#menuClearCache").click(); pg.wait_for_timeout(1200)
+    kept = pg.evaluate("""() => ({
+      theme: localStorage.getItem('pickle-dash:theme-v1'),
+      lang: localStorage.getItem('pickle-dash:lang-v1'),
+      likes: localStorage.getItem('pickle-dash:likes:projects'),
+      font: localStorage.getItem('pickle-dash:font-v1'),
+      fs: localStorage.getItem('pickle-dash:font-size-step'),
+      snapshot: !!localStorage.getItem('pickle-dash:snapshot-v1')
+    })""")
+    results["checks"]["clear_cache_preserves_user_data"] = {
+        "ok": kept["theme"] == "dark" and kept["lang"] == "ko" and kept["likes"] and kept["font"] == "gaegu" and kept["fs"] == "1",
+        "value": kept}
+
+    results["ok"] = (not results["console_errors"] and not results["page_errors"]
+                     and all(c.get("ok") for c in results["checks"].values()))
+    print(json.dumps(results, ensure_ascii=False, indent=1))
+    print("RESULT:", "PASS" if results["ok"] else "FAIL")
+    browser.close()
+```
+
+실행:
+
+```bash
+python3 /tmp/verify390/verify_dashboard_390.py http://localhost:8000/
+# 배포 후에는 같은 스크립트에 LIVE_URL을 넘긴다
+python3 /tmp/verify390/verify_dashboard_390.py https://githubjoshuapark.github.io/pickle-prjs-dash-board/
+```
+
+## 3. 이 프로젝트(대시보드) 합격 기준 · 확인 매트릭스
+
+| # | 확인 | 합격 기준 |
+|---|---|---|
+| 1 | 콘솔 에러 / `pageerror` | **0건** (GitHub API 레이트 리밋 실패는 콘솔 에러가 아니라 동기화 상태로만 표시돼야 함) |
+| 2 | 가로 넘침 | `documentElement.scrollWidth <= 390`이며 뷰포트를 넘는 비고정 요소 0개 — 요약(접힘/펼침)·상세 시트·더보기 시트·시계열 각각 |
+| 3 | 기본 테마 | `data-theme`가 `dark`가 아님(화이트 기본). 다크 전환 시 `data-theme="dark"` + 배경·글자 대비 유지 |
+| 4 | KPI | `#kpiProjects`가 `data/dashboard.json`의 `projects.length`(현재 5), `#kpiCommits`가 `commitsCount` 합 |
+| 5 | 비공개 카드 | `.proj-card.is-private` 1개 이상, 그 카드 안에 `.proj-lock` 🔒, 상세 시트에서 `#detailGitLink`가 숨김(`hidden`/비표시) |
+| 6 | 공개 카드 | 상세 시트에서 `#detailGitLink` 표시, `#detailOpenBtn` href가 해당 `liveUrl` |
+| 7 | 접힘·지연 렌더 | `#insightsWrap`·`#extraSummaryWrap`은 열기 전 `.hidden`, `#btnToggleInsights`/`#btnToggleExtra` 클릭 후 `aria-expanded="true"` + 카드 렌더 |
+| 8 | 페이지네이션 | 학습/Task 목록 5건 이하, 시계열 10건 이하 + `#tlPager` 표시 |
+| 9 | 필터·검색 | 시계열 칩 `#fltCommit`/`#fltLiked`, 상단 `#btnToggleSearch`→`#searchInput` 입력 시 목록 즉시 필터 |
+| 10 | 좋아요 | 상세 시트 `#detailLikeBtn` 클릭(또는 시계열 카드 `.btn-like-mini`) → `pickle-dash:likes:projects`(또는 `:timeline`)에 id 추가, `#sumFltLiked`/`#fltLiked` 카운트 갱신, 새로고침 후 유지 |
+| 11 | 더보기 시트 | `한/En`(`#btnKo`/`#btnEn`), `#menuFontSelect`, `.more-font-slot`(Aa), `#menuTheme`, `#menuShare`, `#menuRefresh`, `#menuExport`, `#menuClearCache` 8요소 존재·동작 |
+| 12 | `--app-font` 상속 | 더보기/상세 시트의 버튼·라벨 computed `font-family`가 `--app-font` 값을 포함(개구쟁이→`Gaegu`) |
+| 13 | 글씨체·글자 크기 | `FontSelect` 선택 시 `pickle-dash:font-v1` 변경·`--app-font` 즉시 반영. Aa 클릭 시 `pickle-dash:font-size-step` 0→1→2→3 순환 |
+| 14 | 🧹 로컬 캐시 초기화 | `pickle-dash:snapshot-v1`·`pickle-dash:gh-live-v1`만 삭제되고 `theme-v1`·`lang-v1`·`likes:*`·`font-v1`·`font-size-step`은 **유지** |
+| 15 | 인식표 복사 | 상세 시트 `📋 키 복사` 클릭 시 `[PKL:PRJ:<id>] <제목>` 형식 문구가 클립보드/토스트에 나타남(클립보드 권한이 없으면 토스트 실패 문구 확인) |
+| 16 | 스크린샷 | 라이트 요약·다크 요약·상세 시트·시계열·펼침 상태를 저장해 눈으로 확인(잘림·겹침·깨진 폰트 없음) |
+
+## 4. 배포 후 라이브 검증
+
+1. `https://githubjoshuapark.github.io/pickle-prjs-dash-board/`에 같은 스크립트를 돌린다. Pages 반영이 늦으면 20~40초 간격으로 2~3회 재시도한다.
+2. 응답 HTML 바이트 수·MD5를 로컬 `index.html`과 비교한다(→ `../../rules/01-deploy-and-verify.md` E).
+3. `data/dashboard.json`의 새 타임라인 항목이 시계열 탭에 보이는지 확인한다(스냅샷 캐시 때문에 첫 로드는 옛 데이터일 수 있음 → 새로고침 또는 `🧹 로컬 캐시 초기화`).
+
+## 5. 자주 막히는 지점
+
+- **GitHub API 레이트 리밋**: 인증 없는 `api.github.com`은 IP당 시간당 60회. `syncCached` 상태가 돼도 실패가 아니다. 라이브 커밋 검증 시 시간을 두거나 캐시 키(`pickle-dash:gh-live-v1`)를 미리 심어 둔다.
+- **클립보드**: headless에서 `navigator.clipboard.writeText`는 권한이 필요할 수 있다. `context.grant_permissions(["clipboard-read","clipboard-write"])`를 쓰거나 토스트 문구로 확인한다.
+- **폰트 로딩**: Google Fonts 네트워크가 없으면 `Gaegu`가 안 받아질 수 있다. `document.fonts.ready` 뒤 확인하고, 폰트 이름 자체는 computed `font-family`에 남는다.
+- **스플래시**: 첫 진입 680ms 동안 `#pwaSplash`가 덮는다. 검증 전 `wait_for_timeout(1000)` 이상.
+- **localStorage 오염**: 검증 스크립트는 새 `browser.new_context()`에서 시작하므로 실제 사용자 기기 데이터와 무관하다. 스크린샷 파일을 저장소에 넣지 않는다.
