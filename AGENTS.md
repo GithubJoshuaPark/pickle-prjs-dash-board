@@ -29,6 +29,7 @@
 | 기술 스택 | 단일 정적 `index.html` (HTML + CSS + Vanilla JS, 약 2,999줄 · 106.4 KB, 프레임워크·번들러·빌드 없음). 외부 런타임 요청은 `data/dashboard.json` · GitHub 공개 REST API 2곳 · **Firestore `dashboard/current`** · **Firebase Auth/`user_profile`**(Firebase JS SDK 11.10.0 gstatic CDN 동적 import) |
 | Service Worker | **없음** (`sw.js` 없음). 캐시는 `localStorage` — 1순위 `pickle-dash:data-cache-v1`(Firebase 봉투) → Firestore `dashboard/current` → 실패/미적재 시 `data/dashboard.json` 정적 폴백(레거시 `pickle-dash:snapshot-v1` 미러 유지) |
 | Firebase (`joshua-24f46`) | Firestore `dashboard/current` `{version, updatedAt, contentHash, syncedAt, itemCount, json}` 읽기 전용 공개 · 적재는 `scripts/sync_firebase_dashboard.py`(서비스 계정/ADC, 비밀값 없음) · **Auth(Google·이메일/비밀번호) + `user_profile/{uid}`** (`assets/firebase-auth.js`, §3.5) · 보안 규칙 관리 `firebase/` + `scripts/firebase_*_rules.py`(§5.2) · 공개 웹 클라이언트 설정만 코드에 있음 |
+| UI i18n (`joshua-24f46` RTDB) | `data/pickle-prjs-dash-board_i18n.json`(정본 · `version` 1 · `langs [ko,en]` · 80키×2) → `assets/rtdb-i18n.js`가 ① localStorage `pickle-prjs-dash-board_i18n_v1` 동기 로드 → ② Firebase RTDB `/i18n/pickle-prjs-dash-board` version 비교 후 최신 `strings` → ③ 정적 JSON → ④ `index.html` 내장 `const I18N_BUILTIN` 폴백. RTDB `/i18n`은 공개 읽기 전용(`.read: true`, `.write: false`, `.validate: "false"`), 쓰기는 `scripts/sync_rtdb_i18n.py`(Admin SDK)만 · 검증 `scripts/validate_i18n.py`(§3.6·§5.3) |
 | 최신 확인 시점 데이터 | 프로젝트 5 · 학습 9 · Task 4 · 타임라인 95 · 캘린더 일정 1 · 주간 학습 7행 (2026-12-19 KST 기준 `data/dashboard.json` · Firestore `dashboard/current` 시드 전) |
 | 프로젝트 목록(5) | `pickle-prjs-dash-board`(public) · `daily-english-express`(public) · `joshua-run`(public) · `daily-bible-touch-60`(**private**) · `three-lines-diary`(public) |
 | 목표 | 상단 KPI는 `여정 일수(D+N)` · `프로젝트 (N)` · `누적 커밋` 3알약. KPI `프로젝트`는 공개·비공개를 모두 센다 |
@@ -61,6 +62,7 @@ pickle-prjs-dash-board/
 ├── favicon-32.png                 # 파비콘
 ├── data/
 │   └── dashboard.json             # 정본 데이터 (아래 §4 스키마). 약 8KB. 수정 후 반드시 validate_tokens.py
+│   └── pickle-prjs-dash-board_i18n.json # ★ UI i18n 정본 (projectId pickle-prjs-dash-board · version 1 · ko/en 80키)
 ├── firebase/
 │   ├── firestore.rules            # Firestore 라이브 규칙 그대로 (백업 · 배포 원본, release cloud.firestore)
 │   ├── storage.rules              # Storage 라이브 규칙 그대로 (백업 · 배포 원본)
@@ -72,9 +74,12 @@ pickle-prjs-dash-board/
 │   ├── firebase_firestore_rules.py # Firestore 규칙 --get / --pull / --diff / --dry-run / --deploy (--yes)
 │   ├── firebase_storage_rules.py  # Storage 규칙 --get / --pull / --diff / --dry-run / --deploy (--yes)
 │   └── firebase_rtdb_rules.py     # RTDB 규칙 --get / --pull / --diff / --dry-run / --deploy (--yes)
+│   ├── validate_i18n.py           # UI i18n 검증기 --all/--project (스키마·언어 정합성·placeholder·참조 스캔·내장 사본) — 3개 저장소 정본
+│   └── sync_rtdb_i18n.py          # data/*_i18n.json → RTDB /i18n/{projectId} (--validate/--bump/--diff/--deploy/--verify/--embed)
 ├── assets/
 │   ├── og-thumbnail.png           # 1200×630 OpenGraph/Twitter 카드
 │   ├── firebase-data-cache.js     # DashFirebaseData — Firestore dashboard/current 읽기(metaKey 동일 시 unchanged, 실패는 status만)
+│   ├── rtdb-i18n.js               # RtdbI18n — localStorage 캐시 + Firebase RTDB /i18n/{projectId} 버전 비교 + 정적 JSON·내장 사본 폴백
 │   ├── firebase-auth.js           # DashFirebaseAuth — Google·이메일/비밀번호 로그인·가입·인증 메일·비밀번호 찾기·user_profile/{uid} (§3.5)
 │   ├── pickle-toast.js            # PickleToast — PrjBtnStyle 결 유리 토스트 공통 컴포넌트 (info·success·warning·error)
 │   ├── font-select.js             # FontSelect 공통 글씨체 선택 시트 (storageKey 'pickle-dash:font-v1', default 'gaegu', cssVar '--app-font')
@@ -251,6 +256,21 @@ pickle-prjs-dash-board/
 
 ---
 
+### 3.6 UI i18n (JSON 정본 · localStorage 캐시 · Firebase RTDB `/i18n` · 2026-12-19)
+
+- **정본**: `data/pickle-prjs-dash-board_i18n.json` (`projectId` `pickle-prjs-dash-board` · `version` 1 · `defaultLang` `ko` · `langs` `["ko","en"]` · `strings.ko`/`strings.en` 80키). 스키마는 3개 프로젝트 공통: `{projectId, version, updatedAt, defaultLang, langs, strings}`.
+- **런타임**: `index.html`이 `assets/rtdb-i18n.js`(`window.RtdbI18n`)를 `projectId: 'pickle-prjs-dash-board'`로 초기화한다. ① `localStorage['pickle-prjs-dash-board_i18n_v1']` 동기 로드(0ms) → ② 백그라운드에서 RTDB `/i18n/pickle-prjs-dash-board/version.json` 조회, 캐시 버전과 다르면 `/i18n/pickle-prjs-dash-board.json` 전체를 받아 캐시 갱신 + `onUpdate`(`I18N` 교체 → `renderAll()`/`applyStaticLabels()` 재렌더) → ③ RTDB 실패·미적재 시 `./data/pickle-prjs-dash-board_i18n.json` 정적 fetch → ④ `index.html` 내장 `const I18N_BUILTIN = {...};`(정본 JSON 사본, `--embed`로 갱신).
+- **용어**: `t('key')`는 `I18N[lang][key]`를 읽는다. 중첩 객체는 두지 않는다(`statusMap`/`taskIcon` → `statusActive`·`statusStable`·`taskIconDone`·`taskIconInProgress`·`taskIconPending` 로 평탄화).
+- **UI i18n 후속 절차 (필수 — UI 문구 추가·수정 시)**:
+  1. `data/pickle-prjs-dash-board_i18n.json`에 키 추가·수정(`strings.ko`·`strings.en` 모두, 빈 값 금지, `{placeholder}` 이름 언어 간 동일).
+  2. `index.html`에서 `t('key')`로 참조.
+  3. `python3 scripts/sync_rtdb_i18n.py --project pickle-prjs-dash-board --bump --embed --deploy --verify` — 내용이 바뀌었으면 `version` +1·`updatedAt`(KST) 자동 갱신 → `index.html` 내장 `I18N_BUILTIN` 갱신 → RTDB `/i18n/pickle-prjs-dash-board` PUT → 공개 GET HTTP 200·version·본문 일치 확인.
+  4. `python3 scripts/validate_i18n.py --all` (또는 `--project pickle-prjs-dash-board`) → `[PASS]`(exit 0): 스키마 · 언어 간 키 누락/추가 · 빈 값 · `{placeholder}` 불일치 · `t('key')` 미등록 참조 · 내장 사본 일치.
+  5. 배포 후 390×844 라이브 검증에서 `localStorage['pickle-prjs-dash-board_i18n_v1']` 기록·RTDB `version.json` HTTP 200을 확인한다.
+- **보안**: RTDB `/i18n`은 공개 읽기 전용(`.read: true`·`.write: false`·`.validate: "false"` — 상위 루트 임시 `.write` 캐스케이드를 막기 위해 `.validate: "false"`가 필요). 규칙 변경은 `scripts/firebase_rtdb_rules.py --deploy --yes` 로만. 인증 키(`joshua-24f46-adminsdk.json`)·토큰은 저장소에 절대 넣지 않는다(`GOOGLE_APPLICATION_CREDENTIALS` → `~/.config/firebase/joshua-24f46-adminsdk.json`).
+
+---
+
 ## 4. 데이터 스키마 — `data/dashboard.json`
 
 최상위는 객체 하나. `version`(number, 현재 `1`) + 아래 6개 데이터 섹션. **모든 문자열은 UTF-8, 백틱 금지.** 언어별 값은 `{"ko": "...", "en": "..."}` 형태다.
@@ -396,6 +416,7 @@ pickle-prjs-dash-board/
 | `pickle-dash:theme-v1` | `"light"` \| `"dark"` | `<head>` 인라인 스크립트, `applyTheme`, `#menuTheme` | **유지** |
 | `pickle-dash:data-cache-v1` | Firebase 봉투 `{version, updatedAt, contentHash, metaKey, source:'firestore'|'static', syncedAt, data}` | `init`(즉시 렌더) / `DashFirebaseData.loadDashboard`·정적 폴백 | **삭제** |
 | `pickle-dash:snapshot-v1` | `data/dashboard.json` 전체 객체의 JSON 스냅샷(레거시 미러) | `init`(즉시 렌더) / 갱신 시 함께 저장 | **삭제** |
+| `pickle-prjs-dash-board_i18n_v1` | `{projectId, version, updatedAt, defaultLang, langs, strings, _source, _syncedAt}` JSON | `assets/rtdb-i18n.js` — 부팅 즉시 로드, RTDB version 비교로 자동 갱신(§3.6) | **유지** |
 | `pickle-dash:gh-live-v1` | `{ "ts": epoch ms, "commits": [{repo, sha, date, message, url}] }` | `syncGitHubLive` (10분 TTL) | **삭제** |
 | `pickle-dash:lang-v1` | `"ko"` \| `"en"` | `setLanguage` | **유지** |
 | `pickle-dash:likes:projects` | JSON 배열 — 좋아요한 프로젝트 `id` | `loadDashLikes`/`saveDashLikes` | **유지** |
@@ -464,6 +485,31 @@ python3 scripts/firebase_firestore_rules.py --deploy --yes
 - 라이브 규칙을 바꿨다면 이 문서·`README.md`(§5 스니펫)의 설명도 함께 맞춘다.
 - README §5 의 스니펫은 설명용이며, 라이브 Firestore 규칙의 정본은 `firebase/firestore.rules` 다.
 
+### 5.3 UI i18n 검증 · RTDB 동기화 (`scripts/validate_i18n.py` · `scripts/sync_rtdb_i18n.py`, 2026-12-19)
+
+3개 프로젝트(`daily-english-express`, `pickle-prjs-dash-board`, `three-lines-diary`)의 `data/{projectId}_i18n.json`을 검증하고 RTDB `/i18n/{projectId}`에 동기화하는 재사용 스크립트 2종. **정본은 이 저장소 `scripts/`**이며 `DailyEnglishExpress`·`ThreeLinesDiary`의 `scripts/`에도 같은 사본이 있다.
+
+| 스크립트 | 하는 일 | 주요 플래그 |
+|---|---|---|
+| `scripts/validate_i18n.py` | 스키마(`projectId`·`version`≥1·`updatedAt` ISO-8601·`defaultLang`·`langs`·`strings`) · `langs` 간 키 누락/추가 · 빈 값 · `{placeholder}` 불일치 · HTML/JS 미등록 키 참조(`t('key')`; TLD는 `data-i18n*`·`tldT('key')`) · HTML 내장 `I18N_BUILTIN` 일치 — 실패 시 exit 1 | `--all`, `--project <id>`, `--file <path>`, `--no-scan` |
+| `scripts/sync_rtdb_i18n.py` | `data/{projectId}_i18n.json` → RTDB `/i18n/{projectId}` PUT(Admin SDK) · 변경 시 `version` +1·`updatedAt` 갱신 · 로컬 vs RTDB diff · 공개 GET 검증 · HTML 내장 사본 갱신 · 비인증 쓰기 차단 확인 | `--all`, `--project <id>`, `--file`, `--validate`, `--bump`, `--embed`, `--diff`, `--deploy`, `--verify`, `--dry-run`, `--check-write-lock`, `--credentials` |
+
+```bash
+# 검증 (표준 라이브러리만 — 로컬 파일이 없으면 GitHub raw 정본을 검사)
+python3 scripts/validate_i18n.py --all
+python3 scripts/validate_i18n.py --project pickle-prjs-dash-board
+# UI 문구 변경 후: bump(+1) → index.html 내장 사본 → RTDB PUT → 공개 GET 검증
+python3 scripts/sync_rtdb_i18n.py --project pickle-prjs-dash-board --validate --bump --embed --deploy --verify
+# 로컬 vs RTDB 비교 (같으면 exit 0, 다르면 exit 1)
+python3 scripts/sync_rtdb_i18n.py --all --diff
+# 전체 검증·배포·읽기 전용 잠금 확인
+python3 scripts/sync_rtdb_i18n.py --all --validate --verify --check-write-lock
+```
+
+- 인증 키 탐색: `--credentials` → `GOOGLE_APPLICATION_CREDENTIALS` → `~/.config/firebase/joshua-24f46-adminsdk.json` (필요 패키지 `google-auth`, `requests`). 키·토큰은 저장소에 커밋하지 않는다.
+- `--all`은 이 저장소·형제 폴더(`../english-expressions-practice`, `../three-lines-diary-repo` 등)에서 파일을 찾고, 없으면 GitHub raw(`GithubJoshuaPark/<repo>/main/data/...`)를 읽는다.
+- RTDB 규칙(`firebase/database.rules.json`): 루트 임시 `.read`/`.write`(`now < 1800198000000`)는 유지하고 `i18n` 은 `.read: true` · `.write: false` · `.validate: "false"`. 실측 확인: 비인증 PUT `/i18n/...` → 401, 공개 GET → 200.
+
 ---
 
 ## 6. 추가 → 검증 → 배포 워크플로우 (요약)
@@ -477,6 +523,7 @@ python3 scripts/firebase_firestore_rules.py --deploy --yes
 | 3 | 390×844 로컬 검증(`python3 -m http.server 8000`) | `verify-mobile-390` 스킬 |
 | 4 | `main`에 커밋·푸시(불가 시 GitHub 업로드 경로) | `01-deploy-and-verify.md`, `verify-mobile-390` 스킬 5~6단계 |
 | 5 | 원격 MD5 · 라이브 HTTP 200 · 390×844 라이브 검증 | `verify-mobile-390` 스킬 6단계 |
+| 6 | UI 문구를 바꿨다면 i18n 후속 절차(JSON 갱신 → `--bump --embed --deploy --verify` → `validate_i18n.py --all`) | §3.6·§5.3, `00-design-ui.md` §12 |
 
 다른 프로젝트(`DailyEnglishExpress`, `JoshuaRun`, `ThreeLinesDiary`, `DailyBibleTouch60`)를 배포했다면 그 프로젝트의 `commitsCount`·`commitSeries`·`lastUpdated`·대응 `timeline` 항목을 동기화한 뒤 이 대시보드를 재배포한다(같은 스킬 2·7단계).
 

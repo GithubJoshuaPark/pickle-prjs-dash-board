@@ -22,6 +22,7 @@ Joshua님의 **지식 증강 → 경험·직관 기반 프로젝트 생성·고�
 - **공통 유리 토스트 (`assets/pickle-toast.js`, `window.PickleToast`)**: `PrjBtnStyle` 결의 반투명 유리(`backdrop-filter`) + 상태별 아이콘(`info` / `success` / `warning` / `error`) + 라이트/다크 자동 대응 + 하단 safe-area. 기존 토스트 호출은 모두 `PickleToast.show()`로 통합되어 다른 프로젝트에서도 그대로 재사용합니다
 - **모바일 & PWA**: 390px 모바일 우선 설계, 더블 탭 확대 방지, 홈 화면 아이콘 4종, iOS 네이티브 스플래시 12종(light/dark × 6해상도) + 앱 내 2단 스플래시, `PrjBtnStyle` 투명 유리 버튼
 - **Firebase 데이터 캐시(2026-12-19)**: `localStorage` `pickle-dash:data-cache-v1`(즉시 렌더) → Firestore `dashboard/current` (metaKey 비교·1회 읽기) → 실패/미적재 시 `data/dashboard.json` 정적 폴백. 적재는 `scripts/sync_firebase_dashboard.py`(`--dry-run` 지원 · contentHash 같으면 건너뜀)
+- **UI i18n (2026-12-19)**: UI 문구 정본은 `data/pickle-prjs-dash-board_i18n.json`(ko/en 80키)이고 `assets/rtdb-i18n.js`가 ① 기기 `localStorage` 캐시(`pickle-prjs-dash-board_i18n_v1`) 동기 로드 → ② Firebase RTDB `/i18n/pickle-prjs-dash-board` 버전 비교 후 최신 strings → ③ `./data/pickle-prjs-dash-board_i18n.json` 정적 폴백 → ④ `index.html` 내장 `I18N_BUILTIN` 순으로 적용한다. 검증·RTDB 동기화 스크립트 `scripts/validate_i18n.py`·`scripts/sync_rtdb_i18n.py`(요청하신 `--validate`·`--bump`·`--diff`·`--deploy`·`--verify`·`--embed`)는 3개 프로젝트 공용이며 `DailyEnglishExpress`·`ThreeLinesDiary`에도 같은 사본이 있습니다.
 - **Firebase 보안 규칙 관리(2026-12-19)**: `firebase/` 의 3개 파일(Firestore · Storage · RTDB 라이브 규칙 백업)과 `scripts/firebase_*_rules.py` 3종(`--get` / `--pull` / `--diff` / `--dry-run` / `--deploy --yes`). 자세한 사용법은 아래 §6
 
 ---
@@ -64,9 +65,12 @@ pickle-prjs-dash-board/
 │   ├── firebase_firestore_rules.py # Firestore 규칙 관리 CLI
 │   ├── firebase_storage_rules.py   # Storage 규칙 관리 CLI
 │   └── firebase_rtdb_rules.py      # RTDB 규칙 관리 CLI
+│   ├── validate_i18n.py       # 3개 프로젝트 i18n 검증 (--all / --project <id> / --file)
+│   └── sync_rtdb_i18n.py      # i18n → RTDB /i18n/{projectId} (--validate / --bump / --diff / --deploy / --verify / --embed)
 ├── assets/
 │   ├── og-thumbnail.png       # 1200x630 OpenGraph 공유 썸네일
 │   ├── firebase-data-cache.js # Firestore dashboard/current 읽기 클라이언트
+│   ├── rtdb-i18n.js           # localStorage 캐시 + Firebase RTDB /i18n/{projectId} + 정적 JSON 폴백
 │   ├── firebase-auth.js       # DashFirebaseAuth — Google·이메일 로그인/가입·인증 메일·비밀번호 찾기·user_profile/{uid}
 │   ├── pickle-toast.js        # PickleToast — PrjBtnStyle 결 공통 유리 토스트
 │   ├── font-select.js         # FontSelect 글씨체 선택
