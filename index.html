@@ -101,7 +101,7 @@
       color: var(--ink);
       font-family: var(--app-font, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif);
       -webkit-font-smoothing: antialiased;
-      touch-action: manipulation;
+      touch-action: pan-y;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
@@ -606,6 +606,13 @@
       font-size: 12.5px;
       font-weight: 700;
       margin-bottom: 7px;
+      min-width: 0;
+    }
+
+    #detailGoalName {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .goal-pct {
@@ -682,6 +689,7 @@
       padding: 2px 2px 4px;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
     }
     .filter-row::-webkit-scrollbar {
       display: none;
@@ -858,6 +866,7 @@
       align-items: flex-end;
       justify-content: center;
       z-index: 50;
+      touch-action: pan-y;
     }
 
     .overlay.open {
@@ -874,7 +883,10 @@
       border-right: 1px solid var(--sheet-border);
       border-radius: 22px 22px 0 0;
       padding: 10px 18px calc(22px + env(safe-area-inset-bottom, 12px));
+      overflow-x: hidden;
       overflow-y: auto;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
       box-shadow: 0 -12px 34px rgba(0, 0, 0, 0.16);
     }
 
@@ -915,6 +927,10 @@
     .sheet-title {
       font-size: 17px;
       font-weight: 800;
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .btn-close {
@@ -931,6 +947,15 @@
 
     .sheet-sec {
       margin-top: 14px;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    #detailSummary {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .sheet-label {
@@ -938,6 +963,8 @@
       font-weight: 800;
       color: var(--accent-dark);
       margin-bottom: 6px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .sheet-ul {
@@ -946,10 +973,16 @@
       font-size: 13px;
       line-height: 1.55;
       color: var(--ink);
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .sheet-ul li {
       margin-bottom: 4px;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .btn-primary {
@@ -1104,6 +1137,9 @@
       border-radius: 13px;
       margin-bottom: 8px;
       cursor: pointer;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .share-toast {
