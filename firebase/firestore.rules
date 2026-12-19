@@ -1,0 +1,69 @@
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /essays/{essayId} {
+      allow read: if true;
+      allow create, update: if request.resource.data.trackId == 'simpleEssay'
+        && request.resource.data.body is string && request.resource.data.body.size() <= 20000
+        && request.resource.data.title is string && request.resource.data.title.size() <= 120
+        && request.resource.data.author is string && request.resource.data.author.size() <= 30
+        && request.resource.data.pinHash is string && request.resource.data.pinHash.size() == 64
+        && request.resource.data.visibility == 'public'
+        && request.resource.data.id == essayId;
+      allow delete: if true;
+    }
+    match /user_profile/{profileId} {
+      allow read: if true;
+      allow create, update: if request.resource.data.id == profileId
+        && request.resource.data.nickname is string && request.resource.data.nickname.size() >= 1 && request.resource.data.nickname.size() <= 30
+        && request.resource.data.pinHash is string && request.resource.data.pinHash.size() == 64
+        && request.resource.data.salt is string;
+    }
+    match /expressions/{docId} { allow read: if true; allow write: if false; }
+    match /dashboard/{docId}   { allow read: if true; allow write: if false; }
+    match /user_profile/{profileId} {
+      function isSelf() {
+        return request.auth != null && request.auth.uid == profileId;
+      }
+      function expectedRoles() {
+        return request.auth.token.email == 'soromiso@gmail.com' ? ['user', 'admin'] : ['user'];
+      }
+      function isAuthShape(d) {
+        return d.keys().hasAll(['isEmailVerified', 'joinedDt', 'roles', 'email', 'updatedAt'])
+          && d.isEmailVerified is bool
+          && d.joinedDt is timestamp
+          && d.updatedAt is timestamp
+          && d.email is string
+          && d.email == request.auth.token.email
+          && d.roles is list
+          && d.roles == expectedRoles();
+      }
+      function isAuthDoc() {
+        return exists(/databases/$(database)/documents/user_profile/$(profileId))
+          && resource.data.keys().hasAny(['roles', 'isEmailVerified']);
+      }
+      function isDiaryProfile(d) {
+        return d.id == profileId
+          && d.nickname is string && d.nickname.size() >= 1 && d.nickname.size() <= 30
+          && d.pinHash is string && d.pinHash.size() == 64
+          && d.salt is string
+          && !d.keys().hasAny(['roles', 'isEmailVerified']);
+      }
+
+      allow read: if resource == null
+        || !resource.data.keys().hasAny(['roles', 'isEmailVerified'])
+        || (request.auth != null && request.auth.uid == profileId);
+
+      allow create: if (isSelf() && isAuthShape(request.resource.data))
+        || (isDiaryProfile(request.resource.data) && !isAuthDoc());
+
+      allow update: if (isSelf()
+          && isAuthShape(request.resource.data)
+          && request.resource.data.email == resource.data.email
+          && request.resource.data.roles == resource.data.roles
+          && request.resource.data.joinedDt == resource.data.joinedDt)
+        || (isDiaryProfile(request.resource.data) && !isAuthDoc());
+    }
+  }
+}
