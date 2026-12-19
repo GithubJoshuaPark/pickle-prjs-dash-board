@@ -1911,7 +1911,6 @@
         authResetSubmit: '재설정 메일 보내기',
         authBackLogin: '← 로그인으로 돌아가기',
         toastSignupEmailSent: '인증 메일을 보냈어요. 메일 확인 후 로그인해 주세요',
-        toastGoogleSignupDone: '가입 완료! 로그인 화면에서 로그인해 주세요',
         toastEmailVerifyNeeded: '이메일 인증 필요',
         toastWelcome: '로그인했어요',
         toastLoggedOut: '로그아웃했어요',
@@ -1991,7 +1990,6 @@
         authResetSubmit: 'Send reset email',
         authBackLogin: '← Back to sign in',
         toastSignupEmailSent: 'Verification email sent. Check your inbox, then sign in',
-        toastGoogleSignupDone: 'Sign-up complete! Please sign in on the login screen',
         toastEmailVerifyNeeded: 'Email verification required',
         toastWelcome: "You're signed in",
         toastLoggedOut: 'Signed out',
@@ -3252,12 +3250,8 @@
       try {
         const r = await api.signInWithGoogle();
         if (r && r.ok && r.status === 'signed_in') {
+          // Google 로그인은 성공 즉시 로그인 완료(로그인·회원가입 탭 모두) — 시트가 이미 닫혔으면 그대로 둔다
           closeAuthSheet();
-        } else if (r && r.ok && r.status === 'signed_up') {
-          setAuthMode('login');
-          elAuth('authPw').value = '';
-          if (r.email) elAuth('authEmail').value = r.email;
-          showToast(authT('toastGoogleSignupDone'), { type: 'success', duration: 3200 });
         } else if (r && r.ok && r.status === 'redirecting') {
           showToast(authT('toastRedirecting'), { type: 'info', duration: 3200 });
         } else if (r && r.status === 'cancelled') {
@@ -3359,10 +3353,7 @@
             authSdkReady = !!(state && state.ready);
             authUser = (state && state.user) || null;
             updateAuthUi();
-            const ro = state && state.redirectOutcome;
-            if (ro && ro.ok && ro.status === 'signed_up') {
-              showToast(authT('toastGoogleSignupDone'), { type: 'success', duration: 3400 });
-            } else if (!prevUser && authUser) {
+            if (!prevUser && authUser) {
               // 로그인 완료(이메일·Google·리디렉트·늦게 끝난 팝업 포함) — 시트를 닫고 한 번만 환영 토스트
               const ov = elAuth('authOverlay');
               if (ov && ov.classList.contains('open')) closeAuthSheet();

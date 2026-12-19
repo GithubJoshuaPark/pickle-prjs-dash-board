@@ -216,7 +216,7 @@ pickle-prjs-dash-board/
 | `signUpWithEmail(email,pw)` | `createUserWithEmailAndPassword` → `user_profile/{uid}` 생성(`isEmailVerified:false, joinedDt, roles, email, updatedAt`) → `sendEmailVerification` → 즉시 `signOut` | `{ok:true,status:'signed_up'}` / `{ok:false,status:'mail_failed'}` / `{ok:false,status:'error',code}` |
 | `signInWithEmail(email,pw)` | `signInWithEmailAndPassword` → `!user.emailVerified`면 즉시 `signOut` + `{ok:false,status:'unverified',code:'auth/email-not-verified'}` / 인증 완료면 `user_profile/{uid}`에 `isEmailVerified:true, latestLoginDt, updatedAt` 기록(없으면 `joinedDt`·`roles` 포함 생성) | `{ok:true,status:'signed_in'}` / `unverified` / `error` |
 | `resendVerification(email,pw)` | 저장된 자격으로 재로그인 → 미인증이면 `sendEmailVerification` 후 `signOut` / 그사이 인증됐으면 로그인 완료 | `{ok:true,status:'resent'}` / `signed_in` / `error` |
-| `signInWithGoogle()` | `signInWithPopup(GoogleAuthProvider)` — 팝업 차단(`auth/popup-blocked` 등)이면 `signInWithRedirect` 폴백(`status:'redirecting'`), 사용자 닫기(`popup-closed-by-user`)는 `status:'cancelled'`. Chrome 에서 팝업이 `accounts.google.com`(COOP)으로 넘어가면 SDK 의 `popup.closed` 확인이 막혀 Promise 가 끝나지 않으므로 **메인 창 포커스 복귀 + 4초 유예 / 150초 상한**으로 `cancelled` 처리(`signInWithPopupGuarded`). 뒤늦게 도착한 오래된 `onAuthStateChanged` 이벤트는 SDK 의 실제 `currentUser` 기준으로 정리한다. **프로필 문서가 없으면 최초 인증=회원가입**: `isEmailVerified:false` 프로필만 생성 → `signOut` → `{ok:true,status:'signed_up',provider:'google'}`. 있으면 로그인 흐름(`isEmailVerified:true, latestLoginDt, updatedAt`) | `signed_in` / `signed_up` / `redirecting` / `cancelled` / `error` |
+| `signInWithGoogle()` | `signInWithPopup(GoogleAuthProvider)` — **로그인·회원가입 탭 어느 쪽이든 성공 즉시 로그인 완료**(세션 유지 · 인증 메일 없음 · `status:'signed_in'`). `user_profile/{uid}`는 없으면 `{isEmailVerified:true, joinedDt, latestLoginDt, roles, email, updatedAt}` 생성, 있으면 `isEmailVerified:true, latestLoginDt, updatedAt` 기록(기존 `joinedDt`·`roles` 보존). 팝업 차단(`auth/popup-blocked` 등)이면 `signInWithRedirect` 폴백(`status:'redirecting'`), 사용자 닫기는 `status:'cancelled'`. Chrome 에서 팝업이 `accounts.google.com`(COOP)으로 넘어가면 SDK 의 `popup.closed` 확인이 막혀 Promise 가 끝나지 않으므로 **메인 창 포커스 복귀 + 4초 유예 / 150초 상한**으로 `cancelled` 처리(`signInWithPopupGuarded`). 뒤늦게 도착한 오래된 `onAuthStateChanged` 이벤트는 SDK 의 실제 `currentUser` 기준으로 정리한다 | `signed_in` / `redirecting` / `cancelled` / `error` |
 | `sendPasswordReset(email)` | `sendPasswordResetEmail` (continue URL은 승인된 도메인 github.i·localhost만) | `{ok:true,status:'reset_sent'}` |
 | `signOut()` · `onAuthChange(cb)` · `getCurrentUser()` · `summary()` · `rolesForEmail(email)` | 로그아웃 · 상태 구독 · 현재 검증 완료 사용자 `{uid,email,displayName,photoURL,emailVerified,roles,isAdmin,profileStatus}` · `{status,ready,lastCode,profileStatus,signedIn,email,roles}` | — |
 
@@ -224,14 +224,15 @@ pickle-prjs-dash-board/
 
 | 시점 | 쓰기 |
 |---|---|
-| 회원가입(이메일·Google 모두) | `{ isEmailVerified:false, joinedDt:serverTimestamp, roles:['user'] \| ['user','admin'], email, updatedAt:serverTimestamp }` — 이미 문서가 있으면 기존 `joinedDt`·`roles` 보존 |
-| 로그인(`emailVerified === true`) | 기존 문서 `updateDoc({isEmailVerified:true, latestLoginDt, updatedAt})` / 문서가 없으면 `{isEmailVerified:true, joinedDt, latestLoginDt, roles, email, updatedAt}` 생성 |
+| 이메일 회원가입 | `{ isEmailVerified:false, joinedDt:serverTimestamp, roles:['user'] \| ['user','admin'], email, updatedAt:serverTimestamp }` — 이미 문서가 있으면 기존 `joinedDt`·`roles` 보존 |
+| Google 로그인(최초 = 프로필 없음) | `{ isEmailVerified:true, joinedDt:serverTimestamp, latestLoginDt:serverTimestamp, roles, email, updatedAt:serverTimestamp }` 생성 — 세션 유지, 인증 메일 없음 |
+| 이메일 로그인(`emailVerified === true`) · Google 재로그인 | 기존 문서 `updateDoc({isEmailVerified:true, latestLoginDt, updatedAt})` / 문서가 없으면 `{isEmailVerified:true, joinedDt, latestLoginDt, roles, email, updatedAt}` 생성 |
 | `roles` | 이메일이 `soromiso@gmail.com`이면 `['user','admin']`, 아니면 `['user']` (`DashFirebaseAuth.ADMIN_EMAIL`) |
 
 - **세션 규칙**: 미인증(`!user.emailVerified`) 세션은 유지하지 않는다(로그인·가입 직후 `signOut`). `onAuthStateChanged`도 미인증 사용자면 즉시 `signOut`하고 로그아웃 상태로 확정.
-- **프로필 쓰기 실패**(규칙 미게시 등)는 로그인·가입을 막지 않고 `profileStatus`에 코드(`permission-denied` 등)만 기록한다. Google 최초 인증에서 프로필 생성이 실패하면 가입 루프에 갇히지 않도록 로그인으로 진행.
-- **UI 흐름**: 회원가입 성공(이메일) → 로그인 탭 전환 + 토스트 `인증 메일을 보냈어요. 메일 확인 후 로그인해 주세요` / Google 가입 성공 → 로그인 탭 전환 + `가입 완료! 로그인 화면에서 로그인해 주세요` / 미인증 로그인 → `PickleToast.show('이메일 인증 필요', {type:'warning'})` + `인증 메일 다시 보내기` 링크 / 로그인 성공 → 시트 닫힘 + `로그인했어요`(success). 로그아웃 → `로그아웃했어요`(info).
-- **Google 팝업과 API 키 제한**: Firebase 팝업 핸들러는 `https://joshua-24f46.firebaseapp.com/__/auth/handler`에서 열린다. Google Cloud API 키(`Browser key`)의 웹사이트 제한에 `https://githubjoshuapark.github.io/*`와 함께 **`https://joshua-24f46.firebaseapp.com/*`**가 있어야 팝업이 `getProjectConfig` 200을 받는다(없으면 `auth/permission-denied-on-the-service`). 이메일/비밀번호 흐름은 페이지 오리진(github.io)에서 직접 호출하므로 이 제한과 무관하다. 로컬 `127.0.0.1`·`localhost`는 API 키 웹사이트 허용 목록에 없어 실 SDK 로그인 테스트는 403이 난다(실 SDK 스모크는 `ready` 상태와 팝업 오픈까지만 확인).
+- **프로필 쓰기 실패**(규칙 미게시 등)는 로그인·가입을 막지 않고 `profileStatus`에 코드(`permission-denied` 등)만 기록한다.
+- **UI 흐름**: 회원가입 성공(이메일) → 로그인 탭 전환 + 토스트 `인증 메일을 보냈어요. 메일 확인 후 로그인해 주세요`  / Google 로그인 성공(로그인·회원가입 탭 모두) → 즉시 로그인 완료 · 시트 닫힘 · `로그인했어요`(success) / 미인증 로그인 → `PickleToast.show('이메일 인증 필요', {type:'warning'})` + `인증 메일 다시 보내기` 링크 / 로그인 성공 → 시트 닫힘 + `로그인했어요`(success). 로그아웃 → `로그아웃했어요`(info).
+- **Google 팝업 검증 메모**: 라이브(github.io)에서 실 gstatic SDK 로 Google 버튼을 누르면 팝업이 `https://joshua-24f46.firebaseapp.com/__/auth/handler` 를 거쳐 `https://accounts.google.com/v3/signin/identifier?...` Google 계정 화면까지 정상으로 열린다(추가 API 키/콘솔 설정 불필요). 로컬 `127.0.0.1`·`localhost` 는 승인 도메인·API 키 허용 밖이라 실 SDK 팝업이 `auth/permission-denied-on-the-service` 로 실패하므로, 흐름 검증은 gstatic 모듈을 가짜 ESM 으로 대체해 수행한다. 팝업이 Google 계정 화면으로 넘어간 동안 Chrome 이 `Cross-Origin-Opener-Policy policy would block the window.closed call.` 를 SDK(`firebase-auth.js`)에서 한 줄 콘솔에 남긴다(SDK 내부 `popup.closed` 확인 — 동작에는 영향 없고 닫힘은 `signInWithPopupGuarded` 가 처리).
 - **Firestore 보안 규칙(권장 — 사용자가 콘솔에서 게시)**: 기존 ThreeLinesDiary `user_profile/{profileId}`(공개 읽기 · `id==profileId && nickname 1~30자 && pinHash 64자 && salt string`)와 새 `user_profile/{uid}`(본인 `auth.uid`만 쓰기 · `roles` 위조 금지) 공존 규칙. 스니펫은 `README.md` §5 참고. 게시 전에도 앱은 정상 동작(프로필 저장만 `permission-denied`).
 
 **`PickleToast` (`assets/pickle-toast.js`, `window.PickleToast`)**
@@ -451,5 +452,5 @@ python3 -m http.server 8000
 - **빈 저장소 필터**: `syncGitHubLive`가 받아 온 저장소 중 `r.size === 0`인 저장소(`Joshua-run-by-gemini` 등)는 커밋 조회를 건너뛴다. 이 규칙(`if (!r.size) continue;`)을 제거하지 않는다.
 - **`DailyBibleTouch60`은 비공개**: `visibility: "private"`을 유지해야 카드 테두리·자물쇠·Git 버튼 숨김이 적용된다.
 - **PWA 아이콘/스플래시 교체**: 홈 화면에 추가한 앱은 기존 아이콘을 지우고 다시 추가해야 새 아이콘이 보인다(사용자 안내 문구).
-- **인증 관련 제약**: Google 팝업 로그인은 Firebase Auth 핸들러 도메인(`https://joshua-24f46.firebaseapp.com/*`)이 API 키 웹사이트 제한에 포함돼야 동작한다(§3.5). `user_profile/{uid}` 쓰기는 보안 규칙 게시 전까지 `permission-denied`로만 기록된다. auth 세션(IndexedDB)은 `🧹 로컬 캐시 초기화` 대상이 아니다.
+- **인증 관련 제약**: Google 팝업은 라이브에서 Google 계정 화면까지 정상 동작(로컬 127.0.0.1 은 승인 도메인 밖이라 실패). 팝업 사용 중 Chrome COOP 콘솔 한 줄은 SDK 내부 동작이다. `user_profile/{uid}` 쓰기는 보안 규칙 게시 전까지 `permission-denied`로만 기록된다. auth 세션(IndexedDB)은 `🧹 로컬 캐시 초기화` 대상이 아니다.
 - **문서 이중 관리 금지**: 디자인·배포 규칙을 이 문서에 다시 적지 않는다. `.agents/rules/`가 정본이고 이 문서는 링크만 건다.
