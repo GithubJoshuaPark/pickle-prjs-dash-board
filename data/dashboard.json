@@ -446,17 +446,18 @@
       "visibility": "public",
       "createdAt": "2026-12-18",
       "updatedAt": "2026-12-19",
-      "commitsCount": 51,
+      "commitsCount": 56,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
       },
       "summary": {
-        "ko": "유리판 세 줄 일기 · 긴 글(여백의 기록) · 프랭클린 플래너 · 회고",
-        "en": "Glass diary · long-form blog · Franklin planner"
+        "ko": "유리판 세 줄 일기 · 여백의 기록 누구나 글쓰기(🔒/🌐) · 프랭클린 · 회고",
+        "en": "Glass diary · blog write (🔒/🌐) · Franklin planner"
       },
       "highlights": {
         "ko": [
+          "✍️ 긴 글 쓰기 write.html · EssayStore — 6자리 비밀번호 SHA-256(salt:pin) 해시 · 🔒 나만보기 localStorage · 🌐 모두보기 Firestore essays(joshua-24f46) · 누구나 쓰기·수정·삭제 · sw tld-v27",
           "🔳 공유 카드 QR·글 직링크 자동복사 — 1080×1350 유리 카드 우하단 흰 패드 순수 JS QR(ECC M·Version 1~10) · '전문 읽기 →' 꼬리말 · navigator.share와 함께 #/post/{id} 클립보드 자동 복사 · sw tld-v26",
           "로컬 에이전트 표준화 — AGENTS.md·CLAUDE.md·.agents/rules(디자인·배포)·.agents/skills(390×844 검증·일기·에세이)",
           "🪶 긴 글 children page — 하단 지난 일기 · 내보내기 · 긴 글 3버튼, blog.html에 여백의 기록 통합·더보기 중복 링크 제거, sw tld-v24",
@@ -474,6 +475,7 @@
           "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle"
         ],
         "en": [
+          "✍️ Long-form write.html · EssayStore — 6-digit PIN SHA-256(salt:pin) hash · 🔒 private localStorage · 🌐 public Firestore essays (joshua-24f46) · write/edit/delete · sw tld-v27",
           "🔳 Share-card QR & direct-link auto copy — pure-JS QR encoder (ECC M, Version 1-10) on a white rounded pad at the card's bottom-right · '전문 읽기 →' footer · clipboard auto-copy of the #/post/{id} link alongside navigator.share · sw tld-v26",
           "Local-agent standardization — AGENTS.md, CLAUDE.md, .agents/rules (design, deploy) & .agents/skills (390×844 verify, diary & essay)",
           "🪶 Long-form child page — bottom 지난 일기 · 내보내기 · 긴 글 row, 여백의 기록 merged into blog.html, duplicate More link removed, sw tld-v24",
@@ -530,7 +532,7 @@
         },
         {
           "date": "12-19",
-          "count": 22
+          "count": 27
         }
       ]
     }
@@ -778,6 +780,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1219-tld-write-html-firestore",
+      "date": "2026-12-19",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "여백의 기록 글쓰기(write.html) · EssayStore · 🔒/🌐 · Firestore",
+        "en": "Blog write.html · EssayStore · 🔒/🌐 · Firestore essays"
+      },
+      "detail": {
+        "ko": "누구나 긴 글 쓰기·고치기(?edit={id}) · 제목 120자·본문 20,000자·닉네임 30자 · 6자리 비밀번호 SHA-256(salt:pin) 해시(Web Crypto 무작위 salt) · 🔒 나만보기 localStorage(tld_private_essays_v1) · 🌐 모두보기 Firestore essays(joshua-24f46 · 보안 규칙 미게시로 permission-denied 정직 안내) · 기본 글/🌐/🔒 배지·작성자·날짜 · 수정·삭제 6자리 PIN 모달 · 🔒 공유 카드 noLink · sw tld-v27 외부 오리진 미가로채기 · 390×844 Playwright 131+PASS · raw HTTP 200·MD5 일치",
+        "en": "Anyone can write/edit long-form essays (?edit={id}) · title 120 / body 20,000 / nickname 30 chars · 6-digit PIN SHA-256(salt:pin) hash (Web Crypto, random salt) · 🔒 private localStorage (tld_private_essays_v1) · 🌐 public Firestore essays (joshua-24f46; rules not published → honest permission-denied notice) · default/🌐/🔒 badges, author & date · edit/delete 6-digit PIN modal · private share card noLink · sw tld-v27 skips cross-origin · 390×844 Playwright 131+ PASS · raw HTTP 200 & MD5 match"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/blog.html"
+    },
     {
       "id": "tl-1219-tld-share-qr-link",
       "date": "2026-12-19",
