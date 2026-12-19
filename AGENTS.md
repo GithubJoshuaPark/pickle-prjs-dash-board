@@ -95,6 +95,8 @@ pickle-prjs-dash-board/
 │   ├── firebase-auth.js           # DashFirebaseAuth — Google·이메일/비밀번호 로그인·가입·인증 메일·비밀번호 찾기·user_profile/{uid} (§3.5)
 │   ├── pickle-toast.js            # PickleToast — PrjBtnStyle 결 유리 토스트 공통 컴포넌트 (info·success·warning·error)
 │   ├── inapp-browser-guard.js     # InAppBrowserGuard — 인앱 브라우저 감지 · 외부 브라우저 URL · 링크 복사 · 안내 배너 (공통 복사용 모듈 · §5.4)
+│   ├── image-compress.js          # PickleImageCompress — 브라우저 순수 JS WebP 이미지 압축(의존성 0 · maxDim 1600 · ≤350KB 목표 · JPEG 폴백) (공통 복사용 모듈 · §5.4)
+│   ├── image-cache.js             # PickleImageCache — 기기 IndexedDB 이미지 캐시(resolve 히트 시 네트워크 0 → object URL · 메모리 폴백) (공통 복사용 모듈 · §5.4)
 │   ├── font-select.js             # FontSelect 공통 글씨체 선택 시트 (storageKey 'pickle-dash:font-v1', default 'gaegu', cssVar '--app-font')
 │   ├── font-size-toggle.js        # PickleFontSize 4단계(0/+2/+4/+6px) 글자 크기 토글 (storageKey 'pickle-dash:font-size-step')
 │   ├── prj-btn-style.js           # PrjBtnStyle 투명 유리 버튼 + 물 수제비 3중 파동 + G5(783.99Hz) 솔 음
@@ -464,6 +466,8 @@ Firebase `joshua-24f46` 의 **Firestore · Storage · RTDB** 보안 규칙을 �
 |---|---|---|---|
 | Firestore | `firebase/firestore.rules` | `scripts/firebase_firestore_rules.py` | release `projects/joshua-24f46/releases/cloud.firestore` (Firebase Rules API) |
 | Storage | `firebase/storage.rules` | `scripts/firebase_storage_rules.py` | release `projects/joshua-24f46/releases/firebase.storage/joshua-24f46.firebasestorage.app` (Firebase Rules API) |
+
+- **Storage 라이브 규칙(2026-12-19 · `firebase/storage.rules`)**: ① `daily-express/{allPaths=**}` — 공개 읽기(`allow read: if true`) · 쓰기 금지. ② `essays/{uid}/{postId}/{fileName}` — 《여백의 기록》 긴 글 사진(최대 2MB · `image/webp|jpeg|png`). `allow write, delete`: 로그인한 작성자 본인(`request.auth.uid == uid`)만. `allow read`: 로그인한 작성자 본인 또는 `resource.metadata.get('visibility', '') == 'public'`. ③ 그 밖의 모든 경로(`/{allPaths=**}`)는 거부. 교차 서비스 규칙 `firestore.get(/databases/(default)/documents/essays/$(postId)).data.visibility == 'public'` 은 이 프로젝트 Storage Rules 엔진에서 공개 읽기가 403 으로 막히는 것을 확인해(작성자 본인 읽기만 200), **`customMetadata.visibility` 기반으로 대체**했다 — 앱(ThreeLinesDiary `assets/essay-store.js`)이 업로드 시 `customMetadata {visibility, postId, uid}` 를 싣고 🌐↔🔒 전환 때 각 객체의 metadata.visibility 를 갱신한다.
 | RTDB | `firebase/database.rules.json` | `scripts/firebase_rtdb_rules.py` | `https://joshua-24f46-default-rtdb.asia-southeast1.firebasedatabase.app/.settings/rules.json` |
 
 - 공통 모듈 `scripts/firebase_rules_common.py`: `google.oauth2.service_account` 토큰 발급 · HTTP GET/POST/PATCH/PUT · unified diff · `Path(__file__).resolve().parent.parent` 기준 경로 해석. 세 스크립트는 `sys.dont_write_bytecode = True` 로 `scripts/__pycache__` 를 남기지 않는다.
@@ -530,10 +534,12 @@ python3 scripts/sync_rtdb_i18n.py --all --validate --verify --check-write-lock
 
 ### 5.4 공통 복사용 `assets/` 모듈 카탈로그 (2026-12-19)
 
-어느 프로젝트든 **파일 하나만 복사 + `<script src="./assets/<파일>.js"></script>` 한 줄**로 같은 기능을 그대로 쓸 수 있는 독립형 모듈 7종. 프로젝트 ID·고정 DOM ID 에 묶이지 않게 만들었고, CSS 도 모듈이 직접 주입한다(전역은 `window.<Name>` 하나). 새 프로젝트는 이 목록에서 필요한 것만 복사한다. 현재 `ThreeLinesDiary` 가 7종을 모두 같은 파일로 쓰고(`firebase-auth.js` 만 전역 이름 `TldFirebaseAuth`), `DailyEnglishExpress` 는 `rtdb-i18n.js` 사본을 쓴다.
+어느 프로젝트든 **파일 하나만 복사 + `<script src="./assets/<파일>.js"></script>` 한 줄**로 같은 기능을 그대로 쓸 수 있는 독립형 모듈 9종. 프로젝트 ID·고정 DOM ID 에 묶이지 않게 만들었고, CSS 도 모듈이 직접 주입한다(전역은 `window.<Name>` 하나). 새 프로젝트는 이 목록에서 필요한 것만 복사한다. 현재 `ThreeLinesDiary` 가 9종을 모두 같은 파일로 쓰고(`firebase-auth.js` 만 전역 이름 `TldFirebaseAuth`), `DailyEnglishExpress` 는 `rtdb-i18n.js` 사본을 쓴다.
 
 | 모듈 파일 | 전역 | 한 줄 요약 | 주요 API · 옵션 |
 |---|---|---|---|
+| `assets/image-compress.js` | `PickleImageCompress` | 브라우저 순수 JS WebP 이미지 압축(의존성 0) — 긴 변 `maxDim` 축소 · `maxBytes` 넘으면 품질을 `minQuality` 까지 단계 하향 · WebP 미지원 시 JPEG 폴백 | `compressImage(file, {maxDim, mimeType, quality, maxBytes, minQuality})` → `Promise<{blob, fileName, mimeType, width, height, originalBytes, compressedBytes, ratio}>` · `compressImages(files, opts)` → `Promise<Array<result>>`(순서 유지·하나씩) · `supportsWebp()` · `DEFAULTS`(`1600 · image/webp · 0.82 · 350*1024 · 0.55`) |
+| `assets/image-cache.js` | `PickleImageCache` | 기기 IndexedDB 이미지 캐시 — 같은 사진 재방문 시 네트워크 0 으로 `URL.createObjectURL(blob)` · IndexedDB 불가 시 메모리 폴백 · 보관 개수 초과 시 오래된 항목 정리 | `configure({dbName, storeName, maxEntries})` · `put(key, blob, meta)` · `get(key)` · `has(key)` · `resolve(key, fetcher, meta)` → `Promise<{url, blob, fromCache, key}\|null>` · `remove(key)` · `removeMany(keys)` · `clear()` · `stats()` · `revoke(url)` · `revokeAll()` · `available()` |
 | `assets/inapp-browser-guard.js` | `InAppBrowserGuard` | 인앱 브라우저(카카오톡·NAVER·Instagram·Facebook·LINE·Android WebView) 감지 → 외부 브라우저로 열기 URL · 링크 복사 · 안내 배너 | `detect(ua?)` · `isInApp()` · `os()` · `app()` · `path()` · `buildExternalUrl(url, ua?)` · `openExternal(url)` · `copyUrl(url, onToast?)` · `renderBanner(container, {url, userAgent, title, desc, hint, showOpen, onToast, force}?)` · `getBanner(container)` · `removeBanner(container)` |
 | `assets/firebase-auth.js` | `DashFirebaseAuth`(TLD 사본은 `TldFirebaseAuth`) | Firebase Auth 11.10.0(Google 즉시 로그인 · 이메일/비밀번호 로그인·가입·인증 메일·비밀번호 찾기) + `user_profile/{uid}` 동기화 | `init({onAuthChange})` · `signInWithGoogle()` · `signInWithEmail(email, pw)` · `signUpWithEmail(email, pw)` · `sendVerificationEmail()` · `resetPassword(email)` · `logout()` · `getCurrentUser()` · `summary()` — `profile` 키 이름은 `user_profile` 컬렉션 그대로(프로젝트가 다르면 파일 상단 설정 교체) |
 | `assets/pickle-toast.js` | `PickleToast` | `PrjBtnStyle` 결 유리 토스트(상태별 아이콘 · 라이트/다크 · safe-area) | `PickleToast.show(msg, {type:'info'\|'success'\|'warning'\|'error', duration})` · `.info/.success/.warning/.error(msg, opts)` · `.hide()` |
