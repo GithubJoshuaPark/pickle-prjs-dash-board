@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-19",
-      "commitsCount": 200,
+      "commitsCount": 202,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -89,7 +89,7 @@
         },
         {
           "date": "12-19",
-          "count": 56
+          "count": 58
         }
       ],
       "goalProgress": {
