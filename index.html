@@ -1599,8 +1599,12 @@
 
   <div class="share-toast" id="shareToast" role="status" aria-live="polite"></div>
 
+  <!-- Firestore dashboard/current 데이터 캐시 -->
+  <script src="assets/firebase-data-cache.js"></script>
+
   <script>
     const SNAPSHOT_KEY = 'pickle-dash:snapshot-v1';
+    const DATA_CACHE_KEY = 'pickle-dash:data-cache-v1';
     const GH_CACHE_KEY = 'pickle-dash:gh-live-v1';
     const LANG_KEY = 'pickle-dash:lang-v1';
     const LIKES_PRJ_KEY = 'pickle-dash:likes:projects';
@@ -2793,6 +2797,7 @@
     document.getElementById('menuClearCache').addEventListener('click', () => {
       try {
         localStorage.removeItem(SNAPSHOT_KEY);
+        localStorage.removeItem(DATA_CACHE_KEY);
         localStorage.removeItem(GH_CACHE_KEY);
       } catch (_) {}
       document.getElementById('moreOverlay').classList.remove('open');
@@ -2827,6 +2832,39 @@
     });
 
     // Init
+    function readDataCache() {
+      try {
+        const raw = localStorage.getItem(DATA_CACHE_KEY);
+        if (raw) {
+          const env = JSON.parse(raw);
+          if (env && env.data && Array.isArray(env.data.projects)) return env;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function cachedDashMetaKey() {
+      const env = readDataCache();
+      return env && env.metaKey ? String(env.metaKey) : '';
+    }
+
+    function saveDataCache(data, meta, source) {
+      try {
+        const env = {
+          version: (data && data.version) || 1,
+          updatedAt: (data && data.meta && data.meta.updatedAt) || (meta && meta.updatedAt) || null,
+          contentHash: (meta && meta.contentHash) || null,
+          metaKey: (meta && meta.metaKey) || null,
+          source: source || 'static',
+          syncedAt: Date.now(),
+          data: data
+        };
+        localStorage.setItem(DATA_CACHE_KEY, JSON.stringify(env));
+        // 레거시 스냅샷 키도 최신 내용으로 유지(이전 버전·롤백 호환)
+        localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(data));
+      } catch (_) {}
+    }
+
     async function init() {
       const savedTheme = (() => { try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; } })();
       if (savedTheme === 'dark' || savedTheme === 'light') {
@@ -2847,23 +2885,54 @@
         lang = (navigator.language || '').startsWith('en') ? 'en' : 'ko';
       }
 
+      // 1) localStorage 캐시(pickle-dash:data-cache-v1 → 레거시 snapshot)로 즉시 렌더
       try {
-        const cachedRaw = localStorage.getItem(SNAPSHOT_KEY);
-        if (cachedRaw) {
-          dashData = JSON.parse(cachedRaw);
+        const cachedEnv = readDataCache();
+        if (cachedEnv) {
+          dashData = cachedEnv.data;
           renderAll();
+        } else {
+          const cachedRaw = localStorage.getItem(SNAPSHOT_KEY);
+          if (cachedRaw) {
+            dashData = JSON.parse(cachedRaw);
+            renderAll();
+          }
         }
       } catch (_) {}
 
+      // 2) Firestore dashboard/current (metaKey 비교) → 3) 실패/미적재 시 ./data/dashboard.json 정적 폴백
+      let remoteLoaded = false;
       try {
-        const resp = await fetch('data/dashboard.json');
-        if (resp.ok) {
-          const fresh = await resp.json();
-          dashData = fresh;
-          try { localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(fresh)); } catch (_) {}
-          renderAll();
+        const fb = window.DashFirebaseData || window.FirebaseDataCache;
+        if (fb && typeof fb.loadDashboard === 'function') {
+          const r = await fb.loadDashboard({ cachedMetaKey: cachedDashMetaKey() });
+          if (r && r.status === 'unchanged') {
+            remoteLoaded = true;
+          } else if (r && r.status === 'ok' && r.data) {
+            dashData = r.data;
+            saveDataCache(r.data, r, 'firestore');
+            renderAll();
+            remoteLoaded = true;
+          }
         }
       } catch (_) {}
+
+      if (!remoteLoaded) {
+        try {
+          const resp = await fetch('data/dashboard.json', { cache: 'no-store' });
+          if (resp.ok) {
+            const fresh = await resp.json();
+            dashData = fresh;
+            const meta = {
+              updatedAt: fresh && fresh.meta ? fresh.meta.updatedAt : null,
+              metaKey: null,
+              contentHash: null
+            };
+            saveDataCache(fresh, meta, 'static');
+            renderAll();
+          }
+        } catch (_) {}
+      }
 
       syncGitHubLive(false);
       (function dismissPwaSplash() {

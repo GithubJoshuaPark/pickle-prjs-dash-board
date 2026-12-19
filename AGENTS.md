@@ -26,9 +26,10 @@
 | 저장소 | `GithubJoshuaPark/pickle-prjs-dash-board` (`main`) |
 | 로컬 폴더(워크스페이스) | `pickle-prjs-dash-board/` |
 | 역할 | 사용자의 GitHub 웹 프로젝트·학습 내역·Task·타임라인을 한 화면에서 보고, `[PKL:PRJ\|LRN\|TSK\|TL\|CMT:…]` 인식표 키를 복사해 에이전트와 맥락을 잇는 개인 허브 대시보드 |
-| 기술 스택 | 단일 정적 `index.html` (HTML + CSS + Vanilla JS, 프레임워크·번들러·빌드 없음). 외부 런타임 요청은 `fetch('data/dashboard.json')`과 GitHub 공개 REST API 2곳뿐 |
-| Service Worker | **없음** (`sw.js` 없음). 오프라인 캐시는 `localStorage` 스냅샷(`pickle-dash:snapshot-v1`)이 담당 |
-| 최신 확인 시점 데이터 | 프로젝트 5 · 학습 9 · Task 4 · 타임라인 90 · 캘린더 일정 1 · 주간 학습 7행 (2026-12-19 09:00 KST 기준 `data/dashboard.json`) |
+| 기술 스택 | 단일 정적 `index.html` (HTML + CSS + Vanilla JS, 약 2,999줄 · 106.4 KB, 프레임워크·번들러·빌드 없음). 외부 런타임 요청은 `data/dashboard.json` · GitHub 공개 REST API 2곳 · **Firestore `dashboard/current`**(Firebase JS SDK 11.10.0 gstatic CDN 동적 import) |
+| Service Worker | **없음** (`sw.js` 없음). 캐시는 `localStorage` — 1순위 `pickle-dash:data-cache-v1`(Firebase 봉투) → Firestore `dashboard/current` → 실패/미적재 시 `data/dashboard.json` 정적 폴백(레거시 `pickle-dash:snapshot-v1` 미러 유지) |
+| Firebase (`joshua-24f46`) | Firestore `dashboard/current` `{version, updatedAt, contentHash, syncedAt, itemCount, json}` 읽기 전용 공개 · 적재는 `scripts/sync_firebase_dashboard.py`(서비스 계정/ADC, 비밀값 없음) · 공개 웹 클라이언트 설정만 코드에 있음 |
+| 최신 확인 시점 데이터 | 프로젝트 5 · 학습 9 · Task 4 · 타임라인 95 · 캘린더 일정 1 · 주간 학습 7행 (2026-12-19 KST 기준 `data/dashboard.json` · Firestore `dashboard/current` 시드 전) |
 | 프로젝트 목록(5) | `pickle-prjs-dash-board`(public) · `daily-english-express`(public) · `joshua-run`(public) · `daily-bible-touch-60`(**private**) · `three-lines-diary`(public) |
 | 목표 | 상단 KPI는 `여정 일수(D+N)` · `프로젝트 (N)` · `누적 커밋` 3알약. KPI `프로젝트`는 공개·비공개를 모두 센다 |
 
@@ -51,7 +52,7 @@ pickle-prjs-dash-board/
 ├── CLAUDE.md                      # AGENTS.md 안내 연결 문서
 ├── LICENSE                        # MIT (Copyright (c) 2026 Joshua Park) — 유지
 ├── README.md                      # 프로젝트 소개·아키텍처·실행·배포
-├── index.html                     # 대시보드 단일 앱 (약 2,895줄 · 100.7 KB). 손으로 고치는 유일한 코드 파일
+├── index.html                     # 대시보드 단일 앱 (약 2,999줄 · 106.4 KB). 손으로 고치는 코드 파일
 ├── manifest.webmanifest           # name "Pickle Dashboard — Knowledge & Projects", short_name "Pickle Dash", theme #0b8f7a, background #f6f8f7
 ├── apple-touch-icon.png           # 180×180 iOS 홈 화면 아이콘
 ├── icon-192.png / icon-512.png    # PWA 아이콘
@@ -59,9 +60,11 @@ pickle-prjs-dash-board/
 ├── data/
 │   └── dashboard.json             # 정본 데이터 (아래 §4 스키마). 약 8KB. 수정 후 반드시 validate_tokens.py
 ├── scripts/
-│   └── validate_tokens.py         # 명사형 토큰화 검증·정규화 (표준 라이브러리만). `python3 scripts/validate_tokens.py` 로 실행
+│   ├── validate_tokens.py         # 명사형 토큰화 검증·정규화 (표준 라이브러리만). `python3 scripts/validate_tokens.py` 로 실행
+│   └── sync_firebase_dashboard.py # data/dashboard.json → Firestore dashboard/current (--dry-run · contentHash 같으면 skip)
 ├── assets/
 │   ├── og-thumbnail.png           # 1200×630 OpenGraph/Twitter 카드
+│   ├── firebase-data-cache.js     # DashFirebaseData — Firestore dashboard/current 읽기(metaKey 동일 시 unchanged, 실패는 status만)
 │   ├── font-select.js             # FontSelect 공통 글씨체 선택 시트 (storageKey 'pickle-dash:font-v1', default 'gaegu', cssVar '--app-font')
 │   ├── font-size-toggle.js        # PickleFontSize 4단계(0/+2/+4/+6px) 글자 크기 토글 (storageKey 'pickle-dash:font-size-step')
 │   ├── prj-btn-style.js           # PrjBtnStyle 투명 유리 버튼 + 물 수제비 3중 파동 + G5(783.99Hz) 솔 음
@@ -86,9 +89,13 @@ pickle-prjs-dash-board/
 ### 3.1 부팅·동기화 순서 (`init()`)
 
 1. `<head>` 인라인 스크립트가 `localStorage['pickle-dash:theme-v1']`을 읽어 `document.documentElement[data-theme]`를 첫 페인트 전에 설정한다(깜빡임 방지).
-2. `init()` → `localStorage['pickle-dash:snapshot-v1']`이 있으면 즉시 `renderAll()` (스냅샷 렌더).
-3. `fetch('data/dashboard.json')` → 성공 시 `dashData = fresh`, `pickle-dash:snapshot-v1` 갱신, `renderAll()`.
-4. `syncGitHubLive(false)`:
+2. `init()` → `localStorage['pickle-dash:data-cache-v1']`(Firebase 봉투 `{version, updatedAt, contentHash, metaKey, source, syncedAt, data}` → 없으면 레거시 `pickle-dash:snapshot-v1`)이 있으면 즉시 `renderAll()`.
+3. `DashFirebaseData.loadDashboard({cachedMetaKey})` → Firestore `dashboard/current` 문서 1회 읽기(getDoc):
+   - 문서의 `metaKey = version|updatedAt|contentHash`가 캐시와 같으면 `status:'unchanged'`(추가 읽기·재렌더 없음).
+   - 다르면 `json`을 파싱해 `dashData` 교체 → `pickle-dash:data-cache-v1`·`pickle-dash:snapshot-v1` 저장 → `renderAll()`.
+   - 권한 거부(`permission-denied`)·미적재(`missing`)·`timeout`·`unavailable`·`error` → 4번 정적 폴백.
+4. `fetch('data/dashboard.json', {cache:'no-store'})` → 성공 시 `dashData = fresh`, `pickle-dash:data-cache-v1`·`pickle-dash:snapshot-v1` 저장(`source:'static'`), `renderAll()`. 둘 다 실패하면 이미 렌더한 캐시를 그대로 둔다.
+5. `syncGitHubLive(false)`:
    - `pickle-dash:gh-live-v1`에 `{ts, commits}`가 있고 `Date.now() - ts < 600000`(10분)이면 캐시 사용(`syncMode='syncLive'`).
    - 아니면 `GET https://api.github.com/users/{meta.githubUser}/repos?sort=pushed&per_page=6` → 앞 5개 중 `r.size`가 0이면 `continue`(빈 저장소 `Joshua-run-by-gemini` 류 제외) → 각 저장소 `GET /repos/{user}/{name}/commits?per_page=2` → `{repo, sha, date: YYYY-MM-DD, message: 첫 줄, url}` 수집 → `pickle-dash:gh-live-v1`에 저장 → `renderTimeline()`.
    - 실패(레이트 리밋 등) 시 `syncMode='syncCached'`로 상태만 바꾸고 캐시/정적 타임라인은 그대로 보여 준다. (JS가 `document.getElementById('syncStatusText')`를 null-안전하게 조회하지만 현재 마크업에 그 요소는 없다 — 새로 넣는다면 이 id를 쓴다.)
@@ -102,7 +109,8 @@ pickle-prjs-dash-board/
 | 학습 / Task 페이지당 | 5건 (`EXTRA_PAGE_SIZE`) | `renderExtraLists` |
 | 시계열 페이지당 | 10건 (`TL_PAGE_SIZE`) | `renderTimeline` |
 | GitHub 라이브 TTL | 600,000 ms (`GH_TTL_MS = 10 * 60 * 1000`) | `syncGitHubLive` |
-| 스냅샷 키 | `pickle-dash:snapshot-v1` | `SNAPSHOT_KEY` |
+| 데이터 캐시 키 | `pickle-dash:data-cache-v1` | `DATA_CACHE_KEY`(1순위, Firebase 봉투) |
+| 스냅샷 키 | `pickle-dash:snapshot-v1` | `SNAPSHOT_KEY`(레거시 미러) |
 | GitHub 라이브 키 | `pickle-dash:gh-live-v1` | `GH_CACHE_KEY` |
 | 언어 | `ko`(기본) / `en` — 모든 라벨은 `I18N` 객체의 `ko`/`en` | `setLanguage`, `pick()` |
 | 인식표 키 복사 형식 | `[PKL:{TYPE}:{id}] {제목}` — TYPE ∈ `PRJ` `LRN` `TSK` `TL` `CMT` | `copyPickleKey` |
@@ -179,11 +187,11 @@ pickle-prjs-dash-board/
 
 ### 3.4 PWA·캐시 전략 (서비스 워커 없음)
 
-- **네트워크 캐시 계층은 없다.** `sw.js`를 만들지 않는다(현재 저장소에 없음). 브라우저 HTTP 캐시와 `localStorage` 스냅샷이 전부다.
+- **서비스 워커는 없다.** `sw.js`를 만들지 않는다. 대신 데이터 캐시는 3단계다: ① `localStorage['pickle-dash:data-cache-v1']` 즉시 렌더 → ② Firestore `dashboard/current` (metaKey 비교, 1회 읽기) → ③ 실패/미적재 시 `data/dashboard.json` 정적 폴백. Firestore SDK(gstatic `firebase-app.js`·`firebase-firestore.js` 11.10.0)는 필요할 때만 동적 import하며, 실패는 콘솔 에러 없이 `DashFirebaseData.summary().status`로만 남긴다.
 - `manifest.webmanifest`: `start_url: "./"`, `display: "standalone"`, `theme_color: "#0b8f7a"`, `background_color: "#f6f8f7"`, 아이콘 `icon-192.png`, `icon-512.png`.
 - iOS 네이티브 스플래시: `<link rel="apple-touch-startup-image">` 12개 = 해상도 6종(1125×2436, 1170×2532, 1179×2556, 1206×2622, 1290×2796, 1320×2868) × light/dark. `assets/splash/splash-{light|dark}-{W}x{H}.png`.
 - 앱 내 스플래시: `#pwaSplash` 오버레이 + `dismissPwaSplash()` (680ms 최소 노출 → `.is-hidden` 380ms → removeChild).
-- **🧹 로컬 캐시 초기화(`#menuClearCache`)**: `pickle-dash:snapshot-v1`과 `pickle-dash:gh-live-v1` **두 키만** `removeItem` → `#moreOverlay` 닫기 → `location.reload()`. 테마·언어·좋아요·글씨체·글자 크기는 **지우지 않는다**(사용자 설정 보존).
+- **🧹 로컬 캐시 초기화(`#menuClearCache`)**: `pickle-dash:data-cache-v1`·`pickle-dash:snapshot-v1`·`pickle-dash:gh-live-v1` **세 키만** `removeItem` → `#moreOverlay` 닫기 → `location.reload()`. 테마·언어·좋아요·글씨체·글자 크기는 **지우지 않는다**(사용자 설정 보존).
 - `#menuExport`는 현재 메모리의 `dashData`를 `pickle-dashboard-snapshot.json`으로 내려받는다(브라우저 다운로드).
 - OG/Twitter: `og:image`·`twitter:image` = `https://githubjoshuapark.github.io/pickle-prjs-dash-board/assets/og-thumbnail.png` (1200×630), `og:url` = 라이브 URL.
 
@@ -332,7 +340,8 @@ pickle-prjs-dash-board/
 | 키 | 저장 값 | 읽고 쓰는 곳 | 🧹 로컬 캐시 초기화 시 |
 |---|---|---|---|
 | `pickle-dash:theme-v1` | `"light"` \| `"dark"` | `<head>` 인라인 스크립트, `applyTheme`, `#menuTheme` | **유지** |
-| `pickle-dash:snapshot-v1` | `data/dashboard.json` 전체 객체의 JSON 스냅샷 | `init`(즉시 렌더) / fetch 성공 시 갱신 | **삭제** |
+| `pickle-dash:data-cache-v1` | Firebase 봉투 `{version, updatedAt, contentHash, metaKey, source:'firestore'|'static', syncedAt, data}` | `init`(즉시 렌더) / `DashFirebaseData.loadDashboard`·정적 폴백 | **삭제** |
+| `pickle-dash:snapshot-v1` | `data/dashboard.json` 전체 객체의 JSON 스냅샷(레거시 미러) | `init`(즉시 렌더) / 갱신 시 함께 저장 | **삭제** |
 | `pickle-dash:gh-live-v1` | `{ "ts": epoch ms, "commits": [{repo, sha, date, message, url}] }` | `syncGitHubLive` (10분 TTL) | **삭제** |
 | `pickle-dash:lang-v1` | `"ko"` \| `"en"` | `setLanguage` | **유지** |
 | `pickle-dash:likes:projects` | JSON 배열 — 좋아요한 프로젝트 `id` | `loadDashLikes`/`saveDashLikes` | **유지** |
@@ -341,6 +350,17 @@ pickle-prjs-dash-board/
 | `pickle-dash:font-size-step` | `"0"`~`"3"` (0/+2/+4/+6px) | `assets/font-size-toggle.js` | **유지** |
 
 > `FontSelect`가 불러오는 웹폰트(Google Fonts)는 네트워크에서 오며, `--app-font` CSS 변수로 전 화면에 적용된다.
+
+### 5.1 Firestore 동기화 스크립트 (`scripts/sync_firebase_dashboard.py`)
+
+```bash
+pip install google-cloud-firestore              # 최초 1회 + gcloud auth application-default login(또는 --credentials 서비스계정.json)
+python3 scripts/sync_firebase_dashboard.py --dry-run   # 문서 크기·contentHash만 확인(인증 불필요)
+python3 scripts/sync_firebase_dashboard.py             # dashboard.json → Firestore dashboard/current
+```
+- 문서 `dashboard/current`: `{version, updatedAt, contentHash(sha256), syncedAt, itemCount:{projects,learning,tasks,timeline}, json:'<대시보드 JSON 압축 문자열>'}` — 약 120KB(한도 1 MiB).
+- `contentHash`가 기존 문서와 같으면 건너뜀(`--force` 로 강제).
+- 필요한 보안 규칙(콘솔에서 직접 게시, 기존 `essays`·`user_profile` 규칙 유지): Firestore `match /dashboard/{docId} { allow read: if true; allow write: if false; }`
 
 ---
 

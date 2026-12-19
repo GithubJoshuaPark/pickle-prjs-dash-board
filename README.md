@@ -19,6 +19,7 @@ Joshua님의 **지식 증강 → 경험·직관 기반 프로젝트 생성·고�
 - **프로젝트 상세 시트**: `summary`, 최근 7일 커밋 추이 SVG + 목표 진척 바(`goalProgress`), 핵심 구현(상위 3개 + 더보기), 다음 고도화 포인트, `공개 페이지 열기`, 공개 프로젝트에만 보이는 GitHub `Git` 버튼, 좋아요, 인식표 키 복사(`[PKL:PRJ:id] 제목`)
 - **더보기 시트**: UI 언어 `한 / En`, 글씨체(`FontSelect`), 글자 크기(`PickleFontSize`), 테마(☀️/🌙), 대시보드 링크 복사, GitHub 실시간 커밋 새로고침, dashboard.json 내려받기, `🧹 로컬 캐시 초기화`(스냅샷·라이브 캐시만 삭제, 설정·좋아요·글씨체는 보존)
 - **모바일 & PWA**: 390px 모바일 우선 설계, 더블 탭 확대 방지, 홈 화면 아이콘 4종, iOS 네이티브 스플래시 12종(light/dark × 6해상도) + 앱 내 2단 스플래시, `PrjBtnStyle` 투명 유리 버튼
+- **Firebase 데이터 캐시(2026-12-19)**: `localStorage` `pickle-dash:data-cache-v1`(즉시 렌더) → Firestore `dashboard/current` (metaKey 비교·1회 읽기) → 실패/미적재 시 `data/dashboard.json` 정적 폴백. 적재는 `scripts/sync_firebase_dashboard.py`(`--dry-run` 지원 · contentHash 같으면 건너뜀)
 
 ---
 
@@ -26,10 +27,13 @@ Joshua님의 **지식 증강 → 경험·직관 기반 프로젝트 생성·고�
 
 ```mermaid
 flowchart LR
-  U[사용자 브라우저] -->|즉시 렌더| LS[(localStorage 스냅샷)]
-  U -->|백그라운드 fetch| JSON[data/dashboard.json]
+  U[사용자 브라우저] -->|즉시 렌더| LS[(localStorage pickle-dash:data-cache-v1)]
+  U -->|1회 읽기 · metaKey 비교| FS[(Firestore dashboard/current)]
+  U -->|정적 폴백| JSON[data/dashboard.json]
   U -->|10분 TTL 실시간 조회| GH[GitHub 공개 REST API]
+  JSON -.->|sync_firebase_dashboard.py| FS
   JSON --> UI[요약 · 시계열 · 상세 시트]
+  FS --> UI
   GH --> UI
 ```
 
@@ -47,9 +51,11 @@ pickle-prjs-dash-board/
 ├── data/
 │   └── dashboard.json         # 프로젝트·학습·Task·타임라인 통합 데이터
 ├── scripts/
-│   └── validate_tokens.py     # 명사형 토큰화 검증·정규화 (표준 라이브러리)
+│   ├── validate_tokens.py     # 명사형 토큰화 검증·정규화 (표준 라이브러리)
+│   └── sync_firebase_dashboard.py  # dashboard.json → Firestore dashboard/current
 ├── assets/
 │   ├── og-thumbnail.png       # 1200x630 OpenGraph 공유 썸네일
+│   ├── firebase-data-cache.js # Firestore dashboard/current 읽기 클라이언트
 │   ├── font-select.js         # FontSelect 글씨체 선택
 │   ├── font-size-toggle.js    # PickleFontSize 글자 크기 4단계
 │   ├── prj-btn-style.js       # PrjBtnStyle 투명 유리 버튼
@@ -81,5 +87,6 @@ python3 -m http.server 8000
 ```
 
 - 데이터를 고친 뒤에는 `python3 scripts/validate_tokens.py`(자동 정리가 필요하면 `--fix`)를 반드시 실행합니다.
+- Firebase `dashboard/current`에도 반영하려면 `pip install google-cloud-firestore` 후 `python3 scripts/sync_firebase_dashboard.py`(`--dry-run`으로 먼저 확인, 인증은 `gcloud auth application-default login` 또는 `--credentials`). Firestore에 시드하지 않았거나 읽기 규칙이 없으면 앱은 자동으로 `data/dashboard.json` 정적 폴백으로 동작합니다.
 - `main` 브랜치 루트(`/`)를 **GitHub Pages** 소스로 연결해 정적 배포합니다. `data/dashboard.json`이 갱신되거나 새 커밋이 저장소에 올라가면 대시보드 접속 시 자동으로 최신 상태가 반영됩니다.
 - 배포·검증 절차와 디자인 원칙은 `.agents/rules/`와 `.agents/skills/`에 있습니다. 에이전트는 `AGENTS.md`부터 읽습니다.
