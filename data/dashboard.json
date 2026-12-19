@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-19",
-      "commitsCount": 193,
+      "commitsCount": 196,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -89,7 +89,7 @@
         },
         {
           "date": "12-19",
-          "count": 49
+          "count": 52
         }
       ],
       "goalProgress": {
@@ -113,7 +113,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-19",
-      "commitsCount": 192,
+      "commitsCount": 194,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -208,7 +208,7 @@
         },
         {
           "date": "12-19",
-          "count": 29
+          "count": 31
         }
       ],
       "goalProgress": {
@@ -452,7 +452,7 @@
       "visibility": "public",
       "createdAt": "2026-12-18",
       "updatedAt": "2026-12-19",
-      "commitsCount": 81,
+      "commitsCount": 83,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
@@ -544,7 +544,7 @@
         },
         {
           "date": "12-19",
-          "count": 52
+          "count": 54
         }
       ]
     }
