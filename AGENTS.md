@@ -558,7 +558,7 @@ Firebase `joshua-24f46` 의 **Admin 전용 2nd Gen Functions** 골격과 **Custo
 | `functions/package.json` · `package-lock.json` · `.gitignore` | `firebase-admin` ^12.7.0 · `firebase-functions` ^6.6.0 · Node 22(`engines.node: "22"`). `node_modules/` 는 커밋하지 않는다 |
 | `scripts/firebase_set_admin_claim.py` | Auth Custom Claim 조회(`--get`) · 설정(`--set`, 기존 다른 claim 유지) · 검증(`--verify`) · `--dry-run` · `--json-out`. 대상 이메일은 `--email` 또는 환경변수 `ADMIN_EMAIL` 로 받는다(소스에 이메일 하드코딩 없음) |
 | `scripts/firebase_storage_cors.py` | Storage 버킷 `joshua-24f46.firebasestorage.app` CORS 조회(`--get`) · 기본값 설정(`--set`, 이미 같으면 변경 없음) · 검증(`--verify`) · `--dry-run` |
-| `.github/workflows/deploy-functions.yml` | `main` 푸시(`paths`: `functions/**` · `firebase.json` · `.firebaserc` · 워크플로우 파일) 또는 `workflow_dispatch` 시 Node 22(Firebase CLI `@latest` 요구 >=22 · Functions 런타임은 nodejs22) → `npm ci` → `google-github-actions/auth@v2` → `firebase deploy --only functions --project joshua-24f46 --non-interactive` 자동 배포 |
+| `.github/workflows/deploy-functions.yml` | `main` 푸시(`paths`: `functions/**` · `firebase.json` · `.firebaserc` · 워크플로우 파일) 또는 `workflow_dispatch` 시 Node 22(Firebase CLI `@latest` 요구 >=22 · Functions 런타임은 nodejs22) → `npm ci` → `google-github-actions/auth@v2` → `firebase deploy --only functions --project joshua-24f46 --non-interactive --force` 자동 배포 |
 
 **Functions (`functions/index.js`)**
 
@@ -601,8 +601,8 @@ python3 scripts/firebase_storage_cors.py --verify
 
 ```bash
 cd functions && npm ci && cd ..
-firebase deploy --only functions --project joshua-24f46
-# 개별 함수: firebase deploy --only functions:adminHealth,functions:syncAdminClaim --project joshua-24f46
+firebase deploy --only functions --project joshua-24f46 --force
+# 개별 함수: firebase deploy --only functions:adminHealth,functions:syncAdminClaim --project joshua-24f46 --force
 ```
 
 - 2nd Gen Functions 배포는 **Blaze 요금제(종량제)** 와 Cloud Build · Artifact Registry API 가 필요하다. Spark(무료) 플랜이면 배포가 거절되며 이때는 Functions 골격·스크립트·워크플로우만 유지한다.
@@ -653,7 +653,7 @@ python3 scripts/firebase_storage_cors.py --set --dry-run
 
 # Firebase Functions (2nd Gen · Admin 가드) — 문법 확인 · 배포(로컬 맥 · firebase-tools · Blaze 플랜 필요)
 node --check functions/index.js
-# (cd functions && npm ci) && firebase deploy --only functions --project joshua-24f46
+# (cd functions && npm ci) && firebase deploy --only functions --project joshua-24f46 --force
 
 # 로컬 미리보기 → http://localhost:8000/
 python3 -m http.server 8000
