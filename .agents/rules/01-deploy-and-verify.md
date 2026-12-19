@@ -24,6 +24,7 @@
 - [ ] **홈 화면 아이콘 세트**: `apple-touch-icon.png`(180×180), `icon-192.png`, `icon-512.png`, `favicon-32.png`, `manifest.webmanifest`, `apple-mobile-web-app-title`, `theme-color`. 아이콘·썸네일에 숫자/고정 텍스트 금지(3D 파스텔 캐릭터 일러스트 계열 유지).
 - [ ] **PWA 스플래시**: iOS 네이티브 런치 이미지 12종(`assets/splash/`, 6해상도 × light/dark)과 앱 내 `#pwaSplash` 2단 스플래시를 유지한다.
 - [ ] **서비스 워커**: 이 저장소는 `sw.js`가 없다. 새로 도입하지 않는 한 캐시 버전 상향 항목은 해당 없음. 도입 시 `CACHE_NAME` 버전업 + `🧹 로컬 캐시 초기화` 규칙을 함께 갱신한다.
+- [ ] **Firestore 캐시 정합성**: `assets/firebase-data-cache.js`(Firestore `dashboard/current`)와 `pickle-dash:data-cache-v1` 캐시가 동작하고, `data/dashboard.json`을 고쳤으면 `python3 scripts/sync_firebase_dashboard.py`로 Firestore에도 반영한다(인증 없으면 건너뛰고 보고). 필요한 규칙: `match /dashboard/{docId} { allow read: if true; allow write: if false; }`(기존 `essays`·`user_profile` 규칙 유지).
 - [ ] **극단적 UI 단순화·390×844·라이트/다크·`--app-font` 상속·`PrjBtnStyle`·`🧹 로컬캐시 초기화` 사용자 데이터 보존**: `.agents/rules/00-design-ui.md` 체크리스트 통과.
 - [ ] **모션/터치**: 더블 탭 확대 방지(`user-scalable=no`, `touch-action: manipulation`), `prefers-reduced-motion`에서 장식 모션만 축소, iOS `AudioContext.resume()` 재시도.
 - [ ] **명사형 토큰화**: `data/dashboard.json`을 건드렸으면 `python3 scripts/validate_tokens.py` 0건.
@@ -59,7 +60,7 @@
 ## E. 이중 검증 기준 (로컬 + 라이브)
 
 - [ ] **로컬**: `python3 -m http.server 8000` → `http://localhost:8000/`을 390×844 Playwright로 열어 라이트/다크, 요약/시계열 탭, 상세 시트, 더보기 시트, 콘솔 에러 0, 가로 넘침 0px을 확인한다(→ `../skills/verify-mobile-390/SKILL.md`).
-- [ ] **원격 파일**: 배포한 주요 파일마다 `raw.githubusercontent.com/GithubJoshuaPark/pickle-prjs-dash-board/main/<path>`이 HTTP 200이고 로컬 파일과 **MD5가 일치**하는지 확인한다. 최소 대상: `index.html`, `data/dashboard.json`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `.agents/rules/*.md`, `.agents/skills/**/SKILL.md`, `scripts/validate_tokens.py`.
+- [ ] **원격 파일**: 배포한 주요 파일마다 `raw.githubusercontent.com/GithubJoshuaPark/pickle-prjs-dash-board/main/<path>`이 HTTP 200이고 로컬 파일과 **MD5가 일치**하는지 확인한다. 최소 대상: `index.html`, `data/dashboard.json`, `assets/firebase-data-cache.js`, `scripts/sync_firebase_dashboard.py`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `.agents/rules/*.md`, `.agents/skills/**/SKILL.md`, `scripts/validate_tokens.py`.
 - [ ] **라이브**: `https://githubjoshuapark.github.io/pickle-prjs-dash-board/` HTTP 200, 응답 HTML의 MD5가 로컬 `index.html`과 일치(또는 Pages 반영 후 일치), 그 URL을 390×844 Playwright로 열어 핵심 동작 + 콘솔 에러 0.
 - [ ] 확인 결과(HTTP 코드, 바이트 수, MD5, 스크린샷 경로, 실패 시 원인)를 최종 보고에 남긴다. 도구 한계로 확인하지 못한 것은 숨기지 않고 그대로 적는다.
 

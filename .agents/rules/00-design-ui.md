@@ -74,9 +74,9 @@
 
 ## 8. `🧹 로컬 캐시 초기화` 규칙 (사용자 데이터 보존)
 
-- [ ] 이 앱의 `#menuClearCache`("🧹 로컬 캐시 초기화")는 **사용자 설정·기록을 남기고 캐시만** 비운다. 지워도 되는 것은 `pickle-dash:snapshot-v1`(정적 데이터 스냅샷)과 `pickle-dash:gh-live-v1`(GitHub 라이브 캐시) **두 키뿐**이다.
+- [ ] 이 앱의 `#menuClearCache`("🧹 로컬 캐시 초기화")는 **사용자 설정·기록을 남기고 캐시만** 비운다. 지워도 되는 것은 `pickle-dash:data-cache-v1`(Firebase 데이터 캐시)·`pickle-dash:snapshot-v1`(정적 데이터 스냅샷)·`pickle-dash:gh-live-v1`(GitHub 라이브 캐시) **세 키뿐**이다.
 - [ ] **절대 지우지 않는다**: `pickle-dash:theme-v1`, `pickle-dash:lang-v1`, `pickle-dash:likes:projects`, `pickle-dash:likes:timeline`, `pickle-dash:font-v1`, `pickle-dash:font-size-step`.
-- [ ] 캐시 초기화 후에는 `location.reload()`로 최신 `data/dashboard.json`을 다시 받는다. 확인 문구(토스트/라벨)는 `🧹 로컬 캐시 초기화`로 유지한다.
+- [ ] 캐시 초기화 후에는 `location.reload()`로 최신 데이터를 다시 받는다(Firestore → `data/dashboard.json` 폴백). 확인 문구(토스트/라벨)는 `🧹 로컬 캐시 초기화`로 유지한다.
 - [ ] (현재 이 앱은 서비스 워커가 없다. 나중에 `sw.js`를 도입한다면 ① 캐시 이름 버전을 올리고 ② 초기화 시 `caches.keys()` 삭제 + SW 해제 + `?_cb=` 캐시 우회를 함께 해야 하며, 이 규칙 파일과 `01-deploy-and-verify.md`를 함께 갱신한다.)
 
 ---
