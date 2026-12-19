@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-19",
-      "commitsCount": 212,
+      "commitsCount": 215,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -91,7 +91,7 @@
         },
         {
           "date": "12-19",
-          "count": 68
+          "count": 71
         }
       ],
       "goalProgress": {
@@ -454,7 +454,7 @@
       "visibility": "public",
       "createdAt": "2026-12-18",
       "updatedAt": "2026-12-19",
-      "commitsCount": 88,
+      "commitsCount": 93,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
@@ -549,7 +549,7 @@
         },
         {
           "date": "12-19",
-          "count": 59
+          "count": 64
         }
       ]
     }
@@ -797,6 +797,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1219-inapp-guard-center",
+      "date": "2026-12-19",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "인앱 브라우저 가드 액션 버튼 행 가운데 정렬 · ThreeLinesDiary tld-v35",
+        "en": "In-app guard action row centered · ThreeLinesDiary tld-v35"
+      },
+      "detail": {
+        "ko": "Pickle Dashboard · ThreeLinesDiary — 공통 모듈 assets/inapp-browser-guard.js 의 .inapp-guard-actions(🌐 외부 브라우저로 열기 · 🔗 링크 복사)에 justify-content: center 적용 · 두 저장소 동일 MD5(3cce24bf…) · ThreeLinesDiary sw tld-v35 · 라이브 390×844 KAKAOTALK Android/iOS UA 좌우 여백 대칭(37.5px · 117px)",
+        "en": "Pickle Dashboard · ThreeLinesDiary — shared assets/inapp-browser-guard.js .inapp-guard-actions (🌐 Open in external browser · 🔗 Copy link) with justify-content: center · same MD5 in both repos (3cce24bf…) · ThreeLinesDiary sw tld-v35 · live 390×844 KAKAOTALK Android/iOS UA symmetric gaps (37.5px · 117px)"
+      },
+      "url": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/"
+    },
     {
       "id": "tl-1219-firebase-functions-admin-guard",
       "date": "2026-12-19",
