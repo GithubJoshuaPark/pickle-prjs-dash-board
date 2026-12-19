@@ -35,7 +35,9 @@ service cloud.firestore {
         return request.auth != null && request.auth.uid == uid;
       }
       function expectedRoles() {
-        return request.auth.token.email == 'soromiso@gmail.com' ? ['user', 'admin'] : ['user'];
+        // 이메일 비교 없이 Custom Claim(admin: true)만 본다 — 2026-12-19 전환.
+        // admin claim 이 없는 토큰에서도 오류 없이 ['user'] 가 되도록 Map.get 기본값(false)으로 읽는다.
+        return request.auth.token.get('admin', false) == true ? ['user', 'admin'] : ['user'];
       }
       function isAuthShape(d) {
         return d.keys().hasAll(['isEmailVerified', 'joinedDt', 'roles', 'email', 'updatedAt'])
