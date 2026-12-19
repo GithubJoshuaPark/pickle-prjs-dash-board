@@ -60,6 +60,15 @@ pickle-prjs-dash-board/
 ├── apple-touch-icon.png           # 180×180 iOS 홈 화면 아이콘
 ├── icon-192.png / icon-512.png    # PWA 아이콘
 ├── favicon-32.png                 # 파비콘
+├── firebase.json                  # Firebase CLI 설정 — functions(source functions · runtime nodejs20) · firestore/storage/database 규칙 경로
+├── .firebaserc                    # Firebase CLI 기본 프로젝트 {"projects":{"default":"joshua-24f46"}}
+├── functions/
+│   ├── package.json               # firebase-admin ^12.7.0 · firebase-functions ^6 (2nd Gen) · node 20
+│   ├── package-lock.json          # npm ci 잠금 (GitHub Actions 배포용)
+│   ├── .gitignore                 # node_modules/ · 로그 · .env 제외
+│   └── index.js                   # Admin 가드 requireAdmin · adminHealth · syncAdminClaim (asia-northeast3 · §5.5)
+├── .github/
+│   └── workflows/deploy-functions.yml # main 푸시(paths: functions/** · firebase.json · .firebaserc · 워크플로우) 시 Functions 자동 배포 (§5.5)
 ├── data/
 │   └── dashboard.json             # 정본 데이터 (아래 §4 스키마). 약 8KB. 수정 후 반드시 validate_tokens.py
 │   └── pickle-prjs-dash-board_i18n.json # ★ UI i18n 정본 (projectId pickle-prjs-dash-board · version 1 · ko/en 80키)
@@ -73,7 +82,9 @@ pickle-prjs-dash-board/
 │   ├── firebase_rules_common.py   # Firebase 규칙 관리 공통 모듈 (서비스 계정 토큰 · HTTP · unified diff · 경로 해석)
 │   ├── firebase_firestore_rules.py # Firestore 규칙 --get / --pull / --diff / --dry-run / --deploy (--yes)
 │   ├── firebase_storage_rules.py  # Storage 규칙 --get / --pull / --diff / --dry-run / --deploy (--yes)
-│   └── firebase_rtdb_rules.py     # RTDB 규칙 --get / --pull / --diff / --dry-run / --deploy (--yes)
+│   ├── firebase_rtdb_rules.py     # RTDB 규칙 --get / --pull / --diff / --dry-run / --deploy (--yes)
+│   ├── firebase_set_admin_claim.py # Auth Custom Claim --get / --set / --verify (soromiso@gmail.com → admin:true · roles:[user,admin])
+│   ├── firebase_storage_cors.py   # Storage 버킷 CORS --get / --set / --verify (joshua-24f46.firebasestorage.app)
 │   ├── validate_i18n.py           # UI i18n 검증기 --all/--project (스키마·언어 정합성·placeholder·참조 스캔·내장 사본) — 3개 저장소 정본
 │   └── sync_rtdb_i18n.py          # data/*_i18n.json → RTDB /i18n/{projectId} (--validate/--bump/--diff/--deploy/--verify/--embed)
 ├── assets/
@@ -536,6 +547,66 @@ python3 scripts/sync_rtdb_i18n.py --all --validate --verify --check-write-lock
 2. HTML 끝, 내 스크립트보다 먼저 `<script src="./assets/<모듈>.js"></script>` 한 줄을 넣는다(예: Auth 모달이면 `pickle-toast.js` → `firebase-auth.js` → `inapp-browser-guard.js` 순으로, 모달 글루 코드는 앱 쪽에 둔다. `sw.js` 를 쓰면 `ASSETS` 에도 추가하고 `CACHE_NAME` 을 올린다).
 3. 전역 객체를 호출한다 — 예: 로그인 모달이 열릴 때 `InAppBrowserGuard.isInApp() && InAppBrowserGuard.renderBanner(sheetEl, {url: location.href})`, Google 버튼 앞에서 `InAppBrowserGuard.isInApp()` 이면 토스트로 막고 반환.
 
+### 5.5 Firebase Functions(Admin 가드) · Custom Claim · Storage CORS (`functions/` · `.github/workflows/deploy-functions.yml` · `scripts/firebase_set_admin_claim.py` · `scripts/firebase_storage_cors.py`, 2026-12-19)
+
+Firebase `joshua-24f46` 의 **Admin 전용 2nd Gen Functions** 골격과 **Custom Claim(`admin: true`)** · **Storage CORS** 관리 스크립트. Functions 는 `soromiso@gmail.com` 만 통과시키는 서버 측 가드다.
+
+| 파일 / 스크립트 | 역할 |
+|---|---|
+| `firebase.json` · `.firebaserc` | Firebase CLI 설정 — `functions`(source `functions` · runtime `nodejs20`) · `firestore` `firebase/firestore.rules` · `storage` `firebase/storage.rules` · `database` `firebase/database.rules.json` 연결 · 기본 프로젝트 `joshua-24f46` |
+| `functions/index.js` | 2nd Gen Callable 2종(아래 표). 리전 `asia-northeast3` · CORS `https://githubjoshuapark.github.io` + `localhost`/`127.0.0.1`(모든 포트)만 허용 |
+| `functions/package.json` · `package-lock.json` · `.gitignore` | `firebase-admin` ^12.7.0 · `firebase-functions` ^6.6.0 · Node 20. `node_modules/` 는 커밋하지 않는다 |
+| `scripts/firebase_set_admin_claim.py` | Auth Custom Claim 조회(`--get`) · 설정(`--set`, 기존 다른 claim 유지) · 검증(`--verify`) · `--dry-run` · `--json-out`. 대상 기본값 `soromiso@gmail.com` |
+| `scripts/firebase_storage_cors.py` | Storage 버킷 `joshua-24f46.firebasestorage.app` CORS 조회(`--get`) · 기본값 설정(`--set`, 이미 같으면 변경 없음) · 검증(`--verify`) · `--dry-run` |
+| `.github/workflows/deploy-functions.yml` | `main` 푸시(`paths`: `functions/**` · `firebase.json` · `.firebaserc` · 워크플로우 파일) 또는 `workflow_dispatch` 시 Node 20 → `npm ci` → `google-github-actions/auth@v2` → `firebase deploy --only functions --project joshua-24f46 --non-interactive` 자동 배포 |
+
+**Functions (`functions/index.js`)**
+
+| 이름 | 종류 | 동작 |
+|---|---|---|
+| `requireAdmin(request)` | 내부 가드 | ① `request.auth != null` ② `request.auth.token.email_verified === true` ③ `request.auth.token.email === ADMIN_EMAIL` ④ `request.auth.token.admin === true \|\| request.auth.token.email === ADMIN_EMAIL` 검증. 하나라도 어긋나면 `HttpsError('permission-denied', …)` 를 던지고, 통과 시 `{ uid, email, emailVerified, admin, roles }` 반환 |
+| `adminHealth` | `onCall` | `requireAdmin` 통과 시 `{ ok: true, admin, claim: { admin, roles }, region, serverTime }` 반환 |
+| `syncAdminClaim` | `onCall` | `requireAdmin` 통과(`soromiso@gmail.com` 본인·이메일 인증) 시 기존 claim 을 유지한 채 `{ admin: true, roles: ['user', 'admin'] }` 보장 → `{ ok, uid, email, changed, verified, claims, note }` 반환. 클라이언트는 `getIdToken(true)` 로 토큰을 갱신해야 새 claim 반영 |
+
+- 상수: `ADMIN_EMAIL = 'soromiso@gmail.com'` · `ADMIN_CLAIMS = { admin: true, roles: ['user', 'admin'] }` · `REGION = 'asia-northeast3'`.
+- 로컬 검증: `node --check functions/index.js` + 스텁 모듈 단위 테스트(`requireAdmin` 7 거부·2 통과, `adminHealth` 2, `syncAdminClaim` 신규·멱등·기존 claim 보존·비Admin 거부 5) PASS. 실제 `firebase-functions` 6.6.0·`firebase-admin` 12.7.0 로드로 enumerable export(`adminHealth`·`syncAdminClaim`)와 endpoint 리전 `asia-northeast3` 확인. 테스트 하네스·`node_modules/` 는 저장소 밖/`.gitignore` 대상.
+
+**Custom Claim (라이브 상태 2026-12-19)**
+
+- `soromiso@gmail.com`(uid `GxYJK9QReLYWOZitfF7i5iLonmH2`)에 `{"admin": true, "roles": ["user", "admin"]}` 실제 설정·재조회 PASS. 앱의 `user_profile/{uid}.roles` 는 이메일 기준 계산값이고, 서버 Functions 는 **ID 토큰의 custom claim** 을 본다.
+
+```bash
+python3 scripts/firebase_set_admin_claim.py --get
+python3 scripts/firebase_set_admin_claim.py --set --dry-run
+python3 scripts/firebase_set_admin_claim.py --set --email soromiso@gmail.com
+python3 scripts/firebase_set_admin_claim.py --verify
+```
+
+**Storage CORS (라이브 상태 2026-12-19)**
+
+- 버킷 `joshua-24f46.firebasestorage.app` 에 `origin: ['https://githubjoshuapark.github.io', 'http://localhost:*', 'http://127.0.0.1:*']` · `method: [GET, HEAD, OPTIONS]` · `responseHeader: [Content-Type, Content-Length, Accept-Ranges, Range, Cache-Control, ETag]` · `maxAgeSeconds: 3600` 적용 · `--verify` PASS.
+
+```bash
+python3 scripts/firebase_storage_cors.py --get
+python3 scripts/firebase_storage_cors.py --set --dry-run
+python3 scripts/firebase_storage_cors.py --set
+python3 scripts/firebase_storage_cors.py --verify
+```
+
+**Functions 배포 — GitHub Actions(자동) · 로컬 맥(수동)**
+
+- **자동(권장)**: `main` 에 `functions/**`·`firebase.json`·`.firebaserc`·워크플로우가 푸시되면 `.github/workflows/deploy-functions.yml` 이 배포한다. **처음 1회 저장소 소유자가** GitHub 저장소 → **Settings → Secrets and variables → Actions → New repository secret** 에서 Name `FIREBASE_SERVICE_ACCOUNT_JOSHUA_24F46`, Value 에 서비스 계정 키 JSON(`joshua-24f46-adminsdk.json`) 내용 전체를 등록한다(소유자 전용 메뉴이므로 에이전트는 열지 않는다). 시크릿이 없으면 배포 단계만 건너뛰고 `::warning::` + Step Summary 안내를 남긴다. 수동 실행은 Actions 탭 → `Deploy Firebase Functions` → `Run workflow`.
+- **로컬 맥(수동)**: `npm install -g firebase-tools` → `firebase login` → 저장소 루트에서
+
+```bash
+cd functions && npm ci && cd ..
+firebase deploy --only functions --project joshua-24f46
+# 개별 함수: firebase deploy --only functions:adminHealth,functions:syncAdminClaim --project joshua-24f46
+```
+
+- 2nd Gen Functions 배포는 **Blaze 요금제(종량제)** 와 Cloud Build · Artifact Registry API 가 필요하다. Spark(무료) 플랜이면 배포가 거절되며 이때는 Functions 골격·스크립트·워크플로우만 유지한다.
+- 인증 키 탐색은 규칙 스크립트와 동일: `--credentials` → `GOOGLE_APPLICATION_CREDENTIALS` → `~/.config/firebase/joshua-24f46-adminsdk.json`. 키·토큰은 저장소에 커밋하지 않으며 워크플로우에는 시크릿 참조만 둔다.
+
 ---
 
 ## 6. 추가 → 검증 → 배포 워크플로우 (요약)
@@ -572,6 +643,16 @@ python3 scripts/firebase_firestore_rules.py --dry-run   # 배포 전 검증(라�
 # python3 scripts/firebase_storage_rules.py  --diff|--dry-run|--deploy --yes
 # python3 scripts/firebase_rtdb_rules.py     --diff|--dry-run|--deploy --yes
 
+# Custom Claim(admin) · Storage CORS (같은 서비스 계정 키 사용)
+python3 scripts/firebase_set_admin_claim.py --get
+python3 scripts/firebase_set_admin_claim.py --set --email soromiso@gmail.com
+python3 scripts/firebase_storage_cors.py --verify
+python3 scripts/firebase_storage_cors.py --set --dry-run
+
+# Firebase Functions (2nd Gen · Admin 가드) — 문법 확인 · 배포(로컬 맥 · firebase-tools · Blaze 플랜 필요)
+node --check functions/index.js
+# (cd functions && npm ci) && firebase deploy --only functions --project joshua-24f46
+
 # 로컬 미리보기 → http://localhost:8000/
 python3 -m http.server 8000
 ```
@@ -591,3 +672,4 @@ python3 -m http.server 8000
 - **인증 관련 제약**: Google 팝업은 라이브에서 Google 계정 화면까지 정상 동작(로컬 127.0.0.1 은 승인 도메인 밖이라 실패). 팝업 사용 중 Chrome COOP 콘솔 한 줄은 SDK 내부 동작이다. `user_profile/{uid}` 쓰기는 보안 규칙 게시 전까지 `permission-denied`로만 기록된다. auth 세션(IndexedDB)은 `🧹 로컬 캐시 초기화` 대상이 아니다.
 - **문서 이중 관리 금지**: 디자인·배포 규칙을 이 문서에 다시 적지 않는다. `.agents/rules/`가 정본이고 이 문서는 링크만 건다.
 - **Firebase 규칙 관리 제약**: 서비스 계정은 Firebase Rules API `projects.test`(`firebaserules.rulesets.test`) 권한이 없어 `--dry-run` 의 원격 구문 검증이 `SKIP` 으로 표시된다(로컬 구조 점검으로 대체). 실제 구문 오류는 `--deploy` 의 새 ruleset 생성 단계에서 400으로 막히고 release 는 바뀌지 않는다. RTDB 규칙 파일은 `//` 주석을 포함한 콘솔 원문을 그대로 보존한다.
+- **Firebase Functions 배포 제약**: Functions 소스는 `functions/**`·`firebase.json`·`.firebaserc`·워크플로우 파일이 `main` 에 푸시될 때만 GitHub Actions 가 배포한다. 저장소 시크릿 `FIREBASE_SERVICE_ACCOUNT_JOSHUA_24F46` 이 없으면 배포를 건너뛰고 안내 로그만 남긴다. 2nd Gen 은 Blaze 요금제가 필요하고, Custom Claim 은 설정 후 클라이언트 토큰 갱신(`getIdToken(true)`/재로그인)이 있어야 토큰에 실린다.
