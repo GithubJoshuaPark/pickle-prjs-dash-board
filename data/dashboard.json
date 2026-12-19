@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-19",
-      "commitsCount": 175,
+      "commitsCount": 178,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -89,7 +89,7 @@
         },
         {
           "date": "12-19",
-          "count": 31
+          "count": 34
         }
       ],
       "goalProgress": {
@@ -802,8 +802,8 @@
         "en": "Google/email sign-in · user_profile auth · PickleToast"
       },
       "detail": {
-        "ko": "Firebase Auth — Google 팝업(차단 시 리디렉트 폴백) · 이메일 가입·인증 메일·비밀번호 찾기 · 가입 직후 signOut 후 로그인 화면 전환 · 미인증 로그인 차단(이메일 인증 필요 경고 토스트) · user_profile/{uid}(isEmailVerified·joinedDt·latestLoginDt·roles admin=soromiso@gmail.com) · PickleToast 공통 유리 토스트(assets/pickle-toast.js) · 390×844 88/88 PASS · main 커밋 175",
-        "en": "Firebase Auth — Google popup (redirect fallback) · email sign-up, verification email, password reset · sign out after signup and return to login tab · block unverified login (Email verification required warning toast) · user_profile/{uid} (isEmailVerified, joinedDt, latestLoginDt, admin role only for soromiso@gmail.com) · shared PickleToast glass toast (assets/pickle-toast.js) · 390×844 88/88 PASS · main commit 175"
+        "ko": "Firebase Auth — Google 팝업(차단 시 리디렉트 폴백) · 이메일 가입·인증 메일·비밀번호 찾기 · 가입 직후 signOut 후 로그인 화면 전환 · 미인증 로그인 차단(이메일 인증 필요 경고 토스트) · user_profile/{uid}(isEmailVerified·joinedDt·latestLoginDt·roles admin=soromiso@gmail.com) · PickleToast 공통 유리 토스트(assets/pickle-toast.js) · 390×844 92/92 PASS · main 커밋 178",
+        "en": "Firebase Auth — Google popup (redirect fallback) · email sign-up, verification email, password reset · sign out after signup and return to login tab · block unverified login (Email verification required warning toast) · user_profile/{uid} (isEmailVerified, joinedDt, latestLoginDt, admin role only for soromiso@gmail.com) · shared PickleToast glass toast (assets/pickle-toast.js) · 390×844 92/92 PASS · main commit 178"
       },
       "url": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/"
     },
