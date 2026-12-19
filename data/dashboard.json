@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-19",
-      "commitsCount": 196,
+      "commitsCount": 200,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -89,7 +89,7 @@
         },
         {
           "date": "12-19",
-          "count": 52
+          "count": 56
         }
       ],
       "goalProgress": {
@@ -452,17 +452,18 @@
       "visibility": "public",
       "createdAt": "2026-12-18",
       "updatedAt": "2026-12-19",
-      "commitsCount": 83,
+      "commitsCount": 88,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
       },
       "summary": {
-        "ko": "유리판 세 줄 일기 · 여백의 기록 누구나 글쓰기(🔒/🌐) · 프랭클린 · 회고",
-        "en": "Glass diary · blog write (🔒/🌐) · Franklin planner"
+        "ko": "유리판 세 줄 일기 · 여백의 기록 로그인 글쓰기(🔒/🌐) · 프랭클린 · 회고",
+        "en": "Glass diary · signed-in blog (🔒/🌐) · Franklin planner"
       },
       "highlights": {
         "ko": [
+          "🔐 여백의 기록 Auth 모달 강제(firebase-auth · pickle-toast · auth-ui · #authOverlay) · authorUid 소유권 · PIN 모달 제거 · 🔒 비공개 글도 Firestore visibility(본인만 조회) · 원탭 🌐↔🔒 · 인앱 브라우저 가드(inapp-browser-guard) · Firestore 규칙 일원화(essays · user_profile/{uid}) · sw tld-v34",
           "👤 작성자 프로필 IndexedDB tld_author_db · Firestore user_profile(project_keys) · 공개↔비공개 원탭 전환 #toggleVisBtn · 프로필 재사용 토글 · sw tld-v29",
           "✍️ 비밀번호 6~32자 · 오늘 글 🌐 모두보기 이관 — 공백 제외 영문·숫자·특수문자 · Firestore essays/2026-12-19-unfinished-floor-house(author Joshua) · posts.json posts [] · sw tld-v28",
           "✍️ 긴 글 쓰기 write.html · EssayStore — 6자리 비밀번호 SHA-256(salt:pin) 해시 · 🔒 나만보기 localStorage · 🌐 모두보기 Firestore essays(joshua-24f46) · 누구나 쓰기·수정·삭제 · sw tld-v27",
@@ -483,6 +484,7 @@
           "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle"
         ],
         "en": [
+          "🔐 Blog Auth modal required (firebase-auth, pickle-toast, auth-ui, #authOverlay) · authorUid ownership · PIN modal removed · 🔒 private essays stored in Firestore visibility (owner-only) · one-tap 🌐↔🔒 · in-app browser guard (inapp-browser-guard) · unified Firestore rules (essays, user_profile/{uid}) · sw tld-v34",
           "👤 Author profile in IndexedDB tld_author_db & Firestore user_profile (project_keys) · one-tap public/private toggle · profile reuse toggle · sw tld-v29",
           "✍️ PIN 6–32 chars · today's essay moved to 🌐 public — letters, digits, symbols (no spaces) · Firestore essays/2026-12-19-unfinished-floor-house (author Joshua) · posts.json posts [] · sw tld-v28",
           "✍️ Long-form write.html · EssayStore — 6-digit PIN SHA-256(salt:pin) hash · 🔒 private localStorage · 🌐 public Firestore essays (joshua-24f46) · write/edit/delete · sw tld-v27",
@@ -515,7 +517,8 @@
         "LocalStorage",
         "Franklin",
         "IndexedDB",
-        "Firestore"
+        "Firestore",
+        "Firebase Auth"
       ],
       "commitSeries": [
         {
@@ -544,7 +547,7 @@
         },
         {
           "date": "12-19",
-          "count": 54
+          "count": 59
         }
       ]
     }
@@ -792,6 +795,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1219-tld-auth-modal",
+      "date": "2026-12-19",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "여백의 기록 Auth 모달 · authorUid 소유권 · PIN 제거",
+        "en": "Blog Auth modal · authorUid ownership · PIN removed"
+      },
+      "detail": {
+        "ko": "세 줄 일기 — Firebase Auth 모달 강제(firebase-auth · pickle-toast · auth-ui · #authOverlay) · 글 소유권 authorUid · PIN 모달 제거 · 🔒 비공개 글도 Firestore visibility(본인만 조회) · 원탭 🌐↔🔒 · 인앱 브라우저 가드(inapp-browser-guard) · Firestore 규칙 일원화(essays · user_profile/{uid} 단일 블록) · 오늘 글 authorUid 이관 · sw tld-v34",
+        "en": "Three Lines Diary — forced Firebase Auth modal (firebase-auth, pickle-toast, auth-ui, #authOverlay) · authorUid ownership · PIN modal removed · 🔒 private essays in Firestore visibility (owner-only read) · one-tap 🌐↔🔒 · in-app browser guard (inapp-browser-guard) · unified Firestore rules (essays, user_profile/{uid}) · today's essay migrated with authorUid · sw tld-v34"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
     {
       "id": "tl-1219-ui-i18n-3projects",
       "date": "2026-12-19",
