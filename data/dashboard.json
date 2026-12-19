@@ -116,18 +116,19 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-19",
-      "commitsCount": 195,
+      "updatedAt": "2026-12-20",
+      "commitsCount": 196,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "영어 141 · 일본어 300 · 신경망 MP3 882 · 3D 지식맵 · 학습 회고",
-        "en": "EN 141 · JA 300 · MP3 882 · 3D Knowledge Map · Review"
+        "ko": "영어 143 · 일본어 302 · 신경망 MP3 890 · 3D 지식맵 · 학습 회고",
+        "en": "EN 143 · JA 302 · MP3 890 · 3D Knowledge Map · Review"
       },
       "highlights": {
         "ko": [
+          "롬 5:8 말씀 표현 4개 확장 — Show it through actions · Take the fall for someone(EN 142~143) · 行動で示す · 身代わりになる(JA 301~302) · JA 302(총 445) · 신경망 MP3 890개 · Firestore·Storage 동기화 · sw daily-express-sw-v24",
           "일본어 접속사 10개 확장 — Facebook Reels Gari Gari(そして·でも·だから·も·なぜなら·または·それから·ところで·例えば·実は · id 291~300) · JA 300(총 441) · 신경망 MP3 882개 · Firestore·Storage 동기화 · sw daily-express-sw-v23",
           "Firebase(joshua-24f46) 캐시 고도화 — Storage MP3 IndexedDB(de_audio_cache_v1) 영구 캐시·Firestore expressions(meta+track_en·track_ja) 1회 읽기·localStorage de_expressions_cache_v1·실패 시 data/expressions.json→내장 DATA 폴백·SW v21",
           "로컬 에이전트 표준화 — AGENTS.md·CLAUDE.md·.agents/rules(디자인·배포)·.agents/skills(390×844 검증·표현 추가)",
@@ -151,6 +152,7 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "Romans 5:8 expressions +4 — Show it through actions · Take the fall for someone (EN 142–143) · 行動で示す · 身代わりになる (JA 301–302) · JA 302 (445 total) · 890 neural MP3s · Firestore & Storage sync · sw daily-express-sw-v24",
           "Japanese connectors +10 — Facebook Reels Gari Gari (そして·でも·だから·も·なぜなら·または·それから·ところで·例えば·実は, id 291–300) · JA 300 (441 total) · 882 neural MP3s · Firestore & Storage sync · sw daily-express-sw-v23",
           "Firebase cache upgrade — IndexedDB de_audio_cache_v1 MP3 cache, Firestore expressions (meta + track_en/track_ja), localStorage de_expressions_cache_v1, static JSON → embedded DATA fallback, SW v21",
           "Local-agent standardization — AGENTS.md, CLAUDE.md, .agents/rules (design, deploy) & .agents/skills (390×844 verify, add expressions)",
@@ -182,7 +184,7 @@
           "Chinese (🇨🇳) deck & Pinyin expansion with ZH neural audio"
         ]
       },
-      "lastUpdated": "2026-12-19",
+      "lastUpdated": "2026-12-20",
       "tags": [
         "daily-english-express",
         "DailyEnglishExpress"
@@ -215,6 +217,10 @@
         {
           "date": "12-19",
           "count": 32
+        },
+        {
+          "date": "12-20",
+          "count": 1
         }
       ],
       "goalProgress": {
@@ -222,7 +228,7 @@
           "ko": "핵심 표현 1,000개 1차 목표",
           "en": "1,000 Expressions Goal (Phase 1)"
         },
-        "current": 441,
+        "current": 445,
         "target": 1000,
         "unit": {
           "ko": "개",
@@ -572,6 +578,29 @@
   ],
   "learning": [
     {
+      "id": "lrn-1220-bible-rom5-8",
+      "date": "2026-12-20",
+      "categoryKey": "bible",
+      "category": {
+        "ko": "말씀 · 묵상",
+        "en": "Bible & Faith"
+      },
+      "title": {
+        "ko": "로마서 5:8 · 그리스도가 형벌을 받음 묵상",
+        "en": "Romans 5:8 · Christ Paid the Penalty"
+      },
+      "tags": [
+        "로마서 5:8",
+        "가스펠 MP3",
+        "일상 어휘 4건",
+        "영어 묵상"
+      ],
+      "detail": {
+        "ko": "우리가 아직 죄인 되었을 때 · 그리스도가 형벌을 받음 · 가스펠 MP3 · 일상 표현 4건",
+        "en": "While we were still sinners · Christ Paid the Penalty · Gospel MP3 · 4 daily phrases"
+      }
+    },
+    {
       "id": "lrn-1219-bible-heb9-27",
       "date": "2026-12-19",
       "categoryKey": "bible",
@@ -813,6 +842,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1220-bible-rom5-8",
+      "date": "2026-12-20",
+      "category": "learning",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "롬 5:8 아침 말씀 · 일상 표현 4건 추가",
+        "en": "Romans 5:8 Devotion & 4 Daily Phrases"
+      },
+      "detail": {
+        "ko": "Daily Express — 그리스도가 형벌을 받음(롬 5:8) · 영어 2건(Show it through actions · Take the fall for someone)·일본어 2건(行動で示す · 身代わりになる) · 총 445표현(EN 143·JA 302) · 신규 신경망 MP3 8개 → 890개 · Firestore expressions/meta·track_en·track_ja(445·143·302) + Storage 8개 동기화 · sw daily-express-sw-v24 · 390×844 라이브 13/13 PASS · main 커밋 196",
+        "en": "Daily Express — Romans 5:8 (Christ Paid the Penalty) · +2 EN (Show it through actions · Take the fall for someone) & +2 JA (行動で示す · 身代わりになる) · 445 total (EN 143·JA 302) · +8 neural MP3s → 890 · Firestore expressions/meta, track_en & track_ja synced (445·143·302) + Storage 8 files · sw daily-express-sw-v24 · live 390×844 13/13 PASS · main commit 196"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1220-tld-past-search-similarity",
       "date": "2026-12-20",
