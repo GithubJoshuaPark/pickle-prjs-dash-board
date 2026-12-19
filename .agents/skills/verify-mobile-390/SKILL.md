@@ -140,6 +140,7 @@ with sync_playwright() as p:
       likes: localStorage.getItem('pickle-dash:likes:projects'),
       font: localStorage.getItem('pickle-dash:font-v1'),
       fs: localStorage.getItem('pickle-dash:font-size-step'),
+      dataCache: !!localStorage.getItem('pickle-dash:data-cache-v1'),
       snapshot: !!localStorage.getItem('pickle-dash:snapshot-v1')
     })""")
     results["checks"]["clear_cache_preserves_user_data"] = {
@@ -178,15 +179,18 @@ python3 /tmp/verify390/verify_dashboard_390.py https://githubjoshuapark.github.i
 | 11 | 더보기 시트 | `한/En`(`#btnKo`/`#btnEn`), `#menuFontSelect`, `.more-font-slot`(Aa), `#menuTheme`, `#menuShare`, `#menuRefresh`, `#menuExport`, `#menuClearCache` 8요소 존재·동작 |
 | 12 | `--app-font` 상속 | 더보기/상세 시트의 버튼·라벨 computed `font-family`가 `--app-font` 값을 포함(개구쟁이→`Gaegu`) |
 | 13 | 글씨체·글자 크기 | `FontSelect` 선택 시 `pickle-dash:font-v1` 변경·`--app-font` 즉시 반영. Aa 클릭 시 `pickle-dash:font-size-step` 0→1→2→3 순환 |
-| 14 | 🧹 로컬 캐시 초기화 | `pickle-dash:snapshot-v1`·`pickle-dash:gh-live-v1`만 삭제되고 `theme-v1`·`lang-v1`·`likes:*`·`font-v1`·`font-size-step`은 **유지** |
+| 14 | 🧹 로컬 캐시 초기화 | `pickle-dash:data-cache-v1`·`pickle-dash:snapshot-v1`·`pickle-dash:gh-live-v1` 세 키만 삭제되고 `theme-v1`·`lang-v1`·`likes:*`·`font-v1`·`font-size-step`은 **유지** (새로고침 후 `data-cache-v1`은 다시 생성) |
 | 15 | 인식표 복사 | 상세 시트 `📋 키 복사` 클릭 시 `[PKL:PRJ:<id>] <제목>` 형식 문구가 클립보드/토스트에 나타남(클립보드 권한이 없으면 토스트 실패 문구 확인) |
 | 16 | 스크린샷 | 라이트 요약·다크 요약·상세 시트·시계열·펼침 상태를 저장해 눈으로 확인(잘림·겹침·깨진 폰트 없음) |
+| 17 | Firestore 데이터 캐시(Step 3) | `window.DashFirebaseData` 로드. 실제 네트워크에서 Firestore 읽기 권한이 없으면 `summary().status`가 `permission-denied`이고 자동으로 `data/dashboard.json` 폴백(`pickle-dash:data-cache-v1` `{source:'static', data, ...}`) · `assets/firebase-data-cache.js`를 route로 mock(`status:'ok'` → `source:'firestore'`·`metaKey` 저장·데이터 렌더 / `status:'unchanged'` → `cachedMetaKey` 전달·캐시 렌더 유지) · 둘 다 실패하면 미리 심은 캐시로 렌더 유지, 캐시가 없으면 빈 목록으로 안전하게 뜀 |
+| 18 | `touch-action` | `getComputedStyle(document.body).touchAction === 'pan-y'` 유지(가로 스와이프 차단) |
 
 ## 4. 배포 후 라이브 검증
 
 1. `https://githubjoshuapark.github.io/pickle-prjs-dash-board/`에 같은 스크립트를 돌린다. Pages 반영이 늦으면 20~40초 간격으로 2~3회 재시도한다.
 2. 응답 HTML 바이트 수·MD5를 로컬 `index.html`과 비교한다(→ `../../rules/01-deploy-and-verify.md` E).
-3. `data/dashboard.json`의 새 타임라인 항목이 시계열 탭에 보이는지 확인한다(스냅샷 캐시 때문에 첫 로드는 옛 데이터일 수 있음 → 새로고침 또는 `🧹 로컬 캐시 초기화`).
+3. `data/dashboard.json`(또는 Firestore `dashboard/current`)의 새 타임라인 항목이 시계열 탭에 보이는지 확인한다(캐시 때문에 첫 로드는 옛 데이터일 수 있음 → 새로고침 또는 `🧹 로컬 캐시 초기화`).
+4. `curl -s https://firestore.googleapis.com/v1/projects/joshua-24f46/databases/(default)/documents/dashboard/current?key=…` 로 시드 여부를 확인할 수 있다(공개 읽기 규칙이 없으면 403 → 앱은 정적 폴백, 콘솔 에러 없음).
 
 ## 5. 자주 막히는 지점
 
