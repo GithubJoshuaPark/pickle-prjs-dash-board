@@ -1,4 +1,7 @@
 # CLAUDE.md
 
-이 저장소에서 작업할 때는 루트의 **`AGENTS.md`**를 정본 지침서로 읽고 그대로 따르세요.
-`data/dashboard.json` 수정 후에는 반드시 `python3 scripts/validate_tokens.py data/dashboard.json`으로 0건 통과를 확인하세요.
+이 저장소의 정본 지침서는 루트 **`AGENTS.md`** 다. 작업 전에 반드시 `AGENTS.md` → `.agents/rules/00-design-ui.md` → `.agents/rules/01-deploy-and-verify.md` 순서로 읽어라.
+
+- 데이터(`data/dashboard.json`)를 고칠 때: `.agents/skills/update-dashboard-and-validate/SKILL.md`를 따르고 `python3 scripts/validate_tokens.py`로 위반 0건을 확인한다.
+- 화면·배포를 확인할 때: `.agents/skills/verify-mobile-390/SKILL.md`를 따른다.
+- GitHub 저장소의 `Settings`·`Environments`·`Secrets`·`Pages` 등 소유자 전용 메뉴는 절대 열지 않는다.

@@ -1,76 +1,388 @@
-# AGENTS.md — Pickle Projects Dashboard 작업 지침서 (전역 + 특화 규칙)
+# AGENTS.md — Pickle Projects Dashboard 정본 지침서
 
-이 문서는 로컬 PC에서 `git clone` 후 LLM 코딩 에이전트(Codex, Claude Code, Cursor 등)가 즉시 연속 작업을 수행할 수 있도록 정리한 정본 지침서입니다.
+> 최종 확인: 2026-12-19 (KST) · 대상 저장소: `GithubJoshuaPark/pickle-prjs-dash-board` (`main`, GitHub Pages 루트 배포)
+> 이 문서는 **사실의 정본(아키텍처 · 데이터 스키마 · DOM · 저장소 키 · 명령)**이다.
+> "반드시 지킬 규칙"은 `.agents/rules/`, "단계별 실행 레시피"는 `.agents/skills/`에 있다. 같은 내용을 여기에 복붙하지 않는다.
 
----
+## 0. 읽는 순서 (처음 이 저장소를 연 에이전트)
 
-## 0. 전역규칙 최우선 항목 (절대 준수)
-
-1. **GitHub 원격 저장소 소유자 전용 메뉴 절대 접근 금지**: GitHub 원격 저장소의 `Settings`, `Environments`, `Secrets`, `Pages` 설정, `Collaborators`, `Branches` 보호 규칙 등 **소유자(Owner) 사용 메뉴는 절대 접근하지 않는다.** 배포·업로드는 `main` 브랜치 파일 업로드(`/upload/main`)와 공개 URL·raw 파일 확인만 수행하며, 저장소 설정 변경이 필요할 때는 직접 접근하지 않고 사용자에게 요청한다.
+1. 이 문서 전체 — 무엇이 어디에 있고 데이터가 어떤 모양인지.
+2. `.agents/rules/00-design-ui.md` — UI·디자인 불변식(2026-12-19 전역 원칙 포함).
+3. `.agents/rules/01-deploy-and-verify.md` — 배포·검증 절대 규칙(소유자 메뉴 금지 포함).
+4. 하려는 작업에 해당하는 스킬:
+   - 데이터(`data/dashboard.json`)를 고친다 → `.agents/skills/update-dashboard-and-validate/SKILL.md`
+   - 화면을 확인·배포한다 → `.agents/skills/verify-mobile-390/SKILL.md`
+5. `CLAUDE.md`는 Claude Code 등이 이 문서로 안내받기 위한 4줄 연결 문서다.
 
 ---
 
 ## 1. 프로젝트 개요 & 현재 상태
 
-- **프로젝트명**: 《Pickle Projects Dashboard》 (`[PKL:PRJ:pickle-prjs-dash-board]`)
-- **라이브 URL**: https://githubjoshuapark.github.io/pickle-prjs-dash-board/
-- **GitHub 저장소**: `GithubJoshuaPark/pickle-prjs-dash-board` (`main` 브랜치 · GitHub Pages 루트 배포)
-- **역할**: 사용자의 모든 GitHub 웹 프로젝트 · 학습 내역 · Task · 타임라인을 한눈에 보고, `[PKL:PRJ|LRN|TSK|TL|CMT:...]` 식별자 키를 복사해 에이전트와 맥락을 잇는 허브 대시보드
+| 항목 | 값 |
+|---|---|
+| 이름 | 《Pickle Projects Dashboard》 |
+| 식별자 키 | `[PKL:PRJ:pickle-prjs-dash-board]` |
+| 라이브 URL | https://githubjoshuapark.github.io/pickle-prjs-dash-board/ |
+| 저장소 | `GithubJoshuaPark/pickle-prjs-dash-board` (`main`) |
+| 로컬 폴더(워크스페이스) | `pickle-prjs-dash-board/` |
+| 역할 | 사용자의 GitHub 웹 프로젝트·학습 내역·Task·타임라인을 한 화면에서 보고, `[PKL:PRJ\|LRN\|TSK\|TL\|CMT:…]` 인식표 키를 복사해 에이전트와 맥락을 잇는 개인 허브 대시보드 |
+| 기술 스택 | 단일 정적 `index.html` (HTML + CSS + Vanilla JS, 프레임워크·번들러·빌드 없음). 외부 런타임 요청은 `fetch('data/dashboard.json')`과 GitHub 공개 REST API 2곳뿐 |
+| Service Worker | **없음** (`sw.js` 없음). 오프라인 캐시는 `localStorage` 스냅샷(`pickle-dash:snapshot-v1`)이 담당 |
+| 최신 확인 시점 데이터 | 프로젝트 5 · 학습 9 · Task 4 · 타임라인 90 · 캘린더 일정 1 · 주간 학습 7행 (2026-12-19 09:00 KST 기준 `data/dashboard.json`) |
+| 프로젝트 목록(5) | `pickle-prjs-dash-board`(public) · `daily-english-express`(public) · `joshua-run`(public) · `daily-bible-touch-60`(**private**) · `three-lines-diary`(public) |
+| 목표 | 상단 KPI는 `여정 일수(D+N)` · `프로젝트 (N)` · `누적 커밋` 3알약. KPI `프로젝트`는 공개·비공개를 모두 센다 |
+
+### 1.1 이 저장소가 하는 일 (요약)
+
+- **요약 탭**: 3 KPI 알약 → 프로젝트 1줄 카드 목록(좋아요 ❤️ 필터) → `▶ 일정 · 주간 통계` 접힘(Apple 캘린더 일정 카드 + 7일 주간 학습 막대) → `▶ 학습 · Task` 접힘(학습/할 일 각각 5건 페이지네이션 + 필터).
+- **시계열 탭**: 프로젝트·학습·실시간 커밋을 한 목록(10건 페이지네이션, 필터 `전체 / 프로젝트 / 학습·묵상 / 실시간 커밋 / ❤️ 좋아요`)으로. 실시간 커밋은 GitHub REST API에서 가져와 **10분 TTL** 로 `pickle-dash:gh-live-v1`에 캐시한다.
+- **상세 시트(`#detailOverlay`)**: 카드를 누르면 열리고 `summary`, 최근 7일 커밋 추이 SVG(`#detailCommitChart`) + 목표 진척 바(`#detailGoalBox`), 핵심 구현(상위 3개 + 더보기), 다음 고도화 포인트, `공개 페이지 열기`(`#detailOpenBtn`), **공개 프로젝트에만 보이는 GitHub `Git` 링크(`#detailGitLink`)**, 좋아요(`#detailLikeBtn`), 인식표 키 복사(`#detailCopyKeyBtn`)를 보여 준다.
+- **더보기 시트(`#moreOverlay`)**: 더보기 버튼(`#btnMore`)으로 열리는 바텀 시트. UI 언어 `한 / En`(`#btnKo`, `#btnEn`), 글씨체(`#menuFontSelect` → `FontSelect`), 글자 크기(`.more-font-slot` → `PickleFontSize`), 테마(`#menuTheme`), 대시보드 링크 복사(`#menuShare`), GitHub 실시간 커밋 새로고침(`#menuRefresh`), dashboard.json 내려받기(`#menuExport`), 🧹 로컬 캐시 초기화(`#menuClearCache`).
+- **공유 버튼(`#shareBtn`)**: 상단 바의 원형 버튼. 라이브 URL을 클립보드에 복사하고 토스트(`#shareToast`)를 띄운다.
+- **PWA**: `manifest.webmanifest` + 홈 아이콘 4종 + iOS 네이티브 런치 이미지 12종(`assets/splash/`) + 앱 내 2단 스플래시(`#pwaSplash`, 최소 680ms 뒤 페이드아웃 후 DOM 제거).
 
 ---
 
-## 2. 전역규칙 (Global Rules)
-
-1. **단계적 원자적 개발**: 수정 전 원인 분석과 단계 표를 먼저 정리하고, 한 단계에 하나의 변경·검증만 수행합니다.
-2. **극단적 UI 단순화 & 390×844 모바일 우선**: 상단 바·72px Hero·1줄 프로젝트 카드·접이식 섹션(`요약` / `시계열` 2탭)을 유지하고, 항상 390×844 뷰포트 넘침 0px·콘솔 에러 0건을 확인합니다.
-3. **iOS Safari & PWA**: OG 메타태그, 홈 화면 아이콘(`180/192/512/32`), 2단 PWA 스플래시(`assets/splash/` 12종), 더블 탭 확대 방지(`touch-action: manipulation`, `user-scalable=no`), `Aa` 폰트 크기 토글을 유지합니다.
-4. **명사형 토큰화 규칙 (언제 · 왜 · 어떻게)**:
-   - **언제**: `data/dashboard.json`의 `projects[].summary`, `learning[].title`, `tasks[].title`, `timeline[].title`(ko/en)을 추가·수정할 때마다 적용합니다. (`detail` 아코디언 본문은 문장형 허용, 단 백틱은 제거)
-   - **왜**: 390px 모바일 1줄 카드·아코디언 헤더에서 긴 서술문이 잘리는 것을 막고, 실시간 검색·요약 스캔 속도를 높이기 위함입니다.
-   - **어떻게**: ① 서술형 종결어미(`~했습니다`, `~완료함`, `~됨`) 금지 → 명사형 구 종결 ② 구분자 ` · ` 통일 ③ 백틱(`` ` ``) 및 원시 마크다운 금지 ④ 길이 제한(`summary` 45자 이내/최대 55자, `title` 48자 이내/최대 60자) ⑤ 수정 후 반드시 `python3 scripts/validate_tokens.py data/dashboard.json`으로 0건 통과 확인 (`--fix` 자동 정규화 지원)
-5. **로컬 연속 작업 & 이중 검증**: 상위 워크스페이스 의존 없이 저장소 단독 실행 가능해야 하며, 배포 후 원격 MD5 일치 + 라이브 HTTP 200 + 390×844 검증을 확인합니다.
-
----
-
-## 3. 《Pickle Projects Dashboard》 특화 규칙
-
-### 3.1 데이터 구조 (`data/dashboard.json`)
-- 단일 JSON 파일에 `meta`, `projects`, `learning`, `tasks`, `timeline` 5개 섹션을 보관합니다.
-- **실시간 커밋 수 동기화**: `commitsCount`는 GitHub REST API 실제 `main` 커밋 수(10분 TTL 캐시와 일관되게)를 기준으로 최신화합니다.
-- **공개 범위(`visibility`)**: 각 프로젝트에 `"visibility": "public" | "private"`를 명시하며, 생략 시 `public`으로 간주합니다. `private`(예: `daily-bible-touch-60`)은 KPI `프로젝트` 수에는 포함하되 카드에 빨강 박스 테두리(`.proj-card.is-private`)와 🔒 배지를 표시합니다.
-- **식별자 키 체계**: `[PKL:{PRJ|LRN|TSK|TL|CMT}:id] 제목` 형식을 유지합니다.
-- **빈 저장소 필터**: `Joshua-run-by-gemini` 등 빈 저장소는 `if (!r.size) continue;`로 건너뛰는 규칙을 유지합니다.
-
-### 3.2 `dashboard.json` 수정 후 필수 검증
-`data/dashboard.json`을 수정하거나 타 프로젝트 배포 후 동기화할 때는 반드시 아래 명령으로 **명사형 토큰화 규칙 위반 0건**을 확인합니다:
-```bash
-python3 scripts/validate_tokens.py data/dashboard.json
-# 자동 정리가 필요할 때:
-python3 scripts/validate_tokens.py data/dashboard.json --fix
-```
-
-### 3.3 UI 디자인 규칙
-- `PrjBtnStyle` 투명 유리 버튼 톤과 다크/라이트 모드(`localStorage`), 프로젝트·시계열 좋아요 ❤️(`❤️ 좋아요 (N)` 필터), 실시간 검색, 시계열 10건 페이지네이션, 다크모드 바텀 시트 블러 스타일을 유지합니다.
-- KPI 라벨은 `프로젝트`(En: `Projects`)를 사용해 공개·비공개 프로젝트 수를 모두 정확히 셉니다. 비공개 저장소 프로젝트 카드는 라이트 `rgba(239, 68, 68, 0.78)` · 다크 `rgba(248, 113, 113, 0.82)` 1.5px 빨강 박스 테두리와 제목 옆 🔒 표시(`title`/`aria-label`: `비공개 저장소`)를 유지합니다.
-
----
-
-## 4. 디렉터리 구조 & 빠른 시작
+## 2. 파일 구조 (저장소 트리, 2026-12-19 기준)
 
 ```text
 pickle-prjs-dash-board/
-├── AGENTS.md / CLAUDE.md
-├── README.md
-├── index.html                    # 대시보드 단일 앱 (요약 · 시계열 · 상세 시트)
-├── data/dashboard.json           # 프로젝트·학습·Task·타임라인 정본 데이터
-├── scripts/validate_tokens.py    # 명사형 토큰화 검증·정규화 스크립트 (표준 라이브러리)
-├── assets/splash/                # iOS PWA 런치 이미지 12종
-└── icon-192.png / icon-512.png ...
+├── AGENTS.md                      # (이 문서) 정본 지침서
+├── CLAUDE.md                      # AGENTS.md 안내 연결 문서
+├── LICENSE                        # MIT (Copyright (c) 2026 Joshua Park) — 유지
+├── README.md                      # 프로젝트 소개·아키텍처·실행·배포
+├── index.html                     # 대시보드 단일 앱 (약 2,895줄 · 100.7 KB). 손으로 고치는 유일한 코드 파일
+├── manifest.webmanifest           # name "Pickle Dashboard — Knowledge & Projects", short_name "Pickle Dash", theme #0b8f7a, background #f6f8f7
+├── apple-touch-icon.png           # 180×180 iOS 홈 화면 아이콘
+├── icon-192.png / icon-512.png    # PWA 아이콘
+├── favicon-32.png                 # 파비콘
+├── data/
+│   └── dashboard.json             # 정본 데이터 (아래 §4 스키마). 약 8KB. 수정 후 반드시 validate_tokens.py
+├── scripts/
+│   └── validate_tokens.py         # 명사형 토큰화 검증·정규화 (표준 라이브러리만). `python3 scripts/validate_tokens.py` 로 실행
+├── assets/
+│   ├── og-thumbnail.png           # 1200×630 OpenGraph/Twitter 카드
+│   ├── font-select.js             # FontSelect 공통 글씨체 선택 시트 (storageKey 'pickle-dash:font-v1', default 'gaegu', cssVar '--app-font')
+│   ├── font-size-toggle.js        # PickleFontSize 4단계(0/+2/+4/+6px) 글자 크기 토글 (storageKey 'pickle-dash:font-size-step')
+│   ├── prj-btn-style.js           # PrjBtnStyle 투명 유리 버튼 + 물 수제비 3중 파동 + G5(783.99Hz) 솔 음
+│   └── splash/
+│       ├── splash-light-1125x2436.png … splash-light-1320x2868.png   # 6종(375×812 ~ 440×956 @3x)
+│       └── splash-dark-1125x2436.png  … splash-dark-1320x2868.png    # 6종 (동일 해상도)
+└── .agents/
+    ├── rules/
+    │   ├── 00-design-ui.md        # 디자인·UI 전역규칙 체크리스트
+    │   └── 01-deploy-and-verify.md# 배포·검증 전역규칙 체크리스트
+    └── skills/
+        ├── verify-mobile-390/SKILL.md              # 390×844 Playwright 실화면 검증 레시피
+        └── update-dashboard-and-validate/SKILL.md  # dashboard.json 갱신 + 명사형 토큰화 검증 레시피
 ```
+
+> `assets/splash/`는 12개 PNG라 GitHub 웹 업로드 화면에서 한 배치에 올리기 좋다. `scripts/validate_tokens.py`는 표준 라이브러리만 쓰므로 별도 설치가 필요 없다.
+
+---
+
+## 3. 아키텍처 · 데이터 흐름 · DOM
+
+### 3.1 부팅·동기화 순서 (`init()`)
+
+1. `<head>` 인라인 스크립트가 `localStorage['pickle-dash:theme-v1']`을 읽어 `document.documentElement[data-theme]`를 첫 페인트 전에 설정한다(깜빡임 방지).
+2. `init()` → `localStorage['pickle-dash:snapshot-v1']`이 있으면 즉시 `renderAll()` (스냅샷 렌더).
+3. `fetch('data/dashboard.json')` → 성공 시 `dashData = fresh`, `pickle-dash:snapshot-v1` 갱신, `renderAll()`.
+4. `syncGitHubLive(false)`:
+   - `pickle-dash:gh-live-v1`에 `{ts, commits}`가 있고 `Date.now() - ts < 600000`(10분)이면 캐시 사용(`syncMode='syncLive'`).
+   - 아니면 `GET https://api.github.com/users/{meta.githubUser}/repos?sort=pushed&per_page=6` → 앞 5개 중 `r.size`가 0이면 `continue`(빈 저장소 `Joshua-run-by-gemini` 류 제외) → 각 저장소 `GET /repos/{user}/{name}/commits?per_page=2` → `{repo, sha, date: YYYY-MM-DD, message: 첫 줄, url}` 수집 → `pickle-dash:gh-live-v1`에 저장 → `renderTimeline()`.
+   - 실패(레이트 리밋 등) 시 `syncMode='syncCached'`로 상태만 바꾸고 캐시/정적 타임라인은 그대로 보여 준다. (JS가 `document.getElementById('syncStatusText')`를 null-안전하게 조회하지만 현재 마크업에 그 요소는 없다 — 새로 넣는다면 이 id를 쓴다.)
+   - 수동 새로고침은 `#menuRefresh` → `syncGitHubLive(true)` (강제, 성공 시 `playChime()` + 토스트).
+5. `dismissPwaSplash()`: 680ms가 지나면 `#pwaSplash`에 `.is-hidden` → 380ms 뒤 DOM에서 제거.
+
+### 3.2 렌더링 규칙(수치)
+
+| 항목 | 값 | 코드 위치/이름 |
+|---|---|---|
+| 학습 / Task 페이지당 | 5건 (`EXTRA_PAGE_SIZE`) | `renderExtraLists` |
+| 시계열 페이지당 | 10건 (`TL_PAGE_SIZE`) | `renderTimeline` |
+| GitHub 라이브 TTL | 600,000 ms (`GH_TTL_MS = 10 * 60 * 1000`) | `syncGitHubLive` |
+| 스냅샷 키 | `pickle-dash:snapshot-v1` | `SNAPSHOT_KEY` |
+| GitHub 라이브 키 | `pickle-dash:gh-live-v1` | `GH_CACHE_KEY` |
+| 언어 | `ko`(기본) / `en` — 모든 라벨은 `I18N` 객체의 `ko`/`en` | `setLanguage`, `pick()` |
+| 인식표 키 복사 형식 | `[PKL:{TYPE}:{id}] {제목}` — TYPE ∈ `PRJ` `LRN` `TSK` `TL` `CMT` | `copyPickleKey` |
+| 좋아요 | 프로젝트 카드에는 좋아요 버튼이 없다 — 상세 시트 `#detailLikeBtn`(🤍/❤️)으로 토글하고 `#sumFltLiked` 필터로 본다. 시계열 항목은 동적 `.btn-like-mini`(🤍/❤️), 필터 `#fltLiked`. `Set` → JSON 배열로 저장 | `loadDashLikes` / `saveDashLikes` / `togglePrjLike` / `toggleTlLike` |
+| 검색 | `#btnToggleSearch` → `#searchWrap` 열림, `#searchInput` 입력 시 프로젝트·학습·Task·타임라인을 즉시 필터(대소문자 무시 부분일치) | `matchesQuery` |
+| 비공개 카드 | `visibility === 'private'` → 클래스 `proj-card is-private`(빨강 1.5px 테두리) + `.proj-lock`(`🔒`, `title`/`aria-label`: `비공개 저장소`/`Private repository`). 공개 목록·GitHub `Git` 버튼은 숨김 | `renderAll`, `openProjectDetail` |
+| 프로젝트 상태 점 | `status === 'active'` → `.status-dot`, 그 외 → `.status-dot.stable` | `renderAll` |
+| 상세 시트 지연 렌더 | 핵심 구현은 상위 3개만 표시, `#btnMoreHighlights`로 펼침 | `renderDetailHighlights` |
+| 캘린더/주간 통계 | `#btnToggleInsights` 펼침 시에만 렌더(지연) | `renderCalendarCard`, `renderWeeklyChart` |
+| 학습/Task 목록 | `#btnToggleExtra` 펼침 또는 검색 중일 때만 렌더 | `renderExtraLists` |
+| 테마 | `<html data-theme="light|dark">`, 기본은 화이트(속성 없음/light). `#menuTheme`이 라벨 갱신 | `applyTheme` |
+| 언어 저장 | `#btnKo`/`#btnEn` → `pickle-dash:lang-v1` | `setLanguage` |
+
+### 3.3 DOM 인벤토리 (ID 전체 · 주요 클래스)
+
+**공통 / 상단**
+
+| ID | 역할 |
+|---|---|
+| `pwaSplash` | 앱 내 2단 스플래시 오버레이(680ms 뒤 `.is-hidden`) |
+| `brandTitle` | 상단 좌측 타이틀 |
+| `btnToggleSearch` | 🔍 검색 열기/닫기 |
+| `shareBtn` | 원형 공유 버튼(링크 복사) |
+| `btnMore` | `···` 더보기 시트 열기 |
+| `tabSummary` / `tabTimeline` | `요약` / `시계열` 탭 (`role="tablist"`, `.tab-bar`) |
+| `searchWrap` / `searchInput` / `btnClearSearch` | 검색 바 |
+| `shareToast` | 하단 토스트 (`role="status" aria-live="polite"`) |
+
+**요약 탭 (`#viewSummary`)**
+
+| ID | 역할 |
+|---|---|
+| `heroCard` | `.hero-card` — KPI 알약 3개 묶음 |
+| `kpiDays` / `kpiDaysLabel` | `D+N` 여정 일수 / 라벨 |
+| `kpiProjects` / `kpiProjectsLabel` | 프로젝트 수(`projects.length`) / 라벨 `프로젝트` |
+| `kpiCommits` / `kpiCommitsLabel` | `projects[].commitsCount` 합계 / 라벨 |
+| `secProjectsTitle` | `프로젝트` 섹션 제목 |
+| `sumFltLiked` | 프로젝트 좋아요 필터 칩(`❤️ N`) |
+| `projectList` | 프로젝트 카드 목록. 카드 클래스 `.proj-card`(비공개 `.is-private`), 내부 `.proj-top` `.proj-name` `.status-dot` `.proj-lock` `.proj-summary` `.btn-proj-copy` `.proj-link-hint`, 빈 목록 `.empty-msg` |
+| `btnToggleInsights` / `toggleInsightsLabel` / `toggleInsightsMeta` | `▶ 일정 · 주간 통계` 접힘 버튼(`.collapse-btn`, `aria-expanded`) |
+| `insightsWrap` | 펼침 본문 (기본 `.hidden`) |
+| `calCard` / `calCardTitle` / `calSyncMeta` / `calEventList` | 🗓 Apple 캘린더 일정 카드(`.viz-card`), `calSyncMeta`는 `meta.calendarSyncedAt` 표시 |
+| `weeklyChartCard` / `weeklyChartTitle` / `weeklyChartMeta` / `weeklyChartWrap` | 📊 주간 학습 통계(7일 SVG 막대, 그라데이션 `#wkBarGrad`) |
+| `btnToggleExtra` / `toggleExtraLabel` / `toggleExtraCount` | `▶ 학습 · Task` 접힘 버튼 |
+| `extraSummaryWrap` | 펼침 본문 |
+| `secLearningHead` / `secLearningTitle` / `secLearningCount` | `지식 · 학습 내역` 헤더 |
+| `learningFilterRow` / `lFltAll` / `lFltBible` / `lFltLang` | 학습 필터 (`all` / `bible` / `lang`, `data-lcat`) |
+| `learningList` / `learnPager` / `btnLearnPrev` / `learnPageInfo` / `btnLearnNext` | 학습 목록·페이지네이션 (`.pager-row`, `.pager-btn`, `.pager-info`) |
+| `secTaskHead` / `secTaskTitle` / `secTaskCount` | `진행 Task` 헤더 |
+| `taskFilterRow` / `tFltAll` / `tFltProg` / `tFltDone` | Task 필터 (`data-tstat="all|in_progress|done"`) |
+| `taskList` / `taskPager` / `btnTaskPrev` / `taskPageInfo` / `btnTaskNext` | Task 목록·페이지네이션 |
+
+**시계열 탭 (`#viewTimeline`)**
+
+| ID | 역할 |
+|---|---|
+| `filterRow` / `fltAll` / `fltProject` / `fltLearning` / `fltCommit` / `fltLiked` | 필터 칩 (`data-cat="all|project|learning|commit|liked"`) |
+| `timelineWrap` | 타임라인 목록(`.tl-wrap`) |
+| `tlPager` / `btnTlPrev` / `tlPageInfo` / `btnTlNext` | 10건 페이지네이션 |
+
+**상세 시트 (`#detailOverlay`, `.overlay` > `.sheet` `role="dialog"`)**
+
+`detailTitle` · `btnDetailClose` · `detailSummary` · `detailVizSec` · `detailVizLabel` · `detailGoalBox`(`.goal-box`) · `detailGoalName` · `detailGoalStat` · `detailGoalFill`(`.goal-track` > `.goal-fill`, width %) · `detailCommitChart`(`.chart-svg-wrap`, 7일 SVG) · `detailHighLabel` · `detailHighList`(`.sheet-ul`) · `btnMoreHighlights` · `detailNextLabel` · `detailNextList` · `detailOpenBtn`(`.btn-primary`) · `detailGitLink`(`.btn-key-pill.detail-git-link`, 비공개면 `hidden`) · `detailLikeBtn` · `detailCopyKeyBtn` · `.detail-footer`.
+
+**더보기 시트 (`#moreOverlay`, `.overlay` > `.sheet` `role="dialog"`)**
+
+`moreTitle` · `btnMoreClose` · `moreCtrlLabel` · `btnKo` / `btnEn` · `menuFontSelect` · `menuFontLabel` · `menuFontCurrent` · `.more-font-slot`(PickleFontSize 마운트 지점) · `menuTheme` · `menuShare` · `menuRefresh` · `menuExport` · `menuClearCache` (`.menu-btn`).
+
+**초기화 스크립트(문서 끝)**
+
+- `PickleFontSize.mount('.more-font-slot', { compact: true, storageKey: 'pickle-dash:font-size-step', exclude: ['.top-bar', '.tab-bar', '.btn-key-mini', '.btn-like-mini'], getLang: () => lang })`
+- `PrjBtnStyle.init({ selector: 'button, .btn-primary, .detail-git-link', primarySelector: '.btn-primary', iconSelector: '.btn-like-mini, .btn-key-mini, .btn-close, .search-clear, .btn-more, .btn-share', soundEnabled: () => true })`
+- `FontSelect.init({ button: '#menuFontSelect', storageKey: 'pickle-dash:font-v1', defaultFontId: 'gaegu', cssVar: '--app-font', onChange })`
+
+### 3.4 PWA·캐시 전략 (서비스 워커 없음)
+
+- **네트워크 캐시 계층은 없다.** `sw.js`를 만들지 않는다(현재 저장소에 없음). 브라우저 HTTP 캐시와 `localStorage` 스냅샷이 전부다.
+- `manifest.webmanifest`: `start_url: "./"`, `display: "standalone"`, `theme_color: "#0b8f7a"`, `background_color: "#f6f8f7"`, 아이콘 `icon-192.png`, `icon-512.png`.
+- iOS 네이티브 스플래시: `<link rel="apple-touch-startup-image">` 12개 = 해상도 6종(1125×2436, 1170×2532, 1179×2556, 1206×2622, 1290×2796, 1320×2868) × light/dark. `assets/splash/splash-{light|dark}-{W}x{H}.png`.
+- 앱 내 스플래시: `#pwaSplash` 오버레이 + `dismissPwaSplash()` (680ms 최소 노출 → `.is-hidden` 380ms → removeChild).
+- **🧹 로컬 캐시 초기화(`#menuClearCache`)**: `pickle-dash:snapshot-v1`과 `pickle-dash:gh-live-v1` **두 키만** `removeItem` → `#moreOverlay` 닫기 → `location.reload()`. 테마·언어·좋아요·글씨체·글자 크기는 **지우지 않는다**(사용자 설정 보존).
+- `#menuExport`는 현재 메모리의 `dashData`를 `pickle-dashboard-snapshot.json`으로 내려받는다(브라우저 다운로드).
+- OG/Twitter: `og:image`·`twitter:image` = `https://githubjoshuapark.github.io/pickle-prjs-dash-board/assets/og-thumbnail.png` (1200×630), `og:url` = 라이브 URL.
+
+---
+
+## 4. 데이터 스키마 — `data/dashboard.json`
+
+최상위는 객체 하나. `version`(number, 현재 `1`) + 아래 6개 데이터 섹션. **모든 문자열은 UTF-8, 백틱 금지.** 언어별 값은 `{"ko": "...", "en": "..."}` 형태다.
+
+```json
+{
+  "version": 1,
+  "meta": { },
+  "projects": [ ],
+  "learning": [ ],
+  "tasks": [ ],
+  "timeline": [ ],
+  "calendarEvents": [ ],
+  "weeklyLearning": [ ]
+}
+```
+
+### 4.1 `meta` (object)
+
+| 필드 | 타입 | 설명 / 허용 값 |
+|---|---|---|
+| `owner` | string | 표시 이름(`"Joshua"`) |
+| `githubUser` | string | 라이브 커밋을 조회할 GitHub 계정(`"GithubJoshuaPark"`) |
+| `joinedAt` | string `YYYY-MM-DD` | 여정 시작일. `D+N` 계산 기준(`calcDaysTogether`) |
+| `updatedAt` | string `YYYY-MM-DD` | 데이터 마지막 갱신일 |
+| `mission.ko` / `mission.en` | string | 대시보드 미션 문장 |
+| `calendarSyncedAt` | string ISO-8601(+09:00) | Apple 캘린더에서 일정을 마지막으로 옮긴 시각. `#calSyncMeta`에 표시 |
+
+### 4.2 `projects[]` (object[] · 배열 순서가 카드 순서)
+
+| 필드 | 필수 | 타입 | 설명 / 허용 리터럴 |
+|---|---|---|---|
+| `id` | O | string | 슬러그. 다른 섹션의 `projectId`가 참조. 예: `"pickle-prjs-dash-board"`, `"daily-english-express"`, `"joshua-run"`, `"daily-bible-touch-60"`, `"three-lines-diary"` |
+| `repo` | O | string | GitHub 저장소 이름(대소문자 그대로). 예: `DailyEnglishExpress` |
+| `liveUrl` | O | string URL | 공개 페이지(또는 Firebase URL). 상세 시트 `공개 페이지 열기` |
+| `status` | O | string | 현재 전부 `"active"`. `"active"`면 `.status-dot`, 그 외 `"stable"` 등은 `.status-dot.stable` |
+| `visibility` | 권장 | string | **`"public"` \| `"private"`**. 생략 시 `public`으로 간주. `"private"`이면 카드 빨강 테두리 + 🔒 + Git 버튼 숨김 (현재 `daily-bible-touch-60`만 private) |
+| `createdAt` / `updatedAt` | O | `YYYY-MM-DD` | 프로젝트 생성일 / 상태 갱신일 |
+| `commitsCount` | O | number(int) | GitHub `main` 실제 커밋 수와 맞춘다(배포 때마다 재확인) |
+| `title.ko` / `title.en` | O | string | 카드 제목 |
+| `summary.ko` / `summary.en` | O | string | 1줄 요약. **명사형 토큰화 대상**(≤55자) |
+| `highlights.ko[]` / `highlights.en[]` | O | string[] | 상세 시트 핵심 구현 목록(첫 3개만 보이고 나머지는 더보기) |
+| `nextUpgrades.ko[]` / `nextUpgrades.en[]` | O | string[] | 다음 고도화 포인트 |
+| `lastUpdated` | O | `YYYY-MM-DD` | 프로젝트 자체의 마지막 변경일 |
+| `tags` | O | string[] | 자유 태그 |
+| `commitSeries` | 권장 | `{date:"MM-DD", count:number}[]` | 상세 시트 7일 커밋 막대 |
+| `goalProgress` | 선택 | object | `{ "label": {"ko","en"}, "current": number, "target": number, "unit": {"ko","en"} }`. 있으면 상세 시트 목표 진척 바 표시 |
+
+예 (발췌):
+```json
+{
+  "id": "joshua-run",
+  "repo": "JoshuaRun",
+  "liveUrl": "https://githubjoshuapark.github.io/JoshuaRun/",
+  "status": "active",
+  "visibility": "public",
+  "createdAt": "2026-12-11",
+  "updatedAt": "2026-12-18",
+  "commitsCount": 23,
+  "title": { "ko": "Joshua Run", "en": "Joshua Run" },
+  "summary": { "ko": "얼굴 커스텀 엔드리스 러너 · 2D↔3D Z축 레이싱", "en": "Face-custom endless runner · 2D↔3D Z-axis racing" },
+  "highlights": { "ko": ["..."], "en": ["..."] },
+  "nextUpgrades": { "ko": ["..."], "en": ["..."] },
+  "lastUpdated": "2026-12-18",
+  "tags": ["joshua-run", "JoshuaRun", "4.0", "Z-Run"],
+  "commitSeries": [{ "date": "12-18", "count": 19 }],
+  "goalProgress": { "label": { "ko": "모바일 러너 완성도", "en": "Mobile runner polish" }, "current": 20, "target": 20, "unit": { "ko": "점", "en": "pts" } }
+}
+```
+
+### 4.3 `learning[]` (object[])
+
+| 필드 | 필수 | 타입 | 설명 |
+|---|---|---|---|
+| `id` | O | string | `lrn-MMDD-슬러그` (예 `lrn-1219-bible-heb9-27`) |
+| `date` | O | `YYYY-MM-DD` | 학습일 |
+| `categoryKey` | O | string | 필터용 키. 현재 `"bible"`(📖 말씀·묵상) \| `"lang"`(🗣️ 언어·표현) |
+| `category.ko` / `category.en` | O | string | 표시 라벨 |
+| `title.ko` / `title.en` | O | object | **명사형 토큰화 대상**(≤60자) |
+| `tags` | 권장 | string[] | 카드 태그 |
+| `detail.ko` / `detail.en` | 권장 | string | 상세/요약 문장(문장형 허용, 백틱 금지) |
+
+### 4.4 `tasks[]` (object[])
+
+| 필드 | 필수 | 타입 | 설명 / 허용 값 |
+|---|---|---|---|
+| `id` | O | string | `task-슬러그` |
+| `status` | O | string | `"done"` \| `"in_progress"` \| `"pending"` (UI 필터 칩: `전체`·`진행(in_progress)`·`완료(done)`. `pending`은 `전체`에서만 보인다) |
+| `title.ko` / `title.en` | O | object | **명사형 토큰화 대상**(≤60자) |
+
+### 4.5 `timeline[]` (object[] · 배열 앞이 최신)
+
+| 필드 | 필수 | 타입 | 설명 / 허용 값 |
+|---|---|---|---|
+| `id` | O | string | `tl-MMDD-슬러그` (예 `tl-1219-bible-heb9-27`) |
+| `date` | O | `YYYY-MM-DD` | 표시일 |
+| `category` | O | string | **`"project"` \| `"learning"`**. `"commit"`은 런타임에 GitHub 라이브 커밋을 합칠 때 붙는 값(저장하지 않음). 필터 칩 `data-cat`도 동일 |
+| `projectId` | 선택 | string \| null | `projects[].id` 참조. 없으면 null/생략 |
+| `title.ko` / `title.en` | O | object | **명사형 토큰화 대상**(≤60자) |
+| `detail.ko` / `detail.en` | 선택 | object | 상세 문장. 백틱 금지 |
+| `url` | 선택 | string URL | 관련 페이지 링크 |
+
+> **레거시 호환**: 초기 항목 일부는 `title`/`detail`이 문자열이거나 `type`·`tags`·`key`·`link`·`project`·`summary`·`details` 같은 부가 키, 또는 `category`가 객체인 행이 남아 있다. 렌더러는 이를 관대하게 처리하므로 **기존 레거시 행은 건드리지 말고**, 새 항목과 수정하는 항목만 위 정규 형식으로 쓴다.
+
+### 4.6 `calendarEvents[]` (object[])
+
+| 필드 | 필수 | 타입 | 설명 |
+|---|---|---|---|
+| `id` | O | string | 캘린더 이벤트 UID 기반 |
+| `date` | O | `YYYY-MM-DD` | 일정일 |
+| `allDay` | O | boolean | 종일 여부 |
+| `time.ko` / `time.en` | O | string | 예 `{"ko":"종일","en":"All Day"}` 또는 `"14:00"` |
+| `title.ko` / `title.en` | O | string | **명사형 토큰화 대상**(≤60자) |
+| `calendar` | O | string | 출처 캘린더 이름(예 `"Holidays in South Korea"`) |
+
+### 4.7 `weeklyLearning[]` (object[] · 최근 7일)
+
+| 필드 | 타입 | 설명 |
+|---|---|---|
+| `date` | string `MM-DD` | 날짜 라벨 |
+| `day.ko` / `day.en` | string | 요일 라벨 |
+| `bible` | number(int) | 그날의 말씀 묵상 수 |
+| `expr` | number(int) | 그날의 표현 학습 수 |
+
+### 4.8 명사형 토큰화 규칙 (요약 — 실행 절차는 `update-dashboard-and-validate` 스킬)
+
+- **대상·길이 상한** (`validate_dashboard` 기준): `projects[].summary` **55자**, `learning[].title`·`tasks[].title`·`timeline[].title`·`calendarEvents[].title` **60자**, `projects[].goalProgress.label` **60자**. (`ko`/`en` 모두 검사)
+- **금지**: 백틱(`` ` ``) · 한국어 서술형 종결(`했습니다`, `되었습니다`, `됐습니다`, `합니다`, `입니다`, `완료함`, `추가함`, `수정함`, `배포함`, `적용함`, `반영함`). 권장: 명사형 구 종결, 요소 구분은 ` · `(공백 포함), `summary`는 45자 이내 목표.
+- **검증 명령**(저장소 루트에서):
+  ```bash
+  python3 scripts/validate_tokens.py                    # 기본 경로 data/dashboard.json
+  python3 scripts/validate_tokens.py data/dashboard.json
+  python3 scripts/validate_tokens.py data/dashboard.json --fix   # 백틱·종결어미 자동 정규화 후 재검증
+  ```
+  통과 시 종료 코드 0 + `OK: … — 명사형 토큰화 규칙 위반 0건`. 위반 시 코드 1. 스크립트는 `Path(__file__)` 기준 저장소 루트의 `data/dashboard.json`을 기본값으로 쓴다.
+
+---
+
+## 5. `localStorage` 키 전체 목록
+
+| 키 | 저장 값 | 읽고 쓰는 곳 | 🧹 로컬 캐시 초기화 시 |
+|---|---|---|---|
+| `pickle-dash:theme-v1` | `"light"` \| `"dark"` | `<head>` 인라인 스크립트, `applyTheme`, `#menuTheme` | **유지** |
+| `pickle-dash:snapshot-v1` | `data/dashboard.json` 전체 객체의 JSON 스냅샷 | `init`(즉시 렌더) / fetch 성공 시 갱신 | **삭제** |
+| `pickle-dash:gh-live-v1` | `{ "ts": epoch ms, "commits": [{repo, sha, date, message, url}] }` | `syncGitHubLive` (10분 TTL) | **삭제** |
+| `pickle-dash:lang-v1` | `"ko"` \| `"en"` | `setLanguage` | **유지** |
+| `pickle-dash:likes:projects` | JSON 배열 — 좋아요한 프로젝트 `id` | `loadDashLikes`/`saveDashLikes` | **유지** |
+| `pickle-dash:likes:timeline` | JSON 배열 — 좋아요한 타임라인 `id` | `loadDashLikes`/`saveDashLikes` | **유지** |
+| `pickle-dash:font-v1` | `FontSelect` 글씨체 id (`gaegu` 기본 / `ryuryu` `kyobo2022` `nanum-pen` `hi-melody` `gamja` `system`) | `assets/font-select.js` (`--app-font`) | **유지** |
+| `pickle-dash:font-size-step` | `"0"`~`"3"` (0/+2/+4/+6px) | `assets/font-size-toggle.js` | **유지** |
+
+> `FontSelect`가 불러오는 웹폰트(Google Fonts)는 네트워크에서 오며, `--app-font` CSS 변수로 전 화면에 적용된다.
+
+---
+
+## 6. 추가 → 검증 → 배포 워크플로우 (요약)
+
+세부 실행은 스킬이 정본이다.
+
+| 단계 | 무엇을 | 정본 |
+|---|---|---|
+| 1 | `data/dashboard.json` 수정(또는 타 프로젝트 배포 반영) | `update-dashboard-and-validate` 스킬 1~3단계 |
+| 2 | `python3 scripts/validate_tokens.py` 0건 + JSON 파싱 확인 | 같은 스킬 4단계 |
+| 3 | 390×844 로컬 검증(`python3 -m http.server 8000`) | `verify-mobile-390` 스킬 |
+| 4 | `main`에 커밋·푸시(불가 시 GitHub 업로드 경로) | `01-deploy-and-verify.md`, `verify-mobile-390` 스킬 5~6단계 |
+| 5 | 원격 MD5 · 라이브 HTTP 200 · 390×844 라이브 검증 | `verify-mobile-390` 스킬 6단계 |
+
+다른 프로젝트(`DailyEnglishExpress`, `JoshuaRun`, `ThreeLinesDiary`, `DailyBibleTouch60`)를 배포했다면 그 프로젝트의 `commitsCount`·`commitSeries`·`lastUpdated`·대응 `timeline` 항목을 동기화한 뒤 이 대시보드를 재배포한다(같은 스킬 2·7단계).
+
+---
+
+## 7. 로컬 실행 명령 (git clone 직후)
 
 ```bash
 git clone https://github.com/GithubJoshuaPark/pickle-prjs-dash-board.git
 cd pickle-prjs-dash-board
-python3 scripts/validate_tokens.py data/dashboard.json
-python3 -m http.server 8080
+
+# 명사형 토큰화 검증 (기본 경로: data/dashboard.json)
+python3 scripts/validate_tokens.py
+
+# 로컬 미리보기 → http://localhost:8000/
+python3 -m http.server 8000
 ```
+
+- 의존성 설치 없음(파이썬 표준 라이브러리만). `node_modules`·빌드 산출물 없음.
+- 로컬에서는 GitHub API가 CORS 없이 동작하지만 레이트 리밋(인증 없음, IP당 시간당 60회)에 걸리면 상단 동기화 문구가 `캐시 데이터 표시 중`으로 바뀐다.
+- `index.html`은 빌드 산출물이 아니라 정본 소스다. 직접 고친 뒤 다른 빌드 단계 없이 저장·배포한다.
+
+---
+
+## 8. 알려진 제약 · 주의
+
+- **커밋 수는 추정하지 말 것**: `commitsCount`는 GitHub API의 실제 `main` 커밋 수로 맞춘다(스킬 2단계 레시피). 손으로 적으면 실제와 어긋난 적이 있다.
+- **빈 저장소 필터**: `syncGitHubLive`가 받아 온 저장소 중 `r.size === 0`인 저장소(`Joshua-run-by-gemini` 등)는 커밋 조회를 건너뛴다. 이 규칙(`if (!r.size) continue;`)을 제거하지 않는다.
+- **`DailyBibleTouch60`은 비공개**: `visibility: "private"`을 유지해야 카드 테두리·자물쇠·Git 버튼 숨김이 적용된다.
+- **PWA 아이콘/스플래시 교체**: 홈 화면에 추가한 앱은 기존 아이콘을 지우고 다시 추가해야 새 아이콘이 보인다(사용자 안내 문구).
+- **문서 이중 관리 금지**: 디자인·배포 규칙을 이 문서에 다시 적지 않는다. `.agents/rules/`가 정본이고 이 문서는 링크만 건다.
