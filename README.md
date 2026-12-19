@@ -17,7 +17,9 @@ Joshua님의 **지식 증강 → 경험·직관 기반 프로젝트 생성·고�
   - `▶ 학습 · Task` 접힘: `지식 · 학습 내역`(분류 필터, 5건 페이지네이션) · `진행 Task`(상태 필터, 5건 페이지네이션)
 - **시계열 (Timeline)**: 2026-12-03부터 현재까지의 프로젝트·학습 마일스톤과 **GitHub 실시간 커밋**(10분 TTL)을 필터(`전체` / `프로젝트` / `학습·묵상` / `실시간 커밋` / `❤️ 좋아요`)로 조회. 10건 페이지네이션
 - **프로젝트 상세 시트**: `summary`, 최근 7일 커밋 추이 SVG + 목표 진척 바(`goalProgress`), 핵심 구현(상위 3개 + 더보기), 다음 고도화 포인트, `공개 페이지 열기`, 공개 프로젝트에만 보이는 GitHub `Git` 버튼, 좋아요, 인식표 키 복사(`[PKL:PRJ:id] 제목`)
-- **더보기 시트**: UI 언어 `한 / En`, 글씨체(`FontSelect`), 글자 크기(`PickleFontSize`), 테마(☀️/🌙), 대시보드 링크 복사, GitHub 실시간 커밋 새로고침, dashboard.json 내려받기, `🧹 로컬 캐시 초기화`(스냅샷·라이브 캐시만 삭제, 설정·좋아요·글씨체는 보존)
+- **더보기 시트**: 맨 위 **계정 1줄 블록**(비로그인: `🔐 로그인 / 회원가입` / 로그인: 이메일 + `admin` 배지 + `로그아웃`), UI 언어 `한 / En`, 글씨체(`FontSelect`), 글자 크기(`PickleFontSize`), 테마(☀️/🌙), 대시보드 링크 복사, GitHub 실시간 커밋 새로고침, dashboard.json 내려받기, `🧹 로컬 캐시 초기화`(스냅샷·라이브 캐시만 삭제, 설정·좋아요·글씨체·로그인 세션은 보존)
+- **로그인 / 회원가입 (Firebase Auth, 2026-12-19)**: 바텀 시트 하나에 `로그인 | 회원가입` 세그먼트 · `Google로 계속하기`(공식 4색 G) · 이메일/비밀번호 · `비밀번호를 잊으셨나요?` 재설정 뷰. 회원가입(이메일·Google 모두) 직후에는 `user_profile/{uid}`에 `{ isEmailVerified:false, joinedDt, roles, email, updatedAt }`만 만들고 **세션을 비운 뒤 로그인 화면으로 전환**합니다(이메일은 인증 메일 발송). 로그인 시 `emailVerified`가 아니면 즉시 `signOut` + 유리 토스트 **`이메일 인증 필요`** + `인증 메일 다시 보내기`, 인증 완료(또는 Google)면 `isEmailVerified:true` · `latestLoginDt` 기록 후 로그인 완료. `roles`는 `['user']`, `soromiso@gmail.com`만 `['user','admin']`
+- **공통 유리 토스트 (`assets/pickle-toast.js`, `window.PickleToast`)**: `PrjBtnStyle` 결의 반투명 유리(`backdrop-filter`) + 상태별 아이콘(`info` / `success` / `warning` / `error`) + 라이트/다크 자동 대응 + 하단 safe-area. 기존 토스트 호출은 모두 `PickleToast.show()`로 통합되어 다른 프로젝트에서도 그대로 재사용합니다
 - **모바일 & PWA**: 390px 모바일 우선 설계, 더블 탭 확대 방지, 홈 화면 아이콘 4종, iOS 네이티브 스플래시 12종(light/dark × 6해상도) + 앱 내 2단 스플래시, `PrjBtnStyle` 투명 유리 버튼
 - **Firebase 데이터 캐시(2026-12-19)**: `localStorage` `pickle-dash:data-cache-v1`(즉시 렌더) → Firestore `dashboard/current` (metaKey 비교·1회 읽기) → 실패/미적재 시 `data/dashboard.json` 정적 폴백. 적재는 `scripts/sync_firebase_dashboard.py`(`--dry-run` 지원 · contentHash 같으면 건너뜀)
 
@@ -56,6 +58,8 @@ pickle-prjs-dash-board/
 ├── assets/
 │   ├── og-thumbnail.png       # 1200x630 OpenGraph 공유 썸네일
 │   ├── firebase-data-cache.js # Firestore dashboard/current 읽기 클라이언트
+│   ├── firebase-auth.js       # DashFirebaseAuth — Google·이메일 로그인/가입·인증 메일·비밀번호 찾기·user_profile/{uid}
+│   ├── pickle-toast.js        # PickleToast — PrjBtnStyle 결 공통 유리 토스트
 │   ├── font-select.js         # FontSelect 글씨체 선택
 │   ├── font-size-toggle.js    # PickleFontSize 글자 크기 4단계
 │   ├── prj-btn-style.js       # PrjBtnStyle 투명 유리 버튼
@@ -90,3 +94,84 @@ python3 -m http.server 8000
 - Firebase `dashboard/current`에도 반영하려면 `pip install google-cloud-firestore` 후 `python3 scripts/sync_firebase_dashboard.py`(`--dry-run`으로 먼저 확인, 인증은 `gcloud auth application-default login` 또는 `--credentials`). Firestore에 시드하지 않았거나 읽기 규칙이 없으면 앱은 자동으로 `data/dashboard.json` 정적 폴백으로 동작합니다.
 - `main` 브랜치 루트(`/`)를 **GitHub Pages** 소스로 연결해 정적 배포합니다. `data/dashboard.json`이 갱신되거나 새 커밋이 저장소에 올라가면 대시보드 접속 시 자동으로 최신 상태가 반영됩니다.
 - 배포·검증 절차와 디자인 원칙은 `.agents/rules/`와 `.agents/skills/`에 있습니다. 에이전트는 `AGENTS.md`부터 읽습니다.
+
+---
+
+## 5. Firestore 보안 규칙 권장 스니펫 (콘솔에서 직접 게시)
+
+`user_profile` 컬렉션은 **세 줄 일기**의 작성자 프로필(`id`·`nickname`·`pinHash`·`salt`·`project_keys`)과 **대시보드 로그인** 사용자 문서(`uid` 문서 ID · `isEmailVerified`·`joinedDt`·`roles`·`email`·`latestLoginDt`·`updatedAt`)가 함께 삽니다. 기존 ThreeLinesDiary 규칙을 그대로 두고 `match /user_profile/{profileId}` 블록만 아래로 교체하세요(기존 `essays`·`dashboard` 등 다른 블록은 유지).
+
+```rules
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 기존 규칙(essays 등)은 그대로 두고, dashboard · user_profile 블록만 아래를 사용
+    match /dashboard/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /user_profile/{profileId} {
+
+      // ── 공통 함수 ──────────────────────────────────────────────
+      function isSelf() {
+        return request.auth != null && request.auth.uid == profileId;
+      }
+      function expectedRoles() {
+        return request.auth.token.email == 'soromiso@gmail.com' ? ['user', 'admin'] : ['user'];
+      }
+      // 대시보드 Auth 문서 모양 (본인 uid · email/roles 위조 금지)
+      function isAuthShape(d) {
+        return d.keys().hasAll(['isEmailVerified', 'joinedDt', 'roles', 'email', 'updatedAt'])
+          && d.isEmailVerified is bool
+          && d.joinedDt is timestamp
+          && d.updatedAt is timestamp
+          && d.email is string
+          && d.email == request.auth.token.email
+          && d.roles is list
+          && d.roles == expectedRoles();
+      }
+      // 이미 존재하는 문서가 대시보드 Auth 문서인지 (roles·isEmailVerified 키 보유)
+      function isAuthDoc() {
+        return exists(/databases/$(database)/documents/user_profile/$(profileId))
+          && resource.data.keys().hasAny(['roles', 'isEmailVerified']);
+      }
+      // 기존 ThreeLinesDiary 작성자 프로필 모양 (평문 비밀번호 없음)
+      function isDiaryProfile(d) {
+        return d.id == profileId
+          && d.nickname is string && d.nickname.size() >= 1 && d.nickname.size() <= 30
+          && d.pinHash is string && d.pinHash.size() == 64
+          && d.salt is string
+          && !d.keys().hasAny(['roles', 'isEmailVerified']);
+      }
+
+      // ── 읽기 ──
+      // 문서가 없으면 exists=false 조회 허용, 세 줄 일기 프로필은 공개 읽기,
+      // 대시보드 Auth 문서는 로그인한 본인만 읽기
+      allow read: if resource == null
+        || !resource.data.keys().hasAny(['roles', 'isEmailVerified'])
+        || (request.auth != null && request.auth.uid == profileId);
+
+      // ── 만들기 ──
+      allow create: if (isSelf() && isAuthShape(request.resource.data))
+        || (isDiaryProfile(request.resource.data) && !isAuthDoc());
+
+      // ── 수정 ──
+      // 대시보드 Auth 문서: 본인만 · email/roles/joinedDt 변경 불가 (isEmailVerified·latestLoginDt·updatedAt 만 갱신)
+      // 세 줄 일기 프로필: 기존 규칙과 동일하되, Auth 문서는 덮어쓰지 못하게 제한
+      allow update: if (isSelf()
+          && isAuthShape(request.resource.data)
+          && request.resource.data.email == resource.data.email
+          && request.resource.data.roles == resource.data.roles
+          && request.resource.data.joinedDt == resource.data.joinedDt)
+        || (isDiaryProfile(request.resource.data) && !isAuthDoc());
+
+      // 삭제 규칙은 두지 않는다(클라이언트 삭제 불가 · 필요 시 콘솔에서 정리)
+    }
+  }
+}
+```
+
+- 게시 전에도 앱 동작은 정상입니다 — 로그인/가입 자체는 되고 `user_profile/{uid}` 저장만 `permission-denied`로 기록됩니다(`DashFirebaseAuth.summary().profileStatus`).
+- **Google 팝업 로그인 필수 설정**: Google Cloud 콘솔 → API 및 서비스 → 사용자 인증 정보 → `Browser key (auto created by Firebase)` 의 **웹사이트 제한**에 `https://githubjoshuapark.github.io/*` 와 함께 `https://joshua-24f46.firebaseapp.com/*` 를 추가해야 합니다. Firebase 팝업 핸들러가 이 도메인에서 열려 Identity Toolkit 을 호출하기 때문입니다(없으면 `auth/permission-denied-on-the-service`). 이메일/비밀번호 흐름은 github.io 페이지 오리진에서 직접 호출하므로 영향 없습니다.

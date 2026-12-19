@@ -26,9 +26,9 @@
 | 저장소 | `GithubJoshuaPark/pickle-prjs-dash-board` (`main`) |
 | 로컬 폴더(워크스페이스) | `pickle-prjs-dash-board/` |
 | 역할 | 사용자의 GitHub 웹 프로젝트·학습 내역·Task·타임라인을 한 화면에서 보고, `[PKL:PRJ\|LRN\|TSK\|TL\|CMT:…]` 인식표 키를 복사해 에이전트와 맥락을 잇는 개인 허브 대시보드 |
-| 기술 스택 | 단일 정적 `index.html` (HTML + CSS + Vanilla JS, 약 2,999줄 · 106.4 KB, 프레임워크·번들러·빌드 없음). 외부 런타임 요청은 `data/dashboard.json` · GitHub 공개 REST API 2곳 · **Firestore `dashboard/current`**(Firebase JS SDK 11.10.0 gstatic CDN 동적 import) |
+| 기술 스택 | 단일 정적 `index.html` (HTML + CSS + Vanilla JS, 약 2,999줄 · 106.4 KB, 프레임워크·번들러·빌드 없음). 외부 런타임 요청은 `data/dashboard.json` · GitHub 공개 REST API 2곳 · **Firestore `dashboard/current`** · **Firebase Auth/`user_profile`**(Firebase JS SDK 11.10.0 gstatic CDN 동적 import) |
 | Service Worker | **없음** (`sw.js` 없음). 캐시는 `localStorage` — 1순위 `pickle-dash:data-cache-v1`(Firebase 봉투) → Firestore `dashboard/current` → 실패/미적재 시 `data/dashboard.json` 정적 폴백(레거시 `pickle-dash:snapshot-v1` 미러 유지) |
-| Firebase (`joshua-24f46`) | Firestore `dashboard/current` `{version, updatedAt, contentHash, syncedAt, itemCount, json}` 읽기 전용 공개 · 적재는 `scripts/sync_firebase_dashboard.py`(서비스 계정/ADC, 비밀값 없음) · 공개 웹 클라이언트 설정만 코드에 있음 |
+| Firebase (`joshua-24f46`) | Firestore `dashboard/current` `{version, updatedAt, contentHash, syncedAt, itemCount, json}` 읽기 전용 공개 · 적재는 `scripts/sync_firebase_dashboard.py`(서비스 계정/ADC, 비밀값 없음) · **Auth(Google·이메일/비밀번호) + `user_profile/{uid}`** (`assets/firebase-auth.js`, §3.5) · 공개 웹 클라이언트 설정만 코드에 있음 |
 | 최신 확인 시점 데이터 | 프로젝트 5 · 학습 9 · Task 4 · 타임라인 95 · 캘린더 일정 1 · 주간 학습 7행 (2026-12-19 KST 기준 `data/dashboard.json` · Firestore `dashboard/current` 시드 전) |
 | 프로젝트 목록(5) | `pickle-prjs-dash-board`(public) · `daily-english-express`(public) · `joshua-run`(public) · `daily-bible-touch-60`(**private**) · `three-lines-diary`(public) |
 | 목표 | 상단 KPI는 `여정 일수(D+N)` · `프로젝트 (N)` · `누적 커밋` 3알약. KPI `프로젝트`는 공개·비공개를 모두 센다 |
@@ -38,8 +38,10 @@
 - **요약 탭**: 3 KPI 알약 → 프로젝트 1줄 카드 목록(좋아요 ❤️ 필터) → `▶ 일정 · 주간 통계` 접힘(Apple 캘린더 일정 카드 + 7일 주간 학습 막대) → `▶ 학습 · Task` 접힘(학습/할 일 각각 5건 페이지네이션 + 필터).
 - **시계열 탭**: 프로젝트·학습·실시간 커밋을 한 목록(10건 페이지네이션, 필터 `전체 / 프로젝트 / 학습·묵상 / 실시간 커밋 / ❤️ 좋아요`)으로. 실시간 커밋은 GitHub REST API에서 가져와 **10분 TTL** 로 `pickle-dash:gh-live-v1`에 캐시한다.
 - **상세 시트(`#detailOverlay`)**: 카드를 누르면 열리고 `summary`, 최근 7일 커밋 추이 SVG(`#detailCommitChart`) + 목표 진척 바(`#detailGoalBox`), 핵심 구현(상위 3개 + 더보기), 다음 고도화 포인트, `공개 페이지 열기`(`#detailOpenBtn`), **공개 프로젝트에만 보이는 GitHub `Git` 링크(`#detailGitLink`)**, 좋아요(`#detailLikeBtn`), 인식표 키 복사(`#detailCopyKeyBtn`)를 보여 준다.
-- **더보기 시트(`#moreOverlay`)**: 더보기 버튼(`#btnMore`)으로 열리는 바텀 시트. UI 언어 `한 / En`(`#btnKo`, `#btnEn`), 글씨체(`#menuFontSelect` → `FontSelect`), 글자 크기(`.more-font-slot` → `PickleFontSize`), 테마(`#menuTheme`), 대시보드 링크 복사(`#menuShare`), GitHub 실시간 커밋 새로고침(`#menuRefresh`), dashboard.json 내려받기(`#menuExport`), 🧹 로컬 캐시 초기화(`#menuClearCache`).
-- **공유 버튼(`#shareBtn`)**: 상단 바의 원형 버튼. 라이브 URL을 클립보드에 복사하고 토스트(`#shareToast`)를 띄운다.
+- **더보기 시트(`#moreOverlay`)**: 더보기 버튼(`#btnMore`)으로 열리는 바텀 시트. 맨 위 **계정 1줄 블록(`#acctBlock`)** — 비로그인 `🔐 로그인 / 회원가입`(`#acctLoginBtn`) → `#authOverlay` 열림 / 로그인 시 이메일(`#acctEmail`) + `admin` 배지(`#acctAdminBadge`·roles에 admin 포함 시) + `로그아웃`(`#acctLogoutBtn`). 그 아래 UI 언어 `한 / En`(`#btnKo`, `#btnEn`), 글씨체(`#menuFontSelect` → `FontSelect`), 글자 크기(`.more-font-slot` → `PickleFontSize`), 테마(`#menuTheme`), 대시보드 링크 복사(`#menuShare`), GitHub 실시간 커밋 새로고침(`#menuRefresh`), dashboard.json 내려받기(`#menuExport`), 🧹 로컬 캐시 초기화(`#menuClearCache`).
+- **Auth 시트(`#authOverlay`, 2026-12-19)**: `로그인` / `회원가입` 세그먼트(`#authTabLogin` · `#authTabSignup`) + `Google로 계속하기`(`#authGoogleBtn`, 공식 4색 G SVG) + `또는` + 이메일/비밀번호(`#authEmail` · `#authPw`) + 제출(`#authSubmitBtn`) + `비밀번호를 잊으셨나요?`(`#authForgotBtn`) → 재설정 서브뷰(`#authResetView`). 미인증 로그인 시 `인증 메일 다시 보내기`(`#authResendBtn`) 노출. 동작·user_profile 규칙은 §3.5.
+- **공유 버튼(`#shareBtn`)**: 상단 바의 원형 버튼. 라이브 URL을 클립보드에 복사하고 토스트(`PickleToast` → `#pickleToast`)를 띄운다.
+- **공통 토스트(`assets/pickle-toast.js`, `window.PickleToast`)**: PrjBtnStyle 결의 반투명 유리 토스트. `PickleToast.show(msg, {type:'info'|'success'|'warning'|'error', duration})` · `PickleToast.warning/success/info/error` · `hide()`. 기존 `showShareToast`는 내부 `showToast()` → `PickleToast.show()`로 통합(다른 프로젝트에서 그대로 재사용).
 - **PWA**: `manifest.webmanifest` + 홈 아이콘 4종 + iOS 네이티브 런치 이미지 12종(`assets/splash/`) + 앱 내 2단 스플래시(`#pwaSplash`, 최소 680ms 뒤 페이드아웃 후 DOM 제거).
 
 ---
@@ -65,6 +67,8 @@ pickle-prjs-dash-board/
 ├── assets/
 │   ├── og-thumbnail.png           # 1200×630 OpenGraph/Twitter 카드
 │   ├── firebase-data-cache.js     # DashFirebaseData — Firestore dashboard/current 읽기(metaKey 동일 시 unchanged, 실패는 status만)
+│   ├── firebase-auth.js           # DashFirebaseAuth — Google·이메일/비밀번호 로그인·가입·인증 메일·비밀번호 찾기·user_profile/{uid} (§3.5)
+│   ├── pickle-toast.js            # PickleToast — PrjBtnStyle 결 유리 토스트 공통 컴포넌트 (info·success·warning·error)
 │   ├── font-select.js             # FontSelect 공통 글씨체 선택 시트 (storageKey 'pickle-dash:font-v1', default 'gaegu', cssVar '--app-font')
 │   ├── font-size-toggle.js        # PickleFontSize 4단계(0/+2/+4/+6px) 글자 크기 토글 (storageKey 'pickle-dash:font-size-step')
 │   ├── prj-btn-style.js           # PrjBtnStyle 투명 유리 버튼 + 물 수제비 3중 파동 + G5(783.99Hz) 솔 음
@@ -137,7 +141,7 @@ pickle-prjs-dash-board/
 | `btnMore` | `···` 더보기 시트 열기 |
 | `tabSummary` / `tabTimeline` | `요약` / `시계열` 탭 (`role="tablist"`, `.tab-bar`) |
 | `searchWrap` / `searchInput` / `btnClearSearch` | 검색 바 |
-| `shareToast` | 하단 토스트 (`role="status" aria-live="polite"`) |
+| `pickleToast` | 하단 유리 토스트 — `assets/pickle-toast.js`가 `body`에 동적 생성 (`role="status" aria-live="polite"`, 상태 클래스 `.pk-toast-{type}`). 이전 `#shareToast` 요소·CSS는 제거 |
 
 **요약 탭 (`#viewSummary`)**
 
@@ -177,9 +181,16 @@ pickle-prjs-dash-board/
 
 **더보기 시트 (`#moreOverlay`, `.overlay` > `.sheet` `role="dialog"`)**
 
-`moreTitle` · `btnMoreClose` · `moreCtrlLabel` · `btnKo` / `btnEn` · `menuFontSelect` · `menuFontLabel` · `menuFontCurrent` · `.more-font-slot`(PickleFontSize 마운트 지점) · `menuTheme` · `menuShare` · `menuRefresh` · `menuExport` · `menuClearCache` (`.menu-btn`).
+`moreTitle` · `btnMoreClose` · `acctBlock` · `acctLoginBtn` · `acctUserRow` · `acctEmail` · `acctAdminBadge` · `acctLogoutBtn` · `moreCtrlLabel` · `btnKo` / `btnEn` · `menuFontSelect` · `menuFontLabel` · `menuFontCurrent` · `.more-font-slot`(PickleFontSize 마운트 지점) · `menuTheme` · `menuShare` · `menuRefresh` · `menuExport` · `menuClearCache` (`.menu-btn`).
+
+**Auth 시트 (`#authOverlay`, `.overlay` > `.sheet.auth-sheet` `role="dialog"`)**
+
+`authTitle` · `btnAuthClose` · `authSeg` · `authTabLogin` / `authTabSignup` · `authMainView` · `authGoogleBtn`(+`authGoogleLabel`) · `authOrLabel` · `authForm` · `authEmail` · `authPw` · `authMsg` · `authSubmitBtn` · `authForgotBtn` · `authResendBtn` · `authResetView` · `authResetDesc` · `authResetForm` · `authResetEmail` · `authResetMsg` · `authResetSubmitBtn` · `authBackLoginBtn`.
 
 **초기화 스크립트(문서 끝)**
+
+- 메인 인라인 스크립트 끝에서 `initAuthUI()` → `DashFirebaseAuth.init({ onAuthChange })` (상태 변화 시 계정 블록·`authUser` 갱신, Google 리디렉션 복귀 결과 토스트) → `init()` 순.
+- 스크립트 로드 순서(본문 끝): `assets/pickle-toast.js` → `assets/firebase-auth.js` → `assets/firebase-data-cache.js` → 메인 인라인 스크립트 → `font-size-toggle.js` → `prj-btn-style.js` → `font-select.js`.
 
 - `PickleFontSize.mount('.more-font-slot', { compact: true, storageKey: 'pickle-dash:font-size-step', exclude: ['.top-bar', '.tab-bar', '.btn-key-mini', '.btn-like-mini'], getLang: () => lang })`
 - `PrjBtnStyle.init({ selector: 'button, .btn-primary, .detail-git-link', primarySelector: '.btn-primary', iconSelector: '.btn-like-mini, .btn-key-mini, .btn-close, .search-clear, .btn-more, .btn-share', soundEnabled: () => true })`
@@ -194,6 +205,40 @@ pickle-prjs-dash-board/
 - **🧹 로컬 캐시 초기화(`#menuClearCache`)**: `pickle-dash:data-cache-v1`·`pickle-dash:snapshot-v1`·`pickle-dash:gh-live-v1` **세 키만** `removeItem` → `#moreOverlay` 닫기 → `location.reload()`. 테마·언어·좋아요·글씨체·글자 크기는 **지우지 않는다**(사용자 설정 보존).
 - `#menuExport`는 현재 메모리의 `dashData`를 `pickle-dashboard-snapshot.json`으로 내려받는다(브라우저 다운로드).
 - OG/Twitter: `og:image`·`twitter:image` = `https://githubjoshuapark.github.io/pickle-prjs-dash-board/assets/og-thumbnail.png` (1200×630), `og:url` = 라이브 URL.
+
+### 3.5 인증(Auth) · `user_profile/{uid}` · `PickleToast` (2026-12-19)
+
+**모듈**: `assets/firebase-auth.js` (`window.DashFirebaseAuth`). SDK 11.10.0 gstatic CDN 동적 import(`firebase-app.js` · `firebase-auth.js` · `firebase-firestore.js`), `FIREBASE_CONFIG`는 `DashFirebaseData.FIREBASE_CONFIG` 재사용(단독 사용 시 같은 공개 설정 폴백). 오류는 콘솔 에러 없이 반환값 `code`와 `summary()`로만 남긴다.
+
+| API | 동작 | 반환 |
+|---|---|---|
+| `init({onAuthChange})` | SDK 준비 · `onAuthStateChanged` 구독 · Google 리디렉션 복귀(`getRedirectResult`) 처리. reject 하지 않음 | `Promise<{ready,status,user,redirectOutcome}>` |
+| `signUpWithEmail(email,pw)` | `createUserWithEmailAndPassword` → `user_profile/{uid}` 생성(`isEmailVerified:false, joinedDt, roles, email, updatedAt`) → `sendEmailVerification` → 즉시 `signOut` | `{ok:true,status:'signed_up'}` / `{ok:false,status:'mail_failed'}` / `{ok:false,status:'error',code}` |
+| `signInWithEmail(email,pw)` | `signInWithEmailAndPassword` → `!user.emailVerified`면 즉시 `signOut` + `{ok:false,status:'unverified',code:'auth/email-not-verified'}` / 인증 완료면 `user_profile/{uid}`에 `isEmailVerified:true, latestLoginDt, updatedAt` 기록(없으면 `joinedDt`·`roles` 포함 생성) | `{ok:true,status:'signed_in'}` / `unverified` / `error` |
+| `resendVerification(email,pw)` | 저장된 자격으로 재로그인 → 미인증이면 `sendEmailVerification` 후 `signOut` / 그사이 인증됐으면 로그인 완료 | `{ok:true,status:'resent'}` / `signed_in` / `error` |
+| `signInWithGoogle()` | `signInWithPopup(GoogleAuthProvider)` — 팝업 차단(`auth/popup-blocked` 등)이면 `signInWithRedirect` 폴백(`status:'redirecting'`), 사용자 닫기(`popup-closed-by-user`)는 `status:'cancelled'`. **프로필 문서가 없으면 최초 인증=회원가입**: `isEmailVerified:false` 프로필만 생성 → `signOut` → `{ok:true,status:'signed_up',provider:'google'}`. 있으면 로그인 흐름(`isEmailVerified:true, latestLoginDt, updatedAt`) | `signed_in` / `signed_up` / `redirecting` / `cancelled` / `error` |
+| `sendPasswordReset(email)` | `sendPasswordResetEmail` (continue URL은 승인된 도메인 github.i·localhost만) | `{ok:true,status:'reset_sent'}` |
+| `signOut()` · `onAuthChange(cb)` · `getCurrentUser()` · `summary()` · `rolesForEmail(email)` | 로그아웃 · 상태 구독 · 현재 검증 완료 사용자 `{uid,email,displayName,photoURL,emailVerified,roles,isAdmin,profileStatus}` · `{status,ready,lastCode,profileStatus,signedIn,email,roles}` | — |
+
+**`user_profile/{uid}` 문서 모양** (Firestore `joshua-24f46`)
+
+| 시점 | 쓰기 |
+|---|---|
+| 회원가입(이메일·Google 모두) | `{ isEmailVerified:false, joinedDt:serverTimestamp, roles:['user'] \| ['user','admin'], email, updatedAt:serverTimestamp }` — 이미 문서가 있으면 기존 `joinedDt`·`roles` 보존 |
+| 로그인(`emailVerified === true`) | 기존 문서 `updateDoc({isEmailVerified:true, latestLoginDt, updatedAt})` / 문서가 없으면 `{isEmailVerified:true, joinedDt, latestLoginDt, roles, email, updatedAt}` 생성 |
+| `roles` | 이메일이 `soromiso@gmail.com`이면 `['user','admin']`, 아니면 `['user']` (`DashFirebaseAuth.ADMIN_EMAIL`) |
+
+- **세션 규칙**: 미인증(`!user.emailVerified`) 세션은 유지하지 않는다(로그인·가입 직후 `signOut`). `onAuthStateChanged`도 미인증 사용자면 즉시 `signOut`하고 로그아웃 상태로 확정.
+- **프로필 쓰기 실패**(규칙 미게시 등)는 로그인·가입을 막지 않고 `profileStatus`에 코드(`permission-denied` 등)만 기록한다. Google 최초 인증에서 프로필 생성이 실패하면 가입 루프에 갇히지 않도록 로그인으로 진행.
+- **UI 흐름**: 회원가입 성공(이메일) → 로그인 탭 전환 + 토스트 `인증 메일을 보냈어요. 메일 확인 후 로그인해 주세요` / Google 가입 성공 → 로그인 탭 전환 + `가입 완료! 로그인 화면에서 로그인해 주세요` / 미인증 로그인 → `PickleToast.show('이메일 인증 필요', {type:'warning'})` + `인증 메일 다시 보내기` 링크 / 로그인 성공 → 시트 닫힘 + `로그인했어요`(success). 로그아웃 → `로그아웃했어요`(info).
+- **Google 팝업과 API 키 제한**: Firebase 팝업 핸들러는 `https://joshua-24f46.firebaseapp.com/__/auth/handler`에서 열린다. Google Cloud API 키(`Browser key`)의 웹사이트 제한에 `https://githubjoshuapark.github.io/*`와 함께 **`https://joshua-24f46.firebaseapp.com/*`**가 있어야 팝업이 `getProjectConfig` 200을 받는다(없으면 `auth/permission-denied-on-the-service`). 이메일/비밀번호 흐름은 페이지 오리진(github.io)에서 직접 호출하므로 이 제한과 무관하다. 로컬 `127.0.0.1`·`localhost`는 API 키 웹사이트 허용 목록에 없어 실 SDK 로그인 테스트는 403이 난다(실 SDK 스모크는 `ready` 상태와 팝업 오픈까지만 확인).
+- **Firestore 보안 규칙(권장 — 사용자가 콘솔에서 게시)**: 기존 ThreeLinesDiary `user_profile/{profileId}`(공개 읽기 · `id==profileId && nickname 1~30자 && pinHash 64자 && salt string`)와 새 `user_profile/{uid}`(본인 `auth.uid`만 쓰기 · `roles` 위조 금지) 공존 규칙. 스니펫은 `README.md` §5 참고. 게시 전에도 앱은 정상 동작(프로필 저장만 `permission-denied`).
+
+**`PickleToast` (`assets/pickle-toast.js`, `window.PickleToast`)**
+
+- `PickleToast.show(message, {type:'info'|'success'|'warning'|'error', duration:2600})` · `PickleToast.info/success/warning/error(message, opts)` · `PickleToast.hide()`.
+- DOM `body > #pickleToast.pk-toast.pk-toast-{type}[role=status][aria-live=polite]`(자동 생성) · CSS 자동 주입(`#pickle-toast-css`) · 상태별 SVG 아이콘 · `backdrop-filter: blur(18px) saturate(185%)` 유리 · 라이트/다크(`html[data-theme="dark"]` + `prefers-color-scheme`) · 하단 `calc(24px + env(safe-area-inset-bottom))` · `z-index: 10020` · `font-family: inherit`(`--app-font` 상속).
+- 대시보드의 기존 토스트 호출은 내부 `showToast(msg, opts)` → `PickleToast.show`로 통합되어 있고, 기본 `type`은 `info`.
 
 ---
 
@@ -350,6 +395,7 @@ pickle-prjs-dash-board/
 | `pickle-dash:font-size-step` | `"0"`~`"3"` (0/+2/+4/+6px) | `assets/font-size-toggle.js` | **유지** |
 
 > `FontSelect`가 불러오는 웹폰트(Google Fonts)는 네트워크에서 오며, `--app-font` CSS 변수로 전 화면에 적용된다.
+> Firebase Auth 세션은 SDK가 IndexedDB(`firebaseLocalStorageDb`)에 보관한다 — `localStorage` 키가 아니며 **🧹 로컬 캐시 초기화(세 키 삭제)는 로그인 세션을 건드리지 않는다**.
 
 ### 5.1 Firestore 동기화 스크립트 (`scripts/sync_firebase_dashboard.py`)
 
@@ -360,7 +406,7 @@ python3 scripts/sync_firebase_dashboard.py             # dashboard.json → Fire
 ```
 - 문서 `dashboard/current`: `{version, updatedAt, contentHash(sha256), syncedAt, itemCount:{projects,learning,tasks,timeline}, json:'<대시보드 JSON 압축 문자열>'}` — 약 120KB(한도 1 MiB).
 - `contentHash`가 기존 문서와 같으면 건너뜀(`--force` 로 강제).
-- 필요한 보안 규칙(콘솔에서 직접 게시, 기존 `essays`·`user_profile` 규칙 유지): Firestore `match /dashboard/{docId} { allow read: if true; allow write: if false; }`
+- 필요한 보안 규칙(콘솔에서 직접 게시, 기존 `essays`·`user_profile` 규칙 유지): Firestore `match /dashboard/{docId} { allow read: if true; allow write: if false; }`. `user_profile` 공존 규칙(대시보드 Auth + ThreeLinesDiary)은 `README.md` §5 스니펫 참고.
 
 ---
 
@@ -405,4 +451,5 @@ python3 -m http.server 8000
 - **빈 저장소 필터**: `syncGitHubLive`가 받아 온 저장소 중 `r.size === 0`인 저장소(`Joshua-run-by-gemini` 등)는 커밋 조회를 건너뛴다. 이 규칙(`if (!r.size) continue;`)을 제거하지 않는다.
 - **`DailyBibleTouch60`은 비공개**: `visibility: "private"`을 유지해야 카드 테두리·자물쇠·Git 버튼 숨김이 적용된다.
 - **PWA 아이콘/스플래시 교체**: 홈 화면에 추가한 앱은 기존 아이콘을 지우고 다시 추가해야 새 아이콘이 보인다(사용자 안내 문구).
+- **인증 관련 제약**: Google 팝업 로그인은 Firebase Auth 핸들러 도메인(`https://joshua-24f46.firebaseapp.com/*`)이 API 키 웹사이트 제한에 포함돼야 동작한다(§3.5). `user_profile/{uid}` 쓰기는 보안 규칙 게시 전까지 `permission-denied`로만 기록된다. auth 세션(IndexedDB)은 `🧹 로컬 캐시 초기화` 대상이 아니다.
 - **문서 이중 관리 금지**: 디자인·배포 규칙을 이 문서에 다시 적지 않는다. `.agents/rules/`가 정본이고 이 문서는 링크만 건다.

@@ -1142,32 +1142,195 @@
       word-break: break-word;
     }
 
-    .share-toast {
-      position: fixed;
-      left: 50%;
-      bottom: calc(28px + env(safe-area-inset-bottom, 0px));
-      transform: translate3d(-50%, 14px, 0);
-      background: rgba(20, 32, 29, 0.94);
-      color: #ffffff;
-      font-size: 13px;
+    /* Toast 스타일은 공통 컴포넌트 assets/pickle-toast.js 가 자체 주입한다 (#pickleToast) */
+
+    /* Account block in More sheet (2026-12-19) */
+    .acct-block {
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .acct-login-btn {
+      margin-bottom: 0;
+      text-align: center;
+    }
+    .acct-user-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 44px;
+      padding: 5px 6px 5px 12px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--bg);
+      max-width: 100%;
+    }
+    .acct-id {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .acct-email {
+      font-size: 13.5px;
       font-weight: 700;
-      padding: 11px 16px;
-      border-radius: 999px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 120;
+      color: var(--ink);
       white-space: nowrap;
-      max-width: calc(100vw - 32px);
       overflow: hidden;
       text-overflow: ellipsis;
-      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      min-width: 0;
     }
+    .acct-badge {
+      flex-shrink: 0;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      background: linear-gradient(135deg, #0b8f7a 0%, #0d7a69 100%);
+      padding: 2px 7px;
+      border-radius: 999px;
+      line-height: 1.35;
+    }
+    .acct-logout-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    html[data-theme="dark"] .acct-user-row { background: #1f2e29; }
+    html[data-theme="dark"] .acct-badge { background: linear-gradient(135deg, #14b89c 0%, #0d7a69 100%); color: #04231d; }
 
-    .share-toast.show {
-      opacity: 1;
-      transform: translate3d(-50%, 0, 0);
+    /* Auth bottom sheet (2026-12-19) */
+    .auth-seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--bg);
+      margin-bottom: 12px;
     }
+    .auth-seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 9px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .auth-seg-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .auth-body { max-width: 100%; overflow-wrap: anywhere; }
+    .auth-google-btn {
+      width: 100%;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 0 14px;
+      overflow: hidden;
+    }
+    .auth-google-g { width: 18px; height: 18px; flex-shrink: 0; display: block; }
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 2px;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .auth-divider::before, .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+    .auth-field { display: block; margin-bottom: 9px; }
+    .auth-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 0 2px 4px;
+    }
+    .auth-input {
+      width: 100%;
+      height: 44px;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 15px;
+      font-family: inherit;
+      padding: 0 13px;
+      outline: none;
+      touch-action: manipulation;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .auth-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(11, 143, 122, 0.14);
+    }
+    .auth-input::placeholder { color: var(--muted); opacity: 0.6; }
+    html[data-theme="dark"] .auth-input { background: #1f2e29; border-color: #344c44; }
+    html[data-theme="dark"] .auth-seg { background: #1f2e29; }
+    .auth-msg {
+      margin: 2px 2px 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #b91c1c;
+      overflow-wrap: anywhere;
+    }
+    html[data-theme="dark"] .auth-msg { color: #fca5a5; }
+    .auth-submit { margin-top: 4px; }
+    .auth-link {
+      display: block;
+      width: 100%;
+      margin-top: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--accent-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+    .auth-link:active { transform: scale(0.98); }
+    .auth-desc {
+      margin: 0 2px 12px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    .auth-sheet.is-busy .auth-seg-btn,
+    .auth-sheet.is-busy .auth-link { opacity: 0.55; }
 
     .search-wrap {
       display: flex;
@@ -1578,6 +1741,16 @@
         <div class="sheet-title" id="moreTitle">더보기</div>
         <button type="button" class="btn-close" id="btnMoreClose">✕</button>
       </div>
+      <div class="acct-block" id="acctBlock">
+        <button type="button" class="menu-btn acct-login-btn" id="acctLoginBtn">🔐 로그인 / 회원가입</button>
+        <div class="acct-user-row hidden" id="acctUserRow">
+          <div class="acct-id">
+            <span class="acct-email" id="acctEmail"></span>
+            <span class="acct-badge hidden" id="acctAdminBadge">admin</span>
+          </div>
+          <button type="button" class="acct-logout-btn" id="acctLogoutBtn">로그아웃</button>
+        </div>
+      </div>
       <div class="more-controls-row">
         <span class="more-ctrl-label" id="moreCtrlLabel">언어 · 글자 크기</span>
         <div style="display:flex; align-items:center; gap:8px;">
@@ -1597,9 +1770,64 @@
     </div>
   </div>
 
-  <div class="share-toast" id="shareToast" role="status" aria-live="polite"></div>
+  <!-- Auth Bottom Sheet (2026-12-19) -->
+  <div class="overlay" id="authOverlay">
+    <div class="sheet auth-sheet" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <div class="sheet-head">
+        <div class="sheet-title" id="authTitle">로그인</div>
+        <button type="button" class="btn-close" id="btnAuthClose">✕</button>
+      </div>
 
-  <!-- Firestore dashboard/current 데이터 캐시 -->
+      <div class="auth-seg" id="authSeg" role="tablist">
+        <button type="button" class="auth-seg-btn active" id="authTabLogin" role="tab" aria-selected="true">로그인</button>
+        <button type="button" class="auth-seg-btn" id="authTabSignup" role="tab" aria-selected="false">회원가입</button>
+      </div>
+
+      <div class="auth-body" id="authMainView">
+        <button type="button" class="auth-google-btn" id="authGoogleBtn">
+          <svg class="auth-google-g" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          <span id="authGoogleLabel">Google로 계속하기</span>
+        </button>
+        <div class="auth-divider"><span id="authOrLabel">또는</span></div>
+        <form id="authForm" novalidate>
+          <label class="auth-field">
+            <span class="auth-label" id="authEmailLabel">이메일</span>
+            <input type="email" id="authEmail" class="auth-input" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="name@example.com" />
+          </label>
+          <label class="auth-field">
+            <span class="auth-label" id="authPwLabel">비밀번호</span>
+            <input type="password" id="authPw" class="auth-input" autocomplete="current-password" placeholder="••••••••" />
+          </label>
+          <div class="auth-msg hidden" id="authMsg" role="alert"></div>
+          <button type="submit" class="btn-primary auth-submit" id="authSubmitBtn">로그인</button>
+        </form>
+        <button type="button" class="auth-link" id="authForgotBtn">비밀번호를 잊으셨나요?</button>
+        <button type="button" class="auth-link hidden" id="authResendBtn">인증 메일 다시 보내기</button>
+      </div>
+
+      <div class="auth-body hidden" id="authResetView">
+        <p class="auth-desc" id="authResetDesc">가입한 이메일로 비밀번호 재설정 메일을 보내 드려요.</p>
+        <form id="authResetForm" novalidate>
+          <label class="auth-field">
+            <span class="auth-label" id="authResetEmailLabel">이메일</span>
+            <input type="email" id="authResetEmail" class="auth-input" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="name@example.com" />
+          </label>
+          <div class="auth-msg hidden" id="authResetMsg" role="alert"></div>
+          <button type="submit" class="btn-primary auth-submit" id="authResetSubmitBtn">재설정 메일 보내기</button>
+        </form>
+        <button type="button" class="auth-link" id="authBackLoginBtn">← 로그인으로 돌아가기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 공통 컴포넌트: PickleToast(유리 토스트) · DashFirebaseAuth(로그인/user_profile) · Firestore 데이터 캐시 -->
+  <script src="assets/pickle-toast.js"></script>
+  <script src="assets/firebase-auth.js"></script>
   <script src="assets/firebase-data-cache.js"></script>
 
   <script>
@@ -1661,7 +1889,48 @@
         menuClear: '🧹 로컬 캐시 초기화',
         statusMap: { active: '고도화 중', stable: '안정 운영' },
         taskIcon: { done: '✅', in_progress: '🚀', pending: '⏳' },
-        liveCommitBadge: '실시간 커밋'
+        liveCommitBadge: '실시간 커밋',
+        acctLogin: '🔐 로그인 / 회원가입',
+        acctLogout: '로그아웃',
+        authTitleLogin: '로그인',
+        authTitleSignup: '회원가입',
+        authTitleReset: '비밀번호 찾기',
+        authTabLogin: '로그인',
+        authTabSignup: '회원가입',
+        authGoogleLogin: 'Google로 계속하기',
+        authGoogleSignup: 'Google로 가입하기',
+        authOr: '또는',
+        authEmailLabel: '이메일',
+        authPwLabel: '비밀번호',
+        authPwHintSignup: '6자 이상',
+        authSubmitLogin: '로그인',
+        authSubmitSignup: '가입하기',
+        authForgot: '비밀번호를 잊으셨나요?',
+        authResend: '인증 메일 다시 보내기',
+        authResetDesc: '가입한 이메일로 비밀번호 재설정 메일을 보내 드려요.',
+        authResetSubmit: '재설정 메일 보내기',
+        authBackLogin: '← 로그인으로 돌아가기',
+        toastSignupEmailSent: '인증 메일을 보냈어요. 메일 확인 후 로그인해 주세요',
+        toastGoogleSignupDone: '가입 완료! 로그인 화면에서 로그인해 주세요',
+        toastEmailVerifyNeeded: '이메일 인증 필요',
+        toastWelcome: '로그인했어요',
+        toastLoggedOut: '로그아웃했어요',
+        toastResendSent: '인증 메일을 다시 보냈어요. 메일함을 확인해 주세요',
+        toastResetSent: '비밀번호 재설정 메일을 보냈어요',
+        toastRedirecting: '팝업이 차단되어 Google 로그인 화면으로 이동합니다',
+        toastAuthCancelled: '로그인이 취소되었어요',
+        authErrInvalidEmail: '이메일 형식을 확인해 주세요',
+        authErrAlreadyInUse: '이미 가입된 이메일이에요. 로그인해 주세요',
+        authErrWeakPw: '비밀번호는 6자 이상이어야 해요',
+        authErrCredential: '이메일 또는 비밀번호가 올바르지 않아요',
+        authErrTooMany: '시도가 너무 많아요. 잠시 후 다시 시도해 주세요',
+        authErrNetwork: '네트워크 연결을 확인해 주세요',
+        authErrNotAllowed: '이 로그인 방법이 아직 사용 설정되지 않았어요',
+        authErrDisabled: '사용이 중지된 계정이에요',
+        authErrPwRequired: '비밀번호를 입력해 주세요',
+        authErrNotReady: '로그인 서비스를 불러오지 못했어요. 연결을 확인해 주세요',
+        authErrMailFailed: '가입은 되었지만 인증 메일 발송에 실패했어요. 잠시 후 다시 보내 주세요',
+        authErrGeneric: '잠시 후 다시 시도해 주세요'
       },
       en: {
         tabSummary: 'Summary',
@@ -1700,7 +1969,48 @@
         menuClear: '🧹 Reset Local Cache',
         statusMap: { active: 'Active', stable: 'Stable' },
         taskIcon: { done: '✅', in_progress: '🚀', pending: '⏳' },
-        liveCommitBadge: 'Live Commit'
+        liveCommitBadge: 'Live Commit',
+        acctLogin: '🔐 Sign in / Sign up',
+        acctLogout: 'Sign out',
+        authTitleLogin: 'Sign in',
+        authTitleSignup: 'Sign up',
+        authTitleReset: 'Reset password',
+        authTabLogin: 'Sign in',
+        authTabSignup: 'Sign up',
+        authGoogleLogin: 'Continue with Google',
+        authGoogleSignup: 'Sign up with Google',
+        authOr: 'or',
+        authEmailLabel: 'Email',
+        authPwLabel: 'Password',
+        authPwHintSignup: 'At least 6 characters',
+        authSubmitLogin: 'Sign in',
+        authSubmitSignup: 'Sign up',
+        authForgot: 'Forgot password?',
+        authResend: 'Resend verification email',
+        authResetDesc: "We'll email you a link to reset your password.",
+        authResetSubmit: 'Send reset email',
+        authBackLogin: '← Back to sign in',
+        toastSignupEmailSent: 'Verification email sent. Check your inbox, then sign in',
+        toastGoogleSignupDone: 'Sign-up complete! Please sign in on the login screen',
+        toastEmailVerifyNeeded: 'Email verification required',
+        toastWelcome: "You're signed in",
+        toastLoggedOut: 'Signed out',
+        toastResendSent: 'Verification email sent again. Please check your inbox',
+        toastResetSent: 'Password reset email sent',
+        toastRedirecting: 'Popup blocked — redirecting to Google sign-in',
+        toastAuthCancelled: 'Sign-in cancelled',
+        authErrInvalidEmail: 'Check your email format',
+        authErrAlreadyInUse: 'This email is already registered. Please sign in',
+        authErrWeakPw: 'Password must be at least 6 characters',
+        authErrCredential: 'Incorrect email or password',
+        authErrTooMany: 'Too many attempts. Please try again later',
+        authErrNetwork: 'Check your network connection',
+        authErrNotAllowed: 'This sign-in method is not enabled yet',
+        authErrDisabled: 'This account has been disabled',
+        authErrPwRequired: 'Enter your password',
+        authErrNotReady: 'Could not load sign-in. Check your connection',
+        authErrMailFailed: 'Account created, but the verification email failed. Please resend it shortly',
+        authErrGeneric: 'Something went wrong. Please try again'
       }
     };
 
@@ -1872,6 +2182,7 @@
       document.getElementById('menuClearCache').textContent = t('menuClear');
       updateThemeMenuLabel();
       updateExtraToggleLabel();
+      renderAuthStatic();
     }
 
     function renderAll() {
@@ -2242,7 +2553,7 @@
       const ok = await copyTextSafe(payload);
       if (ok) {
         playChime();
-        showShareToast(t('keyCopiedToast'));
+        showToast(t('keyCopiedToast'));
       }
     }
 
@@ -2471,7 +2782,7 @@
       renderAll();
       syncDetailLikeBtn();
       playChime();
-      showShareToast(lang === 'en' ? (willLike ? 'Added to Favorites ❤️' : 'Removed from Favorites') : (willLike ? '좋아요에 추가했어요 ❤️' : '좋아요를 해제했어요'));
+      showToast(lang === 'en' ? (willLike ? 'Added to Favorites ❤️' : 'Removed from Favorites') : (willLike ? '좋아요에 추가했어요 ❤️' : '좋아요를 해제했어요'));
     }
 
     function toggleTlLike(id) {
@@ -2482,7 +2793,7 @@
       updateLikeChips();
       renderTimeline();
       playChime();
-      showShareToast(lang === 'en' ? (willLike ? 'Added to Favorites ❤️' : 'Removed from Favorites') : (willLike ? '좋아요에 추가했어요 ❤️' : '좋아요를 해제했어요'));
+      showToast(lang === 'en' ? (willLike ? 'Added to Favorites ❤️' : 'Removed from Favorites') : (willLike ? '좋아요에 추가했어요 ❤️' : '좋아요를 해제했어요'));
     }
 
     document.getElementById('detailLikeBtn').addEventListener('click', () => {
@@ -2560,7 +2871,7 @@
           renderTimeline();
           if (force) {
             playChime();
-            showShareToast(t('syncLive'));
+            showToast(t('syncLive'));
           }
         }
       } catch (_) {
@@ -2720,14 +3031,351 @@
       if (e.target.id === 'moreOverlay') e.target.classList.remove('open');
     });
 
-    let toastTimer = null;
-    function showShareToast(msg) {
-      const el = document.getElementById('shareToast');
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.add('show');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    function showToast(msg, opts) {
+      if (window.PickleToast && typeof window.PickleToast.show === 'function') {
+        window.PickleToast.show(msg, opts || {});
+      }
+    }
+
+    // ── Auth UI · user_profile (2026-12-19) ──────────────────────────────
+    let authUser = null;
+    let authSdkReady = false;
+    let authMode = 'login';           // 'login' | 'signup' | 'reset'
+    let authBusy = false;
+    let authNeedsResend = false;
+
+    function authT(key) {
+      const table = I18N[lang] || I18N.ko;
+      return table[key] || I18N.ko[key] || key;
+    }
+
+    function authErrorText(code) {
+      const c = String(code || '');
+      if (c === 'auth/invalid-email' || c === 'auth/missing-email') return authT('authErrInvalidEmail');
+      if (c === 'auth/email-already-in-use') return authT('authErrAlreadyInUse');
+      if (c === 'auth/weak-password') return authT('authErrWeakPw');
+      if (c === 'auth/wrong-password' || c === 'auth/user-not-found' || c === 'auth/invalid-credential' || c === 'auth/invalid-login-credentials') return authT('authErrCredential');
+      if (c === 'auth/too-many-requests') return authT('authErrTooMany');
+      if (c === 'auth/network-request-failed' || c === 'offline' || c === 'unavailable') return authT('authErrNetwork');
+      if (c === 'auth/operation-not-allowed' || c === 'auth/admin-restricted-operation' || c === 'auth/operation-not-supported-in-this-environment' || c.indexOf('permission-denied-on-the-service') >= 0) return authT('authErrNotAllowed');
+      if (c === 'auth/user-disabled') return authT('authErrDisabled');
+      if (c === 'auth/missing-password') return authT('authErrPwRequired');
+      if (c === 'auth/sdk-unavailable') return authT('authErrNotReady');
+      if (c === 'auth/email-not-verified') return authT('toastEmailVerifyNeeded');
+      return authT('authErrGeneric');
+    }
+
+    function elAuth(id) { return document.getElementById(id); }
+
+    function showAuthMsg(text, targetId) {
+      const box = elAuth(targetId || 'authMsg');
+      if (!box) return;
+      box.textContent = text || '';
+      box.classList.toggle('hidden', !text);
+    }
+
+    function clearAuthMsg() {
+      showAuthMsg('', 'authMsg');
+      showAuthMsg('', 'authResetMsg');
+    }
+
+    function setAuthBusy(busy) {
+      authBusy = !!busy;
+      const sheet = document.querySelector('#authOverlay .auth-sheet');
+      if (sheet) sheet.classList.toggle('is-busy', authBusy);
+      ['authSubmitBtn', 'authResendBtn', 'authGoogleBtn', 'authResetSubmitBtn', 'authTabLogin', 'authTabSignup', 'authForgotBtn', 'authBackLoginBtn'].forEach((id) => {
+        const b = elAuth(id);
+        if (b) b.disabled = authBusy;
+      });
+    }
+
+    function updateAuthUi() {
+      const loggedIn = !!authUser;
+      const loginBtn = elAuth('acctLoginBtn');
+      const userRow = elAuth('acctUserRow');
+      if (loginBtn) {
+        loginBtn.classList.toggle('hidden', loggedIn);
+        loginBtn.textContent = authT('acctLogin');
+      }
+      if (userRow) {
+        userRow.classList.toggle('hidden', !loggedIn);
+        if (loggedIn) {
+          const email = authUser.email || authUser.displayName || '';
+          const em = elAuth('acctEmail');
+          if (em) { em.textContent = email; em.title = email; }
+          const badge = elAuth('acctAdminBadge');
+          if (badge) badge.classList.toggle('hidden', !(Array.isArray(authUser.roles) && authUser.roles.indexOf('admin') >= 0));
+          const out = elAuth('acctLogoutBtn');
+          if (out) out.textContent = authT('acctLogout');
+        }
+      }
+    }
+
+    function renderAuthStatic() {
+      const isReset = authMode === 'reset';
+      const isSignup = authMode === 'signup';
+      const titleEl = elAuth('authTitle');
+      if (titleEl) titleEl.textContent = isReset ? authT('authTitleReset') : (isSignup ? authT('authTitleSignup') : authT('authTitleLogin'));
+      const seg = elAuth('authSeg');
+      if (seg) seg.classList.toggle('hidden', isReset);
+      const tabL = elAuth('authTabLogin');
+      const tabS = elAuth('authTabSignup');
+      if (tabL) { tabL.textContent = authT('authTabLogin'); tabL.classList.toggle('active', !isSignup); tabL.setAttribute('aria-selected', String(!isSignup)); }
+      if (tabS) { tabS.textContent = authT('authTabSignup'); tabS.classList.toggle('active', isSignup); tabS.setAttribute('aria-selected', String(isSignup)); }
+      const main = elAuth('authMainView');
+      const reset = elAuth('authResetView');
+      if (main) main.classList.toggle('hidden', isReset);
+      if (reset) reset.classList.toggle('hidden', !isReset);
+      const gl = elAuth('authGoogleLabel');
+      if (gl) gl.textContent = isSignup ? authT('authGoogleSignup') : authT('authGoogleLogin');
+      const orL = elAuth('authOrLabel'); if (orL) orL.textContent = authT('authOr');
+      const emL = elAuth('authEmailLabel'); if (emL) emL.textContent = authT('authEmailLabel');
+      const pwL = elAuth('authPwLabel'); if (pwL) pwL.textContent = authT('authPwLabel');
+      const pw = elAuth('authPw');
+      if (pw) {
+        pw.placeholder = isSignup ? authT('authPwHintSignup') : '••••••••';
+        pw.setAttribute('autocomplete', isSignup ? 'new-password' : 'current-password');
+      }
+      const sub = elAuth('authSubmitBtn'); if (sub) sub.textContent = isSignup ? authT('authSubmitSignup') : authT('authSubmitLogin');
+      const fg = elAuth('authForgotBtn');
+      if (fg) { fg.textContent = authT('authForgot'); fg.classList.toggle('hidden', isSignup || isReset); }
+      const rs = elAuth('authResendBtn');
+      if (rs) { rs.textContent = authT('authResend'); rs.classList.toggle('hidden', !(authNeedsResend && !isSignup && !isReset)); }
+      const rd = elAuth('authResetDesc'); if (rd) rd.textContent = authT('authResetDesc');
+      const reL = elAuth('authResetEmailLabel'); if (reL) reL.textContent = authT('authEmailLabel');
+      const rsub = elAuth('authResetSubmitBtn'); if (rsub) rsub.textContent = authT('authResetSubmit');
+      const back = elAuth('authBackLoginBtn'); if (back) back.textContent = authT('authBackLogin');
+      updateAuthUi();
+    }
+
+    function setAuthMode(mode) {
+      authMode = (mode === 'signup' || mode === 'reset') ? mode : 'login';
+      if (authMode !== 'login') authNeedsResend = false;
+      clearAuthMsg();
+      renderAuthStatic();
+      if (authMode === 'reset') {
+        const re = elAuth('authResetEmail');
+        const em = elAuth('authEmail');
+        if (re && !re.value && em && em.value) re.value = em.value;
+      }
+    }
+
+    function openAuthSheet(mode) {
+      elAuth('moreOverlay').classList.remove('open');
+      elAuth('authEmail').value = '';
+      elAuth('authPw').value = '';
+      elAuth('authResetEmail').value = '';
+      authNeedsResend = false;
+      setAuthBusy(false);
+      setAuthMode(mode || 'login');
+      const ov = elAuth('authOverlay');
+      ov.classList.add('open');
+      animatePop(ov.querySelector('.sheet'));
+    }
+
+    function closeAuthSheet() {
+      const ov = elAuth('authOverlay');
+      if (ov) ov.classList.remove('open');
+      const pw = elAuth('authPw'); if (pw) pw.value = '';
+      authNeedsResend = false;
+      clearAuthMsg();
+      setAuthBusy(false);
+      renderAuthStatic();
+    }
+
+    function isValidEmail(v) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || '').trim());
+    }
+
+    function authApi() {
+      return window.DashFirebaseAuth || null;
+    }
+
+    async function handleAuthFormSubmit(e) {
+      if (e) e.preventDefault();
+      if (authBusy) return;
+      const api = authApi();
+      const email = (elAuth('authEmail').value || '').trim();
+      const pw = elAuth('authPw').value || '';
+      clearAuthMsg();
+      if (!isValidEmail(email)) { showAuthMsg(authT('authErrInvalidEmail')); return; }
+      if (authMode === 'signup') {
+        if (pw.length < 6) { showAuthMsg(authT('authErrWeakPw')); return; }
+      } else if (!pw) {
+        showAuthMsg(authT('authErrPwRequired')); return;
+      }
+      if (!api) { showAuthMsg(authT('authErrNotReady')); return; }
+      setAuthBusy(true);
+      try {
+        if (authMode === 'signup') {
+          const r = await api.signUpWithEmail(email, pw);
+          if (r && r.ok && r.status === 'signed_up') {
+            authNeedsResend = false;
+            setAuthMode('login');
+            elAuth('authEmail').value = email;
+            elAuth('authPw').value = '';
+            showToast(authT('toastSignupEmailSent'), { type: 'success', duration: 3200 });
+          } else if (r && r.status === 'mail_failed') {
+            authNeedsResend = true;
+            setAuthMode('login');
+            authNeedsResend = true;
+            elAuth('authEmail').value = email;
+            elAuth('authPw').value = pw;
+            renderAuthStatic();
+            showAuthMsg(authT('authErrMailFailed'));
+          } else {
+            showAuthMsg(authErrorText(r && r.code));
+          }
+        } else {
+          const r = await api.signInWithEmail(email, pw);
+          if (r && r.ok && r.status === 'signed_in') {
+            closeAuthSheet();
+            playChime();
+            showToast(authT('toastWelcome'), { type: 'success' });
+          } else if (r && r.status === 'unverified') {
+            authNeedsResend = true;
+            renderAuthStatic();
+            showToast(authT('toastEmailVerifyNeeded'), { type: 'warning', duration: 3200 });
+          } else {
+            showAuthMsg(authErrorText(r && r.code));
+          }
+        }
+      } finally {
+        setAuthBusy(false);
+      }
+    }
+
+    async function handleGoogleAuth() {
+      if (authBusy) return;
+      const api = authApi();
+      clearAuthMsg();
+      if (!api) { showAuthMsg(authT('authErrNotReady')); return; }
+      setAuthBusy(true);
+      try {
+        const r = await api.signInWithGoogle();
+        if (r && r.ok && r.status === 'signed_in') {
+          closeAuthSheet();
+          playChime();
+          showToast(authT('toastWelcome'), { type: 'success' });
+        } else if (r && r.ok && r.status === 'signed_up') {
+          setAuthMode('login');
+          elAuth('authPw').value = '';
+          if (r.email) elAuth('authEmail').value = r.email;
+          showToast(authT('toastGoogleSignupDone'), { type: 'success', duration: 3200 });
+        } else if (r && r.ok && r.status === 'redirecting') {
+          showToast(authT('toastRedirecting'), { type: 'info', duration: 3200 });
+        } else if (r && r.status === 'cancelled') {
+          showToast(authT('toastAuthCancelled'), { type: 'info' });
+        } else {
+          showAuthMsg(authErrorText(r && r.code));
+        }
+      } finally {
+        setAuthBusy(false);
+      }
+    }
+
+    async function handleResendVerification() {
+      if (authBusy) return;
+      const api = authApi();
+      const email = (elAuth('authEmail').value || '').trim();
+      const pw = elAuth('authPw').value || '';
+      clearAuthMsg();
+      if (!isValidEmail(email)) { showAuthMsg(authT('authErrInvalidEmail')); return; }
+      if (!pw) { showAuthMsg(authT('authErrPwRequired')); return; }
+      if (!api) { showAuthMsg(authT('authErrNotReady')); return; }
+      setAuthBusy(true);
+      try {
+        const r = await api.resendVerification(email, pw);
+        if (r && r.ok && r.status === 'resent') {
+          showToast(authT('toastResendSent'), { type: 'success', duration: 3200 });
+        } else if (r && r.ok && r.status === 'signed_in') {
+          closeAuthSheet();
+          playChime();
+          showToast(authT('toastWelcome'), { type: 'success' });
+        } else {
+          showAuthMsg(authErrorText(r && r.code));
+        }
+      } finally {
+        setAuthBusy(false);
+      }
+    }
+
+    async function handleResetSubmit(e) {
+      if (e) e.preventDefault();
+      if (authBusy) return;
+      const api = authApi();
+      const email = (elAuth('authResetEmail').value || '').trim();
+      clearAuthMsg();
+      if (!isValidEmail(email)) { showAuthMsg(authT('authErrInvalidEmail'), 'authResetMsg'); return; }
+      if (!api) { showAuthMsg(authT('authErrNotReady'), 'authResetMsg'); return; }
+      setAuthBusy(true);
+      try {
+        const r = await api.sendPasswordReset(email);
+        if (r && r.ok) {
+          elAuth('authEmail').value = email;
+          setAuthMode('login');
+          elAuth('authEmail').value = email;
+          showToast(authT('toastResetSent'), { type: 'success', duration: 3200 });
+        } else {
+          showAuthMsg(authErrorText(r && r.code), 'authResetMsg');
+        }
+      } finally {
+        setAuthBusy(false);
+      }
+    }
+
+    async function handleLogout() {
+      const api = authApi();
+      if (!api || authBusy) return;
+      setAuthBusy(true);
+      try {
+        const r = await api.signOut();
+        if (r && r.ok) {
+          playChime();
+          showToast(authT('toastLoggedOut'), { type: 'info' });
+        } else {
+          showToast(authErrorText(r && r.code), { type: 'error' });
+        }
+      } finally {
+        setAuthBusy(false);
+        updateAuthUi();
+      }
+    }
+
+    function initAuthUI() {
+      const api = authApi();
+      elAuth('acctLoginBtn').addEventListener('click', () => openAuthSheet('login'));
+      elAuth('acctLogoutBtn').addEventListener('click', handleLogout);
+      elAuth('authTabLogin').addEventListener('click', () => { if (!authBusy) setAuthMode('login'); });
+      elAuth('authTabSignup').addEventListener('click', () => { if (!authBusy) setAuthMode('signup'); });
+      elAuth('authForgotBtn').addEventListener('click', () => { if (!authBusy) setAuthMode('reset'); });
+      elAuth('authBackLoginBtn').addEventListener('click', () => { if (!authBusy) setAuthMode('login'); });
+      elAuth('authForm').addEventListener('submit', handleAuthFormSubmit);
+      elAuth('authResetForm').addEventListener('submit', handleResetSubmit);
+      elAuth('authGoogleBtn').addEventListener('click', handleGoogleAuth);
+      elAuth('authResendBtn').addEventListener('click', handleResendVerification);
+      elAuth('btnAuthClose').addEventListener('click', closeAuthSheet);
+      elAuth('authOverlay').addEventListener('click', (e) => { if (e.target.id === 'authOverlay') closeAuthSheet(); });
+      renderAuthStatic();
+      if (!api || typeof api.init !== 'function') return;
+      try {
+        api.init({
+          onAuthChange: (state) => {
+            authSdkReady = !!(state && state.ready);
+            authUser = (state && state.user) || null;
+            updateAuthUi();
+            const ro = state && state.redirectOutcome;
+            if (ro && ro.ok) {
+              if (ro.status === 'signed_in') {
+                playChime();
+                showToast(authT('toastWelcome'), { type: 'success' });
+              } else if (ro.status === 'signed_up') {
+                showToast(authT('toastGoogleSignupDone'), { type: 'success', duration: 3400 });
+              }
+            }
+          }
+        }).catch(() => {});
+      } catch (_) {}
     }
 
     async function copyTextSafe(text) {
@@ -2763,9 +3411,9 @@
       const ok = await copyTextSafe(inviteText);
       if (ok) {
         playChime();
-        showShareToast(isKo ? '대시보드 초대 문구와 링크를 복사했어요! 💚' : 'Copied dashboard invite & link! 💚');
+        showToast(isKo ? '대시보드 초대 문구와 링크를 복사했어요! 💚' : 'Copied dashboard invite & link! 💚');
       } else {
-        showShareToast(isKo ? '복사에 실패했어요. 주소를 직접 복사해 주세요.' : 'Copy failed. Please copy the URL.');
+        showToast(isKo ? '복사에 실패했어요. 주소를 직접 복사해 주세요.' : 'Copy failed. Please copy the URL.');
       }
     });
 
@@ -2775,9 +3423,9 @@
       const ok = await copyTextSafe(shareUrl);
       if (ok) {
         playChime();
-        showShareToast(isKo ? '대시보드 링크를 복사했어요! 🔗' : 'Dashboard link copied! 🔗');
+        showToast(isKo ? '대시보드 링크를 복사했어요! 🔗' : 'Dashboard link copied! 🔗');
       } else {
-        showShareToast(isKo ? '복사에 실패했어요. 주소를 직접 복사해 주세요.' : 'Copy failed. Please copy the URL.');
+        showToast(isKo ? '복사에 실패했어요. 주소를 직접 복사해 주세요.' : 'Copy failed. Please copy the URL.');
       }
     });
 
@@ -2949,6 +3597,7 @@
       })();
     }
 
+    initAuthUI();
     init();
   </script>
   <script src="assets/font-size-toggle.js"></script>
