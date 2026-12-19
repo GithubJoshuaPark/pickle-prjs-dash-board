@@ -1,14 +1,16 @@
 # 01 · 배포·검증 전역규칙 (Pickle Projects Dashboard)
 
 > **이 문서의 성격**: 어겨서는 안 되는 **규칙**이다. 실제 명령·스크립트·합격 기준은 `.agents/skills/verify-mobile-390/SKILL.md`, 배포 대상 파일·URL·키는 [`../../AGENTS.md`](../../AGENTS.md)에 있다.
-> 적용 시점: `main`에 무엇이든 올리기 전후, 또는 다른 프로젝트 배포를 이 대시보드에 반영할 때 **항상**.
+> 적용 시점: 무엇이든 `dev`에 올리기 전후, `dev → main` PR을 만들 때, 소유자가 머지·배포한 뒤, 또는 다른 프로젝트 배포를 이 대시보드에 반영할 때 **항상**.
+> 저장소 역할: `pickle-prjs-dash-board`는 Firebase `Joshua`(`joshua-24f46`)를 공용으로 쓰는 프로젝트들(《Pickle Projects Dashboard》 · 《Daily Express》 `DailyEnglishExpress` · 《세 줄 일기》 `ThreeLinesDiary`)의 백엔드(Functions · Firestore/Storage/RTDB 보안 규칙 · 운영·동기화 스크립트 · 공통 복사용 `assets/` 모듈)를 총괄 관리하는 **Headquarter(중앙 허브)** 다 (2026-12-19~).
 
 ---
 
 ## A. 절대 금지 (위반하면 작업을 멈추고 사용자에게 보고)
 
 - [ ] **GitHub 원격 저장소의 소유자 전용 메뉴는 절대 열지 않는다.** `Settings`, `Environments`, `Secrets`, `Pages` 설정 화면, `Collaborators`, `Branches` 보호 규칙, Actions 설정 — URL 직접 입력·클릭·스크린샷 확인 모두 금지다. Pages 활성화나 저장소 설정 변경이 필요하면 **직접 하지 말고 사용자에게 요청**한다(무료 플랜은 Private 저장소 Pages 불가, iOS GitHub 앱에는 Settings→Pages 메뉴가 없어 Safari로 열어야 한다는 점을 함께 전달).
-- [ ] 허용되는 원격 조작은 **`main` 브랜치 파일 업로드/커밋·푸시**, 공개 URL·`raw.githubusercontent.com`·공개 GitHub API 읽기뿐이다. (이 환경의 `git`/`gh`는 사용자의 GitHub 연결로 이미 로그인돼 있다.)
+- [ ] **`dev → main` PR을 스스로 머지하지 않는다.** 머지 및 배포는 소유자(Joshua)가 한다. 역머지(`main → dev`)는 소유자가 배포 완료를 알렸을 때 한다.
+- [ ] 허용되는 원격 조작은 **`dev` 브랜치 파일 업로드/커밋·푸시**와 **`dev → main` PR 생성**, 공개 URL·`raw.githubusercontent.com`·공개 GitHub API 읽기뿐이다. **`main`에 직접 커밋·푸시·업로드하지 않는다**(`main`은 소유자 머지로만 바뀐다). (이 환경의 `git`/`gh`는 사용자의 GitHub 연결로 이미 로그인돼 있다.)
 - [ ] `tmp/`·임시 검증 스크립트·디버그 산출물·스크린샷·`__pycache__`를 저장소에 커밋하지 않는다. 검증 스크립트와 스크린샷은 `/tmp/…`에 만들고 커밋 대상에 넣지 않는다.
 - [ ] API 키·토큰·비밀번호·쿠키·개인 계정 정보를 어떤 파일에도 넣지 않는다.
 - [ ] 서버의 **절대경로**(홈 디렉터리·작업 폴더 루트를 가리키는 `/Users/…`, `/home/…` 같은 경로)를 코드·문서·스크립트에 남기지 않는다. 모든 스크립트는 `Path(__file__).resolve()` 기준 상대 경로로 동작해야 한다.
@@ -32,17 +34,23 @@
 
 ---
 
-## C. 배포 1~4단계 (공개 저장소 표준 절차)
+## C. 브랜치·PR·배포·역머지 워크플로우 (`dev` → `main`, 2026-12-19~)
 
-1. **1단계 (사용자)**: 새 공개 저장소 생성·URL 전달. — 이 저장소는 이미 존재하므로 새 저장소일 때만 해당.
+이 저장소는 `joshua-24f46`을 공용으로 쓰는 프로젝트들의 백엔드를 총괄하는 **Headquarter(중앙 허브)** 다. `DailyBibleTouch60`과 같은 `dev → PR → main` 워크플로우를 따른다.
+
+1. **작업 브랜치 = `dev`**: `git fetch origin && git checkout -B dev origin/dev`. 항상 `dev`에서만 작업·커밋한다. **`main` 직접 커밋·푸시는 금지**다.
+2. **푸시**: `git add` → `git commit`(무엇을 왜 바꿨는지) → `git push origin dev`. 셸 푸시가 403 등으로 막히면 GitHub 웹 업로드(`https://github.com/GithubJoshuaPark/pickle-prjs-dash-board/upload/dev`)로 **`dev`에만** 올린다. 하위 폴더는 `/upload/dev/data`처럼 경로를 붙인다. 웹 업로드는 한 번에 100개 파일 제한. `/upload/main`은 쓰지 않는다.
+3. **PR 생성**: `gh pr create --base main --head dev --title "…" --body-file …`. 막히면 브라우저로 `https://github.com/GithubJoshuaPark/pickle-prjs-dash-board/compare/main...dev`를 열어 PR을 만든다. PR 본문에 변경 파일·커밋 해시·검증 결과(raw MD5 · HTTP 200)를 적는다.
+4. **머지·배포(소유자 Joshua)**: 소유자가 PR을 확인한 뒤 `main`으로 머지한다. 머지되면 GitHub Pages(`main` 루트)가 재배포되고, `functions/**`·`firebase.json`·`.firebaserc`·워크플로우 파일이 바뀌었다면 GitHub Actions `Deploy Firebase Functions`가 `main` 푸시로 자동 배포한다. **에이전트는 PR을 머지하지 않고 배포도 하지 않는다.**
+5. **역머지(`main → dev`)**: 소유자가 배포 완료를 알리면 `git fetch origin && git checkout dev && git merge origin/main && git push origin dev`로 `origin/main`을 `dev`에 머지해 다음 작업을 준비한다.
+6. **검증 시점**: `dev`에 올린 직후에는 `raw.githubusercontent.com/GithubJoshuaPark/pickle-prjs-dash-board/dev/<path>`의 HTTP 200·MD5를 확인한다. `main` 기준 raw·라이브 Pages·Functions 배포는 소유자 머지 뒤에 확인한다(아래 E).
+
+### C-1. 새 공개 저장소 표준 1~4단계 (신규 저장소일 때만 — 이 저장소는 해당 없음)
+
+1. **1단계 (사용자)**: 새 공개 저장소 생성·URL 전달.
 2. **2단계 (에이전트)**: 앱 내 GitHub 연동/로그인 카드 없이, 브라우저에서 Google 로그인 화면을 바로 사용자에게 넘긴다(세션이 살아 있으면 바로 진행).
 3. **3단계 (사용자)**: Google 로그인 후 `"I done"`(또는 완료 의사)을 알린다.
-4. **4단계 (에이전트)**:
-   - `README.md`(목적·구조·실행·배포)를 최신 상태로 두고, 변경 파일을 `main`에 올린다 → 이 환경에서는 `git push origin main`, 막히면 GitHub 웹 업로드(`https://github.com/GithubJoshuaPark/pickle-prjs-dash-board/upload/main`)로 올린다. 하위 폴더는 `/upload/main/data`처럼 경로를 붙인다. 웹 업로드는 한 번에 100개 파일 제한.
-   - 소유자 메뉴는 열지 않는다. Pages가 꺼져 있으면 사용자에게 요청한다.
-   - 공개 URL **HTTP 200**, 핵심 기능, **콘솔 에러 0건**, **로컬-원격 MD5 일치**를 확인한다(아래 E).
-   - `data/dashboard.json`을 최신화한다(아래 D).
-   - 재배포 직후 옛 화면이 보이면 탭 또는 홈 화면 앱을 완전히 닫았다 다시 열도록 안내한다.
+4. **4단계 (에이전트)**: `README.md`(목적·구조·실행·배포)를 최신 상태로 갖춰 변경 파일을 올린다(이 저장소는 2단계 푸시의 `dev` 경로). 소유자 메뉴는 열지 않는다. Pages가 꺼져 있으면 사용자에게 요청한다. 공개 URL **HTTP 200**, 핵심 기능, **콘솔 에러 0건**, **로컬-원격 MD5 일치**를 확인한다(아래 E). `data/dashboard.json`을 최신화한다(아래 D). 재배포 직후 옛 화면이 보이면 탭 또는 홈 화면 앱을 완전히 닫았다 다시 열도록 안내한다.
 
 > `main` 반영 후 `raw.githubusercontent.com`이나 Pages가 몇 분간 404/구버전을 줄 수 있다. 404 한 번을 실패로 판단하지 말고 20~40초 간격으로 2~3회 이상 재확인한다. 커밋 SHA로 고정한 raw URL은 더 빨리 200이 된다.
 
@@ -61,7 +69,7 @@
 ## E. 이중 검증 기준 (로컬 + 라이브)
 
 - [ ] **로컬**: `python3 -m http.server 8000` → `http://localhost:8000/`을 390×844 Playwright로 열어 라이트/다크, 요약/시계열 탭, 상세 시트, 더보기 시트, 콘솔 에러 0, 가로 넘침 0px을 확인한다(→ `../skills/verify-mobile-390/SKILL.md`).
-- [ ] **원격 파일**: 배포한 주요 파일마다 `raw.githubusercontent.com/GithubJoshuaPark/pickle-prjs-dash-board/main/<path>`이 HTTP 200이고 로컬 파일과 **MD5가 일치**하는지 확인한다. 최소 대상: `index.html`, `data/dashboard.json`, `assets/firebase-data-cache.js`, `scripts/sync_firebase_dashboard.py`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `.agents/rules/*.md`, `.agents/skills/**/SKILL.md`, `scripts/validate_tokens.py`.
+- [ ] **원격 파일**: 배포한 주요 파일마다 `raw.githubusercontent.com/GithubJoshuaPark/pickle-prjs-dash-board/main/<path>`이 HTTP 200이고 로컬 파일과 **MD5가 일치**하는지 확인한다. `dev` 단계에서는 같은 경로의 `dev/<path>`로 먼저 확인할 수 있다. 최소 대상: `index.html`, `data/dashboard.json`, `assets/firebase-data-cache.js`, `scripts/sync_firebase_dashboard.py`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `.agents/rules/*.md`, `.agents/skills/**/SKILL.md`, `scripts/validate_tokens.py`.
 - [ ] **라이브**: `https://githubjoshuapark.github.io/pickle-prjs-dash-board/` HTTP 200, 응답 HTML의 MD5가 로컬 `index.html`과 일치(또는 Pages 반영 후 일치), 그 URL을 390×844 Playwright로 열어 핵심 동작 + 콘솔 에러 0.
 - [ ] 확인 결과(HTTP 코드, 바이트 수, MD5, 스크린샷 경로, 실패 시 원인)를 최종 보고에 남긴다. 도구 한계로 확인하지 못한 것은 숨기지 않고 그대로 적는다.
 
@@ -71,6 +79,7 @@
 
 ```text
 [배포 전]
+- [ ] 작업 브랜치가 `dev`인가? (`git branch --show-current` → `dev` · `main` 직접 커밋 금지)
 - [ ] 변경 파일 목록이 저장소 루트 기준 올바른 경로인가? (하위 폴더 사본 없음)
 - [ ] git status에 tmp/·검증 스크립트·스크린샷·__pycache__·비밀 정보가 없는가?
 - [ ] AGENTS.md·README.md·.agents/* 가 이번 변경과 일치하게 갱신됐는가?
@@ -79,11 +88,13 @@
 - [ ] 로컬 390×844 Playwright: 콘솔 에러 0 · 가로 넘침 0px · 라이트/다크 통과
 - [ ] i18n: `python3 scripts/validate_i18n.py --all` PASS · `sync_rtdb_i18n.py --all --diff` 동일 · `--verify` HTTP 200
 
-[배포]
-- [ ] git add → commit(무엇을 왜 바꿨는지) → git push origin main  (또는 /upload/main)
+[배포 = dev 푸시 + PR]
+- [ ] git add → commit(무엇을 왜 바꿨는지) → git push origin dev  (또는 /upload/dev)
+- [ ] gh pr create --base main --head dev …  (또는 compare/main...dev) → PR URL·번호 기록 — 머지는 소유자가 한다
 - [ ] 커밋 해시 기록
 
-[배포 후]
+[머지·배포 후 — 소유자가 머지·배포 완료를 알렸을 때]
+- [ ] git fetch origin && git merge origin/main && git push origin dev  (main → dev 역머지)
 - [ ] raw.githubusercontent.com/<계정>/<repo>/main/<path> HTTP 200 · MD5 일치 (주요 파일 전부)
 - [ ] https://githubjoshuapark.github.io/<repo>/ HTTP 200 · MD5 일치
 - [ ] 라이브 URL 390×844: 핵심 동작 · 콘솔 에러 0 · 넘침 0

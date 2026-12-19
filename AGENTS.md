@@ -1,6 +1,6 @@
 # AGENTS.md — Pickle Projects Dashboard 정본 지침서
 
-> 최종 확인: 2026-12-19 (KST) · 대상 저장소: `GithubJoshuaPark/pickle-prjs-dash-board` (`main`, GitHub Pages 루트 배포)
+> 최종 확인: 2026-12-19 (KST) · 대상 저장소: `GithubJoshuaPark/pickle-prjs-dash-board` (작업 **`dev`** → `dev → main` PR → 소유자 머지 시 GitHub Pages 루트 배포)
 > 이 문서는 **사실의 정본(아키텍처 · 데이터 스키마 · DOM · 저장소 키 · 명령)**이다.
 > "반드시 지킬 규칙"은 `.agents/rules/`, "단계별 실행 레시피"는 `.agents/skills/`에 있다. 같은 내용을 여기에 복붙하지 않는다.
 
@@ -23,9 +23,10 @@
 | 이름 | 《Pickle Projects Dashboard》 |
 | 식별자 키 | `[PKL:PRJ:pickle-prjs-dash-board]` |
 | 라이브 URL | https://githubjoshuapark.github.io/pickle-prjs-dash-board/ |
-| 저장소 | `GithubJoshuaPark/pickle-prjs-dash-board` (`main`) |
+| 저장소 | `GithubJoshuaPark/pickle-prjs-dash-board` (작업 `dev` · 배포 `main`) |
 | 로컬 폴더(워크스페이스) | `pickle-prjs-dash-board/` |
 | 역할 | 사용자의 GitHub 웹 프로젝트·학습 내역·Task·타임라인을 한 화면에서 보고, `[PKL:PRJ\|LRN\|TSK\|TL\|CMT:…]` 인식표 키를 복사해 에이전트와 맥락을 잇는 개인 허브 대시보드 |
+| 역할 (Headquarter) | **Headquarter(중앙 허브)** — Firebase `Joshua`(`joshua-24f46`)를 공용으로 사용하는 프로젝트들(《Pickle Projects Dashboard》 · 《Daily Express》 `DailyEnglishExpress` · 《세 줄 일기》 `ThreeLinesDiary`)의 백엔드(Functions, Firestore/Storage/RTDB 보안 규칙, 운영·동기화 스크립트, 공통 복사용 `assets/` 모듈)를 총괄 관리한다 (2026-12-19~, §6.1) |
 | 기술 스택 | 단일 정적 `index.html` (HTML + CSS + Vanilla JS, 약 2,999줄 · 106.4 KB, 프레임워크·번들러·빌드 없음). 외부 런타임 요청은 `data/dashboard.json` · GitHub 공개 REST API 2곳 · **Firestore `dashboard/current`** · **Firebase Auth/`user_profile`**(Firebase JS SDK 11.10.0 gstatic CDN 동적 import) |
 | Service Worker | **없음** (`sw.js` 없음). 캐시는 `localStorage` — 1순위 `pickle-dash:data-cache-v1`(Firebase 봉투) → Firestore `dashboard/current` → 실패/미적재 시 `data/dashboard.json` 정적 폴백(레거시 `pickle-dash:snapshot-v1` 미러 유지) |
 | Firebase (`joshua-24f46`) | Firestore `dashboard/current` `{version, updatedAt, contentHash, syncedAt, itemCount, json}` 읽기 전용 공개 · 적재는 `scripts/sync_firebase_dashboard.py`(서비스 계정/ADC, 비밀값 없음) · **Auth(Google·이메일/비밀번호) + `user_profile/{uid}`** (`assets/firebase-auth.js`, §3.5) · 보안 규칙 관리 `firebase/` + `scripts/firebase_*_rules.py`(§5.2) · 공개 웹 클라이언트 설정만 코드에 있음 |
@@ -620,11 +621,25 @@ firebase deploy --only functions --project joshua-24f46 --force
 | 1 | `data/dashboard.json` 수정(또는 타 프로젝트 배포 반영) | `update-dashboard-and-validate` 스킬 1~3단계 |
 | 2 | `python3 scripts/validate_tokens.py` 0건 + JSON 파싱 확인 | 같은 스킬 4단계 |
 | 3 | 390×844 로컬 검증(`python3 -m http.server 8000`) | `verify-mobile-390` 스킬 |
-| 4 | `main`에 커밋·푸시(불가 시 GitHub 업로드 경로) | `01-deploy-and-verify.md`, `verify-mobile-390` 스킬 5~6단계 |
+| 4 | `dev` 브랜치에 커밋·푸시 → **`dev → main` PR 생성**(소유자가 확인 후 머지·배포) | `01-deploy-and-verify.md` C, `verify-mobile-390` 스킬 5~6단계 |
 | 5 | 원격 MD5 · 라이브 HTTP 200 · 390×844 라이브 검증 | `verify-mobile-390` 스킬 6단계 |
 | 6 | UI 문구를 바꿨다면 i18n 후속 절차(JSON 갱신 → `--bump --embed --deploy --verify` → `validate_i18n.py --all`) | §3.6·§5.3, `00-design-ui.md` §12 |
 
 다른 프로젝트(`DailyEnglishExpress`, `JoshuaRun`, `ThreeLinesDiary`, `DailyBibleTouch60`)를 배포했다면 그 프로젝트의 `commitsCount`·`commitSeries`·`lastUpdated`·대응 `timeline` 항목을 동기화한 뒤 이 대시보드를 재배포한다(같은 스킬 2·7단계).
+
+### 6.1 브랜치·PR·배포 워크플로우 (Headquarter · 2026-12-19~)
+
+이 저장소는 Firebase `Joshua`(`joshua-24f46`)를 공용으로 사용하는 프로젝트들(《Pickle Projects Dashboard》 · 《Daily Express》 `DailyEnglishExpress` · 《세 줄 일기》 `ThreeLinesDiary`)의 백엔드(Functions · Firestore/Storage/RTDB 보안 규칙 · 운영·동기화 스크립트 · 공통 복사용 `assets/` 모듈)를 총괄 관리하는 **Headquarter(중앙 허브)** 다. 작업은 `DailyBibleTouch60`과 같은 `dev` → PR → `main` 흐름으로 진행한다(규칙 정본: `.agents/rules/01-deploy-and-verify.md` C).
+
+| 단계 | 누가 | 무엇을 |
+|---|---|---|
+| 1. 작업 | 에이전트 | 항상 **`dev` 브랜치**에서만 작업하고 `git push origin dev` 한다. **`main` 직접 커밋·푸시 금지.** 셸 푸시가 막히면 GitHub 웹 업로드도 `https://github.com/GithubJoshuaPark/pickle-prjs-dash-board/upload/dev`(하위 폴더 `/upload/dev/data` 등)로 **`dev`에만** 올린다 — `/upload/main`은 쓰지 않는다 |
+| 2. PR | 에이전트 | 작업 완료 후 **`dev → main` Pull Request 생성**까지 올린다. `gh pr create --base main --head dev …`, 막히면 브라우저 `https://github.com/GithubJoshuaPark/pickle-prjs-dash-board/compare/main...dev`. PR 본문에 변경 파일·커밋 해시·검증 결과(raw MD5 · HTTP 200)를 적는다 |
+| 3. 머지·배포 | 소유자(Joshua) | PR을 확인한 뒤 `main`으로 머지한다. 머지되면 GitHub Pages(`main` 루트)가 재배포되고, `functions/**`·`firebase.json`·`.firebaserc`·워크플로우 파일이 바뀐 경우 GitHub Actions `Deploy Firebase Functions`가 `main` 푸시로 자동 배포한다. **에이전트는 PR을 머지하지 않고 배포도 하지 않는다** |
+| 4. 역머지 | 에이전트 | 소유자가 배포 완료를 알리면 `git fetch origin && git checkout dev && git merge origin/main && git push origin dev`로 `main → dev`를 머지해 다음 작업을 준비한다 |
+
+- 검증 시점: `dev`에 올린 직후에는 `raw.githubusercontent.com/GithubJoshuaPark/pickle-prjs-dash-board/dev/<path>`로 HTTP 200·MD5를 확인하고, `main` 기준 raw·라이브 Pages는 머지·배포 뒤에 확인한다(§6 5단계, 규칙 E).
+- `main`은 항상 배포 가능한 상태로 둔다(변경은 PR로만 들어온다). `commitsCount`는 실제 `main` 커밋 수를 센다.
 
 ---
 
@@ -633,6 +648,7 @@ firebase deploy --only functions --project joshua-24f46 --force
 ```bash
 git clone https://github.com/GithubJoshuaPark/pickle-prjs-dash-board.git
 cd pickle-prjs-dash-board
+git checkout dev   # 작업 브랜치는 dev (main 은 배포 전용 — 직접 커밋 금지, §6.1)
 
 # 명사형 토큰화 검증 (기본 경로: data/dashboard.json)
 python3 scripts/validate_tokens.py
@@ -667,6 +683,7 @@ python3 -m http.server 8000
 
 ## 8. 알려진 제약 · 주의
 
+- **`main` 직접 커밋 금지**: 모든 작업은 `dev`에서 하고 `dev → main` PR로만 `main`에 반영한다(§6.1, `.agents/rules/01-deploy-and-verify.md` C). PR 머지·배포는 소유자 몫이다.
 - **커밋 수는 추정하지 말 것**: `commitsCount`는 GitHub API의 실제 `main` 커밋 수로 맞춘다(스킬 2단계 레시피). 손으로 적으면 실제와 어긋난 적이 있다.
 - **빈 저장소 필터**: `syncGitHubLive`가 받아 온 저장소 중 `r.size === 0`인 저장소(`Joshua-run-by-gemini` 등)는 커밋 조회를 건너뛴다. 이 규칙(`if (!r.size) continue;`)을 제거하지 않는다.
 - **`DailyBibleTouch60`은 비공개**: `visibility: "private"`을 유지해야 카드 테두리·자물쇠·Git 버튼 숨김이 적용된다.

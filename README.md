@@ -3,7 +3,7 @@
 Joshua님의 **지식 증강 → 경험·직관 기반 프로젝트 생성·고도화 → 도파민 충전과 누림** 여정을 한눈에 확인하는 개인용 모바일 우선 대시보드입니다.
 
 - **공개 URL**: https://githubjoshuapark.github.io/pickle-prjs-dash-board/
-- **저장소**: https://github.com/GithubJoshuaPark/pickle-prjs-dash-board
+- **저장소**: https://github.com/GithubJoshuaPark/pickle-prjs-dash-board (작업 `dev` → `dev → main` PR → 소유자 머지·배포)
 - **라이선스**: MIT (`LICENSE`) — 소스는 누구나 열람·fork·clone 할 수 있습니다.
 
 ---
@@ -109,6 +109,7 @@ pickle-prjs-dash-board/
 ```bash
 git clone https://github.com/GithubJoshuaPark/pickle-prjs-dash-board.git
 cd pickle-prjs-dash-board
+git checkout dev   # 작업 브랜치는 dev (main 은 배포 전용)
 
 # 명사형 토큰화 검증 (0건이어야 통과)
 python3 scripts/validate_tokens.py
@@ -117,9 +118,26 @@ python3 scripts/validate_tokens.py
 python3 -m http.server 8000
 ```
 
+### 4.1 개발 · 배포 워크플로우 (Headquarter · `dev` → `main`, 2026-12-19~)
+
+이 저장소는 Firebase `Joshua`(`joshua-24f46`)를 공용으로 쓰는 프로젝트들(《Pickle Projects Dashboard》 · 《Daily Express》 `DailyEnglishExpress` · 《세 줄 일기》 `ThreeLinesDiary`)의 백엔드(Functions · Firestore/Storage/RTDB 보안 규칙 · 운영·동기화 스크립트 · 공통 복사용 `assets/` 모듈)를 총괄 관리하는 **Headquarter(중앙 허브)** 입니다.
+
+1. **작업**: 에이전트는 항상 `dev` 브랜치에서만 작업하고 `git push origin dev` 합니다. `main` 직접 커밋·푸시는 금지입니다.
+2. **PR**: 작업이 끝나면 `dev → main` Pull Request를 생성합니다(`gh pr create --base main --head dev` 또는 `compare/main...dev`).
+3. **머지·배포**: 소유자(Joshua)가 PR을 확인해 `main`으로 머지하면 GitHub Pages(`main` 루트)가 재배포되고, `functions/**`·`firebase.json`·`.firebaserc`·워크플로우가 바뀐 경우 GitHub Actions `Deploy Firebase Functions`가 자동 배포합니다.
+4. **역머지**: 소유자가 배포 완료를 알리면 `origin/main`을 `dev`로 머지(`main → dev`)해 다음 작업을 준비합니다.
+
+```bash
+git fetch origin && git checkout -B dev origin/dev   # 작업 시작
+git push origin dev                                   # dev에만 푸시
+gh pr create --base main --head dev                   # dev → main PR (머지는 소유자)
+# 소유자 머지·배포 완료 알림 뒤
+git fetch origin && git merge origin/main && git push origin dev   # main → dev 역머지
+```
+
 - 데이터를 고친 뒤에는 `python3 scripts/validate_tokens.py`(자동 정리가 필요하면 `--fix`)를 반드시 실행합니다.
 - Firebase `dashboard/current`에도 반영하려면 `pip install google-cloud-firestore` 후 `python3 scripts/sync_firebase_dashboard.py`(`--dry-run`으로 먼저 확인, 인증은 `gcloud auth application-default login` 또는 `--credentials`). Firestore에 시드하지 않았거나 읽기 규칙이 없으면 앱은 자동으로 `data/dashboard.json` 정적 폴백으로 동작합니다.
-- `main` 브랜치 루트(`/`)를 **GitHub Pages** 소스로 연결해 정적 배포합니다. `data/dashboard.json`이 갱신되거나 새 커밋이 저장소에 올라가면 대시보드 접속 시 자동으로 최신 상태가 반영됩니다.
+- `main` 브랜치 루트(`/`)를 **GitHub Pages** 소스로 연결해 정적 배포합니다. `main`은 소유자가 PR을 머지할 때만 바뀌고, 머지 후 `data/dashboard.json`이 갱신되거나 새 커밋이 저장소에 올라가면 대시보드 접속 시 자동으로 최신 상태가 반영됩니다.
 - 배포·검증 절차와 디자인 원칙은 `.agents/rules/`와 `.agents/skills/`에 있습니다. 에이전트는 `AGENTS.md`부터 읽습니다.
 
 ---
