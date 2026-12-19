@@ -464,17 +464,18 @@
       "visibility": "public",
       "createdAt": "2026-12-18",
       "updatedAt": "2026-12-20",
-      "commitsCount": 115,
+      "commitsCount": 121,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
       },
       "summary": {
-        "ko": "유리판 세 줄 일기 · 여백의 기록 글쓰기(🔒/🌐 · 사진 5장) · 검색·닮은 기록",
-        "en": "Glass diary · blog (5 photos) · search · similar"
+        "ko": "유리판 세 줄 일기 · 긴 글(사진 5장) · 검색·닮은 기록 · ✨ 이모지",
+        "en": "Glass diary · blog · search · similar · ✨ emoji"
       },
       "highlights": {
         "ko": [
+          "✨ 공통 이모지 데코레이터(emoji-decorator.js) — 한/영/일 키워드 1,579개(10분류) · 풍성하게/적당히(max/balanced) · 중복 방지 · 극단적 단순 팝업(openPopup) · 본체 유리판 카드 ✨ 버튼 · write.html ✨ 이모지 버튼 · i18n v4(57키) · sw tld-v40",
           "⚡ 지난 일기 1,000건+ 점진 로딩 — 초기 20건 + IntersectionObserver 센티넬 + 더 보기 · 사전 토큰화 검색(키워드·날짜 · 닮은 기록 칩 findSimilar >= 0.15 · 최대 2) · 여백의 기록 이어서 읽기 · 비슷한 여백 · 공통 모듈 text-similarity.js(역인덱스 TF-IDF · 1,200건 검색 0.2ms · findSimilar 0.7ms) · sw tld-v39",
           "📷 긴 글 사진 최대 5장 — WebP 압축(PickleImageCompress) · Storage essays/{uid}/{postId} · customMetadata.visibility · 기기 IndexedDB 캐시(tld_image_cache_v1) · 가로 갤러리·라이트박스(블러 페더·앰비언트 글로우) · sw tld-v38",
           "🔐 관리자 역할 판별 Custom Claim 전환 — getIdTokenResult().claims.admin === true → [user,admin], 이메일 하드코딩 제거 · sw tld-v36",
@@ -499,6 +500,7 @@
           "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle"
         ],
         "en": [
+          "✨ Shared emoji decorator (emoji-decorator.js) — 1,579 KO/EN/JA keywords (10 categories) · max/balanced · duplicate-safe · minimal popup (openPopup) · diary card ✨ button · write.html ✨ emoji button · i18n v4 (57 keys) · sw tld-v40",
           "⚡ Past diary 1,000+ lazy load — first 20 + IntersectionObserver sentinel + More · pre-tokenized search (keyword/date · similar chips findSimilar >= 0.15, max 2) · blog related essays · shared text-similarity.js (inverted-index TF-IDF · 1,200-doc search 0.2ms · findSimilar 0.7ms) · sw tld-v39",
           "📷 Essay photos up to 5 — WebP (PickleImageCompress) · Storage essays/{uid}/{postId} · customMetadata.visibility · device IndexedDB cache (tld_image_cache_v1) · gallery & lightbox (blur feather · ambient glow) · sw tld-v38",
           "🔐 Admin role via Custom Claim — getIdTokenResult().claims.admin === true → [user,admin], hardcoded email removed · sw tld-v36",
@@ -538,7 +540,8 @@
         "Firestore",
         "Firebase Auth",
         "Firebase Storage",
-        "TF-IDF"
+        "TF-IDF",
+        "Emoji"
       ],
       "commitSeries": [
         {
@@ -571,7 +574,7 @@
         },
         {
           "date": "12-20",
-          "count": 13
+          "count": 19
         }
       ]
     }
@@ -842,6 +845,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1220-emoji-decorator",
+      "date": "2026-12-20",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "공통 이모지 데코레이터 · 세 줄 ✨ 버튼 · 글쓰기 ✨ 이모지 버튼 (tld-v40)",
+        "en": "Emoji decorator · diary ✨ button · essay ✨ emoji (tld-v40)"
+      },
+      "detail": {
+        "ko": "세 줄 일기 — 공통 모듈 assets/emoji-decorator.js(PickleEmojiDecorator · getStringAndReturnStringWithImoziesAsManyAsPossible · 한/영/일 키워드 1,579개 · 풍성하게/적당히 · 극단적 단순 팝업) · 본체 유리판 카드 ✨ 버튼(마지막 포커스 줄/1번 줄) · write.html 사진 추가 옆 ✨ 이모지 버튼(본문) · 적용 시 input·change 이벤트로 localStorage 즉시 저장·사전 토큰화 인덱스 증분 갱신 · i18n v4(57키) · sw tld-v40 · 390×844 라이브 전 항목 PASS · main 커밋 121",
+        "en": "Three Lines Diary — shared module assets/emoji-decorator.js (PickleEmojiDecorator · getStringAndReturnStringWithImoziesAsManyAsPossible · 1,579 KO/EN/JA keywords · max/balanced · minimal popup) · diary card ✨ button (last focused line / line 1) · write.html ✨ emoji button beside photo add (body) · apply dispatches input/change → localStorage save + tokenized index upsert · i18n v4 (57 keys) · sw tld-v40 · live 390×844 all PASS · main commit 121"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
     {
       "id": "tl-1220-bible-rom5-8",
       "date": "2026-12-20",
