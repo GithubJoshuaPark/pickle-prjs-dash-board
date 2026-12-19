@@ -458,17 +458,18 @@
       "visibility": "public",
       "createdAt": "2026-12-18",
       "updatedAt": "2026-12-20",
-      "commitsCount": 109,
+      "commitsCount": 115,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
       },
       "summary": {
-        "ko": "유리판 세 줄 일기 · 여백의 기록 로그인 글쓰기(🔒/🌐 · 사진 5장) · 프랭클린 · 회고",
-        "en": "Glass diary · signed-in blog (5 photos) · Franklin"
+        "ko": "유리판 세 줄 일기 · 여백의 기록 글쓰기(🔒/🌐 · 사진 5장) · 검색·닮은 기록",
+        "en": "Glass diary · blog (5 photos) · search · similar"
       },
       "highlights": {
         "ko": [
+          "⚡ 지난 일기 1,000건+ 점진 로딩 — 초기 20건 + IntersectionObserver 센티넬 + 더 보기 · 사전 토큰화 검색(키워드·날짜 · 닮은 기록 칩 findSimilar >= 0.15 · 최대 2) · 여백의 기록 이어서 읽기 · 비슷한 여백 · 공통 모듈 text-similarity.js(역인덱스 TF-IDF · 1,200건 검색 0.2ms · findSimilar 0.7ms) · sw tld-v39",
           "📷 긴 글 사진 최대 5장 — WebP 압축(PickleImageCompress) · Storage essays/{uid}/{postId} · customMetadata.visibility · 기기 IndexedDB 캐시(tld_image_cache_v1) · 가로 갤러리·라이트박스(블러 페더·앰비언트 글로우) · sw tld-v38",
           "🔐 관리자 역할 판별 Custom Claim 전환 — getIdTokenResult().claims.admin === true → [user,admin], 이메일 하드코딩 제거 · sw tld-v36",
           "🔐 여백의 기록 Auth 모달 강제(firebase-auth · pickle-toast · auth-ui · #authOverlay) · authorUid 소유권 · PIN 모달 제거 · 🔒 비공개 글도 Firestore visibility(본인만 조회) · 원탭 🌐↔🔒 · 인앱 브라우저 가드(inapp-browser-guard) · Firestore 규칙 일원화(essays · user_profile/{uid}) · sw tld-v34",
@@ -492,6 +493,7 @@
           "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle"
         ],
         "en": [
+          "⚡ Past diary 1,000+ lazy load — first 20 + IntersectionObserver sentinel + More · pre-tokenized search (keyword/date · similar chips findSimilar >= 0.15, max 2) · blog related essays · shared text-similarity.js (inverted-index TF-IDF · 1,200-doc search 0.2ms · findSimilar 0.7ms) · sw tld-v39",
           "📷 Essay photos up to 5 — WebP (PickleImageCompress) · Storage essays/{uid}/{postId} · customMetadata.visibility · device IndexedDB cache (tld_image_cache_v1) · gallery & lightbox (blur feather · ambient glow) · sw tld-v38",
           "🔐 Admin role via Custom Claim — getIdTokenResult().claims.admin === true → [user,admin], hardcoded email removed · sw tld-v36",
           "🔐 Blog Auth modal required (firebase-auth, pickle-toast, auth-ui, #authOverlay) · authorUid ownership · PIN modal removed · 🔒 private essays stored in Firestore visibility (owner-only) · one-tap 🌐↔🔒 · in-app browser guard (inapp-browser-guard) · unified Firestore rules (essays, user_profile/{uid}) · sw tld-v34",
@@ -529,7 +531,8 @@
         "IndexedDB",
         "Firestore",
         "Firebase Auth",
-        "Firebase Storage"
+        "Firebase Storage",
+        "TF-IDF"
       ],
       "commitSeries": [
         {
@@ -562,7 +565,7 @@
         },
         {
           "date": "12-20",
-          "count": 7
+          "count": 13
         }
       ]
     }
@@ -810,6 +813,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1220-tld-past-search-similarity",
+      "date": "2026-12-20",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "지난 일기 1,000건+ 점진 로딩 · 사전 토큰화 검색 · 코사인 유사도 (tld-v39)",
+        "en": "Past diary lazy load · tokenized search · cosine (tld-v39)"
+      },
+      "detail": {
+        "ko": "세 줄 일기 — 지난 일기 초기 20건 + IntersectionObserver 센티넬(div.past-sentinel) + 더 보기 폴백 20건씩 점진 로딩 · 검색 1줄(#pastSearchInput · 키워드·날짜 · × · 닫히면 화면 변화 0) 즉시 필터 · flush/디바운스 저장 시 그 날짜 1건만 upsert 증분 · 닮은 기록 칩(findSimilar >= 0.15 · 최대 2 · 카드 안 + 오늘과 닮은 지난 기록 · 탭 시 해당 날짜 열기 · 없으면 숨김) · 여백의 기록 이어서 읽기 · 비슷한 여백(#postRelated · relatedIds 우선 → 온디맨드 코사인 상위 최대 2편) · 공통 모듈 assets/text-similarity.js(PickleTextSimilarity · 의존성 0 · 한국어 조사·어미 정리 + 2글자 바이그램 · 역인덱스 TF-IDF · Dashboard 사본 동일 MD5) · i18n v3(54키) · sw tld-v39 · 1,200건 실측 벤치마크: build 30.6ms · 검색 0.2~2.6ms · findSimilar 0.7ms 중앙값(최대 2ms) · 로컬/라이브 390×844 통과 · main 115커밋",
+        "en": "Three Lines Diary — past diary first 20 + IntersectionObserver sentinel (div.past-sentinel) + More fallback lazy loading · one-line search (#pastSearchInput, keyword/date, ×, hidden when closed) instant filter · single-date upsert on flush/debounced save · similar record chips (findSimilar >= 0.15, max 2, on cards and above today, tap opens that date, hidden when none) · blog 'Read next · similar margin' (#postRelated, relatedIds first then on-demand cosine top 2) · shared module assets/text-similarity.js (PickleTextSimilarity, zero deps, Korean suffix cleanup + 2-char bigrams, inverted-index TF-IDF, same MD5 as Dashboard copy) · i18n v3 (54 keys) · sw tld-v39 · 1,200-doc benchmark: build 30.6ms, search 0.2–2.6ms, findSimilar median 0.7ms (max 2ms) · local/live 390×844 pass · main 115 commits"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
     {
       "id": "tl-1220-tld-essay-photos-webp-cache",
       "date": "2026-12-20",
