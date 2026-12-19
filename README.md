@@ -22,6 +22,7 @@ Joshua님의 **지식 증강 → 경험·직관 기반 프로젝트 생성·고�
 - **공통 유리 토스트 (`assets/pickle-toast.js`, `window.PickleToast`)**: `PrjBtnStyle` 결의 반투명 유리(`backdrop-filter`) + 상태별 아이콘(`info` / `success` / `warning` / `error`) + 라이트/다크 자동 대응 + 하단 safe-area. 기존 토스트 호출은 모두 `PickleToast.show()`로 통합되어 다른 프로젝트에서도 그대로 재사용합니다
 - **모바일 & PWA**: 390px 모바일 우선 설계, 더블 탭 확대 방지, 홈 화면 아이콘 4종, iOS 네이티브 스플래시 12종(light/dark × 6해상도) + 앱 내 2단 스플래시, `PrjBtnStyle` 투명 유리 버튼
 - **Firebase 데이터 캐시(2026-12-19)**: `localStorage` `pickle-dash:data-cache-v1`(즉시 렌더) → Firestore `dashboard/current` (metaKey 비교·1회 읽기) → 실패/미적재 시 `data/dashboard.json` 정적 폴백. 적재는 `scripts/sync_firebase_dashboard.py`(`--dry-run` 지원 · contentHash 같으면 건너뜀)
+- **Firebase 보안 규칙 관리(2026-12-19)**: `firebase/` 의 3개 파일(Firestore · Storage · RTDB 라이브 규칙 백업)과 `scripts/firebase_*_rules.py` 3종(`--get` / `--pull` / `--diff` / `--dry-run` / `--deploy --yes`). 자세한 사용법은 아래 §6
 
 ---
 
@@ -52,9 +53,17 @@ pickle-prjs-dash-board/
 ├── index.html                 # 2탭 모바일 우선 대시보드 앱 (HTML/CSS/JS)
 ├── data/
 │   └── dashboard.json         # 프로젝트·학습·Task·타임라인 통합 데이터
+├── firebase/
+│   ├── firestore.rules        # Firestore 라이브 보안 규칙 그대로 (백업 · 배포 원본)
+│   ├── storage.rules          # Storage 라이브 보안 규칙 그대로 (백업 · 배포 원본)
+│   └── database.rules.json    # RTDB 라이브 보안 규칙 그대로 (백업 · 배포 원본)
 ├── scripts/
 │   ├── validate_tokens.py     # 명사형 토큰화 검증·정규화 (표준 라이브러리)
-│   └── sync_firebase_dashboard.py  # dashboard.json → Firestore dashboard/current
+│   ├── sync_firebase_dashboard.py  # dashboard.json → Firestore dashboard/current
+│   ├── firebase_rules_common.py    # Firebase 규칙 공통 모듈(서비스 계정 토큰 · HTTP · diff · 경로)
+│   ├── firebase_firestore_rules.py # Firestore 규칙 관리 CLI
+│   ├── firebase_storage_rules.py   # Storage 규칙 관리 CLI
+│   └── firebase_rtdb_rules.py      # RTDB 규칙 관리 CLI
 ├── assets/
 │   ├── og-thumbnail.png       # 1200x630 OpenGraph 공유 썸네일
 │   ├── firebase-data-cache.js # Firestore dashboard/current 읽기 클라이언트
@@ -175,3 +184,34 @@ service cloud.firestore {
 
 - 게시 전에도 앱 동작은 정상입니다 — 로그인/가입 자체는 되고 `user_profile/{uid}` 저장만 `permission-denied`로 기록됩니다(`DashFirebaseAuth.summary().profileStatus`).
 - **Google 팝업 로그인**: 라이브(github.io)에서 팝업이 `accounts.google.com` Google 계정 화면까지 정상으로 열리는 것을 확인했습니다(추가 콘솔 설정 불필요). 로컬 `127.0.0.1`은 승인 도메인 밖이라 실 SDK 팝업이 403(`auth/permission-denied-on-the-service`)이 나므로 흐름 검증은 gstatic SDK 모의 모듈로 수행합니다. 팝업이 Google 계정 화면으로 넘어가면 Chrome 콘솔에 SDK 내부 COOP 메시지(`window.closed`)가 한 줄 남지만 닫힘은 앱의 포커스 복귀 워치독이 처리합니다.
+
+---
+
+## 6. Firebase 보안 규칙 관리 (`firebase/` · `scripts/firebase_*_rules.py`, 2026-12-19)
+
+Firebase `joshua-24f46` 의 **Firestore · Storage · RTDB** 보안 규칙을 이 저장소에서 함께 관리합니다. `firebase/` 의 3개 파일은 현재 **라이브 규칙을 그대로 내려받은 백업이자 배포 원본**입니다.
+
+| 대상 | 로컬 파일 | 스크립트 | 라이브 대상 |
+|---|---|---|---|
+| Firestore | `firebase/firestore.rules` | `scripts/firebase_firestore_rules.py` | release `projects/joshua-24f46/releases/cloud.firestore` (Firebase Rules API) |
+| Storage | `firebase/storage.rules` | `scripts/firebase_storage_rules.py` | release `projects/joshua-24f46/releases/firebase.storage/joshua-24f46.firebasestorage.app` (Firebase Rules API) |
+| RTDB | `firebase/database.rules.json` | `scripts/firebase_rtdb_rules.py` | `https://joshua-24f46-default-rtdb.asia-southeast1.firebasedatabase.app/.settings/rules.json` |
+
+```bash
+pip install google-auth                                   # 최초 1회 (표준 라이브러리 + google-auth)
+export GOOGLE_APPLICATION_CREDENTIALS=~/.config/firebase/joshua-24f46-adminsdk.json
+# 또는 매번 --credentials /path/to/joshua-24f46-adminsdk.json
+
+python3 scripts/firebase_firestore_rules.py --get          # 현재 라이브 규칙 stdout 출력
+python3 scripts/firebase_firestore_rules.py --pull         # 라이브 → firebase/firestore.rules
+python3 scripts/firebase_firestore_rules.py --diff         # 로컬 vs 라이브 unified diff (같으면 exit 0)
+python3 scripts/firebase_firestore_rules.py --dry-run      # 배포 전 검증(라이브 변경 없음)
+python3 scripts/firebase_firestore_rules.py --deploy --yes # 새 ruleset 생성 → release 반영 → 재조회 확인
+```
+
+- Storage · RTDB 는 각각 `scripts/firebase_storage_rules.py`, `scripts/firebase_rtdb_rules.py` 로 똑같이 씁니다(`firebase/storage.rules`, `firebase/database.rules.json`).
+- 공통 코드는 `scripts/firebase_rules_common.py` 에 있고, 인증 키 탐색 순서는 `--credentials` → `GOOGLE_APPLICATION_CREDENTIALS` → `~/.config/firebase/joshua-24f46-adminsdk.json` 입니다. **서비스 계정 키는 저장소에 커밋하지 않습니다.**
+- `--deploy` 는 `--yes` 가 없으면 diff 만 보여 주고 반영하지 않습니다(exit 2). 로컬 파일이 라이브와 같으면 새 ruleset을 만들지 않고 종료합니다.
+- `--dry-run`: Firestore/Storage 는 로컬 구조 점검(`rules_version` · `service` · 중괄호 균형) + 라이브 diff + `projects.test` 구문 검증 시도(현재 서비스 계정은 `firebaserules.rulesets.test` 권한이 없어 `SKIP`), RTDB 는 JSON(주석 허용) 점검 + `PUT ?dryRun=true` 검증입니다.
+- `firebase/database.rules.json` 은 콘솔 형식 그대로 `//` 주석을 포함합니다(라이브 응답 그대로 보존).
+- 위 §5 의 `user_profile` 규칙 스니펫은 설명용이며, 실제 라이브 Firestore 규칙의 정본은 `firebase/firestore.rules` 입니다.

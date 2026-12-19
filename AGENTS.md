@@ -28,7 +28,7 @@
 | 역할 | 사용자의 GitHub 웹 프로젝트·학습 내역·Task·타임라인을 한 화면에서 보고, `[PKL:PRJ\|LRN\|TSK\|TL\|CMT:…]` 인식표 키를 복사해 에이전트와 맥락을 잇는 개인 허브 대시보드 |
 | 기술 스택 | 단일 정적 `index.html` (HTML + CSS + Vanilla JS, 약 2,999줄 · 106.4 KB, 프레임워크·번들러·빌드 없음). 외부 런타임 요청은 `data/dashboard.json` · GitHub 공개 REST API 2곳 · **Firestore `dashboard/current`** · **Firebase Auth/`user_profile`**(Firebase JS SDK 11.10.0 gstatic CDN 동적 import) |
 | Service Worker | **없음** (`sw.js` 없음). 캐시는 `localStorage` — 1순위 `pickle-dash:data-cache-v1`(Firebase 봉투) → Firestore `dashboard/current` → 실패/미적재 시 `data/dashboard.json` 정적 폴백(레거시 `pickle-dash:snapshot-v1` 미러 유지) |
-| Firebase (`joshua-24f46`) | Firestore `dashboard/current` `{version, updatedAt, contentHash, syncedAt, itemCount, json}` 읽기 전용 공개 · 적재는 `scripts/sync_firebase_dashboard.py`(서비스 계정/ADC, 비밀값 없음) · **Auth(Google·이메일/비밀번호) + `user_profile/{uid}`** (`assets/firebase-auth.js`, §3.5) · 공개 웹 클라이언트 설정만 코드에 있음 |
+| Firebase (`joshua-24f46`) | Firestore `dashboard/current` `{version, updatedAt, contentHash, syncedAt, itemCount, json}` 읽기 전용 공개 · 적재는 `scripts/sync_firebase_dashboard.py`(서비스 계정/ADC, 비밀값 없음) · **Auth(Google·이메일/비밀번호) + `user_profile/{uid}`** (`assets/firebase-auth.js`, §3.5) · 보안 규칙 관리 `firebase/` + `scripts/firebase_*_rules.py`(§5.2) · 공개 웹 클라이언트 설정만 코드에 있음 |
 | 최신 확인 시점 데이터 | 프로젝트 5 · 학습 9 · Task 4 · 타임라인 95 · 캘린더 일정 1 · 주간 학습 7행 (2026-12-19 KST 기준 `data/dashboard.json` · Firestore `dashboard/current` 시드 전) |
 | 프로젝트 목록(5) | `pickle-prjs-dash-board`(public) · `daily-english-express`(public) · `joshua-run`(public) · `daily-bible-touch-60`(**private**) · `three-lines-diary`(public) |
 | 목표 | 상단 KPI는 `여정 일수(D+N)` · `프로젝트 (N)` · `누적 커밋` 3알약. KPI `프로젝트`는 공개·비공개를 모두 센다 |
@@ -61,9 +61,17 @@ pickle-prjs-dash-board/
 ├── favicon-32.png                 # 파비콘
 ├── data/
 │   └── dashboard.json             # 정본 데이터 (아래 §4 스키마). 약 8KB. 수정 후 반드시 validate_tokens.py
+├── firebase/
+│   ├── firestore.rules            # Firestore 라이브 규칙 그대로 (백업 · 배포 원본, release cloud.firestore)
+│   ├── storage.rules              # Storage 라이브 규칙 그대로 (백업 · 배포 원본)
+│   └── database.rules.json        # RTDB 라이브 규칙 그대로 (백업 · 배포 원본, `//` 주석 포함 원문)
 ├── scripts/
 │   ├── validate_tokens.py         # 명사형 토큰화 검증·정규화 (표준 라이브러리만). `python3 scripts/validate_tokens.py` 로 실행
-│   └── sync_firebase_dashboard.py # data/dashboard.json → Firestore dashboard/current (--dry-run · contentHash 같으면 skip)
+│   ├── sync_firebase_dashboard.py # data/dashboard.json → Firestore dashboard/current (--dry-run · contentHash 같으면 skip)
+│   ├── firebase_rules_common.py   # Firebase 규칙 관리 공통 모듈 (서비스 계정 토큰 · HTTP · unified diff · 경로 해석)
+│   ├── firebase_firestore_rules.py # Firestore 규칙 --get / --pull / --diff / --dry-run / --deploy (--yes)
+│   ├── firebase_storage_rules.py  # Storage 규칙 --get / --pull / --diff / --dry-run / --deploy (--yes)
+│   └── firebase_rtdb_rules.py     # RTDB 규칙 --get / --pull / --diff / --dry-run / --deploy (--yes)
 ├── assets/
 │   ├── og-thumbnail.png           # 1200×630 OpenGraph/Twitter 카드
 │   ├── firebase-data-cache.js     # DashFirebaseData — Firestore dashboard/current 읽기(metaKey 동일 시 unchanged, 실패는 status만)
@@ -409,6 +417,53 @@ python3 scripts/sync_firebase_dashboard.py             # dashboard.json → Fire
 - `contentHash`가 기존 문서와 같으면 건너뜀(`--force` 로 강제).
 - 필요한 보안 규칙(콘솔에서 직접 게시, 기존 `essays`·`user_profile` 규칙 유지): Firestore `match /dashboard/{docId} { allow read: if true; allow write: if false; }`. `user_profile` 공존 규칙(대시보드 Auth + ThreeLinesDiary)은 `README.md` §5 스니펫 참고.
 
+### 5.2 Firebase 보안 규칙 관리 (`firebase/` · `scripts/firebase_*_rules.py`, 2026-12-19)
+
+Firebase `joshua-24f46` 의 **Firestore · Storage · RTDB** 보안 규칙을 이 저장소에서 함께 관리한다. `firebase/` 의 3개 파일은 현재 라이브 규칙을 **변형 없이 그대로** 내려받은 백업이자 `--deploy` 의 원본이다.
+
+| 대상 | 로컬 규칙 파일 | 스크립트 | 라이브 대상 |
+|---|---|---|---|
+| Firestore | `firebase/firestore.rules` | `scripts/firebase_firestore_rules.py` | release `projects/joshua-24f46/releases/cloud.firestore` (Firebase Rules API) |
+| Storage | `firebase/storage.rules` | `scripts/firebase_storage_rules.py` | release `projects/joshua-24f46/releases/firebase.storage/joshua-24f46.firebasestorage.app` (Firebase Rules API) |
+| RTDB | `firebase/database.rules.json` | `scripts/firebase_rtdb_rules.py` | `https://joshua-24f46-default-rtdb.asia-southeast1.firebasedatabase.app/.settings/rules.json` |
+
+- 공통 모듈 `scripts/firebase_rules_common.py`: `google.oauth2.service_account` 토큰 발급 · HTTP GET/POST/PATCH/PUT · unified diff · `Path(__file__).resolve().parent.parent` 기준 경로 해석. 세 스크립트는 `sys.dont_write_bytecode = True` 로 `scripts/__pycache__` 를 남기지 않는다.
+- **의존성**: `pip install google-auth` (표준 라이브러리 + google-auth 1개). `sync_firebase_dashboard.py` 의 `google-cloud-firestore` 와는 별개다.
+- **인증 키 탐색 순서**: ① `--credentials <path>` ② `GOOGLE_APPLICATION_CREDENTIALS` 환경변수 ③ `~/.config/firebase/joshua-24f46-adminsdk.json`. **서비스 계정 키(`joshua-24f46-adminsdk.json`)는 저장소에 커밋하지 않는다**(문서·에러 메시지에도 키 내용을 출력하지 않는다).
+- 스코프: `cloud-platform` · `firebase` · `firebase.database` · `userinfo.email` — RTDB REST(`.settings/rules.json`)는 `userinfo.email` 스코프가 없는 토큰을 401로 거절한다.
+- `firebase/database.rules.json` 은 Firebase 콘솔 형식 그대로 `//` 주석을 포함할 수 있다(예: `// 2027-01-18`). 라이브 응답을 변형 없이 저장·전송하며, 로컬 점검은 주석·끝줄 쉼표를 허용하는 파서를 쓴다.
+
+**공통 CLI 플래그 (3개 스크립트 동일)**
+
+| 플래그 | 동작 |
+|---|---|
+| `--get` | 현재 라이브 규칙을 stdout 에 그대로 출력(파이프 가능) |
+| `--pull` | 현재 라이브 규칙을 로컬 `firebase/*` 파일로 내려받아 저장(라이브 내용 그대로) |
+| `--diff` | 로컬 `firebase/*` vs 라이브 unified diff. 차이 없으면 exit 0, 차이 있으면 exit 1 |
+| `--dry-run` | 배포 전 검증(라이브 변경 없음). **Firestore/Storage**: 로컬 구조 점검(`rules_version` · `service` · 중괄호 균형) + 라이브 diff + `projects.test` 구문 검증 시도(현재 서비스 계정은 `firebaserules.rulesets.test` 권한이 없어 403 → `SKIP`, 로컬 구조 점검으로 대체) / **RTDB**: 주석 허용 JSON 파싱 + 라이브 diff + `PUT ?dryRun=true` |
+| `--deploy --yes` | **Firestore/Storage**: 새 ruleset 생성(`POST projects/joshua-24f46/rulesets`, 구문 오류면 여기서 400) → release PATCH(`updateMask=rulesetName`) → release·ruleset 재조회로 반영 확인 / **RTDB**: `PUT .settings/rules.json` → GET 재조회로 반영 확인. `--yes` 없이 `--deploy` 만 주면 diff 만 보여 주고 exit 2(안전 가드). 로컬이 라이브와 같으면 새 ruleset을 만들지 않고 종료 |
+| `--credentials PATH` | 서비스 계정 JSON 경로(선택) |
+
+**규칙 변경 절차 (`firebase/*` 수정 → 검증 → 배포)**
+
+```bash
+pip install google-auth                                    # 최초 1회
+export GOOGLE_APPLICATION_CREDENTIALS=~/.config/firebase/joshua-24f46-adminsdk.json   # 또는 --credentials <path>
+# 1) 현재 라이브 상태 확인 · 내려받기
+python3 scripts/firebase_firestore_rules.py --get
+python3 scripts/firebase_firestore_rules.py --pull         # firebase/firestore.rules ← 라이브
+# 2) firebase/* 규칙 파일을 편집
+# 3) 비교 · 검증(라이브 규칙은 바뀌지 않음)
+python3 scripts/firebase_firestore_rules.py --diff         # 차이 없으면 exit 0
+python3 scripts/firebase_firestore_rules.py --dry-run      # PASS 확인
+# 4) 배포(안전 가드 --yes) — 스크립트가 반영 확인까지 재조회
+python3 scripts/firebase_firestore_rules.py --deploy --yes
+```
+
+- 같은 방식으로 `firebase_storage_rules.py`(Storage), `firebase_rtdb_rules.py`(RTDB)를 쓴다.
+- 라이브 규칙을 바꿨다면 이 문서·`README.md`(§5 스니펫)의 설명도 함께 맞춘다.
+- README §5 의 스니펫은 설명용이며, 라이브 Firestore 규칙의 정본은 `firebase/firestore.rules` 다.
+
 ---
 
 ## 6. 추가 → 검증 → 배포 워크플로우 (요약)
@@ -436,6 +491,14 @@ cd pickle-prjs-dash-board
 # 명사형 토큰화 검증 (기본 경로: data/dashboard.json)
 python3 scripts/validate_tokens.py
 
+# Firebase 보안 규칙 관리 (선택 — google-auth 필요, 서비스 계정 키는 저장소 밖에 둔다)
+pip install google-auth
+python3 scripts/firebase_firestore_rules.py --diff      # firebase/firestore.rules vs 라이브
+python3 scripts/firebase_firestore_rules.py --dry-run   # 배포 전 검증(라이브 변경 없음)
+# python3 scripts/firebase_firestore_rules.py --deploy --yes   # 실제 반영
+# python3 scripts/firebase_storage_rules.py  --diff|--dry-run|--deploy --yes
+# python3 scripts/firebase_rtdb_rules.py     --diff|--dry-run|--deploy --yes
+
 # 로컬 미리보기 → http://localhost:8000/
 python3 -m http.server 8000
 ```
@@ -454,3 +517,4 @@ python3 -m http.server 8000
 - **PWA 아이콘/스플래시 교체**: 홈 화면에 추가한 앱은 기존 아이콘을 지우고 다시 추가해야 새 아이콘이 보인다(사용자 안내 문구).
 - **인증 관련 제약**: Google 팝업은 라이브에서 Google 계정 화면까지 정상 동작(로컬 127.0.0.1 은 승인 도메인 밖이라 실패). 팝업 사용 중 Chrome COOP 콘솔 한 줄은 SDK 내부 동작이다. `user_profile/{uid}` 쓰기는 보안 규칙 게시 전까지 `permission-denied`로만 기록된다. auth 세션(IndexedDB)은 `🧹 로컬 캐시 초기화` 대상이 아니다.
 - **문서 이중 관리 금지**: 디자인·배포 규칙을 이 문서에 다시 적지 않는다. `.agents/rules/`가 정본이고 이 문서는 링크만 건다.
+- **Firebase 규칙 관리 제약**: 서비스 계정은 Firebase Rules API `projects.test`(`firebaserules.rulesets.test`) 권한이 없어 `--dry-run` 의 원격 구문 검증이 `SKIP` 으로 표시된다(로컬 구조 점검으로 대체). 실제 구문 오류는 `--deploy` 의 새 ruleset 생성 단계에서 400으로 막히고 release 는 바뀌지 않는다. RTDB 규칙 파일은 `//` 주석을 포함한 콘솔 원문을 그대로 보존한다.
