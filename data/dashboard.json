@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-19",
-      "commitsCount": 186,
+      "commitsCount": 193,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -89,7 +89,7 @@
         },
         {
           "date": "12-19",
-          "count": 42
+          "count": 49
         }
       ],
       "goalProgress": {
@@ -113,7 +113,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-19",
-      "commitsCount": 186,
+      "commitsCount": 192,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -208,7 +208,7 @@
         },
         {
           "date": "12-19",
-          "count": 23
+          "count": 29
         }
       ],
       "goalProgress": {
@@ -452,7 +452,7 @@
       "visibility": "public",
       "createdAt": "2026-12-18",
       "updatedAt": "2026-12-19",
-      "commitsCount": 67,
+      "commitsCount": 81,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
@@ -544,7 +544,7 @@
         },
         {
           "date": "12-19",
-          "count": 38
+          "count": 52
         }
       ]
     }
@@ -792,6 +792,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1219-ui-i18n-3projects",
+      "date": "2026-12-19",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "3개 프로젝트 UI i18n · JSON·localStorage·RTDB 영속성",
+        "en": "UI i18n for 3 projects · JSON, localStorage, RTDB"
+      },
+      "detail": {
+        "ko": "Daily Express·Dashboard·세 줄 일기 — data/{projectId}_i18n.json + assets/rtdb-i18n.js(localStorage 캐시 → RTDB /i18n/{projectId} 버전 비교 → 정적 JSON·내장 사본 폴백) · scripts/validate_i18n.py·sync_rtdb_i18n.py(--validate·--bump·--diff·--deploy·--verify·--embed) · RTDB i18n 읽기 전용(.read true·.write false·.validate false) · sw DEE v22 · TLD v33",
+        "en": "Daily Express, Dashboard and Three Lines Diary — data/{projectId}_i18n.json + assets/rtdb-i18n.js (localStorage cache → RTDB /i18n/{projectId} version check → static JSON / builtin fallback) · scripts/validate_i18n.py · sync_rtdb_i18n.py (--validate, --bump, --diff, --deploy, --verify, --embed) · RTDB i18n read-only rules · sw DEE v22 · TLD v33"
+      },
+      "url": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/"
+    },
     {
       "id": "tl-1219-firebase-rules-scripts",
       "date": "2026-12-19",
