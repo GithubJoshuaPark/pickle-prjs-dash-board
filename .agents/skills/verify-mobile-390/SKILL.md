@@ -185,6 +185,22 @@ python3 /tmp/verify390/verify_dashboard_390.py https://githubjoshuapark.github.i
 | 17 | Firestore 데이터 캐시(Step 3) | `window.DashFirebaseData` 로드. 실제 네트워크에서 Firestore 읽기 권한이 없으면 `summary().status`가 `permission-denied`이고 자동으로 `data/dashboard.json` 폴백(`pickle-dash:data-cache-v1` `{source:'static', data, ...}`) · `assets/firebase-data-cache.js`를 route로 mock(`status:'ok'` → `source:'firestore'`·`metaKey` 저장·데이터 렌더 / `status:'unchanged'` → `cachedMetaKey` 전달·캐시 렌더 유지) · 둘 다 실패하면 미리 심은 캐시로 렌더 유지, 캐시가 없으면 빈 목록으로 안전하게 뜀 |
 | 18 | `touch-action` | `getComputedStyle(document.body).touchAction === 'pan-y'` 유지(가로 스와이프 차단) |
 
+## 3.1 로그인 UI · `PickleToast` 확인 항목 (2026-12-19 추가)
+
+| # | 확인 | 합격 기준 |
+|---|---|---|
+| 19 | 계정 블록(더보기 시트 맨 위) | 비로그인 `#acctLoginBtn`(`🔐 로그인 / 회원가입`) 1개·`#acctUserRow` 숨김. 클릭 시 `#moreOverlay` 닫히고 `#authOverlay.open`. 로그인 상태면 `#acctEmail`·`#acctAdminBadge`(roles에 admin 포함 시만)·`#acctLogoutBtn` 표시, `#acctLoginBtn` 숨김 |
+| 20 | Auth 시트 뷰 전환 | `#authTitle` `로그인`→`회원가입`→`비밀번호 찾기`(재설정 뷰에서 `#authSeg`·`#authMainView` 숨김 → `#authResetView` 표시) · `#authGoogleBtn` 공식 4색 G SVG(`#EA4335 #4285F4 #FBBC05 #34A853`) + `.prj-btn` 유리 · `#authForgotBtn`은 로그인 모드에서만 |
+| 21 | 회원가입(이메일) | 약한 비밀번호(6자 미만)는 인라인 `#authMsg`, SDK 호출 0. 성공 시 `createUserWithEmailAndPassword` → `user_profile/{uid}` 생성(`isEmailVerified:false`·`roles:['user']`·`joinedDt`·`email`·`updatedAt`) → `sendEmailVerification` → `signOut` → 로그인 탭 전환 + success 토스트 `인증 메일을 보냈어요. 메일 확인 후 로그인해 주세요` |
+| 22 | 미인증 로그인 차단 | `signInWithEmailAndPassword` → `!user.emailVerified` → 즉시 `signOut` · warning 토스트 텍스트 정확히 `이메일 인증 필요`(`.pk-toast-warning`) · 세션 유지 안 함 · `#authResendBtn` 표시. 재전송 클릭 → `sendEmailVerification` 재호출 · `signOut` · success 토스트 `인증 메일을 다시 보냈어요…` |
+| 23 | 인증 완료 로그인 | `emailVerified === true` → 프로필 `updateDoc({isEmailVerified:true, latestLoginDt, updatedAt})`(없으면 `joinedDt`·`roles` 포함 생성) · 시트 닫힘 · success 토스트 `로그인했어요` · 더보기 시트에 이메일·로그아웃 표시 · 로그아웃 → info 토스트 · `signedIn:false` |
+| 24 | Google 가입/로그인 | 최초(프로필 없음) → `isEmailVerified:false` 생성 · `signOut` · 로그인 탭 전환 · `가입 완료! 로그인 화면에서 로그인해 주세요`(`roles:['user','admin']`은 soromiso@gmail.com만) / 재로그인(프로필 있음) → `isEmailVerified:true`·`latestLoginDt` · `admin` 배지 표시 · 팝업 닫힘 → `로그인이 취소되었어요`(info) · `auth/popup-blocked` → `signInWithRedirect` 호출 + `팝업이 차단되어…`(info) |
+| 25 | 비밀번호 찾기 | 재설정 뷰에서 이메일 제출 → `sendPasswordResetEmail` · 로그인 뷰 복귀(이메일 유지) · success 토스트 `비밀번호 재설정 메일을 보냈어요` |
+| 26 | `PickleToast` | `#shareToast` 요소 없음(`#pickleToast` 자동 생성) · `PickleToast.show(msg,{type})` 4타입 각각 `.pk-toast-{type}` + SVG 아이콘 · `backdrop-filter` blur · 라이트/다크 배경·글자색(다크 `rgb(238,245,242)`) · 하단 `safe-area` · `font-family: inherit`(`--app-font`) · `—app-font`가 새 요소(`#authTitle`·`#authEmail`·`#authGoogleLabel`·`#authSubmitBtn` 등)에 상속 |
+| 27 | 로컬 실 SDK | gstatic 11.10.0 실 import로 `DashFirebaseAuth.summary().ready === true`·미로그인 상태 · `127.0.0.1`/`localhost`는 API 키 웹사이트 제한 밖이라 실 Google 팝업은 `auth/permission-denied-on-the-service`(정상, 인라인 `이 로그인 방법이 아직 사용 설정되지 않았어요`). 흐름 검증은 gstatic `firebase-app.js`·`firebase-auth.js`·`firebase-firestore.js`를 `page.route`로 가짜 ESM 모듈로 대체해 수행(Popup 열림은 실 SDK로 확인) |
+
+> 검증 스크립트·스크린샷은 저장소 밖(`/tmp/…` 또는 워크스페이스 임시 폴더)에만 둔다. 모의 SDK 라우트는 `https://www.gstatic.com/firebasejs/11.10.0/*` 만 가로채고 `DashFirebaseData`가 쓰는 `firebase-app.js`·`firebase-firestore.js`(`getApps`·`getApp`·`initializeApp`·`getFirestore`·`doc`·`getDoc`·`setDoc`·`updateDoc`·`serverTimestamp`)까지 함께 제공해야 콘솔 에러가 0이다.
+
 ## 4. 배포 후 라이브 검증
 
 1. `https://githubjoshuapark.github.io/pickle-prjs-dash-board/`에 같은 스크립트를 돌린다. Pages 반영이 늦으면 20~40초 간격으로 2~3회 재시도한다.
