@@ -1,0 +1,8 @@
+# Firebase Functions — 의존성·로그·비밀값은 저장소에 올리지 않는다
+node_modules/
+*.log
+.env
+.env.*
+firebase-debug.log
+firebase-debug.*.log
+/.runtime/
