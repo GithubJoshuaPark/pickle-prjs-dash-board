@@ -1828,6 +1828,7 @@
   <!-- 공통 컴포넌트: PickleToast(유리 토스트) · DashFirebaseAuth(로그인/user_profile) · Firestore 데이터 캐시 -->
   <script src="assets/pickle-toast.js"></script>
   <script src="assets/firebase-auth.js"></script>
+  <script src="assets/inapp-browser-guard.js"></script>
   <script src="assets/firebase-data-cache.js"></script>
   <script src="assets/rtdb-i18n.js"></script>
 
@@ -3045,6 +3046,19 @@
       setAuthBusy(false);
       setAuthMode(mode || 'login');
       const ov = elAuth('authOverlay');
+      /* 인앱 브라우저(카카오톡 등)면 모달 상단에 외부 브라우저 열기 · 링크 복사 안내 배너를 부착한다 (공통 모듈) */
+      if (window.InAppBrowserGuard && window.InAppBrowserGuard.isInApp()) {
+        const authSheetEl = ov.querySelector('.auth-sheet');
+        if (authSheetEl) {
+          const guardOpts = { url: location.href };
+          if (lang === 'en') {
+            guardOpts.title = '📱 Opened in an in-app browser';
+            guardOpts.desc = 'Google sign-in only works in an external browser. Email/password sign-in works right here.';
+            guardOpts.hint = 'Tap ··· at the bottom right → Open in browser';
+          }
+          try { window.InAppBrowserGuard.renderBanner(authSheetEl, guardOpts); } catch (_e) {}
+        }
+      }
       ov.classList.add('open');
       animatePop(ov.querySelector('.sheet'));
     }
@@ -3123,6 +3137,17 @@
       if (authBusy) return;
       const api = authApi();
       clearAuthMsg();
+      /* 인앱 브라우저에서는 Google OAuth 가 403 disallowed_useragent 로 막힌다 — 403 대신 가드 안내 */
+      if (window.InAppBrowserGuard && window.InAppBrowserGuard.isInApp()) {
+        const gSheet = document.querySelector('#authOverlay .auth-sheet');
+        const gBanner = gSheet && window.InAppBrowserGuard.getBanner ? window.InAppBrowserGuard.getBanner(gSheet) : null;
+        if (gBanner && gBanner.scrollIntoView) { try { gBanner.scrollIntoView({ block: 'nearest' }); } catch (_e) {} }
+        showToast(lang === 'en'
+          ? 'Google sign-in is blocked in in-app browsers — open in an external browser or use email/password'
+          : '인앱 브라우저에서는 Google 로그인이 막혀요 — 외부 브라우저로 열거나 이메일·비밀번호로 로그인해 주세요',
+          { type: 'warning', duration: 3600 });
+        return;
+      }
       if (!api) { showAuthMsg(authT('authErrNotReady')); return; }
       setAuthBusy(true);
       try {

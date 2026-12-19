@@ -82,6 +82,7 @@ pickle-prjs-dash-board/
 │   ├── rtdb-i18n.js               # RtdbI18n — localStorage 캐시 + Firebase RTDB /i18n/{projectId} 버전 비교 + 정적 JSON·내장 사본 폴백
 │   ├── firebase-auth.js           # DashFirebaseAuth — Google·이메일/비밀번호 로그인·가입·인증 메일·비밀번호 찾기·user_profile/{uid} (§3.5)
 │   ├── pickle-toast.js            # PickleToast — PrjBtnStyle 결 유리 토스트 공통 컴포넌트 (info·success·warning·error)
+│   ├── inapp-browser-guard.js     # InAppBrowserGuard — 인앱 브라우저 감지 · 외부 브라우저 URL · 링크 복사 · 안내 배너 (공통 복사용 모듈 · §5.4)
 │   ├── font-select.js             # FontSelect 공통 글씨체 선택 시트 (storageKey 'pickle-dash:font-v1', default 'gaegu', cssVar '--app-font')
 │   ├── font-size-toggle.js        # PickleFontSize 4단계(0/+2/+4/+6px) 글자 크기 토글 (storageKey 'pickle-dash:font-size-step')
 │   ├── prj-btn-style.js           # PrjBtnStyle 투명 유리 버튼 + 물 수제비 3중 파동 + G5(783.99Hz) 솔 음
@@ -246,7 +247,12 @@ pickle-prjs-dash-board/
 - **프로필 쓰기 실패**(규칙 미게시 등)는 로그인·가입을 막지 않고 `profileStatus`에 코드(`permission-denied` 등)만 기록한다.
 - **UI 흐름**: 회원가입 성공(이메일) → 로그인 탭 전환 + 토스트 `인증 메일을 보냈어요. 메일 확인 후 로그인해 주세요`  / Google 로그인 성공(로그인·회원가입 탭 모두) → 즉시 로그인 완료 · 시트 닫힘 · `로그인했어요`(success) / 미인증 로그인 → `PickleToast.show('이메일 인증 필요', {type:'warning'})` + `인증 메일 다시 보내기` 링크 / 로그인 성공 → 시트 닫힘 + `로그인했어요`(success). 로그아웃 → `로그아웃했어요`(info).
 - **Google 팝업 검증 메모**: 라이브(github.io)에서 실 gstatic SDK 로 Google 버튼을 누르면 팝업이 `https://joshua-24f46.firebaseapp.com/__/auth/handler` 를 거쳐 `https://accounts.google.com/v3/signin/identifier?...` Google 계정 화면까지 정상으로 열린다(추가 API 키/콘솔 설정 불필요). 로컬 `127.0.0.1`·`localhost` 는 승인 도메인·API 키 허용 밖이라 실 SDK 팝업이 `auth/permission-denied-on-the-service` 로 실패하므로, 흐름 검증은 gstatic 모듈을 가짜 ESM 으로 대체해 수행한다. 팝업이 Google 계정 화면으로 넘어간 동안 Chrome 이 `Cross-Origin-Opener-Policy policy would block the window.closed call.` 를 SDK(`firebase-auth.js`)에서 한 줄 콘솔에 남긴다(SDK 내부 `popup.closed` 확인 — 동작에는 영향 없고 닫힘은 `signInWithPopupGuarded` 가 처리).
-- **Firestore 보안 규칙(권장 — 사용자가 콘솔에서 게시)**: 기존 ThreeLinesDiary `user_profile/{profileId}`(공개 읽기 · `id==profileId && nickname 1~30자 && pinHash 64자 && salt string`)와 새 `user_profile/{uid}`(본인 `auth.uid`만 쓰기 · `roles` 위조 금지) 공존 규칙. 스니펫은 `README.md` §5 참고. 게시 전에도 앱은 정상 동작(프로필 저장만 `permission-denied`).
+- **Firestore 보안 규칙(2026-12-19 일원화)**: 정본 `firebase/firestore.rules` · `scripts/firebase_firestore_rules.py --deploy --yes` 로 배포. `user_profile/{uid}` 단일 통합 블록(본인만 읽기 · `isAuthShape` 로 본인·`email`·`roles` 위조 금지 · 공개 읽기 금지, 예전 ThreeLinesDiary PIN 프로필 블록 제거) · `essays/{essayId}`(공개 읽기 + 🔒 비공개는 로그인한 `authorUid` 본인만 · create/update/delete 작성자 본인만) · `expressions`·`dashboard` 읽기 전용. 스니펫은 `README.md` §5 참고. 규칙 미반영 시에도 앱은 정상 동작(프로필 저장만 `permission-denied`).
+
+**`InAppBrowserGuard` (`assets/inapp-browser-guard.js`, `window.InAppBrowserGuard`, 2026-12-19)**
+
+- 프로젝트 ID·DOM 에 묶이지 않은 범용 공통 모듈(§5.4 카탈로그). `detect(ua?)` → `{isInApp, app, os, ua}`(KAKAOTALK · NAVER · Instagram · FBAN/FBAV · Line · Android `wv` WebView · iOS `KAKAOTALK`/`NAVER`/`Instagram`/`FBAN`/`Line`), `isInApp()` · `os()` · `app()` · `path()`(YouTube → `'youtube'`, 그 외 OS)·`buildExternalUrl(url, ua?)`(Android KakaoTalk `kakaotalk://web/openExternal?url=…`, 그 외 Android `intent://<host+path+query>#Intent;scheme=https;package=com.android.chrome;end`, iOS/일반 `''`) · `openExternal(url)` · `copyUrl(url, onToast?)` · `renderBanner(container, opts?)`(멱등 · `.inapp-guard` 를 컨테이너의 `.sheet-head`/`.fs-head` 뒤에 삽입, Android `🌐 외부 브라우저로 열기`+`🔗 링크 복사`, iOS `🔗 링크 복사` + `우측 하단 ··· → Safari로 열기` 힌트) · `getBanner(container)` · `removeBanner(container)` · `COPY_OK_MSG`/`COPY_FAIL_MSG`. CSS 자동 주입(`#inapp-browser-guard-css`).
+- 대시보드 연동: `openAuthSheet()` 가 인앱일 때 `InAppBrowserGuard.renderBanner(#authOverlay .auth-sheet, {url: location.href, …(En 문구)})`, `handleGoogleAuth()` 는 인앱이면 `signInWithGoogle()` 을 부르지 않고 배너로 스크롤 + 경고 토스트(`인앱 브라우저에서는 Google 로그인이 막혀요 — 외부 브라우저로 열거나 이메일·비밀번호로 로그인해 주세요`) 후 반환한다. 평소 읽기 화면에는 배너를 띄우지 않는다.
 
 **`PickleToast` (`assets/pickle-toast.js`, `window.PickleToast`)**
 
@@ -436,7 +442,7 @@ python3 scripts/sync_firebase_dashboard.py             # dashboard.json → Fire
 ```
 - 문서 `dashboard/current`: `{version, updatedAt, contentHash(sha256), syncedAt, itemCount:{projects,learning,tasks,timeline}, json:'<대시보드 JSON 압축 문자열>'}` — 약 120KB(한도 1 MiB).
 - `contentHash`가 기존 문서와 같으면 건너뜀(`--force` 로 강제).
-- 필요한 보안 규칙(콘솔에서 직접 게시, 기존 `essays`·`user_profile` 규칙 유지): Firestore `match /dashboard/{docId} { allow read: if true; allow write: if false; }`. `user_profile` 공존 규칙(대시보드 Auth + ThreeLinesDiary)은 `README.md` §5 스니펫 참고.
+- 필요한 보안 규칙: Firestore `match /dashboard/{docId} { allow read: if true; allow write: if false; }` — 정본 `firebase/firestore.rules` 에 포함되어 `scripts/firebase_firestore_rules.py --deploy --yes` 로 배포한다(콘솔 직접 게시 아님). `user_profile/{uid}` · `essays` 통합 규칙은 `README.md` §5 참고.
 
 ### 5.2 Firebase 보안 규칙 관리 (`firebase/` · `scripts/firebase_*_rules.py`, 2026-12-19)
 
@@ -509,6 +515,26 @@ python3 scripts/sync_rtdb_i18n.py --all --validate --verify --check-write-lock
 - 인증 키 탐색: `--credentials` → `GOOGLE_APPLICATION_CREDENTIALS` → `~/.config/firebase/joshua-24f46-adminsdk.json` (필요 패키지 `google-auth`, `requests`). 키·토큰은 저장소에 커밋하지 않는다.
 - `--all`은 이 저장소·형제 폴더(`../english-expressions-practice`, `../three-lines-diary-repo` 등)에서 파일을 찾고, 없으면 GitHub raw(`GithubJoshuaPark/<repo>/main/data/...`)를 읽는다.
 - RTDB 규칙(`firebase/database.rules.json`): 루트 임시 `.read`/`.write`(`now < 1800198000000`)는 유지하고 `i18n` 은 `.read: true` · `.write: false` · `.validate: "false"`. 실측 확인: 비인증 PUT `/i18n/...` → 401, 공개 GET → 200.
+
+### 5.4 공통 복사용 `assets/` 모듈 카탈로그 (2026-12-19)
+
+어느 프로젝트든 **파일 하나만 복사 + `<script src="./assets/<파일>.js"></script>` 한 줄**로 같은 기능을 그대로 쓸 수 있는 독립형 모듈 7종. 프로젝트 ID·고정 DOM ID 에 묶이지 않게 만들었고, CSS 도 모듈이 직접 주입한다(전역은 `window.<Name>` 하나). 새 프로젝트는 이 목록에서 필요한 것만 복사한다. `ThreeLinesDiary` · `DailyEnglishExpress` 등도 같은 파일을 쓴다.
+
+| 모듈 파일 | 전역 | 한 줄 요약 | 주요 API · 옵션 |
+|---|---|---|---|
+| `assets/inapp-browser-guard.js` | `InAppBrowserGuard` | 인앱 브라우저(카카오톡·NAVER·Instagram·Facebook·LINE·Android WebView) 감지 → 외부 브라우저로 열기 URL · 링크 복사 · 안내 배너 | `detect(ua?)` · `isInApp()` · `os()` · `app()` · `path()` · `buildExternalUrl(url, ua?)` · `openExternal(url)` · `copyUrl(url, onToast?)` · `renderBanner(container, {url, userAgent, title, desc, hint, showOpen, onToast, force}?)` · `getBanner(container)` · `removeBanner(container)` |
+| `assets/firebase-auth.js` | `DashFirebaseAuth`(TLD 사본은 `TldFirebaseAuth`) | Firebase Auth 11.10.0(Google 즉시 로그인 · 이메일/비밀번호 로그인·가입·인증 메일·비밀번호 찾기) + `user_profile/{uid}` 동기화 | `init({onAuthChange})` · `signInWithGoogle()` · `signInWithEmail(email, pw)` · `signUpWithEmail(email, pw)` · `sendVerificationEmail()` · `resetPassword(email)` · `logout()` · `getCurrentUser()` · `summary()` — `profile` 키 이름은 `user_profile` 컬렉션 그대로(프로젝트가 다르면 파일 상단 설정 교체) |
+| `assets/pickle-toast.js` | `PickleToast` | `PrjBtnStyle` 결 유리 토스트(상태별 아이콘 · 라이트/다크 · safe-area) | `PickleToast.show(msg, {type:'info'\|'success'\|'warning'\|'error', duration})` · `.info/.success/.warning/.error(msg, opts)` · `.hide()` |
+| `assets/rtdb-i18n.js` | `RtdbI18n` | localStorage 캐시 → Firebase RTDB `/i18n/{projectId}` 버전 비교 → 정적 JSON → 내장 사본 순 폴백 i18n 로더 | `RtdbI18n.init({projectId, builtin, staticUrl?, rtdbBase?, onUpdate})` → 컨트롤러 `t(lang, key, vars?)` · `getLangStrings(lang)` · `getStrings(lang)` · `getLangs()` · `getDefaultLang()` · `getVersion()` · `getSource()` · `getStatus()` · `refresh()` · `on(fn)` |
+| `assets/font-select.js` | `FontSelect` | 글씨체 선택 시트(손글씨 6종 + 기본 정자체) — `--app-font`·`--font-scale` CSS 변수 | `FontSelect.init({button, storageKey, defaultFontId, cssVar, scaleVar, onChange})` → 컨트롤러 `open()` · `close()` · `apply()` · `getFonts()` · `FontSelect.FONTS` |
+| `assets/font-size-toggle.js` | `PickleFontSize` | 글자 크기 4단계(0/+2/+4/+6px) 순환토글 캡슐 | `PickleFontSize.mount(container, {storageKey, compact, showBadge, exclude, onChange})` |
+| `assets/prj-btn-style.js` | `PrjBtnStyle` | 투명 유리 버튼 스타일 + 물 수제비 3중 파동 + G5 783.99Hz 솔 음 | `PrjBtnStyle.init({selector, primarySelector, iconSelector})` |
+
+**복사·적용 3줄 가이드**
+
+1. `pickle-prjs-dash-board/assets/<모듈>.js` 를 대상 프로젝트의 `assets/` 로 복사한다(내용 수정 없이 그대로).
+2. HTML 끝, 내 스크립트보다 먼저 `<script src="./assets/<모듈>.js"></script>` 한 줄을 넣는다(예: Auth 모달이면 `pickle-toast.js` → `firebase-auth.js` → `inapp-browser-guard.js` 순으로, 모달 글루 코드는 앱 쪽에 둔다. `sw.js` 를 쓰면 `ASSETS` 에도 추가하고 `CACHE_NAME` 을 올린다).
+3. 전역 객체를 호출한다 — 예: 로그인 모달이 열릴 때 `InAppBrowserGuard.isInApp() && InAppBrowserGuard.renderBanner(sheetEl, {url: location.href})`, Google 버튼 앞에서 `InAppBrowserGuard.isInApp()` 이면 토스트로 막고 반환.
 
 ---
 

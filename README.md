@@ -19,6 +19,7 @@ Joshua님의 **지식 증강 → 경험·직관 기반 프로젝트 생성·고�
 - **프로젝트 상세 시트**: `summary`, 최근 7일 커밋 추이 SVG + 목표 진척 바(`goalProgress`), 핵심 구현(상위 3개 + 더보기), 다음 고도화 포인트, `공개 페이지 열기`, 공개 프로젝트에만 보이는 GitHub `Git` 버튼, 좋아요, 인식표 키 복사(`[PKL:PRJ:id] 제목`)
 - **더보기 시트**: 맨 위 **계정 1줄 블록**(비로그인: `🔐 로그인 / 회원가입` / 로그인: 이메일 + `admin` 배지 + `로그아웃`), UI 언어 `한 / En`, 글씨체(`FontSelect`), 글자 크기(`PickleFontSize`), 테마(☀️/🌙), 대시보드 링크 복사, GitHub 실시간 커밋 새로고침, dashboard.json 내려받기, `🧹 로컬 캐시 초기화`(스냅샷·라이브 캐시만 삭제, 설정·좋아요·글씨체·로그인 세션은 보존)
 - **로그인 / 회원가입 (Firebase Auth, 2026-12-19)**: 바텀 시트 하나에 `로그인 | 회원가입` 세그먼트 · `Google로 계속하기`(공식 4색 G) · 이메일/비밀번호 · `비밀번호를 잊으셨나요?` 재설정 뷰. **Google 로그인은 로그인·회원가입 탭 어느 쪽에서 눌러도 성공 즉시 로그인 완료**(세션 유지 · 인증 메일 없음 · `user_profile/{uid}`에 `isEmailVerified:true` · `joinedDt`(최초 생성) · `latestLoginDt` · `roles` 기록). **이메일/비밀번호 회원가입**은 `user_profile/{uid}`에 `{ isEmailVerified:false, joinedDt, roles, email, updatedAt }` 생성 → 인증 메일 발송 → 즉시 `signOut` 후 **로그인 탭으로 전환** + 안내 토스트. 미인증 이메일 로그인은 즉시 `signOut` + 유리 토스트 **`이메일 인증 필요`** + `인증 메일 다시 보내기`, 인증 완료면 `isEmailVerified:true` · `latestLoginDt` 기록 후 로그인 완료. `roles`는 `['user']`, `soromiso@gmail.com`만 `['user','admin']`. Google 팝업은 차단 시 리디렉트로 폴백하고, 팝업이 Google 계정 화면으로 넘어간 뒤 닫혀도(COOP) 포커스 복귀·상한 감지로 취소 처리합니다
+- **인앱 브라우저 가드 (`assets/inapp-browser-guard.js`, `window.InAppBrowserGuard`, 2026-12-19)**: 카카오톡·NAVER·Instagram·Facebook·LINE·Android WebView 처럼 Google 로그인이 403 `disallowed_useragent` 로 막히는 인앱 브라우저가 감지되면 로그인 모달 상단에 안내 배너를 띄웁니다(`renderBanner`) — Android `🌐 외부 브라우저로 열기`(`kakaotalk://web/openExternal?url=…` 또는 `intent://…` Chrome) · `🔗 링크 복사`, iOS `🔗 링크 복사` + `우측 하단 ··· → Safari로 열기` 안내. 인앱에서는 Google 버튼이 403 대신 토스트로 막히고 이메일/비밀번호 로그인은 그대로 됩니다. 프로젝트 ID·DOM 에 묶이지 않은 범용 API(`detect` · `buildExternalUrl` · `openExternal` · `copyUrl` · `renderBanner`)라 다른 프로젝트에 파일 하나만 복사해 씁니다
 - **공통 유리 토스트 (`assets/pickle-toast.js`, `window.PickleToast`)**: `PrjBtnStyle` 결의 반투명 유리(`backdrop-filter`) + 상태별 아이콘(`info` / `success` / `warning` / `error`) + 라이트/다크 자동 대응 + 하단 safe-area. 기존 토스트 호출은 모두 `PickleToast.show()`로 통합되어 다른 프로젝트에서도 그대로 재사용합니다
 - **모바일 & PWA**: 390px 모바일 우선 설계, 더블 탭 확대 방지, 홈 화면 아이콘 4종, iOS 네이티브 스플래시 12종(light/dark × 6해상도) + 앱 내 2단 스플래시, `PrjBtnStyle` 투명 유리 버튼
 - **Firebase 데이터 캐시(2026-12-19)**: `localStorage` `pickle-dash:data-cache-v1`(즉시 렌더) → Firestore `dashboard/current` (metaKey 비교·1회 읽기) → 실패/미적재 시 `data/dashboard.json` 정적 폴백. 적재는 `scripts/sync_firebase_dashboard.py`(`--dry-run` 지원 · contentHash 같으면 건너뜀)
@@ -73,6 +74,7 @@ pickle-prjs-dash-board/
 │   ├── rtdb-i18n.js           # localStorage 캐시 + Firebase RTDB /i18n/{projectId} + 정적 JSON 폴백
 │   ├── firebase-auth.js       # DashFirebaseAuth — Google·이메일 로그인/가입·인증 메일·비밀번호 찾기·user_profile/{uid}
 │   ├── pickle-toast.js        # PickleToast — PrjBtnStyle 결 공통 유리 토스트
+│   ├── inapp-browser-guard.js # InAppBrowserGuard — 인앱 브라우저 감지 · 외부 브라우저 열기 URL · 링크 복사 · 안내 배너 [공통 복사용 모듈]
 │   ├── font-select.js         # FontSelect 글씨체 선택
 │   ├── font-size-toggle.js    # PickleFontSize 글자 크기 4단계
 │   ├── prj-btn-style.js       # PrjBtnStyle 투명 유리 버튼
@@ -110,31 +112,54 @@ python3 -m http.server 8000
 
 ---
 
-## 5. Firestore 보안 규칙 권장 스니펫 (콘솔에서 직접 게시)
+## 5. Firestore 보안 규칙 (2026-12-19 일원화 · 정본 `firebase/firestore.rules`)
 
-`user_profile` 컬렉션은 **세 줄 일기**의 작성자 프로필(`id`·`nickname`·`pinHash`·`salt`·`project_keys`)과 **대시보드 로그인** 사용자 문서(`uid` 문서 ID · `isEmailVerified`·`joinedDt`·`roles`·`email`·`latestLoginDt`·`updatedAt`)가 함께 삽니다. 기존 ThreeLinesDiary 규칙을 그대로 두고 `match /user_profile/{profileId}` 블록만 아래로 교체하세요(기존 `essays`·`dashboard` 등 다른 블록은 유지).
+라이브 Firestore 규칙은 `firebase/firestore.rules` 가 정본이고 `scripts/firebase_firestore_rules.py --dry-run` → `--deploy --yes` 로 배포합니다(Firebase 콘솔을 직접 열지 않습니다). 2026-12-19 《여백의 기록》 Auth 모달·`authorUid` 소유권 전환과 함께 정리했습니다.
+
+- **`user_profile/{uid}` 단일 통합 블록** — 예전 ThreeLinesDiary PIN 프로필(`nickname`·`pinHash`·`salt`, `allow read: if true`) 중복 블록은 제거됐습니다. 대시보드 Auth 문서는 **본인만 읽기**(이메일·역할 공개 읽기 금지), `isAuthShape` 로 본인·`email`·`roles` 위조 금지, 삭제 규칙 없음. 기존 PIN 프로필 문서가 남아 있는 경우에만 `isDiaryProfile && !isAuthDoc` 로 생성·수정이 허용됩니다(새 코드는 쓰지 않음).
+- **`essays/{essayId}`** — `allow read: if (resource.data.visibility != 'private') || (request.auth != null && request.auth.uid == resource.data.authorUid)`(🌐 공개는 누구나 · 🔒 비공개는 로그인한 작성자 본인만) · `create`: 로그인 + `isValidEssay`(`authorUid == auth.uid`, `trackId == 'simpleEssay'`, 길이 제한, `visibility in ['public','private']`, `id == essayId`) · `update`: 작성자 본인 + `authorUid` 유지 + `isValidEssay` · `delete`: 작성자 본인.
+- **`expressions` · `dashboard`** — 공개 읽기 전용(`read: true` · `write: false`).
 
 ```rules
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // 기존 규칙(essays 등)은 그대로 두고, dashboard · user_profile 블록만 아래를 사용
-    match /dashboard/{docId} {
-      allow read: if true;
-      allow write: if false;
+    // 《여백의 기록》 긴 글(essays) — 2026-12-19 Firebase Auth · authorUid 소유권 일원화
+    //  · 🌐 모두보기(visibility != 'private') : 누구나 읽기
+    //  · 🔒 나만보기(visibility == 'private') : 로그인한 작성자 본인만 읽기
+    //  · 쓰기(create/update/delete) : 로그인한 작성자 본인(authorUid == auth.uid)만
+    match /essays/{essayId} {
+      function isValidEssay(d) {
+        return d.id == essayId
+          && d.trackId == 'simpleEssay'
+          && d.body is string && d.body.size() <= 20000
+          && d.title is string && d.title.size() <= 120
+          && d.author is string && d.author.size() <= 30
+          && d.authorUid is string && d.authorUid == request.auth.uid
+          && d.visibility in ['public', 'private'];
+      }
+      allow read: if (resource.data.visibility != 'private')
+        || (request.auth != null && request.auth.uid == resource.data.authorUid);
+      allow create: if request.auth != null
+        && isValidEssay(request.resource.data);
+      allow update: if request.auth != null
+        && resource.data.authorUid == request.auth.uid
+        && request.resource.data.authorUid == request.auth.uid
+        && isValidEssay(request.resource.data);
+      allow delete: if request.auth != null
+        && resource.data.authorUid == request.auth.uid;
     }
 
-    match /user_profile/{profileId} {
-
-      // ── 공통 함수 ──────────────────────────────────────────────
+    // 사용자 프로필 = Firebase Auth 계정 문서(user_profile/{uid}) — 단일 통합 규칙
+    //  · 본인만 읽고 쓴다(이메일·역할 같은 계정 정보 공개 읽기 금지)
+    //  · 예전 ThreeLinesDiary PIN 프로필(nickname·pinHash·salt) 중복 블록은 제거됐다
+    match /user_profile/{uid} {
       function isSelf() {
-        return request.auth != null && request.auth.uid == profileId;
+        return request.auth != null && request.auth.uid == uid;
       }
       function expectedRoles() {
         return request.auth.token.email == 'soromiso@gmail.com' ? ['user', 'admin'] : ['user'];
       }
-      // 대시보드 Auth 문서 모양 (본인 uid · email/roles 위조 금지)
       function isAuthShape(d) {
         return d.keys().hasAll(['isEmailVerified', 'joinedDt', 'roles', 'email', 'updatedAt'])
           && d.isEmailVerified is bool
@@ -145,49 +170,24 @@ service cloud.firestore {
           && d.roles is list
           && d.roles == expectedRoles();
       }
-      // 이미 존재하는 문서가 대시보드 Auth 문서인지 (roles·isEmailVerified 키 보유)
-      function isAuthDoc() {
-        return exists(/databases/$(database)/documents/user_profile/$(profileId))
-          && resource.data.keys().hasAny(['roles', 'isEmailVerified']);
-      }
-      // 기존 ThreeLinesDiary 작성자 프로필 모양 (평문 비밀번호 없음)
-      function isDiaryProfile(d) {
-        return d.id == profileId
-          && d.nickname is string && d.nickname.size() >= 1 && d.nickname.size() <= 30
-          && d.pinHash is string && d.pinHash.size() == 64
-          && d.salt is string
-          && !d.keys().hasAny(['roles', 'isEmailVerified']);
-      }
-
-      // ── 읽기 ──
-      // 문서가 없으면 exists=false 조회 허용, 세 줄 일기 프로필은 공개 읽기,
-      // 대시보드 Auth 문서는 로그인한 본인만 읽기
-      allow read: if resource == null
-        || !resource.data.keys().hasAny(['roles', 'isEmailVerified'])
-        || (request.auth != null && request.auth.uid == profileId);
-
-      // ── 만들기 ──
-      allow create: if (isSelf() && isAuthShape(request.resource.data))
-        || (isDiaryProfile(request.resource.data) && !isAuthDoc());
-
-      // ── 수정 ──
-      // 대시보드 Auth 문서: 본인만 · email/roles/joinedDt 변경 불가 (isEmailVerified·latestLoginDt·updatedAt 만 갱신)
-      // 세 줄 일기 프로필: 기존 규칙과 동일하되, Auth 문서는 덮어쓰지 못하게 제한
-      allow update: if (isSelf()
-          && isAuthShape(request.resource.data)
-          && request.resource.data.email == resource.data.email
-          && request.resource.data.roles == resource.data.roles
-          && request.resource.data.joinedDt == resource.data.joinedDt)
-        || (isDiaryProfile(request.resource.data) && !isAuthDoc());
-
-      // 삭제 규칙은 두지 않는다(클라이언트 삭제 불가 · 필요 시 콘솔에서 정리)
+      allow read: if isSelf();
+      allow create: if isSelf() && isAuthShape(request.resource.data);
+      allow update: if isSelf()
+        && isAuthShape(request.resource.data)
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.roles == resource.data.roles
+        && request.resource.data.joinedDt == resource.data.joinedDt;
     }
+
+    match /expressions/{docId} { allow read: if true; allow write: if false; }
+    match /dashboard/{docId}   { allow read: if true; allow write: if false; }
   }
 }
 ```
 
-- 게시 전에도 앱 동작은 정상입니다 — 로그인/가입 자체는 되고 `user_profile/{uid}` 저장만 `permission-denied`로 기록됩니다(`DashFirebaseAuth.summary().profileStatus`).
-- **Google 팝업 로그인**: 라이브(github.io)에서 팝업이 `accounts.google.com` Google 계정 화면까지 정상으로 열리는 것을 확인했습니다(추가 콘솔 설정 불필요). 로컬 `127.0.0.1`은 승인 도메인 밖이라 실 SDK 팝업이 403(`auth/permission-denied-on-the-service`)이 나므로 흐름 검증은 gstatic SDK 모의 모듈로 수행합니다. 팝업이 Google 계정 화면으로 넘어가면 Chrome 콘솔에 SDK 내부 COOP 메시지(`window.closed`)가 한 줄 남지만 닫힘은 앱의 포커스 복귀 워치독이 처리합니다.
+- 규칙이 반영되기 전에도 앱 동작은 정상입니다 — 로그인/가입 자체는 되고 `user_profile/{uid}` 저장만 `permission-denied`로 기록됩니다(`DashFirebaseAuth.summary().profileStatus`).
+- **Google 팝업 로그인**: 라이브(github.io)에서 팝업이 `accounts.google.com` Google 계정 화면까지 정상으로 열리는 것을 확인했습니다(추가 콘솔 설정 불필요). 로컬 `127.0.0.1`·`localhost`는 API 키 referer 제한 밖이라 실 SDK 로그인이 403(`auth/permission-denied-on-the-service`)이 나므로, 흐름 검증은 gstatic SDK 모의 모듈 또는 라이브에서 합니다.
+- **인앱 브라우저**: 카카오톡 등 인앱에서는 Google OAuth 가 403 `disallowed_useragent` 로 막히므로 `assets/inapp-browser-guard.js` 배너로 외부 브라우저 열기/링크 복사를 안내하고, 인앱에서 Google 버튼은 토스트로 막습니다(이메일/비밀번호 로그인은 가능).
 
 ---
 
