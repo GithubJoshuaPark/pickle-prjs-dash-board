@@ -60,7 +60,7 @@ pickle-prjs-dash-board/
 ├── apple-touch-icon.png           # 180×180 iOS 홈 화면 아이콘
 ├── icon-192.png / icon-512.png    # PWA 아이콘
 ├── favicon-32.png                 # 파비콘
-├── firebase.json                  # Firebase CLI 설정 — functions(source functions · runtime nodejs20) · firestore/storage/database 규칙 경로
+├── firebase.json                  # Firebase CLI 설정 — functions(source functions · runtime nodejs22) · firestore/storage/database 규칙 경로
 ├── .firebaserc                    # Firebase CLI 기본 프로젝트 {"projects":{"default":"joshua-24f46"}}
 ├── functions/
 │   ├── package.json               # firebase-admin ^12.7.0 · firebase-functions ^6 (2nd Gen) · node 20
@@ -83,7 +83,7 @@ pickle-prjs-dash-board/
 │   ├── firebase_firestore_rules.py # Firestore 규칙 --get / --pull / --diff / --dry-run / --deploy (--yes)
 │   ├── firebase_storage_rules.py  # Storage 규칙 --get / --pull / --diff / --dry-run / --deploy (--yes)
 │   ├── firebase_rtdb_rules.py     # RTDB 규칙 --get / --pull / --diff / --dry-run / --deploy (--yes)
-│   ├── firebase_set_admin_claim.py # Auth Custom Claim --get / --set / --verify (soromiso@gmail.com → admin:true · roles:[user,admin])
+│   ├── firebase_set_admin_claim.py # Auth Custom Claim --get / --set / --verify (--email/ADMIN_EMAIL → admin:true · roles:[user,admin])
 │   ├── firebase_storage_cors.py   # Storage 버킷 CORS --get / --set / --verify (joshua-24f46.firebasestorage.app)
 │   ├── validate_i18n.py           # UI i18n 검증기 --all/--project (스키마·언어 정합성·placeholder·참조 스캔·내장 사본) — 3개 저장소 정본
 │   └── sync_rtdb_i18n.py          # data/*_i18n.json → RTDB /i18n/{projectId} (--validate/--bump/--diff/--deploy/--verify/--embed)
@@ -243,7 +243,7 @@ pickle-prjs-dash-board/
 | `resendVerification(email,pw)` | 저장된 자격으로 재로그인 → 미인증이면 `sendEmailVerification` 후 `signOut` / 그사이 인증됐으면 로그인 완료 | `{ok:true,status:'resent'}` / `signed_in` / `error` |
 | `signInWithGoogle()` | `signInWithPopup(GoogleAuthProvider)` — **로그인·회원가입 탭 어느 쪽이든 성공 즉시 로그인 완료**(세션 유지 · 인증 메일 없음 · `status:'signed_in'`). `user_profile/{uid}`는 없으면 `{isEmailVerified:true, joinedDt, latestLoginDt, roles, email, updatedAt}` 생성, 있으면 `isEmailVerified:true, latestLoginDt, updatedAt` 기록(기존 `joinedDt`·`roles` 보존). 팝업 차단(`auth/popup-blocked` 등)이면 `signInWithRedirect` 폴백(`status:'redirecting'`), 사용자 닫기는 `status:'cancelled'`. Chrome 에서 팝업이 `accounts.google.com`(COOP)으로 넘어가면 SDK 의 `popup.closed` 확인이 막혀 Promise 가 끝나지 않으므로 **메인 창 포커스 복귀 + 4초 유예 / 150초 상한**으로 `cancelled` 처리(`signInWithPopupGuarded`). 뒤늦게 도착한 오래된 `onAuthStateChanged` 이벤트는 SDK 의 실제 `currentUser` 기준으로 정리한다 | `signed_in` / `redirecting` / `cancelled` / `error` |
 | `sendPasswordReset(email)` | `sendPasswordResetEmail` (continue URL은 승인된 도메인 github.i·localhost만) | `{ok:true,status:'reset_sent'}` |
-| `signOut()` · `onAuthChange(cb)` · `getCurrentUser()` · `summary()` · `rolesForEmail(email)` | 로그아웃 · 상태 구독 · 현재 검증 완료 사용자 `{uid,email,displayName,photoURL,emailVerified,roles,isAdmin,profileStatus}` · `{status,ready,lastCode,profileStatus,signedIn,email,roles}` | — |
+| `signOut()` · `onAuthChange(cb)` · `getCurrentUser()` · `summary()` · `rolesFromClaims(claims)` | 로그아웃 · 상태 구독 · 현재 검증 완료 사용자 `{uid,email,displayName,photoURL,emailVerified,roles,isAdmin,profileStatus}` · `{status,ready,lastCode,profileStatus,signedIn,email,roles}` | — |
 
 **`user_profile/{uid}` 문서 모양** (Firestore `joshua-24f46`)
 
@@ -252,7 +252,7 @@ pickle-prjs-dash-board/
 | 이메일 회원가입 | `{ isEmailVerified:false, joinedDt:serverTimestamp, roles:['user'] \| ['user','admin'], email, updatedAt:serverTimestamp }` — 이미 문서가 있으면 기존 `joinedDt`·`roles` 보존 |
 | Google 로그인(최초 = 프로필 없음) | `{ isEmailVerified:true, joinedDt:serverTimestamp, latestLoginDt:serverTimestamp, roles, email, updatedAt:serverTimestamp }` 생성 — 세션 유지, 인증 메일 없음 |
 | 이메일 로그인(`emailVerified === true`) · Google 재로그인 | 기존 문서 `updateDoc({isEmailVerified:true, latestLoginDt, updatedAt})` / 문서가 없으면 `{isEmailVerified:true, joinedDt, latestLoginDt, roles, email, updatedAt}` 생성 |
-| `roles` | 이메일이 `soromiso@gmail.com`이면 `['user','admin']`, 아니면 `['user']` (`DashFirebaseAuth.ADMIN_EMAIL`) |
+| `roles` | ID 토큰 Custom Claim `admin === true`면 `['user','admin']`, 아니면 `['user']` — 로그인 시 `await user.getIdTokenResult()` 의 `claims.admin` 으로 결정한다(`DashFirebaseAuth.rolesFromClaims`, 이메일 비교 없음) |
 
 - **세션 규칙**: 미인증(`!user.emailVerified`) 세션은 유지하지 않는다(로그인·가입 직후 `signOut`). `onAuthStateChanged`도 미인증 사용자면 즉시 `signOut`하고 로그아웃 상태로 확정.
 - **프로필 쓰기 실패**(규칙 미게시 등)는 로그인·가입을 막지 않고 `profileStatus`에 코드(`permission-denied` 등)만 기록한다.
@@ -549,37 +549,38 @@ python3 scripts/sync_rtdb_i18n.py --all --validate --verify --check-write-lock
 
 ### 5.5 Firebase Functions(Admin 가드) · Custom Claim · Storage CORS (`functions/` · `.github/workflows/deploy-functions.yml` · `scripts/firebase_set_admin_claim.py` · `scripts/firebase_storage_cors.py`, 2026-12-19)
 
-Firebase `joshua-24f46` 의 **Admin 전용 2nd Gen Functions** 골격과 **Custom Claim(`admin: true`)** · **Storage CORS** 관리 스크립트. Functions 는 `soromiso@gmail.com` 만 통과시키는 서버 측 가드다.
+Firebase `joshua-24f46` 의 **Admin 전용 2nd Gen Functions** 골격과 **Custom Claim(`admin: true`)** · **Storage CORS** 관리 스크립트. Functions 는 ID 토큰의 Custom Claim `admin: true` 와 이메일 인증(`email_verified`)만 통과시키는 서버 측 가드다(소스에 개인 이메일 하드코딩 없음).
 
 | 파일 / 스크립트 | 역할 |
 |---|---|
-| `firebase.json` · `.firebaserc` | Firebase CLI 설정 — `functions`(source `functions` · runtime `nodejs20`) · `firestore` `firebase/firestore.rules` · `storage` `firebase/storage.rules` · `database` `firebase/database.rules.json` 연결 · 기본 프로젝트 `joshua-24f46` |
+| `firebase.json` · `.firebaserc` | Firebase CLI 설정 — `functions`(source `functions` · runtime `nodejs22`) · `firestore` `firebase/firestore.rules` · `storage` `firebase/storage.rules` · `database` `firebase/database.rules.json` 연결 · 기본 프로젝트 `joshua-24f46` |
 | `functions/index.js` | 2nd Gen Callable 2종(아래 표). 리전 `asia-northeast3` · CORS `https://githubjoshuapark.github.io` + `localhost`/`127.0.0.1`(모든 포트)만 허용 |
-| `functions/package.json` · `package-lock.json` · `.gitignore` | `firebase-admin` ^12.7.0 · `firebase-functions` ^6.6.0 · Node 20. `node_modules/` 는 커밋하지 않는다 |
-| `scripts/firebase_set_admin_claim.py` | Auth Custom Claim 조회(`--get`) · 설정(`--set`, 기존 다른 claim 유지) · 검증(`--verify`) · `--dry-run` · `--json-out`. 대상 기본값 `soromiso@gmail.com` |
+| `functions/package.json` · `package-lock.json` · `.gitignore` | `firebase-admin` ^12.7.0 · `firebase-functions` ^6.6.0 · Node 22(`engines.node: "22"`). `node_modules/` 는 커밋하지 않는다 |
+| `scripts/firebase_set_admin_claim.py` | Auth Custom Claim 조회(`--get`) · 설정(`--set`, 기존 다른 claim 유지) · 검증(`--verify`) · `--dry-run` · `--json-out`. 대상 이메일은 `--email` 또는 환경변수 `ADMIN_EMAIL` 로 받는다(소스에 이메일 하드코딩 없음) |
 | `scripts/firebase_storage_cors.py` | Storage 버킷 `joshua-24f46.firebasestorage.app` CORS 조회(`--get`) · 기본값 설정(`--set`, 이미 같으면 변경 없음) · 검증(`--verify`) · `--dry-run` |
-| `.github/workflows/deploy-functions.yml` | `main` 푸시(`paths`: `functions/**` · `firebase.json` · `.firebaserc` · 워크플로우 파일) 또는 `workflow_dispatch` 시 Node 22(Firebase CLI `@latest` 요구 >=22 · Functions 런타임은 nodejs20) → `npm ci` → `google-github-actions/auth@v2` → `firebase deploy --only functions --project joshua-24f46 --non-interactive` 자동 배포 |
+| `.github/workflows/deploy-functions.yml` | `main` 푸시(`paths`: `functions/**` · `firebase.json` · `.firebaserc` · 워크플로우 파일) 또는 `workflow_dispatch` 시 Node 22(Firebase CLI `@latest` 요구 >=22 · Functions 런타임은 nodejs22) → `npm ci` → `google-github-actions/auth@v2` → `firebase deploy --only functions --project joshua-24f46 --non-interactive` 자동 배포 |
 
 **Functions (`functions/index.js`)**
 
 | 이름 | 종류 | 동작 |
 |---|---|---|
-| `requireAdmin(request)` | 내부 가드 | ① `request.auth != null` ② `request.auth.token.email_verified === true` ③ `request.auth.token.email === ADMIN_EMAIL` ④ `request.auth.token.admin === true \|\| request.auth.token.email === ADMIN_EMAIL` 검증. 하나라도 어긋나면 `HttpsError('permission-denied', …)` 를 던지고, 통과 시 `{ uid, email, emailVerified, admin, roles }` 반환 |
+| `requireAdmin(request)` | 내부 가드 | ① `request.auth != null` ② `request.auth.token.email_verified === true` ③ `request.auth.token.admin === true`(Custom Claim) 검증. 하나라도 어긋나면 `HttpsError('permission-denied', …)` 를 던지고, 통과 시 `{ uid, email, emailVerified, admin, roles }` 반환. 이메일 비교 없음 |
 | `adminHealth` | `onCall` | `requireAdmin` 통과 시 `{ ok: true, admin, claim: { admin, roles }, region, serverTime }` 반환 |
-| `syncAdminClaim` | `onCall` | `requireAdmin` 통과(`soromiso@gmail.com` 본인·이메일 인증) 시 기존 claim 을 유지한 채 `{ admin: true, roles: ['user', 'admin'] }` 보장 → `{ ok, uid, email, changed, verified, claims, note }` 반환. 클라이언트는 `getIdToken(true)` 로 토큰을 갱신해야 새 claim 반영 |
+| `syncAdminClaim` | `onCall` | `requireSyncAdminCaller` 통과 시 기존 claim 을 유지한 채 `{ admin: true, roles: ['user', 'admin'] }` 보장 → `{ ok, uid, email, changed, verified, claims, note }` 반환. 허용 조건: ① 이미 `admin === true` claim 보유(이메일 인증) 또는 ② 환경변수 `ADMIN_EMAIL` 이 설정된 경우 그 이메일과 일치하는 이메일 인증 호출자(최초 부트스트랩). 클라이언트는 `getIdToken(true)` 로 토큰을 갱신해야 새 claim 반영 |
 
-- 상수: `ADMIN_EMAIL = 'soromiso@gmail.com'` · `ADMIN_CLAIMS = { admin: true, roles: ['user', 'admin'] }` · `REGION = 'asia-northeast3'`.
-- 로컬 검증: `node --check functions/index.js` + 스텁 모듈 단위 테스트(`requireAdmin` 7 거부·2 통과, `adminHealth` 2, `syncAdminClaim` 신규·멱등·기존 claim 보존·비Admin 거부 5) PASS. 실제 `firebase-functions` 6.6.0·`firebase-admin` 12.7.0 로드로 enumerable export(`adminHealth`·`syncAdminClaim`)와 endpoint 리전 `asia-northeast3` 확인. 테스트 하네스·`node_modules/` 는 저장소 밖/`.gitignore` 대상.
+- 상수: `ADMIN_CLAIMS = { admin: true, roles: ['user', 'admin'] }` · `REGION = 'asia-northeast3'`. 최초 부트스트랩 대상 이메일은 소스 상수 없이 Cloud Functions 환경변수 `ADMIN_EMAIL` 에서만 읽는다(`bootstrapAdminEmail()`).
+- 로컬 검증: `node --check functions/index.js` + 스텁 모듈 단위 테스트(`requireAdmin` — 미인증·미인증 메일·비Admin·admin claim 정상 등, `requireSyncAdminCaller` — admin claim 보유·`ADMIN_EMAIL` 환경변수 부트스트랩·비Admin 거부, `adminHealth`·`syncAdminClaim` 신규·멱등·기존 claim 보존) PASS. 테스트 하네스·`node_modules/` 는 저장소 밖/`.gitignore` 대상.
 
 **Custom Claim (라이브 상태 2026-12-19)**
 
-- `soromiso@gmail.com`(uid `GxYJK9QReLYWOZitfF7i5iLonmH2`)에 `{"admin": true, "roles": ["user", "admin"]}` 실제 설정·재조회 PASS. 앱의 `user_profile/{uid}.roles` 는 이메일 기준 계산값이고, 서버 Functions 는 **ID 토큰의 custom claim** 을 본다.
+- 관리자 계정(uid `GxYJK9QReLYWOZitfF7i5iLonmH2`)에 `{"admin": true, "roles": ["user", "admin"]}` 실제 설정·재조회 PASS. 앱의 `user_profile/{uid}.roles` 와 서버 Functions·Firestore 규칙 모두 **ID 토큰의 custom claim(`admin: true`)** 만 본다(2026-12-19 이메일 비교 제거).
 
 ```bash
-python3 scripts/firebase_set_admin_claim.py --get
-python3 scripts/firebase_set_admin_claim.py --set --dry-run
-python3 scripts/firebase_set_admin_claim.py --set --email soromiso@gmail.com
-python3 scripts/firebase_set_admin_claim.py --verify
+python3 scripts/firebase_set_admin_claim.py --get --email admin@example.com
+python3 scripts/firebase_set_admin_claim.py --set --dry-run --email admin@example.com
+python3 scripts/firebase_set_admin_claim.py --set --email admin@example.com
+python3 scripts/firebase_set_admin_claim.py --verify --email admin@example.com
+# 또는 환경변수: ADMIN_EMAIL=admin@example.com python3 scripts/firebase_set_admin_claim.py --get
 ```
 
 **Storage CORS (라이브 상태 2026-12-19)**
@@ -605,7 +606,7 @@ firebase deploy --only functions --project joshua-24f46
 ```
 
 - 2nd Gen Functions 배포는 **Blaze 요금제(종량제)** 와 Cloud Build · Artifact Registry API 가 필요하다. Spark(무료) 플랜이면 배포가 거절되며 이때는 Functions 골격·스크립트·워크플로우만 유지한다.
-- Firebase CLI `@latest`(v16+)는 Node `>=22` 를 요구한다(워크플로우는 setup-node `22` · Functions 런타임 `nodejs20` 은 별개). 시크릿 `FIREBASE_SERVICE_ACCOUNT_JOSHUA_24F46` 은 2026-12-19 등록 확인됨.
+- Firebase CLI `@latest`(v16+)는 Node `>=22` 를 요구한다(워크플로우는 setup-node `22` · Functions 런타임 `nodejs22` — 2026-12-19 Node.js 20 decommission 대응). 시크릿 `FIREBASE_SERVICE_ACCOUNT_JOSHUA_24F46` 은 2026-12-19 등록 확인됨.
 - 인증 키 탐색은 규칙 스크립트와 동일: `--credentials` → `GOOGLE_APPLICATION_CREDENTIALS` → `~/.config/firebase/joshua-24f46-adminsdk.json`. 키·토큰은 저장소에 커밋하지 않으며 워크플로우에는 시크릿 참조만 둔다.
 
 ---
@@ -645,8 +646,8 @@ python3 scripts/firebase_firestore_rules.py --dry-run   # 배포 전 검증(라�
 # python3 scripts/firebase_rtdb_rules.py     --diff|--dry-run|--deploy --yes
 
 # Custom Claim(admin) · Storage CORS (같은 서비스 계정 키 사용)
-python3 scripts/firebase_set_admin_claim.py --get
-python3 scripts/firebase_set_admin_claim.py --set --email soromiso@gmail.com
+python3 scripts/firebase_set_admin_claim.py --get --email admin@example.com
+python3 scripts/firebase_set_admin_claim.py --set --email admin@example.com
 python3 scripts/firebase_storage_cors.py --verify
 python3 scripts/firebase_storage_cors.py --set --dry-run
 

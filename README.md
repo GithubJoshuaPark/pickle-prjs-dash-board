@@ -18,14 +18,14 @@ Joshua님의 **지식 증강 → 경험·직관 기반 프로젝트 생성·고�
 - **시계열 (Timeline)**: 2026-12-03부터 현재까지의 프로젝트·학습 마일스톤과 **GitHub 실시간 커밋**(10분 TTL)을 필터(`전체` / `프로젝트` / `학습·묵상` / `실시간 커밋` / `❤️ 좋아요`)로 조회. 10건 페이지네이션
 - **프로젝트 상세 시트**: `summary`, 최근 7일 커밋 추이 SVG + 목표 진척 바(`goalProgress`), 핵심 구현(상위 3개 + 더보기), 다음 고도화 포인트, `공개 페이지 열기`, 공개 프로젝트에만 보이는 GitHub `Git` 버튼, 좋아요, 인식표 키 복사(`[PKL:PRJ:id] 제목`)
 - **더보기 시트**: 맨 위 **계정 1줄 블록**(비로그인: `🔐 로그인 / 회원가입` / 로그인: 이메일 + `admin` 배지 + `로그아웃`), UI 언어 `한 / En`, 글씨체(`FontSelect`), 글자 크기(`PickleFontSize`), 테마(☀️/🌙), 대시보드 링크 복사, GitHub 실시간 커밋 새로고침, dashboard.json 내려받기, `🧹 로컬 캐시 초기화`(스냅샷·라이브 캐시만 삭제, 설정·좋아요·글씨체·로그인 세션은 보존)
-- **로그인 / 회원가입 (Firebase Auth, 2026-12-19)**: 바텀 시트 하나에 `로그인 | 회원가입` 세그먼트 · `Google로 계속하기`(공식 4색 G) · 이메일/비밀번호 · `비밀번호를 잊으셨나요?` 재설정 뷰. **Google 로그인은 로그인·회원가입 탭 어느 쪽에서 눌러도 성공 즉시 로그인 완료**(세션 유지 · 인증 메일 없음 · `user_profile/{uid}`에 `isEmailVerified:true` · `joinedDt`(최초 생성) · `latestLoginDt` · `roles` 기록). **이메일/비밀번호 회원가입**은 `user_profile/{uid}`에 `{ isEmailVerified:false, joinedDt, roles, email, updatedAt }` 생성 → 인증 메일 발송 → 즉시 `signOut` 후 **로그인 탭으로 전환** + 안내 토스트. 미인증 이메일 로그인은 즉시 `signOut` + 유리 토스트 **`이메일 인증 필요`** + `인증 메일 다시 보내기`, 인증 완료면 `isEmailVerified:true` · `latestLoginDt` 기록 후 로그인 완료. `roles`는 `['user']`, `soromiso@gmail.com`만 `['user','admin']`. Google 팝업은 차단 시 리디렉트로 폴백하고, 팝업이 Google 계정 화면으로 넘어간 뒤 닫혀도(COOP) 포커스 복귀·상한 감지로 취소 처리합니다
+- **로그인 / 회원가입 (Firebase Auth, 2026-12-19)**: 바텀 시트 하나에 `로그인 | 회원가입` 세그먼트 · `Google로 계속하기`(공식 4색 G) · 이메일/비밀번호 · `비밀번호를 잊으셨나요?` 재설정 뷰. **Google 로그인은 로그인·회원가입 탭 어느 쪽에서 눌러도 성공 즉시 로그인 완료**(세션 유지 · 인증 메일 없음 · `user_profile/{uid}`에 `isEmailVerified:true` · `joinedDt`(최초 생성) · `latestLoginDt` · `roles` 기록). **이메일/비밀번호 회원가입**은 `user_profile/{uid}`에 `{ isEmailVerified:false, joinedDt, roles, email, updatedAt }` 생성 → 인증 메일 발송 → 즉시 `signOut` 후 **로그인 탭으로 전환** + 안내 토스트. 미인증 이메일 로그인은 즉시 `signOut` + 유리 토스트 **`이메일 인증 필요`** + `인증 메일 다시 보내기`, 인증 완료면 `isEmailVerified:true` · `latestLoginDt` 기록 후 로그인 완료. `roles`는 ID 토큰 Custom Claim `admin === true`면 `['user','admin']`, 아니면 `['user']`(로그인 시 `getIdTokenResult().claims.admin`). Google 팝업은 차단 시 리디렉트로 폴백하고, 팝업이 Google 계정 화면으로 넘어간 뒤 닫혀도(COOP) 포커스 복귀·상한 감지로 취소 처리합니다
 - **인앱 브라우저 가드 (`assets/inapp-browser-guard.js`, `window.InAppBrowserGuard`, 2026-12-19)**: 카카오톡·NAVER·Instagram·Facebook·LINE·Android WebView 처럼 Google 로그인이 403 `disallowed_useragent` 로 막히는 인앱 브라우저가 감지되면 로그인 모달 상단에 안내 배너를 띄웁니다(`renderBanner`, 액션 버튼 행 `.inapp-guard-actions` 가운데 정렬) — Android `🌐 외부 브라우저로 열기`(`kakaotalk://web/openExternal?url=…` 또는 `intent://…` Chrome) · `🔗 링크 복사`, iOS `🔗 링크 복사` + `우측 하단 ··· → Safari로 열기` 안내. 인앱에서는 Google 버튼이 403 대신 토스트로 막히고 이메일/비밀번호 로그인은 그대로 됩니다. 프로젝트 ID·DOM 에 묶이지 않은 범용 API(`detect` · `buildExternalUrl` · `openExternal` · `copyUrl` · `renderBanner`)라 다른 프로젝트에 파일 하나만 복사해 씁니다
 - **공통 유리 토스트 (`assets/pickle-toast.js`, `window.PickleToast`)**: `PrjBtnStyle` 결의 반투명 유리(`backdrop-filter`) + 상태별 아이콘(`info` / `success` / `warning` / `error`) + 라이트/다크 자동 대응 + 하단 safe-area. 기존 토스트 호출은 모두 `PickleToast.show()`로 통합되어 다른 프로젝트에서도 그대로 재사용합니다
 - **모바일 & PWA**: 390px 모바일 우선 설계, 더블 탭 확대 방지, 홈 화면 아이콘 4종, iOS 네이티브 스플래시 12종(light/dark × 6해상도) + 앱 내 2단 스플래시, `PrjBtnStyle` 투명 유리 버튼
 - **Firebase 데이터 캐시(2026-12-19)**: `localStorage` `pickle-dash:data-cache-v1`(즉시 렌더) → Firestore `dashboard/current` (metaKey 비교·1회 읽기) → 실패/미적재 시 `data/dashboard.json` 정적 폴백. 적재는 `scripts/sync_firebase_dashboard.py`(`--dry-run` 지원 · contentHash 같으면 건너뜀)
 - **UI i18n (2026-12-19)**: UI 문구 정본은 `data/pickle-prjs-dash-board_i18n.json`(ko/en 80키)이고 `assets/rtdb-i18n.js`가 ① 기기 `localStorage` 캐시(`pickle-prjs-dash-board_i18n_v1`) 동기 로드 → ② Firebase RTDB `/i18n/pickle-prjs-dash-board` 버전 비교 후 최신 strings → ③ `./data/pickle-prjs-dash-board_i18n.json` 정적 폴백 → ④ `index.html` 내장 `I18N_BUILTIN` 순으로 적용한다. 검증·RTDB 동기화 스크립트 `scripts/validate_i18n.py`·`scripts/sync_rtdb_i18n.py`(요청하신 `--validate`·`--bump`·`--diff`·`--deploy`·`--verify`·`--embed`)는 3개 프로젝트 공용이며 `DailyEnglishExpress`·`ThreeLinesDiary`에도 같은 사본이 있습니다.
 - **Firebase 보안 규칙 관리(2026-12-19)**: `firebase/` 의 3개 파일(Firestore · Storage · RTDB 라이브 규칙 백업)과 `scripts/firebase_*_rules.py` 3종(`--get` / `--pull` / `--diff` / `--dry-run` / `--deploy --yes`). 자세한 사용법은 아래 §6
-- **Firebase Functions(Admin 가드) · Custom Claim · Storage CORS(2026-12-19)**: `functions/` 2nd Gen Callable `adminHealth` · `syncAdminClaim`(리전 `asia-northeast3`, `soromiso@gmail.com` 전용 `requireAdmin` 가드) + `firebase.json` · `.firebaserc` + `.github/workflows/deploy-functions.yml`(main 푸시 시 자동 배포) + `scripts/firebase_set_admin_claim.py`(claim `--get` / `--set` / `--verify`) · `scripts/firebase_storage_cors.py`(CORS `--get` / `--set` / `--verify`). 자세한 사용법은 아래 §7
+- **Firebase Functions(Admin 가드) · Custom Claim · Storage CORS(2026-12-19)**: `functions/` 2nd Gen Callable `adminHealth` · `syncAdminClaim`(리전 `asia-northeast3`, `admin: true` Custom Claim 전용 `requireAdmin` 가드 · 런타임 `nodejs22`) + `firebase.json` · `.firebaserc` + `.github/workflows/deploy-functions.yml`(main 푸시 시 자동 배포) + `scripts/firebase_set_admin_claim.py`(claim `--get` / `--set` / `--verify`) · `scripts/firebase_storage_cors.py`(CORS `--get` / `--set` / `--verify`). 자세한 사용법은 아래 §7
 
 ---
 
@@ -56,7 +56,7 @@ pickle-prjs-dash-board/
 ├── index.html                 # 2탭 모바일 우선 대시보드 앱 (HTML/CSS/JS)
 ├── firebase.json              # Firebase CLI 설정 (functions · firestore · storage · database 규칙 경로)
 ├── .firebaserc                # 기본 프로젝트 joshua-24f46
-├── functions/                 # Firebase Functions 2nd Gen (nodejs20 · asia-northeast3)
+├── functions/                 # Firebase Functions 2nd Gen (nodejs22 · asia-northeast3)
 │   ├── index.js               # requireAdmin · adminHealth · syncAdminClaim
 │   ├── package.json           # firebase-admin ^12.7.0 · firebase-functions ^6
 │   ├── package-lock.json      # npm ci 잠금
@@ -170,7 +170,7 @@ service cloud.firestore {
         return request.auth != null && request.auth.uid == uid;
       }
       function expectedRoles() {
-        return request.auth.token.email == 'soromiso@gmail.com' ? ['user', 'admin'] : ['user'];
+        return request.auth.token.admin == true ? ['user', 'admin'] : ['user'];
       }
       function isAuthShape(d) {
         return d.keys().hasAll(['isEmailVerified', 'joinedDt', 'roles', 'email', 'updatedAt'])
@@ -236,20 +236,20 @@ python3 scripts/firebase_firestore_rules.py --deploy --yes # 새 ruleset 생성 
 
 ## 7. Firebase Functions(Admin 가드) · Custom Claim · Storage CORS (2026-12-19)
 
-Firebase `joshua-24f46` 의 Admin 전용 **2nd Gen Functions** 골격과 **Custom Claim** · **Storage CORS** 관리 스크립트입니다. Functions 는 `soromiso@gmail.com` 만 통과시키는 서버 측 가드(`requireAdmin`)를 씁니다.
+Firebase `joshua-24f46` 의 Admin 전용 **2nd Gen Functions** 골격과 **Custom Claim** · **Storage CORS** 관리 스크립트입니다. Functions 는 ID 토큰의 Custom Claim `admin: true`(+ `email_verified === true`)만 통과시키는 서버 측 가드(`requireAdmin`)를 씁니다. 소스에 개인 이메일 하드코딩은 없습니다.
 
 | 함수 (`functions/index.js`) | 종류 | 동작 |
 |---|---|---|
 | `adminHealth` | `onCall` | Admin 인증 상태 · claim · 서버 시각 반환 (`requireAdmin` 가드) |
-| `syncAdminClaim` | `onCall` | `soromiso@gmail.com` 본인이 호출하면 `{ admin: true, roles: ['user', 'admin'] }` custom claim 보장(기존 다른 claim 유지) |
+| `syncAdminClaim` | `onCall` | `admin: true` claim 보유자(또는 환경변수 `ADMIN_EMAIL` 로 지정된 이메일 본인 — 최초 부트스트랩)가 호출하면 `{ admin: true, roles: ['user', 'admin'] }` custom claim 보장(기존 다른 claim 유지) |
 
-- `requireAdmin(request)`: `request.auth != null` · `email_verified === true` · `email === 'soromiso@gmail.com'` · `(admin === true || email === 'soromiso@gmail.com')` 검증, 실패 시 `HttpsError('permission-denied', …)`.
-- 리전 `asia-northeast3` · CORS `https://githubjoshuapark.github.io` + `http://localhost:*`/`http://127.0.0.1:*` 만 허용. `firebase.json` 이 `functions`(source `functions` · runtime `nodejs20`)와 `firebase/firestore.rules` · `firebase/storage.rules` · `firebase/database.rules.json` 을 연결합니다.
+- `requireAdmin(request)`: `request.auth != null` · `email_verified === true` · `admin === true`(Custom Claim) 검증, 실패 시 `HttpsError('permission-denied', …)`. 이메일 비교 없음.
+- 리전 `asia-northeast3` · CORS `https://githubjoshuapark.github.io` + `http://localhost:*`/`http://127.0.0.1:*` 만 허용. `firebase.json` 이 `functions`(source `functions` · runtime `nodejs22`)와 `firebase/firestore.rules` · `firebase/storage.rules` · `firebase/database.rules.json` 을 연결합니다.
 - 로컬 문법·단위 확인: `node --check functions/index.js` (테스트 하네스와 `node_modules/` 는 저장소에 올리지 않음).
 
 ### 7.1 GitHub Actions 자동 배포 (권장)
 
-`.github/workflows/deploy-functions.yml` 이 `main` 에 `functions/**` · `firebase.json` · `.firebaserc` · 워크플로우 파일이 푸시될 때(또는 Actions 탭 → `Run workflow`) Node 22(Firebase CLI `@latest` 요구 `>=22`, Functions 런타임은 `nodejs20`) → `npm ci` → `google-github-actions/auth@v2` → `npx firebase-tools@latest deploy --only functions --project joshua-24f46 --non-interactive` 를 실행합니다.
+`.github/workflows/deploy-functions.yml` 이 `main` 에 `functions/**` · `firebase.json` · `.firebaserc` · 워크플로우 파일이 푸시될 때(또는 Actions 탭 → `Run workflow`) Node 22(Firebase CLI `@latest` 요구 `>=22`, Functions 런타임은 `nodejs22`) → `npm ci` → `google-github-actions/auth@v2` → `npx firebase-tools@latest deploy --only functions --project joshua-24f46 --non-interactive` 를 실행합니다.
 
 **처음 1회 — 저장소 소유자가 시크릿 등록(1단계)**:
 
@@ -278,11 +278,11 @@ firebase deploy --only functions --project joshua-24f46
 pip install google-auth
 export GOOGLE_APPLICATION_CREDENTIALS=~/.config/firebase/joshua-24f46-adminsdk.json
 
-# Auth Custom Claim — soromiso@gmail.com → {"admin": true, "roles": ["user", "admin"]}
-python3 scripts/firebase_set_admin_claim.py --get
-python3 scripts/firebase_set_admin_claim.py --set --dry-run
-python3 scripts/firebase_set_admin_claim.py --set --email soromiso@gmail.com
-python3 scripts/firebase_set_admin_claim.py --verify
+# Auth Custom Claim — --email(또는 ADMIN_EMAIL) → {"admin": true, "roles": ["user", "admin"]}
+python3 scripts/firebase_set_admin_claim.py --get --email admin@example.com
+python3 scripts/firebase_set_admin_claim.py --set --dry-run --email admin@example.com
+python3 scripts/firebase_set_admin_claim.py --set --email admin@example.com
+python3 scripts/firebase_set_admin_claim.py --verify --email admin@example.com
 
 # Storage CORS — 버킷 joshua-24f46.firebasestorage.app
 python3 scripts/firebase_storage_cors.py --get
@@ -292,5 +292,5 @@ python3 scripts/firebase_storage_cors.py --verify
 ```
 
 - CORS 기본값: `origin` `https://githubjoshuapark.github.io` · `http://localhost:*` · `http://127.0.0.1:*`, `method` `GET`/`HEAD`/`OPTIONS`, `responseHeader` `Content-Type` · `Content-Length` · `Accept-Ranges` · `Range` · `Cache-Control` · `ETag`, `maxAgeSeconds` 3600. `--set` 은 이미 같으면 변경하지 않습니다.
-- 라이브 상태(2026-12-19): `soromiso@gmail.com` custom claim `{"admin": true, "roles": ["user", "admin"]}` 설정 · `--verify` PASS, Storage CORS 기본값 적용 · `--verify` PASS. Custom Claim 은 설정 후 클라이언트가 `getIdToken(true)` 또는 재로그인으로 토큰을 갱신해야 반영됩니다.
+- 라이브 상태(2026-12-19): 관리자 계정 custom claim `{"admin": true, "roles": ["user", "admin"]}` 설정 · `--verify` PASS, Storage CORS 기본값 적용 · `--verify` PASS. Custom Claim 은 설정 후 클라이언트가 `getIdToken(true)` 또는 재로그인으로 토큰을 갱신해야 반영됩니다.
 - 인증 키 탐색 순서는 §6 과 동일합니다: `--credentials` → `GOOGLE_APPLICATION_CREDENTIALS` → `~/.config/firebase/joshua-24f46-adminsdk.json`.
