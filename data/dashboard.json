@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-19",
-      "commitsCount": 178,
+      "commitsCount": 182,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -31,7 +31,7 @@
       },
       "highlights": {
         "ko": [
-          "Firebase Auth — Google·이메일 로그인/회원가입·인증 메일·비밀번호 찾기 · 가입 직후 signOut 후 로그인 화면 전환 · 미인증 로그인 차단(이메일 인증 필요 토스트) · user_profile/{uid} isEmailVerified·joinedDt·latestLoginDt·roles(admin=soromiso@gmail.com) · PickleToast 공통 유리 토스트",
+          "Firebase Auth — Google·이메일 로그인/회원가입·인증 메일·비밀번호 찾기 · 이메일 가입 직후 signOut 후 로그인 화면 전환 · Google 로그인 즉시 완료(세션 유지) · 미인증 로그인 차단(이메일 인증 필요 토스트) · user_profile/{uid} isEmailVerified·joinedDt·latestLoginDt·roles(admin=soromiso@gmail.com) · PickleToast 공통 유리 토스트",
           "Firestore dashboard/current 데이터 캐시 — localStorage pickle-dash:data-cache-v1 · metaKey 비교 1회 읽기 · 실패 시 data/dashboard.json 폴백 · sync_firebase_dashboard.py",
           "로컬 에이전트 표준화 — AGENTS.md·CLAUDE.md·.agents/rules(디자인·배포)·.agents/skills(390×844 검증·대시보드 갱신)",
           "요약 · 시계열 2탭 극단적 단순 UI & Dark/White 토글",
@@ -39,7 +39,7 @@
           "더보기 메뉴 공유 복사 & 말랑한 PWA 아이콘 4종"
         ],
         "en": [
-          "Firebase Auth — Google & email sign-in/sign-up, verification email, password reset · sign out right after signup and show login tab · block unverified login (Email verification required toast) · user_profile/{uid} isEmailVerified, joinedDt, latestLoginDt, roles (admin only for soromiso@gmail.com) · shared PickleToast glass toast",
+          "Firebase Auth — Google & email sign-in/sign-up, verification email, password reset · sign out right after email signup and show login tab · Google login completes immediately · block unverified login (Email verification required toast) · user_profile/{uid} isEmailVerified, joinedDt, latestLoginDt, roles (admin only for soromiso@gmail.com) · shared PickleToast glass toast",
           "Firestore dashboard/current data cache — localStorage pickle-dash:data-cache-v1, single metaKey check, data/dashboard.json fallback, sync_firebase_dashboard.py",
           "Local-agent standardization — AGENTS.md, CLAUDE.md, .agents/rules (design, deploy) & .agents/skills (390×844 verify, dashboard update)",
           "2-tab Summary & Timeline UI with Dark/White theme toggle",
@@ -89,7 +89,7 @@
         },
         {
           "date": "12-19",
-          "count": 34
+          "count": 38
         }
       ],
       "goalProgress": {
@@ -802,8 +802,8 @@
         "en": "Google/email sign-in · user_profile auth · PickleToast"
       },
       "detail": {
-        "ko": "Firebase Auth — Google 팝업(차단 시 리디렉트 폴백) · 이메일 가입·인증 메일·비밀번호 찾기 · 가입 직후 signOut 후 로그인 화면 전환 · 미인증 로그인 차단(이메일 인증 필요 경고 토스트) · user_profile/{uid}(isEmailVerified·joinedDt·latestLoginDt·roles admin=soromiso@gmail.com) · PickleToast 공통 유리 토스트(assets/pickle-toast.js) · 390×844 92/92 PASS · main 커밋 178",
-        "en": "Firebase Auth — Google popup (redirect fallback) · email sign-up, verification email, password reset · sign out after signup and return to login tab · block unverified login (Email verification required warning toast) · user_profile/{uid} (isEmailVerified, joinedDt, latestLoginDt, admin role only for soromiso@gmail.com) · shared PickleToast glass toast (assets/pickle-toast.js) · 390×844 92/92 PASS · main commit 178"
+        "ko": "Firebase Auth — Google 팝업(차단 시 리디렉트 폴백) · 이메일 가입·인증 메일·비밀번호 찾기 · 이메일 가입 직후 signOut 후 로그인 화면 전환 · Google 로그인 즉시 완료 · 미인증 로그인 차단(이메일 인증 필요 경고 토스트) · user_profile/{uid}(isEmailVerified·joinedDt·latestLoginDt·roles admin=soromiso@gmail.com) · PickleToast 공통 유리 토스트(assets/pickle-toast.js) · 390×844 97/97 PASS · main 커밋 182",
+        "en": "Firebase Auth — Google popup (redirect fallback) · email sign-up, verification email, password reset · sign out right after email signup and return to login tab · Google login completes immediately · block unverified login (Email verification required warning toast) · user_profile/{uid} (isEmailVerified, joinedDt, latestLoginDt, admin role only for soromiso@gmail.com) · shared PickleToast glass toast (assets/pickle-toast.js) · 390×844 97/97 PASS · main commit 182"
       },
       "url": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/"
     },
