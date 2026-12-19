@@ -80,7 +80,7 @@ jobs:
 
       - name: Deploy Firebase Functions (2nd Gen · asia-northeast3)
         if: steps.secret.outputs.available == 'true'
-        run: npx --yes firebase-tools@latest deploy --only functions --project joshua-24f46 --non-interactive
+        run: npx --yes firebase-tools@latest deploy --only functions --project joshua-24f46 --non-interactive --force
         env:
           GOOGLE_CLOUD_PROJECT: joshua-24f46
           GCLOUD_PROJECT: joshua-24f46
