@@ -1,11 +1,29 @@
-
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
+    // 《Daily Express》 신경망 MP3 — 공개 읽기 전용
     match /daily-express/{allPaths=**} {
       allow read: if true;
       allow write: if false;
     }
+
+    // 《여백의 기록》 긴 글 사진 — essays/{uid}/{postId}/{fileName}
+    //  · 쓰기·삭제: 로그인한 작성자 본인(uid == auth.uid)만 · 최대 2MB · image/webp|jpeg|png
+    //  · 읽기: 로그인한 작성자 본인 또는 객체 customMetadata.visibility == 'public'
+    //    (교차 서비스 규칙 firestore.get 은 이 프로젝트의 Storage Rules 엔진에서 공개 읽기를
+    //     허용하지 않아 403 → customMetadata.visibility 로 대체. 글을 🌐 모두보기로 전환할 때
+    //     앱이 각 이미지의 metadata.visibility 를 'public' 으로 갱신하고, 🔒 로 되돌리면 'private' 로 갱신한다.)
+    match /essays/{uid}/{postId}/{fileName} {
+      allow write, delete: if request.auth != null
+        && request.auth.uid == uid
+        && (request.resource == null || (
+          request.resource.size <= 2 * 1024 * 1024
+          && request.resource.contentType.matches('image/(webp|jpeg|png)')
+        ));
+      allow read: if (request.auth != null && request.auth.uid == uid)
+        || (resource != null && resource.metadata.get('visibility', '') == 'public');
+    }
+
     match /{allPaths=**} {
       allow read, write: if false;
     }
