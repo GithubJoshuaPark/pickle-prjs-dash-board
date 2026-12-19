@@ -2,19 +2,21 @@
  * DashFirebaseAuth — 《Pickle Projects Dashboard》 Firebase Authentication + user_profile/{uid} 클라이언트 (2026-12-19)
  *
  *  Firebase 프로젝트 joshua-24f46 · JS SDK 11.10.0 (gstatic CDN ESM 동적 import · 빌드 도구 없음)
- *    - Google 로그인/회원가입 : GoogleAuthProvider + signInWithPopup (팝업 차단 시 signInWithRedirect 폴백)
+ *    - Google 로그인 : GoogleAuthProvider + signInWithPopup (팝업 차단 시 signInWithRedirect 폴백) — 성공 즉시 로그인 완료
  *    - 이메일/비밀번호 회원가입 : createUserWithEmailAndPassword + sendEmailVerification
  *    - 이메일/비밀번호 로그인 : signInWithEmailAndPassword
  *    - 비밀번호 찾기 : sendPasswordResetEmail
  *    - 로그아웃 · 상태 구독 : signOut · onAuthStateChanged
  *
  *  user_profile/{uid} (Firestore):
- *    가입(이메일·Google 모두)      → { isEmailVerified:false, joinedDt, roles, email, updatedAt } 생성
- *                                    (이미 문서가 있으면 기존 joinedDt/roles 보존)
- *                                    이메일 가입은 인증 메일 발송 후, Google 가입도 즉시 signOut 으로 세션을 비운다.
- *    로그인 (user.emailVerified)   → isEmailVerified:true, latestLoginDt, updatedAt 기록
+ *    이메일 회원가입              → { isEmailVerified:false, joinedDt, roles, email, updatedAt } 생성
+ *                                    (이미 문서가 있으면 기존 joinedDt/roles 보존) → sendEmailVerification → 즉시 signOut
+ *                                    Auth 모달은 로그인 탭으로 돌아가고 "인증 메일을 보냈어요…" 안내
+ *    이메일 로그인 (emailVerified)  → isEmailVerified:true, latestLoginDt, updatedAt 기록
  *                                    (문서가 없으면 joinedDt·roles 포함해 생성)
- *    로그인 (!user.emailVerified)  → 즉시 signOut, { ok:false, status:'unverified' } 반환 (세션 유지 안 함)
+ *    이메일 로그인 (!emailVerified) → 즉시 signOut, { ok:false, status:'unverified' } 반환 (세션 유지 안 함)
+ *    Google 로그인(로그인·회원가입 탭 모두) → 성공 즉시 로그인 완료(세션 유지 · 인증 메일 없음)
+ *                                    user_profile/{uid} 에 isEmailVerified:true, joinedDt(최초 생성), latestLoginDt, roles 기록
  *
  *    roles: ['user'] — 이메일이 soromiso@gmail.com 이면 ['user', 'admin']
  *
@@ -338,32 +340,11 @@
   }
 
   async function completeGoogleUser(c, user) {
-    var fs = c.fs;
-    var ref = fs.doc(c.db, PROFILE_COLLECTION, user.uid);
-    var exists = null;
-    try {
-      var snap = await fs.getDoc(ref);
-      exists = snap.exists();
-    } catch (e) {
-      exists = null;
-      profileStatus = classify(e);
-      lastCode = codeOf(e);
-    }
-    if (exists === false) {
-      /* 최초 Google 인증 = 회원가입: isEmailVerified:false 프로필만 만들고 세션을 깨끗이 비운다 */
-      var p = await createProfile(c, user, false);
-      if (p.status === 'ok') {
-        try { await c.authMod.signOut(c.auth); } catch (_) {}
-        return { ok: true, status: 'signed_up', provider: 'google', profileStatus: p.status, email: user.email || '' };
-      }
-      /* 규칙 미게시 등으로 프로필을 못 만들어도 가입 루프에 갇히지 않도록 로그인으로 진행 */
-    }
-    if (user.emailVerified === false) {
-      try { await c.authMod.signOut(c.auth); } catch (_) {}
-      return { ok: false, status: 'unverified', code: 'auth/email-not-verified', email: user.email || '' };
-    }
+    /* Google 로그인은 성공 즉시 로그인 완료(세션 유지 · 인증 메일 없음).
+     * user_profile/{uid}: 없으면 { isEmailVerified:true, joinedDt, latestLoginDt, roles, email, updatedAt } 생성,
+     * 있으면 isEmailVerified:true · latestLoginDt · updatedAt 기록 (기존 joinedDt·roles 보존). */
     var rec = await recordLogin(c, user);
-    return { ok: true, status: 'signed_in', provider: 'google', profileStatus: rec.status, roles: rec.roles || null };
+    return { ok: true, status: 'signed_in', provider: 'google', profileStatus: rec.status, roles: rec.roles || null, created: !!rec.created, email: user.email || '' };
   }
 
   /**
