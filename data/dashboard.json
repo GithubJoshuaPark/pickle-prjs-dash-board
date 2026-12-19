@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-19",
-      "commitsCount": 182,
+      "commitsCount": 186,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -89,7 +89,7 @@
         },
         {
           "date": "12-19",
-          "count": 38
+          "count": 42
         }
       ],
       "goalProgress": {
@@ -792,6 +792,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1219-firebase-rules-scripts",
+      "date": "2026-12-19",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "Firebase 보안 규칙 관리 스크립트 3종 · firebase/ 라이브 백업",
+        "en": "Firebase rules scripts · firebase/ live backups"
+      },
+      "detail": {
+        "ko": "Firebase joshua-24f46 Firestore·Storage·RTDB 라이브 규칙 원문 백업(firebase/) · scripts/firebase_{firestore,storage,rtdb}_rules.py + 공통 모듈(--get·--pull·--diff·--dry-run·--deploy --yes) · 인증 키 탐색 --credentials→GOOGLE_APPLICATION_CREDENTIALS→~/.config/firebase/joshua-24f46-adminsdk.json · diff 0건 · dry-run 3/3 PASS · main 커밋 186",
+        "en": "Live rules backups for Firestore, Storage and RTDB in firebase/ · scripts/firebase_{firestore,storage,rtdb}_rules.py + shared module (--get, --pull, --diff, --dry-run, --deploy --yes) · key lookup --credentials → GOOGLE_APPLICATION_CREDENTIALS → ~/.config/firebase/joshua-24f46-adminsdk.json · diff 0 · dry-run 3/3 PASS · main commit 186"
+      },
+      "url": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/"
+    },
     {
       "id": "tl-1219-dash-auth-pickletoast",
       "date": "2026-12-19",
