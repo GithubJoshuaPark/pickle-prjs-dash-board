@@ -249,7 +249,7 @@ Firebase `joshua-24f46` 의 Admin 전용 **2nd Gen Functions** 골격과 **Custo
 
 ### 7.1 GitHub Actions 자동 배포 (권장)
 
-`.github/workflows/deploy-functions.yml` 이 `main` 에 `functions/**` · `firebase.json` · `.firebaserc` · 워크플로우 파일이 푸시될 때(또는 Actions 탭 → `Run workflow`) Node 20 → `npm ci` → `google-github-actions/auth@v2` → `npx firebase-tools@latest deploy --only functions --project joshua-24f46 --non-interactive` 를 실행합니다.
+`.github/workflows/deploy-functions.yml` 이 `main` 에 `functions/**` · `firebase.json` · `.firebaserc` · 워크플로우 파일이 푸시될 때(또는 Actions 탭 → `Run workflow`) Node 22(Firebase CLI `@latest` 요구 `>=22`, Functions 런타임은 `nodejs20`) → `npm ci` → `google-github-actions/auth@v2` → `npx firebase-tools@latest deploy --only functions --project joshua-24f46 --non-interactive` 를 실행합니다.
 
 **처음 1회 — 저장소 소유자가 시크릿 등록(1단계)**:
 
@@ -264,6 +264,7 @@ Firebase `joshua-24f46` 의 Admin 전용 **2nd Gen Functions** 골격과 **Custo
 ### 7.2 로컬 맥에서 수동 배포
 
 ```bash
+# Node 22 이상 (firebase-tools 최신 버전 요구)
 npm install -g firebase-tools
 firebase login
 cd functions && npm ci && cd ..

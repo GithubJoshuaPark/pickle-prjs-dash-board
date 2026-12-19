@@ -558,7 +558,7 @@ Firebase `joshua-24f46` 의 **Admin 전용 2nd Gen Functions** 골격과 **Custo
 | `functions/package.json` · `package-lock.json` · `.gitignore` | `firebase-admin` ^12.7.0 · `firebase-functions` ^6.6.0 · Node 20. `node_modules/` 는 커밋하지 않는다 |
 | `scripts/firebase_set_admin_claim.py` | Auth Custom Claim 조회(`--get`) · 설정(`--set`, 기존 다른 claim 유지) · 검증(`--verify`) · `--dry-run` · `--json-out`. 대상 기본값 `soromiso@gmail.com` |
 | `scripts/firebase_storage_cors.py` | Storage 버킷 `joshua-24f46.firebasestorage.app` CORS 조회(`--get`) · 기본값 설정(`--set`, 이미 같으면 변경 없음) · 검증(`--verify`) · `--dry-run` |
-| `.github/workflows/deploy-functions.yml` | `main` 푸시(`paths`: `functions/**` · `firebase.json` · `.firebaserc` · 워크플로우 파일) 또는 `workflow_dispatch` 시 Node 20 → `npm ci` → `google-github-actions/auth@v2` → `firebase deploy --only functions --project joshua-24f46 --non-interactive` 자동 배포 |
+| `.github/workflows/deploy-functions.yml` | `main` 푸시(`paths`: `functions/**` · `firebase.json` · `.firebaserc` · 워크플로우 파일) 또는 `workflow_dispatch` 시 Node 22(Firebase CLI `@latest` 요구 >=22 · Functions 런타임은 nodejs20) → `npm ci` → `google-github-actions/auth@v2` → `firebase deploy --only functions --project joshua-24f46 --non-interactive` 자동 배포 |
 
 **Functions (`functions/index.js`)**
 
@@ -596,7 +596,7 @@ python3 scripts/firebase_storage_cors.py --verify
 **Functions 배포 — GitHub Actions(자동) · 로컬 맥(수동)**
 
 - **자동(권장)**: `main` 에 `functions/**`·`firebase.json`·`.firebaserc`·워크플로우가 푸시되면 `.github/workflows/deploy-functions.yml` 이 배포한다. **처음 1회 저장소 소유자가** GitHub 저장소 → **Settings → Secrets and variables → Actions → New repository secret** 에서 Name `FIREBASE_SERVICE_ACCOUNT_JOSHUA_24F46`, Value 에 서비스 계정 키 JSON(`joshua-24f46-adminsdk.json`) 내용 전체를 등록한다(소유자 전용 메뉴이므로 에이전트는 열지 않는다). 시크릿이 없으면 배포 단계만 건너뛰고 `::warning::` + Step Summary 안내를 남긴다. 수동 실행은 Actions 탭 → `Deploy Firebase Functions` → `Run workflow`.
-- **로컬 맥(수동)**: `npm install -g firebase-tools` → `firebase login` → 저장소 루트에서
+- **로컬 맥(수동)**: Node 22 이상에서 `npm install -g firebase-tools` → `firebase login` → 저장소 루트에서
 
 ```bash
 cd functions && npm ci && cd ..
@@ -605,6 +605,7 @@ firebase deploy --only functions --project joshua-24f46
 ```
 
 - 2nd Gen Functions 배포는 **Blaze 요금제(종량제)** 와 Cloud Build · Artifact Registry API 가 필요하다. Spark(무료) 플랜이면 배포가 거절되며 이때는 Functions 골격·스크립트·워크플로우만 유지한다.
+- Firebase CLI `@latest`(v16+)는 Node `>=22` 를 요구한다(워크플로우는 setup-node `22` · Functions 런타임 `nodejs20` 은 별개). 시크릿 `FIREBASE_SERVICE_ACCOUNT_JOSHUA_24F46` 은 2026-12-19 등록 확인됨.
 - 인증 키 탐색은 규칙 스크립트와 동일: `--credentials` → `GOOGLE_APPLICATION_CREDENTIALS` → `~/.config/firebase/joshua-24f46-adminsdk.json`. 키·토큰은 저장소에 커밋하지 않으며 워크플로우에는 시크릿 참조만 둔다.
 
 ---
