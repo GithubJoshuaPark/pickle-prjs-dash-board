@@ -1,0 +1,19 @@
+{
+  "name": "pickle-prjs-dash-board-functions",
+  "description": "Pickle Projects Dashboard — Firebase Functions (2nd Gen) Admin 가드 · Custom Claim",
+  "private": true,
+  "main": "index.js",
+  "engines": {
+    "node": "20"
+  },
+  "scripts": {
+    "lint": "node --check index.js",
+    "serve": "firebase emulators:start --only functions",
+    "deploy": "firebase deploy --only functions --project joshua-24f46",
+    "logs": "firebase functions:log --project joshua-24f46"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.7.0",
+    "firebase-functions": "^6.1.0"
+  }
+}
