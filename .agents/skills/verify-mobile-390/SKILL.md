@@ -189,7 +189,7 @@ python3 /tmp/verify390/verify_dashboard_390.py https://githubjoshuapark.github.i
 
 | # | 확인 | 합격 기준 |
 |---|---|---|
-| 19 | 계정 블록(더보기 시트 맨 위) | 비로그인 `#acctLoginBtn`(`🔐 로그인 / 회원가입`) 1개·`#acctUserRow` 숨김. 클릭 시 `#moreOverlay` 닫히고 `#authOverlay.open`. 로그인 상태면 `#acctEmail`·`#acctAdminBadge`(roles에 admin 포함 시만)·`#acctLogoutBtn` 표시, `#acctLoginBtn` 숨김 |
+| 19 | 계정 블록(더보기 시트 맨 아래 — 실수로 로그아웃 방지) | 비로그인 `#acctLoginBtn`(`🔐 로그인 / 회원가입`) 1개·`#acctUserRow` 숨김. 클릭 시 `#moreOverlay` 닫히고 `#authOverlay.open`. 로그인 상태면 `#acctEmail`·`#acctAdminBadge`(roles에 admin 포함 시만)·`#acctLogoutBtn` 표시, `#acctLoginBtn` 숨김 |
 | 20 | Auth 시트 뷰 전환 | `#authTitle` `로그인`→`회원가입`→`비밀번호 찾기`(재설정 뷰에서 `#authSeg`·`#authMainView` 숨김 → `#authResetView` 표시) · `#authGoogleBtn` 공식 4색 G SVG(`#EA4335 #4285F4 #FBBC05 #34A853`) + `.prj-btn` 유리 · `#authForgotBtn`은 로그인 모드에서만 |
 | 21 | 회원가입(이메일) | 약한 비밀번호(6자 미만)는 인라인 `#authMsg`, SDK 호출 0. 성공 시 `createUserWithEmailAndPassword` → `user_profile/{uid}` 생성(`isEmailVerified:false`·`roles:['user']`·`joinedDt`·`email`·`updatedAt`) → `sendEmailVerification` → `signOut` → 로그인 탭 전환 + success 토스트 `인증 메일을 보냈어요. 메일 확인 후 로그인해 주세요` |
 | 22 | 미인증 로그인 차단 | `signInWithEmailAndPassword` → `!user.emailVerified` → 즉시 `signOut` · warning 토스트 텍스트 정확히 `이메일 인증 필요`(`.pk-toast-warning`) · 세션 유지 안 함 · `#authResendBtn` 표시. 재전송 클릭 → `sendEmailVerification` 재호출 · `signOut` · success 토스트 `인증 메일을 다시 보냈어요…` |
