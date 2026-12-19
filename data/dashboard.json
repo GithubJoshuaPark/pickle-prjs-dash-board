@@ -19,8 +19,8 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-17",
-      "commitsCount": 151,
+      "updatedAt": "2026-12-19",
+      "commitsCount": 159,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -31,11 +31,13 @@
       },
       "highlights": {
         "ko": [
+          "로컬 에이전트 표준화 — AGENTS.md·CLAUDE.md·.agents/rules(디자인·배포)·.agents/skills(390×844 검증·대시보드 갱신)",
           "요약 · 시계열 2탭 극단적 단순 UI & Dark/White 토글",
           "data/dashboard.json + GitHub 라이브 커밋 2중 동기화",
           "더보기 메뉴 공유 복사 & 말랑한 PWA 아이콘 4종"
         ],
         "en": [
+          "Local-agent standardization — AGENTS.md, CLAUDE.md, .agents/rules (design, deploy) & .agents/skills (390×844 verify, dashboard update)",
           "2-tab Summary & Timeline UI with Dark/White theme toggle",
           "Dual sync: data/dashboard.json + live GitHub commits",
           "More-menu share link copy & squishy PWA icon set"
@@ -51,39 +53,39 @@
           "Add per-project commit sparklines & goal progress"
         ]
       },
-      "lastUpdated": "2026-12-15",
+      "lastUpdated": "2026-12-19",
       "tags": [
         "pickle-prjs-dash-board",
         "pickle-prjs-dash-board"
       ],
       "commitSeries": [
         {
-          "date": "12-11",
-          "count": 18
-        },
-        {
-          "date": "12-12",
-          "count": 24
-        },
-        {
           "date": "12-13",
-          "count": 16
+          "count": 10
         },
         {
           "date": "12-14",
-          "count": 14
+          "count": 10
         },
         {
           "date": "12-15",
-          "count": 19
+          "count": 26
         },
         {
           "date": "12-16",
-          "count": 15
+          "count": 27
         },
         {
           "date": "12-17",
-          "count": 3
+          "count": 17
+        },
+        {
+          "date": "12-18",
+          "count": 17
+        },
+        {
+          "date": "12-19",
+          "count": 15
         }
       ],
       "goalProgress": {
@@ -107,7 +109,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-19",
-      "commitsCount": 165,
+      "commitsCount": 179,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -118,6 +120,7 @@
       },
       "highlights": {
         "ko": [
+          "로컬 에이전트 표준화 — AGENTS.md·CLAUDE.md·.agents/rules(디자인·배포)·.agents/skills(390×844 검증·표현 추가)",
           "월간 비교·연간 회고(더보기 📊) — 이번 달 vs 지난 달 4지표 델타 배지 · 12개월 막대 그래프 · 1080×1350 연간 회고 카드 공유·PNG 저장",
           "상단 바 정리 — 139 Eng + ··· 더보기만 남기고 테마·글자 크기(Aa)·UI 언어(한/En/日)·공유를 더보기 메뉴로 통합",
           "PrjBtnStyle(Glassmorphism·물 수제비·솔 음) 및 다음 화살표 제거",
@@ -138,6 +141,7 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "Local-agent standardization — AGENTS.md, CLAUDE.md, .agents/rules (design, deploy) & .agents/skills (390×844 verify, add expressions)",
           "Monthly compare & yearly review (More → 📊) — this month vs last month 4-metric delta badges, 12-month bar chart, 1080×1350 yearly review card share & PNG save",
           "Clean topbar — 139 Eng + ··· More only; theme, font size (Aa), UI language (한/En/日) and share moved into the More menu",
           "PrjBtnStyle glassmorphism, water-skip ripple, and Sol tone",
@@ -173,14 +177,6 @@
       ],
       "commitSeries": [
         {
-          "date": "12-11",
-          "count": 35
-        },
-        {
-          "date": "12-12",
-          "count": 26
-        },
-        {
           "date": "12-13",
           "count": 12
         },
@@ -206,7 +202,7 @@
         },
         {
           "date": "12-19",
-          "count": 2
+          "count": 16
         }
       ],
       "goalProgress": {
@@ -229,8 +225,8 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-10",
-      "updatedAt": "2026-12-18",
-      "commitsCount": 23,
+      "updatedAt": "2026-12-19",
+      "commitsCount": 25,
       "title": {
         "ko": "Joshua Run",
         "en": "Joshua Run"
@@ -241,6 +237,7 @@
       },
       "highlights": {
         "ko": [
+          "로컬 에이전트 표준화 — AGENTS.md·CLAUDE.md·.agents/rules(디자인·배포)·.agents/skills(390×844 검증·튜닝·풀링)",
           "레벨 5주기 2D↔3D 시점 전환 · Lv6/16/26 3D Z-RUN · Lv11/21 2D SIDE-RUN · 🌀 VIEW SHIFT 배너+0.6초 줌·페이드 · 1.5초 무적",
           "Z축 원근 3레인 도로 캔버스 — 애니메이션 차선·네온 레일·터보/부스트 FOV 확대+방사형 속도선 · 뒷모습 러너(얼굴 팔레트·모자·얼굴 엠블럼·그림자 축소)",
           "Z런 조작 — 좌우 스와이프·←/→/A/D·하단 ◀/▲ 점프/▶ 터치 버튼 · 부드러운 3레인 보간 · 점프·더블 점프",
@@ -266,6 +263,7 @@
           "오른손 엄지 점프 버튼 & iOS Safari 모션·오디오 잠금 우회"
         ],
         "en": [
+          "Local-agent standardization — AGENTS.md, CLAUDE.md, .agents/rules (design, deploy) & .agents/skills (390×844 verify, tuning, pooling)",
           "5-level 2D↔3D view shift · Lv6/16/26 3D Z-RUN · Lv11/21 2D SIDE-RUN · 🌀 VIEW SHIFT banner + 0.6s zoom/fade · 1.5s invulnerability",
           "Z-axis perspective 3-lane road canvas — animated dashes · neon rails · Turbo/Boost FOV + radial speed lines · back-view runner (face palette · cap · face emblem · shrinking shadow)",
           "Z-Run controls — swipe left/right · ←/→/A/D · bottom ◀ / ▲ JUMP / ▶ touch buttons · smooth 3-lane interpolation · jump & double jump",
@@ -311,10 +309,6 @@
       ],
       "commitSeries": [
         {
-          "date": "12-12",
-          "count": 2
-        },
-        {
           "date": "12-13",
           "count": 0
         },
@@ -337,6 +331,10 @@
         {
           "date": "12-18",
           "count": 5
+        },
+        {
+          "date": "12-19",
+          "count": 2
         }
       ],
       "goalProgress": {
@@ -351,7 +349,7 @@
           "en": "items"
         }
       },
-      "lastUpdated": "2026-12-18"
+      "lastUpdated": "2026-12-19"
     },
     {
       "id": "daily-bible-touch-60",
@@ -360,8 +358,8 @@
       "status": "active",
       "visibility": "private",
       "createdAt": "2025-11-01",
-      "updatedAt": "2026-12-17",
-      "commitsCount": 868,
+      "updatedAt": "2026-12-18",
+      "commitsCount": 908,
       "title": {
         "ko": "Daily Bible Touch 60",
         "en": "Daily Bible Touch 60"
@@ -390,7 +388,7 @@
           "dev branch feature upgrades and multilingual audio polish"
         ]
       },
-      "lastUpdated": "2026-12-17",
+      "lastUpdated": "2026-12-18",
       "tags": [
         "Next.js 15",
         "Firebase",
@@ -398,14 +396,6 @@
         "PWA"
       ],
       "commitSeries": [
-        {
-          "date": "12-11",
-          "count": 2
-        },
-        {
-          "date": "12-12",
-          "count": 11
-        },
         {
           "date": "12-13",
           "count": 19
@@ -424,7 +414,15 @@
         },
         {
           "date": "12-17",
-          "count": 5
+          "count": 34
+        },
+        {
+          "date": "12-18",
+          "count": 11
+        },
+        {
+          "date": "12-19",
+          "count": 0
         }
       ],
       "goalProgress": {
@@ -432,7 +430,7 @@
           "ko": "dev 브랜치 고도화",
           "en": "dev Branch Polish"
         },
-        "current": 868,
+        "current": 908,
         "target": 900,
         "unit": {
           "ko": "커밋",
@@ -448,7 +446,7 @@
       "visibility": "public",
       "createdAt": "2026-12-18",
       "updatedAt": "2026-12-19",
-      "commitsCount": 35,
+      "commitsCount": 43,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
@@ -459,6 +457,7 @@
       },
       "highlights": {
         "ko": [
+          "로컬 에이전트 표준화 — AGENTS.md·CLAUDE.md·.agents/rules(디자인·배포)·.agents/skills(390×844 검증·일기·에세이)",
           "🪶 긴 글 children page — 하단 지난 일기 · 내보내기 · 긴 글 3버튼, blog.html에 여백의 기록 통합·더보기 중복 링크 제거, sw tld-v24",
           "📚 data/posts.json 통합 자료 — trackId threeLineDiary·simpleEssay 2트랙, embedding·embeddingModel·embeddingDim·keywords·relatedIds 자리, 블로그는 simpleEssay만 렌더",
           "📊 월간 비교 · 연간 회고 — 더보기에서 연도 선택·이번 달 vs 지난 달 4지표 델타·12개월 막대 그래프·1080×1350 연간 회고 카드 공유·PNG 저장",
@@ -474,6 +473,7 @@
           "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle"
         ],
         "en": [
+          "Local-agent standardization — AGENTS.md, CLAUDE.md, .agents/rules (design, deploy) & .agents/skills (390×844 verify, diary & essay)",
           "🪶 Long-form child page — bottom 지난 일기 · 내보내기 · 긴 글 row, 여백의 기록 merged into blog.html, duplicate More link removed, sw tld-v24",
           "📚 Unified data/posts.json — trackId threeLineDiary·simpleEssay tracks, embedding·embeddingModel·embeddingDim·keywords·relatedIds slots, blog renders simpleEssay only",
           "📊 Monthly compare & annual review — year nav, this month vs last month 4-metric deltas, 12-month bar chart, 1080×1350 annual review card share & PNG save",
@@ -503,10 +503,6 @@
       ],
       "commitSeries": [
         {
-          "date": "12-12",
-          "count": 0
-        },
-        {
           "date": "12-13",
           "count": 0
         },
@@ -532,7 +528,7 @@
         },
         {
           "date": "12-19",
-          "count": 6
+          "count": 14
         }
       ]
     }
@@ -780,6 +776,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1219-agent-docs-standardization",
+      "date": "2026-12-19",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "4개 공개 프로젝트 로컬 에이전트 규칙·스킬 표준화 · 390×844 검증",
+        "en": "4 Public Repos: Local-Agent Rules & Skills Standardized"
+      },
+      "detail": {
+        "ko": "AGENTS.md 정본·CLAUDE.md 연결·.agents/rules(디자인·배포)·.agents/skills(390×844 검증·프로젝트별 실무) · 4개 저장소 변경 30개 파일 main 반영 · raw HTTP 200·MD5 일치 · 390×844 Playwright PASS · 커밋 Dashboard 159·Daily Express 179·Joshua Run 25·세 줄 일기 43",
+        "en": "Canonical AGENTS.md, CLAUDE.md link, .agents/rules (design, deploy) and .agents/skills (390×844 verification, per-project recipes) on 4 public repos · 30 changed files on main · raw HTTP 200 & MD5 match · 390×844 Playwright PASS · commits Dashboard 159 · Daily Express 179 · Joshua Run 25 · Three Lines Diary 43"
+      },
+      "url": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/?v=stdsync1"
+    },
     {
       "id": "tl-1219-bible-heb9-27",
       "date": "2026-12-19",
