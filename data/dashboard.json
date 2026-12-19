@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-19",
+    "updatedAt": "2026-12-20",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -457,18 +457,19 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-18",
-      "updatedAt": "2026-12-19",
-      "commitsCount": 98,
+      "updatedAt": "2026-12-20",
+      "commitsCount": 109,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
       },
       "summary": {
-        "ko": "유리판 세 줄 일기 · 여백의 기록 로그인 글쓰기(🔒/🌐) · 프랭클린 · 회고",
-        "en": "Glass diary · signed-in blog (🔒/🌐) · Franklin planner"
+        "ko": "유리판 세 줄 일기 · 여백의 기록 로그인 글쓰기(🔒/🌐 · 사진 5장) · 프랭클린 · 회고",
+        "en": "Glass diary · signed-in blog (5 photos) · Franklin"
       },
       "highlights": {
         "ko": [
+          "📷 긴 글 사진 최대 5장 — WebP 압축(PickleImageCompress) · Storage essays/{uid}/{postId} · customMetadata.visibility · 기기 IndexedDB 캐시(tld_image_cache_v1) · 가로 갤러리·라이트박스(블러 페더·앰비언트 글로우) · sw tld-v38",
           "🔐 관리자 역할 판별 Custom Claim 전환 — getIdTokenResult().claims.admin === true → [user,admin], 이메일 하드코딩 제거 · sw tld-v36",
           "🔐 여백의 기록 Auth 모달 강제(firebase-auth · pickle-toast · auth-ui · #authOverlay) · authorUid 소유권 · PIN 모달 제거 · 🔒 비공개 글도 Firestore visibility(본인만 조회) · 원탭 🌐↔🔒 · 인앱 브라우저 가드(inapp-browser-guard) · Firestore 규칙 일원화(essays · user_profile/{uid}) · sw tld-v34",
           "👤 작성자 프로필 IndexedDB tld_author_db · Firestore user_profile(project_keys) · 공개↔비공개 원탭 전환 #toggleVisBtn · 프로필 재사용 토글 · sw tld-v29",
@@ -491,6 +492,7 @@
           "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle"
         ],
         "en": [
+          "📷 Essay photos up to 5 — WebP (PickleImageCompress) · Storage essays/{uid}/{postId} · customMetadata.visibility · device IndexedDB cache (tld_image_cache_v1) · gallery & lightbox (blur feather · ambient glow) · sw tld-v38",
           "🔐 Admin role via Custom Claim — getIdTokenResult().claims.admin === true → [user,admin], hardcoded email removed · sw tld-v36",
           "🔐 Blog Auth modal required (firebase-auth, pickle-toast, auth-ui, #authOverlay) · authorUid ownership · PIN modal removed · 🔒 private essays stored in Firestore visibility (owner-only) · one-tap 🌐↔🔒 · in-app browser guard (inapp-browser-guard) · unified Firestore rules (essays, user_profile/{uid}) · sw tld-v34",
           "👤 Author profile in IndexedDB tld_author_db & Firestore user_profile (project_keys) · one-tap public/private toggle · profile reuse toggle · sw tld-v29",
@@ -517,7 +519,7 @@
         "ko": [],
         "en": []
       },
-      "lastUpdated": "2026-12-19",
+      "lastUpdated": "2026-12-20",
       "tags": [
         "HTML5",
         "Glassmorphism",
@@ -526,7 +528,8 @@
         "Franklin",
         "IndexedDB",
         "Firestore",
-        "Firebase Auth"
+        "Firebase Auth",
+        "Firebase Storage"
       ],
       "commitSeries": [
         {
@@ -555,7 +558,11 @@
         },
         {
           "date": "12-19",
-          "count": 69
+          "count": 73
+        },
+        {
+          "date": "12-20",
+          "count": 7
         }
       ]
     }
@@ -803,6 +810,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1220-tld-essay-photos-webp-cache",
+      "date": "2026-12-20",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "긴 글 사진 최대 5장 · WebP 압축 · IndexedDB 캐시 · 갤러리 라이트박스 (tld-v38)",
+        "en": "Essay photos ×5 · WebP · IDB cache · lightbox (tld-v38)"
+      },
+      "detail": {
+        "ko": "여백의 기록 — write.html 사진 추가 칩(0/5·썸네일 WebP·KB) · PickleImageCompress(maxDim 1600·350KB 목표·JPEG 폴백) · Storage essays/{uid}/{postId} 업로드·삭제·customMetadata.visibility 공개/비공개 전환 · 기기 IndexedDB 캐시 tld_image_cache_v1(업로드 즉시 선저장·재방문 네트워크 0) · blog.html 본문 아래 가로 갤러리(블러 앰비언트 글로우·mask-composite 페더) · 풀스크린 라이트박스 · Storage rules 교차 서비스 firestore.get 403 확인 후 customMetadata 대체 · sw tld-v38 · i18n version 2(46키) · 라이브 390×844 47/47 PASS · main 커밋 109",
+        "en": "Essays — photo add chip on write.html (0/5 · WebP·KB thumbnails) · PickleImageCompress (maxDim 1600 · 350KB target · JPEG fallback) · Storage essays/{uid}/{postId} upload/delete/customMetadata.visibility toggle · device IndexedDB cache tld_image_cache_v1 (pre-saved on upload · zero network on revisit) · blog.html horizontal gallery below body (blur ambient glow · mask-composite feather) · fullscreen lightbox · Storage rules customMetadata fallback after cross-service firestore.get returned 403 · sw tld-v38 · i18n version 2 (46 keys) · live 390×844 47/47 PASS · main commit 109"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
     {
       "id": "tl-1219-ja-reels-connectors",
       "date": "2026-12-19",
