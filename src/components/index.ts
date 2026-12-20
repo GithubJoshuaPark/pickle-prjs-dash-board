@@ -25,6 +25,14 @@ export type { WeeklyChartProps } from './WeeklyChart';
 export { MoreSheet } from './MoreSheet';
 export type { MoreSheetProps } from './MoreSheet';
 
+export { FontSelectModal } from './FontSelectModal';
+export type { FontSelectModalProps } from './FontSelectModal';
+
+export { FontSizeBadge, FontSizeToggle } from './FontSizeToggle';
+export type { FontSizeBadgeProps, FontSizeToggleProps } from './FontSizeToggle';
+
+export { PwaSplash } from './PwaSplash';
+
 export { AuthModal } from './AuthModal';
 export type { AuthModalProps } from './AuthModal';
 

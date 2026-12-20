@@ -1,4 +1,5 @@
 import type { LangCode } from '../types/dashboard';
+import { FontSizeToggle } from './FontSizeToggle';
 import type { TFn } from './shared';
 
 export interface MoreSheetProps {
@@ -19,6 +20,12 @@ export interface MoreSheetProps {
   isSignedIn: boolean;
   email: string;
   showAdminBadge: boolean;
+  /** 현재 글씨체 이름 (#menuFontCurrent) — useFontSelect */
+  fontName: string;
+  /** 글자 크기 단계 · aria-label — useFontSize */
+  fontSizeStep: number;
+  fontSizeLabel: string;
+  onFontSizeCycle: () => void;
 }
 
 /**
@@ -45,6 +52,10 @@ export function MoreSheet({
   isSignedIn,
   email,
   showAdminBadge,
+  fontName,
+  fontSizeStep,
+  fontSizeLabel,
+  onFontSizeCycle,
 }: MoreSheetProps) {
   const isKo = lang !== 'en';
   const ctrlLabel = isKo ? '언어 · 글자 크기' : 'Language · Font Size';
@@ -79,8 +90,10 @@ export function MoreSheet({
             {ctrlLabel}
           </span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            {/* 글자 크기 컨트롤 자리 — 라이브에서는 PickleFontSize 가 마운트한다 (Step 4에서 이관) */}
-            <div className="more-font-slot"></div>
+            {/* 글자 크기 순환토글 — 라이브 PickleFontSize 가 .more-font-slot 에 마운트하던 자리 */}
+            <div className="more-font-slot">
+              <FontSizeToggle step={fontSizeStep} label={fontSizeLabel} onCycle={onFontSizeCycle} />
+            </div>
             <div className="lang-pill" role="group" aria-label="Language">
               <button type="button" id="btnKo" className={lang === 'ko' ? 'active' : undefined} onClick={() => onSetLang('ko')}>
                 한
@@ -95,7 +108,7 @@ export function MoreSheet({
         <button type="button" className="menu-btn" id="menuFontSelect" onClick={onFontSelect}>
           ✍️ <span id="menuFontLabel">글씨체 변경</span> ·{' '}
           <strong id="menuFontCurrent" style={{ color: 'var(--accent)' }}>
-            개구쟁이
+            {fontName}
           </strong>
         </button>
         <button type="button" className="menu-btn" id="menuTheme" onClick={onToggleTheme}>
