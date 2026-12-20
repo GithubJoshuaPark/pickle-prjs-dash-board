@@ -33,3 +33,37 @@ export {
   KEY_COPY_TOAST_MS,
 } from './useKeyCopy';
 export type { KeyCopyToastState, UseKeyCopyResult } from './useKeyCopy';
+
+export {
+  useFontSelect,
+  findFont,
+  injectFontSelectAssets,
+  FONT_SELECT_STORAGE_KEY,
+  FONT_SELECT_DEFAULT_ID,
+  FONT_SELECT_CSS_VAR,
+  FONT_SELECT_SCALE_VAR,
+  FONT_SELECT_GOOGLE_FONTS_URL,
+  FONT_SELECT_FONTS,
+} from './useFontSelect';
+export type { FontOption, UseFontSelectOptions, UseFontSelectResult } from './useFontSelect';
+
+export {
+  useFontSize,
+  applyFontSizeToSubtree,
+  fontSizeLabel,
+  fontSizeBadgeText,
+  FONT_SIZE_STEPS,
+  FONT_SIZE_STORAGE_KEY,
+  FONT_SIZE_BASE_EXCLUDE,
+  FONT_SIZE_DASHBOARD_EXCLUDE,
+} from './useFontSize';
+export type { FontSizeBadgeState, UseFontSizeOptions, UseFontSizeResult } from './useFontSize';
+
+export {
+  usePrjBtnStyle,
+  initPrjBtnStyle,
+  playSolTone,
+  spawnWaterSkip,
+  PRJ_BTN_DEFAULT_OPTIONS,
+} from './usePrjBtnStyle';
+export type { PrjBtnStyleOptions } from './usePrjBtnStyle';
