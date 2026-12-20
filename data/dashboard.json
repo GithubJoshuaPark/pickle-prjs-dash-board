@@ -117,7 +117,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-20",
-      "commitsCount": 196,
+      "commitsCount": 197,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -128,6 +128,7 @@
       },
       "highlights": {
         "ko": [
+          "HTML/CSS/JS 분리 — index.html 7,930줄 → css/daily-express.css(2,678) · js/daily-express-app.js(4,742) · js/daily-express-ui-init.js · js/daily-express-fallback.js(build.py 생성 · 내장 DATA 143 · I18N_BUILTIN) · index.html 순수 마크업 460줄 · sw daily-express-sw-v25 · 390×844 로컬·라이브 29/29 PASS",
           "롬 5:8 말씀 표현 4개 확장 — Show it through actions · Take the fall for someone(EN 142~143) · 行動で示す · 身代わりになる(JA 301~302) · JA 302(총 445) · 신경망 MP3 890개 · Firestore·Storage 동기화 · sw daily-express-sw-v24",
           "일본어 접속사 10개 확장 — Facebook Reels Gari Gari(そして·でも·だから·も·なぜなら·または·それから·ところで·例えば·実は · id 291~300) · JA 300(총 441) · 신경망 MP3 882개 · Firestore·Storage 동기화 · sw daily-express-sw-v23",
           "Firebase(joshua-24f46) 캐시 고도화 — Storage MP3 IndexedDB(de_audio_cache_v1) 영구 캐시·Firestore expressions(meta+track_en·track_ja) 1회 읽기·localStorage de_expressions_cache_v1·실패 시 data/expressions.json→내장 DATA 폴백·SW v21",
@@ -152,6 +153,7 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "HTML/CSS/JS split — index.html 7,930 lines → css/daily-express.css (2,678) · js/daily-express-app.js (4,742) · js/daily-express-ui-init.js · js/daily-express-fallback.js (build.py generated · DATA 143 · I18N_BUILTIN) · index.html markup 460 lines · sw daily-express-sw-v25 · 390×844 local & live 29/29 PASS",
           "Romans 5:8 expressions +4 — Show it through actions · Take the fall for someone (EN 142–143) · 行動で示す · 身代わりになる (JA 301–302) · JA 302 (445 total) · 890 neural MP3s · Firestore & Storage sync · sw daily-express-sw-v24",
           "Japanese connectors +10 — Facebook Reels Gari Gari (そして·でも·だから·も·なぜなら·または·それから·ところで·例えば·実は, id 291–300) · JA 300 (441 total) · 882 neural MP3s · Firestore & Storage sync · sw daily-express-sw-v23",
           "Firebase cache upgrade — IndexedDB de_audio_cache_v1 MP3 cache, Firestore expressions (meta + track_en/track_ja), localStorage de_expressions_cache_v1, static JSON → embedded DATA fallback, SW v21",
@@ -220,7 +222,7 @@
         },
         {
           "date": "12-20",
-          "count": 1
+          "count": 2
         }
       ],
       "goalProgress": {
@@ -845,6 +847,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1220-de-html-css-js-split",
+      "date": "2026-12-20",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "HTML/CSS/JS 분리 · build.py 폴백 생성기 · sw v25",
+        "en": "HTML/CSS/JS Split · build.py Fallback Generator · sw v25"
+      },
+      "detail": {
+        "ko": "Daily Express — 7,930줄 단일 index.html 분리: css/daily-express.css(2,678줄) · js/daily-express-app.js(4,742줄) · js/daily-express-ui-init.js(스플래시·FontSelect·PrjBtnStyle·PickleFontSize·SW 등록) · js/daily-express-fallback.js(build.py 생성 · 내장 DATA 143 · BROWSE_KEYWORDS · I18N_BUILTIN v1) · index.html 순수 마크업 460줄 · build.py는 fallback만 재생성 · sw daily-express-sw-v25(CORE_ASSETS에 css·js 4개 추가) · validate_i18n.py scan js/daily-express-app.js · embed_html js/daily-express-fallback.js · validate_deck 0건(445표현 · MP3 890) · validate_i18n --all PASS · raw 12파일 HTTP 200·MD5 일치 · 라이브 390×844 29/29 PASS(콘솔 에러 0 · 가로 넘침 0px) · main 커밋 197",
+        "en": "Daily Express — split the 7,930-line single index.html: css/daily-express.css (2,678 lines) · js/daily-express-app.js (4,742 lines) · js/daily-express-ui-init.js (splash · FontSelect · PrjBtnStyle · PickleFontSize · SW register) · js/daily-express-fallback.js (build.py generated · built-in DATA 143 · BROWSE_KEYWORDS · I18N_BUILTIN v1) · index.html pure markup 460 lines · build.py regenerates fallback only · sw daily-express-sw-v25 (css & 3 js added to CORE_ASSETS) · validate_i18n.py scan js/daily-express-app.js · embed_html js/daily-express-fallback.js · validate_deck 0 issues (445 expressions · 890 MP3s) · validate_i18n --all PASS · raw 12 files HTTP 200 & MD5 match · live 390×844 29/29 PASS (0 console errors · 0px overflow) · main commit 197"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1220-emoji-decorator",
       "date": "2026-12-20",
