@@ -2,10 +2,22 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0b8f7a" />
     <meta name="robots" content="noindex" />
-    <title>Pickle Projects Dashboard — Vite + React + TS (Step 1)</title>
+    <title>Pickle Projects Dashboard — Vite + React + TS (Step 2)</title>
+    <!-- 첫 페인트 전 테마 적용 (라이브 index.html 과 같은 pickle-dash:theme-v1 키 · data-theme 속성) -->
+    <script>
+      try {
+        var t = localStorage.getItem('pickle-dash:theme-v1');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (_e) {}
+    </script>
+    <!-- 개구쟁이(Gaegu) 글씨체 — 라이브에서는 assets/font-select.js 가 불러온다 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>
