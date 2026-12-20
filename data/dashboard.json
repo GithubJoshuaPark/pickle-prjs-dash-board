@@ -466,7 +466,7 @@
       "visibility": "public",
       "createdAt": "2026-12-18",
       "updatedAt": "2026-12-20",
-      "commitsCount": 121,
+      "commitsCount": 128,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
@@ -477,6 +477,7 @@
       },
       "highlights": {
         "ko": [
+          "🏗️ HTML/CSS/JS 계층화(tld-v41) — index.html·blog.html·write.html 순수 마크업(397·270·230줄) · css/diary.css·blog.css·write.css(3,304줄) · js/diary-app.js·diary-ui-init.js·blog-app.js·write-app.js(4,541줄) · 3페이지 공용 js/tld-i18n-boot.js(44줄 · I18N_BUILTIN 통합) · sw tld-v41(css·js 8개 프리캐시) · validate_i18n scan/embed 갱신 · 라이브 390×844 37/37 PASS · main 커밋 128",
           "✨ 공통 이모지 데코레이터(emoji-decorator.js) — 한/영/일 키워드 1,579개(10분류) · 풍성하게/적당히(max/balanced) · 중복 방지 · 극단적 단순 팝업(openPopup) · 본체 유리판 카드 ✨ 버튼 · write.html ✨ 이모지 버튼 · i18n v4(57키) · sw tld-v40",
           "⚡ 지난 일기 1,000건+ 점진 로딩 — 초기 20건 + IntersectionObserver 센티넬 + 더 보기 · 사전 토큰화 검색(키워드·날짜 · 닮은 기록 칩 findSimilar >= 0.15 · 최대 2) · 여백의 기록 이어서 읽기 · 비슷한 여백 · 공통 모듈 text-similarity.js(역인덱스 TF-IDF · 1,200건 검색 0.2ms · findSimilar 0.7ms) · sw tld-v39",
           "📷 긴 글 사진 최대 5장 — WebP 압축(PickleImageCompress) · Storage essays/{uid}/{postId} · customMetadata.visibility · 기기 IndexedDB 캐시(tld_image_cache_v1) · 가로 갤러리·라이트박스(블러 페더·앰비언트 글로우) · sw tld-v38",
@@ -502,6 +503,7 @@
           "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle"
         ],
         "en": [
+          "🏗️ HTML/CSS/JS layering (tld-v41) — index.html · blog.html · write.html pure markup (397 · 270 · 230 lines) · css/diary.css · blog.css · write.css (3,304 lines) · js/diary-app.js · diary-ui-init.js · blog-app.js · write-app.js (4,541 lines) · shared js/tld-i18n-boot.js (44 lines · I18N_BUILTIN unified) · sw tld-v41 (8 css/js precached) · validate_i18n scan/embed updated · live 390×844 37/37 PASS · main commit 128",
           "✨ Shared emoji decorator (emoji-decorator.js) — 1,579 KO/EN/JA keywords (10 categories) · max/balanced · duplicate-safe · minimal popup (openPopup) · diary card ✨ button · write.html ✨ emoji button · i18n v4 (57 keys) · sw tld-v40",
           "⚡ Past diary 1,000+ lazy load — first 20 + IntersectionObserver sentinel + More · pre-tokenized search (keyword/date · similar chips findSimilar >= 0.15, max 2) · blog related essays · shared text-similarity.js (inverted-index TF-IDF · 1,200-doc search 0.2ms · findSimilar 0.7ms) · sw tld-v39",
           "📷 Essay photos up to 5 — WebP (PickleImageCompress) · Storage essays/{uid}/{postId} · customMetadata.visibility · device IndexedDB cache (tld_image_cache_v1) · gallery & lightbox (blur feather · ambient glow) · sw tld-v38",
@@ -576,7 +578,7 @@
         },
         {
           "date": "12-20",
-          "count": 19
+          "count": 26
         }
       ]
     }
@@ -847,6 +849,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1220-tld-html-css-js-split",
+      "date": "2026-12-20",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "HTML/CSS/JS 계층화 · 공용 tld-i18n-boot.js · sw tld-v41",
+        "en": "HTML/CSS/JS Split · Shared tld-i18n-boot.js · sw tld-v41"
+      },
+      "detail": {
+        "ko": "세 줄 일기 — index.html(5,239줄)·blog.html(2,097줄)·write.html(1,492줄) 분리: css/diary.css(1,730줄)·css/blog.css(943줄)·css/write.css(631줄) · js/diary-app.js(2,959줄)·js/diary-ui-init.js(130줄)·js/blog-app.js(852줄)·js/write-app.js(600줄) · 3페이지 공용 js/tld-i18n-boot.js(44줄 · I18N_BUILTIN + initTldI18n 통합) · HTML은 순수 마크업(397·270·230줄 · 헤드 FOUC 인라인만) · sw tld-v41(css 3·js 5 프리캐시 추가) · validate_i18n.py scan(3 HTML + 4 JS)·embed_html(js/tld-i18n-boot.js) · validate_i18n --all PASS · RTDB /i18n/three-lines-diary version 4 verify PASS · raw 21파일 HTTP 200·MD5 일치 · 라이브 390×844 37/37 PASS(콘솔 에러 0 · 가로 넘침 0px) · main 커밋 128",
+        "en": "Three Lines Diary — split index.html (5,239 lines) · blog.html (2,097) · write.html (1,492): css/diary.css (1,730) · css/blog.css (943) · css/write.css (631) · js/diary-app.js (2,959) · js/diary-ui-init.js (130) · js/blog-app.js (852) · js/write-app.js (600) · shared js/tld-i18n-boot.js (44 lines · I18N_BUILTIN + initTldI18n unified) · HTML pure markup (397 · 270 · 230 lines · head FOUC inline only) · sw tld-v41 (3 css & 5 js added to ASSETS) · validate_i18n.py scan (3 HTML + 4 JS) · embed_html (js/tld-i18n-boot.js) · validate_i18n --all PASS · RTDB /i18n/three-lines-diary version 4 verify PASS · raw 21 files HTTP 200 & MD5 match · live 390×844 37/37 PASS (0 console errors · 0px overflow) · main commit 128"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
     {
       "id": "tl-1220-de-html-css-js-split",
       "date": "2026-12-20",
