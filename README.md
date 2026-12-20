@@ -152,6 +152,17 @@ git fetch origin && git merge origin/main && git push origin dev   # main → de
 - `main` 브랜치 루트(`/`)를 **GitHub Pages** 소스로 연결해 정적 배포합니다. `main`은 소유자가 PR을 머지할 때만 바뀌고, 머지 후 `data/dashboard.json`이 갱신되거나 새 커밋이 저장소에 올라가면 대시보드 접속 시 자동으로 최신 상태가 반영됩니다.
 - 배포·검증 절차와 디자인 원칙은 `.agents/rules/`와 `.agents/skills/`에 있습니다. 에이전트는 `AGENTS.md`부터 읽습니다.
 
+### 4.2 React + Vite 전환 골격 (Step 1 · 2026-12-20)
+
+《Pickle Projects Dashboard》를 **Vite + React + TypeScript**로 단계 전환(Step 1~5)하는 첫 단계로, 라이브 앱(`index.html` · `css/` · `js/` · `assets/` · `data/`)은 그대로 두고 전환용 골격만 추가했습니다 — `package.json` · `tsconfig.json` · `vite.config.ts`(`base: '/pickle-prjs-dash-board/'` · `build.rollupOptions.input: 'index.vite.html'`) · `index.vite.html` · `src/main.tsx` · `src/App.tsx`(대시보드 메타/상태 확인용 최소 셸) · `src/styles.css` · `src/vite-env.d.ts`. Vite 엔트리가 `index.html`이 아니라 `index.vite.html`이므로 `main`에 머지돼도 GitHub Pages 라이브는 지금처럼 `index.html`을 서빙합니다(Step 5에서 `index.html`로 교체). **`.github/workflows/ci-vite.yml`** 은 `dev` push와 `main` 대상 PR마다 Node 22로 `npm install`(`package-lock.json`이 없어 `npm ci` 대신) → `npm run typecheck` → `npm run build` → `test -d dist` · `ls -la dist/assets` 를 실행하는 검증 전용 CI입니다(배포·Pages 설정은 건드리지 않음). `node_modules/` · `dist/` · `.vite/` 는 `.gitignore`로 제외합니다.
+
+```bash
+npm install
+npm run dev        # Vite 개발 서버 → http://localhost:5173/pickle-prjs-dash-board/index.vite.html
+npm run typecheck  # tsc --noEmit
+npm run build      # tsc --noEmit && vite build → dist/
+```
+
 ---
 
 ## 5. Firestore 보안 규칙 (2026-12-19 일원화 · 정본 `firebase/firestore.rules`)
