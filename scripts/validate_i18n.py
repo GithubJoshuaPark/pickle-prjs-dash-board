@@ -51,9 +51,10 @@ PROJECTS: dict[str, dict] = {
         "repo": "DailyEnglishExpress",
         "dirs": ["english-expressions-practice", "DailyEnglishExpress"],
         "file": "data/daily-english-express_i18n.json",
-        "scan": ["index.html", "build.py"],
+        "scan": ["js/daily-express-app.js"],
         "ref_mode": "t",
-        "embed_html": [],  # index.html 은 build.py 산출물 — python3 build.py 가 정본 JSON 을 내장 사본으로 심는다
+        # js/daily-express-fallback.js 는 build.py 산출물 — python3 build.py 가 정본 JSON 을 내장 사본으로 심는다
+        "embed_html": ["js/daily-express-fallback.js"],
     },
     "pickle-prjs-dash-board": {
         "repo": "pickle-prjs-dash-board",
@@ -322,19 +323,25 @@ def _extract_builtin_json(text: str):
 def validate_builtin_sync(project_id: str, payload: dict, project_dir: Path) -> tuple[list[str], str]:
     """HTML/JS 안의 내장 i18n 사전(`const I18N_BUILTIN = {...};`)이 data 정본과 같은 내용인지 확인한다.
 
+    대상은 `scan` + `embed_html` 파일(예: Dashboard `js/dashboard-app.js`, Daily Express
+    `js/daily-express-fallback.js`) 중 `const I18N_BUILTIN = {...};` 선언을 가진 파일이다.
     내장 사전이 없는 파일은 건너뛴다(skip). 있으면 version/updatedAt 을 뺀 내용 지문이 정본과
     같아야 한다(문자열이 바뀌었는데 내장 사본을 갱신하지 않은 경우 FAIL).
     """
     info = PROJECTS[project_id]
     errors: list[str] = []
     state = "skip"
-    for rel in info.get("scan", []):
+    rels: list[str] = []
+    for rel in list(info.get("scan", [])) + list(info.get("embed_html", [])):
+        if rel not in rels:
+            rels.append(rel)
+    for rel in rels:
         path = project_dir / rel
-        if not path.exists() or path.suffix not in (".html", ".js"):
+        if not path.exists():
             continue
         text = path.read_text(encoding="utf-8", errors="replace")
-        if "I18N_BUILTIN" not in text:
-            continue
+        if not BUILTIN_JSON_RE.search(text):
+            continue  # 이 파일에는 내장 i18n 사전 선언이 없다
         embedded = _extract_builtin_json(text)
         if embedded is None:
             errors.append(f"{rel}: 내장 i18n 사전(const I18N_BUILTIN = {{...}};)을 JSON 으로 파싱하지 못했습니다.")
