@@ -105,7 +105,10 @@ pickle-prjs-dash-board/
 ├── .github/workflows/
 │   ├── ci-vite.yml                # dev push · main PR → Node 22 npm ci → typecheck → build (검증 전용 · 배포 안 함)
 │   ├── deploy-pages.yml           # main push · workflow_dispatch → npm ci → typecheck → build → configure-pages@v5 → upload-pages-artifact@v3(dist) → deploy-pages@v4
-│   └── deploy-functions.yml       # main push(functions/** · firebase.json · .firebaserc · 워크플로우) 시 Functions 자동 배포 (§5.5)
+│   ├── deploy-functions.yml       # main push(functions/** · firebase.json · .firebaserc · 워크플로우) 시 Functions 자동 배포 (§5.5)
+│   ├── deploy-firestore-rules.yml # main push(firebase/firestore.rules · firebase.json · .firebaserc · 워크플로우) 시 Firestore 규칙 자동 배포 (§5.5)
+│   ├── deploy-storage-rules.yml   # main push(firebase/storage.rules · firebase.json · .firebaserc · 워크플로우) 시 Storage 규칙 자동 배포 (§5.5)
+│   └── deploy-rtdb-rules.yml      # main push(firebase/database.rules.json · firebase.json · .firebaserc · 워크플로우) 시 RTDB 규칙 자동 배포 (§5.5)
 ├── functions/
 │   ├── package.json               # firebase-admin ^12.7.0 · firebase-functions ^6 (2nd Gen) · node 22
 │   ├── package-lock.json          # npm ci 잠금 (GitHub Actions 배포용)
@@ -602,6 +605,9 @@ Firebase `joshua-24f46` 의 **Admin 전용 2nd Gen Functions** 골격과 **Custo
 | `scripts/firebase_set_admin_claim.py` | Auth Custom Claim 조회(`--get`) · 설정(`--set`, 기존 다른 claim 유지) · 검증(`--verify`) · `--dry-run` · `--json-out`. 대상 이메일은 `--email` 또는 환경변수 `ADMIN_EMAIL` 로 받는다(소스에 이메일 하드코딩 없음) |
 | `scripts/firebase_storage_cors.py` | Storage 버킷 `joshua-24f46.firebasestorage.app` CORS 조회(`--get`) · 기본값 설정(`--set`, 이미 같으면 변경 없음) · 검증(`--verify`) · `--dry-run` |
 | `.github/workflows/deploy-functions.yml` | `main` 푸시(`paths`: `functions/**` · `firebase.json` · `.firebaserc` · 워크플로우 파일) 또는 `workflow_dispatch` 시 Node 22(Firebase CLI `@latest` 요구 >=22 · Functions 런타임은 nodejs22) → `npm ci` → `google-github-actions/auth@v2` → `firebase deploy --only functions --project joshua-24f46 --non-interactive --force` 자동 배포 |
+| `.github/workflows/deploy-firestore-rules.yml` | 같은 패턴(Node 22 · `google-github-actions/auth@v2` · 시크릿 `FIREBASE_SERVICE_ACCOUNT_JOSHUA_24F46` · 없으면 건너뜀). `paths`: `firebase/firestore.rules` · `firebase.json` · `.firebaserc` · 워크플로우 파일 → `npx --yes firebase-tools@latest deploy --only firestore:rules --project joshua-24f46 --non-interactive --force`. `concurrency`: `deploy-firestore-rules-joshua-24f46` |
+| `.github/workflows/deploy-storage-rules.yml` | 같은 패턴. `paths`: `firebase/storage.rules` · `firebase.json` · `.firebaserc` · 워크플로우 파일 → `--only storage`. `concurrency`: `deploy-storage-rules-joshua-24f46` |
+| `.github/workflows/deploy-rtdb-rules.yml` | 같은 패턴. `paths`: `firebase/database.rules.json` · `firebase.json` · `.firebaserc` · 워크플로우 파일 → `--only database`. `concurrency`: `deploy-rtdb-rules-joshua-24f46` |
 
 **Functions (`functions/index.js`)**
 
@@ -640,6 +646,7 @@ python3 scripts/firebase_storage_cors.py --verify
 **Functions 배포 — GitHub Actions(자동) · 로컬 맥(수동)**
 
 - **자동(권장)**: `main` 에 `functions/**`·`firebase.json`·`.firebaserc`·워크플로우가 푸시되면 `.github/workflows/deploy-functions.yml` 이 배포한다. **처음 1회 저장소 소유자가** GitHub 저장소 → **Settings → Secrets and variables → Actions → New repository secret** 에서 Name `FIREBASE_SERVICE_ACCOUNT_JOSHUA_24F46`, Value 에 서비스 계정 키 JSON(`joshua-24f46-adminsdk.json`) 내용 전체를 등록한다(소유자 전용 메뉴이므로 에이전트는 열지 않는다). 시크릿이 없으면 배포 단계만 건너뛰고 `::warning::` + Step Summary 안내를 남긴다. 수동 실행은 Actions 탭 → `Deploy Firebase Functions` → `Run workflow`.
+- **보안 규칙 3종 자동 배포(2026-12-20)**: 같은 시크릿·Node 22·`google-github-actions/auth@v2` 패턴으로 `deploy-firestore-rules.yml`(Firestore) · `deploy-storage-rules.yml`(Storage) · `deploy-rtdb-rules.yml`(RTDB)가 각각 독립 워크플로우로 돈다 — 트리거 `paths`와 `concurrency` 그룹이 워크플로우마다 달라 서로 충돌하지 않는다(`cancel-in-progress: false` · `workflow_dispatch` 포함). 수동 실행은 Actions 탭 → `Deploy Firestore Rules` / `Deploy Storage Rules` / `Deploy RTDB Rules` → `Run workflow`.
 - **로컬 맥(수동)**: Node 22 이상에서 `npm install -g firebase-tools` → `firebase login` → 저장소 루트에서
 
 ```bash
@@ -677,7 +684,7 @@ firebase deploy --only functions --project joshua-24f46 --force
 |---|---|---|
 | 1. 작업 | 에이전트 | 항상 **`dev` 브랜치**에서만 작업하고 `git push origin dev` 한다. **`main` 직접 커밋·푸시 금지.** 셸 푸시가 막히면 GitHub 웹 업로드도 `https://github.com/GithubJoshuaPark/pickle-prjs-dash-board/upload/dev`(하위 폴더 `/upload/dev/data` 등)로 **`dev`에만** 올린다 — `/upload/main`은 쓰지 않는다 |
 | 2. PR | 에이전트 | 작업 완료 후 **`dev → main` Pull Request 생성**까지 올린다. `gh pr create --base main --head dev …`, 막히면 브라우저 `https://github.com/GithubJoshuaPark/pickle-prjs-dash-board/compare/main...dev`. PR 본문에 변경 파일·커밋 해시·검증 결과(raw MD5 · HTTP 200)를 적는다 |
-| 3. 머지·배포 | 소유자(Joshua) | PR을 확인한 뒤 `main`으로 머지한다. 머지되면 GitHub Actions `Deploy to GitHub Pages`(`.github/workflows/deploy-pages.yml`)가 `npm ci` → `npm run typecheck` → `npm run build` → `upload-pages-artifact@v3`(`path: dist`) → `deploy-pages@v4`로 Pages 에 배포하고, `functions/**`·`firebase.json`·`.firebaserc`·워크플로우 파일이 바뀐 경우 `Deploy Firebase Functions`가 함께 돈다. **에이전트는 PR을 머지하지 않고 배포도 하지 않는다** |
+| 3. 머지·배포 | 소유자(Joshua) | PR을 확인한 뒤 `main`으로 머지한다. 머지되면 GitHub Actions `Deploy to GitHub Pages`(`.github/workflows/deploy-pages.yml`)가 `npm ci` → `npm run typecheck` → `npm run build` → `upload-pages-artifact@v3`(`path: dist`) → `deploy-pages@v4`로 Pages 에 배포하고, `functions/**`·`firebase/**`·`firebase.json`·`.firebaserc`·워크플로우 파일이 바뀐 경우 해당 Firebase 워크플로우(`Deploy Firebase Functions` · `Deploy Firestore Rules` · `Deploy Storage Rules` · `Deploy RTDB Rules`)가 함께 돈다. **에이전트는 PR을 머지하지 않고 배포도 하지 않는다** |
 | 4. 역머지 | 에이전트 | 소유자가 배포 완료를 알리면 `git fetch origin && git checkout dev && git merge origin/main && git push origin dev`로 `main → dev`를 머지해 다음 작업을 준비한다 |
 
 - 검증 시점: `dev`에 올린 직후에는 `raw.githubusercontent.com/GithubJoshuaPark/pickle-prjs-dash-board/dev/<path>`로 HTTP 200·MD5를 확인하고, `main` 기준 raw·라이브 Pages는 머지·배포 뒤에 확인한다(§6 5단계, 규칙 E).
