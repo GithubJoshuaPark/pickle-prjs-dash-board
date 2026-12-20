@@ -27,7 +27,7 @@ Joshua님의 **지식 증강 → 경험·직관 기반 프로젝트 생성·고�
 - **사전 토큰화 검색 · 코사인 유사도 (`assets/text-similarity.js`, `window.PickleTextSimilarity`, 2026-12-20)**: 의존성 0 공통 모듈 — 한국어 조사·어미 경량 정리 + 한글 2글자 바이그램 + 영문 소문자 + 숫자 토큰화, 역인덱스(`token → Map<id, tf>`) TF-IDF 검색(`search`, 키워드·날짜), 1건 증분 `upsert`/`remove`, 공통 토큰 후보만 추리는 `findSimilar(targetId, {topK, minScore})` 코사인 유사도. 《세 줄 일기》가 지난 일기 1,000건+ 점진 로딩·검색·닮은 기록 칩과 《여백의 기록》 `이어서 읽기 · 비슷한 여백`에 사용합니다(두 저장소 동일 MD5). 파일 하나만 복사해 다른 프로젝트에서 그대로 씁니다
 - **모바일 & PWA**: 390px 모바일 우선 설계, 더블 탭 확대 방지, 홈 화면 아이콘 4종, iOS 네이티브 스플래시 12종(light/dark × 6해상도) + 앱 내 2단 스플래시, `PrjBtnStyle` 투명 유리 버튼
 - **Firebase 데이터 캐시(2026-12-19)**: `localStorage` `pickle-dash:data-cache-v1`(즉시 렌더) → Firestore `dashboard/current` (metaKey 비교·1회 읽기) → 실패/미적재 시 `data/dashboard.json` 정적 폴백. 적재는 `scripts/sync_firebase_dashboard.py`(`--dry-run` 지원 · contentHash 같으면 건너뜀)
-- **UI i18n (2026-12-19)**: UI 문구 정본은 `data/pickle-prjs-dash-board_i18n.json`(ko/en 80키)이고 `assets/rtdb-i18n.js`가 ① 기기 `localStorage` 캐시(`pickle-prjs-dash-board_i18n_v1`) 동기 로드 → ② Firebase RTDB `/i18n/pickle-prjs-dash-board` 버전 비교 후 최신 strings → ③ `./data/pickle-prjs-dash-board_i18n.json` 정적 폴백 → ④ `js/dashboard-app.js` 내장 `I18N_BUILTIN` 순으로 적용한다. 검증·RTDB 동기화 스크립트 `scripts/validate_i18n.py`·`scripts/sync_rtdb_i18n.py`(요청하신 `--validate`·`--bump`·`--diff`·`--deploy`·`--verify`·`--embed`)는 3개 프로젝트 공용이며 `DailyEnglishExpress`·`ThreeLinesDiary`에도 같은 사본이 있습니다.
+- **UI i18n (2026-12-19)**: UI 문구 정본은 `data/pickle-prjs-dash-board_i18n.json`(ko/en 80키)이고 `assets/rtdb-i18n.js`가 ① 기기 `localStorage` 캐시(`pickle-prjs-dash-board_i18n_v1`) 동기 로드 → ② Firebase RTDB `/i18n/pickle-prjs-dash-board` 버전 비교 후 최신 strings → ③ `./data/pickle-prjs-dash-board_i18n.json` 정적 폴백 → ④ 빌드 번들 사본(`useRtdbI18n.ts`가 `data/pickle-prjs-dash-board_i18n.json`을 import) 순으로 적용한다. 검증·RTDB 동기화 스크립트 `scripts/validate_i18n.py`·`scripts/sync_rtdb_i18n.py`(요청하신 `--validate`·`--bump`·`--diff`·`--deploy`·`--verify`·`--embed`)는 3개 프로젝트 공용이며 `DailyEnglishExpress`·`ThreeLinesDiary`에도 같은 사본이 있습니다.
 - **Firebase 보안 규칙 관리(2026-12-19)**: `firebase/` 의 3개 파일(Firestore · Storage · RTDB 라이브 규칙 백업)과 `scripts/firebase_*_rules.py` 3종(`--get` / `--pull` / `--diff` / `--dry-run` / `--deploy --yes`). 자세한 사용법은 아래 §6
 - **Firebase Functions(Admin 가드) · Custom Claim · Storage CORS(2026-12-19)**: `functions/` 2nd Gen Callable `adminHealth` · `syncAdminClaim`(리전 `asia-northeast3`, `admin: true` Custom Claim 전용 `requireAdmin` 가드 · 런타임 `nodejs22`) + `firebase.json` · `.firebaserc` + `.github/workflows/deploy-functions.yml`(main 푸시 시 자동 배포) + `scripts/firebase_set_admin_claim.py`(claim `--get` / `--set` / `--verify`) · `scripts/firebase_storage_cors.py`(CORS `--get` / `--set` / `--verify`). 자세한 사용법은 아래 §7
 
@@ -47,7 +47,7 @@ flowchart LR
   GH --> UI
 ```
 
-- 빌드 도구·프레임워크·Service Worker가 없는 정적 웹 앱입니다. 2026-12-20에 3,540줄 `index.html` 하나를 **HTML/CSS/JS로 분리**했습니다 — `index.html`(마크업 334줄 · `<head>` FOUC 방지 인라인 스크립트) + `css/dashboard.css`(1,501줄) + `js/dashboard-app.js`(1,663줄) + `js/dashboard-ui-init.js`(58줄) + `assets/*.js` 공통 모듈.
+- **React 19 + Vite 6 + TypeScript** 앱입니다(2026-12-20 Step 5에서 라이브 전환 완료). 정본 소스는 유일한 Vite 엔트리 `index.html`(`<div id="root">` + `/src/main.tsx` · OG/Twitter·PWA 메타 · 첫 페인트 테마 스크립트)과 `src/**`(`App.tsx` · `components/` · `hooks/` · `styles/` · `types/` · `config/`)입니다. `npm run build`가 `dist/`(`index.html` + `assets/index-<hash>.js` · `css` + `public/` 정적 자산 미러)를 만들고, `.github/workflows/deploy-pages.yml`이 `dist/`를 GitHub Pages로 배포합니다. Service Worker는 없고 데이터 캐시는 `localStorage`입니다. 루트 `assets/`(공통 복사용 모듈 카탈로그)·`data/`(정본 JSON)은 다른 프로젝트를 위해 보존합니다.
 - 모든 데이터는 `data/dashboard.json` 한 파일(`meta` · `projects` · `learning` · `tasks` · `timeline` · `calendarEvents` · `weeklyLearning`)에 모읍니다.
 - 상세 스키마·DOM ID·`localStorage` 키는 [`AGENTS.md`](AGENTS.md)가 정본입니다.
 
@@ -57,11 +57,23 @@ flowchart LR
 
 ```text
 pickle-prjs-dash-board/
-├── index.html                 # 2탭 모바일 우선 대시보드 마크업 (FOUC 방지 인라인 스크립트 + css/js 연결)
-├── css/dashboard.css          # 스타일시트 전문 (라이트/다크 · 레이아웃 · 시트 · 모달 · 스플래시 · 모션)
-├── js/
-│   ├── dashboard-app.js       # 메인 앱 스크립트 (전역 상태 · I18N_BUILTIN · 렌더 · 시트 · GitHub 라이브 동기화 · init())
-│   └── dashboard-ui-init.js   # 초기화 (PWA 스플래시 타이머 · PickleFontSize · PrjBtnStyle · FontSelect)
+├── index.html                 # ★ 유일한 Vite 엔트리 (OG/Twitter · PWA 메타 · iOS 스플래시 12종 · 첫 페인트 테마 스크립트 + #root + /src/main.tsx)
+├── package.json               # React 19 · Vite 6 · TypeScript 5.7 · scripts dev/build/typecheck/preview
+├── package-lock.json          # npm ci 잠금 (CI · deploy-pages.yml)
+├── tsconfig.json              # strict · jsx react-jsx · noEmit · include ["src"]
+├── vite.config.ts             # base '/pickle-prjs-dash-board/' · build.outDir 'dist'
+├── src/                       # ★ React + TypeScript 소스
+│   ├── main.tsx               # createRoot(#root) · 스타일 import (dashboard→font-size→prj-btn→font-select→styles)
+│   ├── App.tsx                # 탭·검색·좋아요·GitHub 라이브 커밋·접힘·시트·토스트 조합
+│   ├── components/            # Header · HeroKpis · ProjectsSection · DetailSheet · TimelineSection · ExtraLists · CalendarChart · WeeklyChart · MoreSheet · AuthModal · InAppGuard · KeyCopyToast · PwaSplash · FontSelectModal · FontSizeToggle
+│   ├── hooks/                 # useAuth · useDashboardData · useFontSelect · useFontSize · useKeyCopy · usePrjBtnStyle · useRtdbI18n · useTheme
+│   ├── styles/                # dashboard.css · font-size.css · prj-btn.css · font-select.css
+│   ├── types/                 # dashboard.ts · globals.d.ts
+│   ├── config/firebase.ts     # 공개 웹 설정(joshua-24f46) · Firestore REST · RTDB /i18n 주소
+│   └── styles.css             # Gaegu 기본 --app-font
+├── public/                    # Vite 정적 자산 — 빌드 시 dist/ 로 그대로 복사
+│   ├── assets/                # 루트 assets/ 미러 (공통 모듈 13종 + og-thumbnail.png + splash/ 12종)
+│   └── data/                  # 루트 data/ 미러 (dashboard.json · pickle-prjs-dash-board_i18n.json)
 ├── firebase.json              # Firebase CLI 설정 (functions · firestore · storage · database 규칙 경로)
 ├── .firebaserc                # 기본 프로젝트 joshua-24f46
 ├── functions/                 # Firebase Functions 2nd Gen (nodejs22 · asia-northeast3)
@@ -70,9 +82,12 @@ pickle-prjs-dash-board/
 │   ├── package-lock.json      # npm ci 잠금
 │   └── .gitignore             # node_modules/ · 로그 · .env 제외
 ├── .github/workflows/
+│   ├── ci-vite.yml            # dev push · main PR → Node 22 npm ci → typecheck → build (검증 전용)
+│   ├── deploy-pages.yml       # main push · workflow_dispatch → npm ci → typecheck → build → Pages artifact(dist) 배포
 │   └── deploy-functions.yml   # main 푸시(functions/** · firebase.json · .firebaserc · 워크플로우) 시 Functions 자동 배포
-├── data/
-│   └── dashboard.json         # 프로젝트·학습·Task·타임라인 통합 데이터
+├── data/                      # ★ 정본 데이터 (보존 · public/data/ 와 같은 내용 유지)
+│   ├── dashboard.json         # 프로젝트·학습·Task·타임라인 통합 데이터
+│   └── pickle-prjs-dash-board_i18n.json  # UI i18n 정본 (ko/en 80키)
 ├── firebase/
 │   ├── firestore.rules        # Firestore 라이브 보안 규칙 그대로 (백업 · 배포 원본)
 │   ├── storage.rules          # Storage 라이브 보안 규칙 그대로 (백업 · 배포 원본)
@@ -80,7 +95,7 @@ pickle-prjs-dash-board/
 ├── scripts/
 │   ├── validate_tokens.py     # 명사형 토큰화 검증·정규화 (표준 라이브러리)
 │   ├── sync_firebase_dashboard.py  # dashboard.json → Firestore dashboard/current
-│   ├── firebase_rules_common.py    # Firebase 규칙 공통 모듈(서비스 계정 토큰 · HTTP · diff · 경로)
+│   ├── firebase_rules_common.py    # Firebase 규칙 공통 모듈
 │   ├── firebase_firestore_rules.py # Firestore 규칙 관리 CLI
 │   ├── firebase_storage_rules.py   # Storage 규칙 관리 CLI
 │   ├── firebase_rtdb_rules.py      # RTDB 규칙 관리 CLI
@@ -88,29 +103,13 @@ pickle-prjs-dash-board/
 │   ├── firebase_storage_cors.py    # Storage 버킷 CORS 관리 CLI (--get / --set / --verify)
 │   ├── validate_i18n.py       # 3개 프로젝트 i18n 검증 (--all / --project <id> / --file)
 │   └── sync_rtdb_i18n.py      # i18n → RTDB /i18n/{projectId} (--validate / --bump / --diff / --deploy / --verify / --embed)
-├── assets/
+├── assets/                    # ★ 보존 — 다른 프로젝트가 참조하는 공통 복사용 모듈 카탈로그
 │   ├── og-thumbnail.png       # 1200x630 OpenGraph 공유 썸네일
-│   ├── firebase-data-cache.js # Firestore dashboard/current 읽기 클라이언트
-│   ├── rtdb-i18n.js           # localStorage 캐시 + Firebase RTDB /i18n/{projectId} + 정적 JSON 폴백
-│   ├── firebase-auth.js       # DashFirebaseAuth — Google·이메일 로그인/가입·인증 메일·비밀번호 찾기·user_profile/{uid}
-│   ├── pickle-toast.js        # PickleToast — PrjBtnStyle 결 공통 유리 토스트
-│   ├── inapp-browser-guard.js # InAppBrowserGuard — 인앱 브라우저 감지 · 외부 브라우저 열기 URL · 링크 복사 · 안내 배너 [공통 복사용 모듈]
-│   ├── image-compress.js      # PickleImageCompress — 브라우저 순수 JS WebP 이미지 압축 (maxDim 1600 · ≤350KB 목표 · JPEG 폴백) [공통 복사용 모듈]
-│   ├── image-cache.js         # PickleImageCache — 기기 IndexedDB 이미지 캐시 (resolve 히트 시 네트워크 0) [공통 복사용 모듈]
-│   ├── text-similarity.js     # PickleTextSimilarity — 사전 토큰화 · 역인덱스 검색 · TF-IDF 코사인 유사도 [공통 복사용 모듈]
-│   ├── emoji-decorator.js     # PickleEmojiDecorator — 이모지 데코레이터 + 극단적 단순 팝업 [공통 복사용 모듈]
-│   ├── font-select.js         # FontSelect 글씨체 선택
-│   ├── font-size-toggle.js    # PickleFontSize 글자 크기 4단계
-│   ├── prj-btn-style.js       # PrjBtnStyle 투명 유리 버튼
+│   ├── firebase-data-cache.js · rtdb-i18n.js · firebase-auth.js · pickle-toast.js · inapp-browser-guard.js
+│   ├── image-compress.js · image-cache.js · text-similarity.js · emoji-decorator.js
+│   ├── font-select.js · font-size-toggle.js · prj-btn-style.js
 │   └── splash/                # iOS 네이티브 런치 이미지 12종 (light/dark)
-├── apple-touch-icon.png       # 180x180 iOS 홈 화면 아이콘
-├── icon-192.png               # 192x192 PWA 아이콘
-├── icon-512.png               # 512x512 PWA 아이콘
-├── favicon-32.png             # 32x32 파비콘
-├── manifest.webmanifest       # PWA 매니페스트
-├── index.vite.html            # Vite 엔트리 (Step 5에서 index.html로 교체 · OG/PWA 메타 포함)
-├── public/                    # Vite 정적 자산 (assets/ · data/ · 아이콘 · manifest — Step 4 이관)
-├── src/                       # React + TS 소스 (Step 1~4: App · components/ · hooks/ · styles/ · types/ · config/)
+├── apple-touch-icon.png · icon-192.png · icon-512.png · favicon-32.png · manifest.webmanifest   # 루트 보존 사본 (dist 는 public/ 사용)
 ├── LICENSE                    # MIT
 ├── AGENTS.md                  # 로컬 LLM 에이전트 정본 지침서
 ├── CLAUDE.md                  # AGENTS.md 연결 문서
@@ -126,11 +125,16 @@ git clone https://github.com/GithubJoshuaPark/pickle-prjs-dash-board.git
 cd pickle-prjs-dash-board
 git checkout dev   # 작업 브랜치는 dev (main 은 배포 전용)
 
+# 대시보드 앱 (React 19 + Vite 6 + TypeScript · Node 22)
+npm ci && npm run dev                # Vite 개발 서버 → http://localhost:5173/pickle-prjs-dash-board/
+npm run typecheck && npm run build   # tsc --noEmit (0 errors) + vite build → dist/
+npm run preview                      # dist/ 미리보기 → http://localhost:4173/pickle-prjs-dash-board/
+
 # 명사형 토큰화 검증 (0건이어야 통과)
 python3 scripts/validate_tokens.py
 
-# 로컬 미리보기 → http://localhost:8000/
-python3 -m http.server 8000
+# UI i18n 검증
+python3 scripts/validate_i18n.py --all
 ```
 
 ### 4.1 개발 · 배포 워크플로우 (Headquarter · `dev` → `main`, 2026-12-19~)
@@ -139,7 +143,7 @@ python3 -m http.server 8000
 
 1. **작업**: 에이전트는 항상 `dev` 브랜치에서만 작업하고 `git push origin dev` 합니다. `main` 직접 커밋·푸시는 금지입니다.
 2. **PR**: 작업이 끝나면 `dev → main` Pull Request를 생성합니다(`gh pr create --base main --head dev` 또는 `compare/main...dev`).
-3. **머지·배포**: 소유자(Joshua)가 PR을 확인해 `main`으로 머지하면 GitHub Pages(`main` 루트)가 재배포되고, `functions/**`·`firebase.json`·`.firebaserc`·워크플로우가 바뀐 경우 GitHub Actions `Deploy Firebase Functions`가 자동 배포합니다.
+3. **머지·배포**: 소유자(Joshua)가 PR을 확인해 `main`으로 머지하면 GitHub Actions `Deploy to GitHub Pages`(`.github/workflows/deploy-pages.yml`)가 `npm ci` → `npm run typecheck` → `npm run build` → `upload-pages-artifact@v3`(`path: dist`) → `deploy-pages@v4`로 배포합니다. `functions/**`·`firebase.json`·`.firebaserc`·워크플로우가 바뀐 경우 `Deploy Firebase Functions`도 함께 자동 배포합니다.
 4. **역머지**: 소유자가 배포 완료를 알리면 `origin/main`을 `dev`로 머지(`main → dev`)해 다음 작업을 준비합니다.
 
 ```bash
@@ -152,12 +156,13 @@ git fetch origin && git merge origin/main && git push origin dev   # main → de
 
 - 데이터를 고친 뒤에는 `python3 scripts/validate_tokens.py`(자동 정리가 필요하면 `--fix`)를 반드시 실행합니다.
 - Firebase `dashboard/current`에도 반영하려면 `pip install google-cloud-firestore` 후 `python3 scripts/sync_firebase_dashboard.py`(`--dry-run`으로 먼저 확인, 인증은 `gcloud auth application-default login` 또는 `--credentials`). Firestore에 시드하지 않았거나 읽기 규칙이 없으면 앱은 자동으로 `data/dashboard.json` 정적 폴백으로 동작합니다.
-- `main` 브랜치 루트(`/`)를 **GitHub Pages** 소스로 연결해 정적 배포합니다. `main`은 소유자가 PR을 머지할 때만 바뀌고, 머지 후 `data/dashboard.json`이 갱신되거나 새 커밋이 저장소에 올라가면 대시보드 접속 시 자동으로 최신 상태가 반영됩니다.
+- 배포는 `.github/workflows/deploy-pages.yml`이 `main` 푸시마다 `dist/`를 GitHub Pages 아티팩트로 올리는 방식입니다. 저장소 **Settings → Pages → Source**가 **GitHub Actions**로 설정돼 있어야 반영되며(소유자 메뉴 · 에이전트는 열지 않습니다), `main`은 소유자가 PR을 머지할 때만 바뀝니다. 머지 후 `data/dashboard.json`이 갱신되거나 새 커밋이 저장소에 올라가면 대시보드 접속 시 자동으로 최신 상태가 반영됩니다.
+- `data/*.json`을 고치면 `public/data/`의 같은 파일도 같은 내용으로 맞춥니다(정본은 루트 `data/`, `dist`는 `public/data/` 미러).
 - 배포·검증 절차와 디자인 원칙은 `.agents/rules/`와 `.agents/skills/`에 있습니다. 에이전트는 `AGENTS.md`부터 읽습니다.
 
-### 4.2 React + Vite 전환 골격 (Step 1~4 · 2026-12-20)
+### 4.2 React 19 + Vite 6 + TypeScript 전환 완료 (Step 1~5 · 2026-12-20)
 
-《Pickle Projects Dashboard》를 **Vite + React + TypeScript**로 단계 전환(Step 1~5)하는 첫 단계로, 라이브 앱(`index.html` · `css/` · `js/` · `assets/` · `data/`)은 그대로 두고 전환용 골격만 추가했습니다 — `package.json` · `tsconfig.json` · `vite.config.ts`(`base: '/pickle-prjs-dash-board/'` · `build.rollupOptions.input: 'index.vite.html'`) · `index.vite.html` · `src/main.tsx` · `src/App.tsx`(대시보드 메타/상태 확인용 최소 셸) · `src/styles.css` · `src/vite-env.d.ts`. Vite 엔트리가 `index.html`이 아니라 `index.vite.html`이므로 `main`에 머지돼도 GitHub Pages 라이브는 지금처럼 `index.html`을 서빙합니다(Step 5에서 `index.html`로 교체). **`.github/workflows/ci-vite.yml`** 은 `dev` push와 `main` 대상 PR마다 Node 22로 `npm install`(`package-lock.json`이 없어 `npm ci` 대신) → `npm run typecheck` → `npm run build` → `test -d dist` · `ls -la dist/assets` 를 실행하는 검증 전용 CI입니다(배포·Pages 설정은 건드리지 않음). `node_modules/` · `dist/` · `.vite/` 는 `.gitignore`로 제외합니다.
+《Pickle Projects Dashboard》는 2026-12-20 Step 1~5로 **React 19 + Vite 6 + TypeScript** 앱으로 전환을 마쳤습니다. 정본 소스는 `index.html`(유일한 Vite 엔트리) + `src/**`이고, `package.json`(`dev`/`build`/`typecheck`/`preview`) · `package-lock.json` · `tsconfig.json` · `vite.config.ts`(`base: '/pickle-prjs-dash-board/'` · `build.outDir: 'dist'`)가 빌드를 담당합니다. `.github/workflows/ci-vite.yml`은 `dev` push와 `main` 대상 PR마다 Node 22(`cache: npm`) → `npm ci` → `npm run typecheck` → `npm run build` → `test -f dist/index.html`을 실행하는 검증 전용 CI이고, `.github/workflows/deploy-pages.yml`은 `main` push/`workflow_dispatch`마다 `npm ci` → `npm run typecheck` → `npm run build` → `actions/configure-pages@v5` → `actions/upload-pages-artifact@v3`(`path: dist`) → `actions/deploy-pages@v4`로 GitHub Pages에 배포합니다. `node_modules/` · `dist/` · `.vite/`는 `.gitignore`로 제외합니다.
 
 **Step 2 (2026-12-20 · PR #11)** — 라이브 앱 파일은 그대로 두고 ① `src/types/dashboard.ts`(`data/dashboard.json` · RTDB i18n · `assets/firebase-auth.js` · Firestore 캐시 실제 구조와 일치하는 타입) ② `src/styles/dashboard.css`(기존 `css/dashboard.css` 1,501줄 바이트 그대로 이관, `src/main.tsx`에서 import) ③ `src/config/firebase.ts`(공개 웹 설정 · Firestore REST · RTDB `/i18n` 주소) ④ 핵심 훅 5종 `src/hooks/`(`useTheme` · `useRtdbI18n` · `useAuth` · `useDashboardData` · `useKeyCopy`) ⑤ `src/App.tsx`(5종 훅을 연결한 데이터 · 언어 · 테마 · Auth · 키 복사 상태 미리보기)를 추가했습니다. `index.vite.html`(Vite 미리보기 전용 엔트리)에는 첫 페인트 테마 스크립트와 개구쟁이(Gaegu) 글씨체 링크만 더했습니다. 로컬에서 `npm run typecheck` 0 errors · `npm run build` 성공 · 390×844 실화면(가로 넘침 0px · 콘솔 에러 0건 · 테마/언어 토글 · Firestore 데이터 · RTDB i18n · Auth ready · 키 복사 토스트) 검증을 마쳤고, `validate_tokens.py` 0건 · `validate_i18n.py --all` PASS입니다.
 
@@ -165,11 +170,12 @@ git fetch origin && git merge origin/main && git push origin dev   # main → de
 
 **Step 4 (2026-12-20 · PR #13)** — 라이브 파일(`index.html` · `css/` · `js/` · `assets/` · `data/`)은 그대로 두고 ① `public/`에 라이브 `index.html`이 참조하는 정적 자산 전부(`assets/` 전체 — `og-thumbnail.png` · `splash/` 12종 · 런타임에 쓰는 `firebase-auth.js` 포함, `data/dashboard.json` · `data/pickle-prjs-dash-board_i18n.json`, `manifest.webmanifest`, `icon-192.png` · `icon-512.png` · `apple-touch-icon.png` · `favicon-32.png`)를 배치하고 `index.vite.html`에 OG/Twitter 메타 · 매니페스트 · 아이콘 · iOS 스플래시 12종 링크를 라이브와 같게 넣었습니다(루트 절대 경로 — Vite가 `base`를 붙임). `#pwaSplash` 2단 스플래시는 `PwaSplash.tsx`(680ms 페이드아웃 + 380ms 제거 · 2800ms 폴백)로 옮겼습니다. ② 공통 스크립트 3종을 훅·컴포넌트·스타일로 이관했습니다 — `useFontSelect` + `FontSelectModal` + `styles/font-select.css`(`pickle-dash:font-v1` · 7종 · `--app-font`/`--font-scale` · Google Fonts URL), `useFontSize` + `FontSizeToggle`(`.more-font-slot` · `pickle-dash:font-size-step` · 0/+2/+4/+6px · `--fs-delta` 자동 스케일링 · 배지), `usePrjBtnStyle` + `styles/prj-btn.css`(`.prj-btn` 유리 버튼 · 다크 모드 `#authGoogleBtn` · 물 수제비 3중 파동 · G5 솔 음 · React `className` 재작성 후에도 클래스 유지). `scripts/validate_i18n.py`는 glob `scan`을 지원해 Dashboard의 `src/**/*.{ts,tsx}` `t('key')` 참조까지 검증합니다(기존 `index.html`·`js/dashboard-app.js` 스캔 유지). 로컬에서 `npm run typecheck` 0 errors · `npm run build` 성공 · `validate_tokens.py` 0건 · `validate_i18n.py --all` PASS · Vite dev와 `vite preview`(dist) 양쪽 390×844 실화면에서 로컬 404 0건 · 콘솔/페이지 에러 0건 · 가로 넘침 0px · 글씨체/글자 크기/유리 버튼/다크 모드/한·En/스플래시 동작과 라이브 computed style 일치를 확인했습니다.
 
+**Step 5 (2026-12-20 · PR #14)** — 라이브 엔트리를 최종 전환했습니다. ① `index.html`을 `index.vite.html` 내용으로 교체(제목 `Pickle Dashboard — Knowledge, Projects & Momentum`)하고 `index.vite.html` 삭제, `vite.config.ts`의 `rollupOptions.input` 제거. ② 바닐라 전용 파일 `css/dashboard.css` · `js/dashboard-app.js` · `js/dashboard-ui-init.js` 삭제 — `public/` 전체, 루트 `data/` · `assets/`, `scripts/`, `firebase/`, `functions/`, `.github/workflows/deploy-functions.yml`은 보존. ③ `.github/workflows/deploy-pages.yml` 추가와 `package-lock.json` 커밋, `ci-vite.yml` `npm ci` 정렬. ④ `scripts/validate_i18n.py` Dashboard 스캔 = `index.html` · `src/**/*.{ts,tsx}`(내장 사본 검사는 빈 목록 — 번들 import). ⑤ `npm run typecheck` 0 errors · `npm run build`(`dist/index.html`) · `vite preview` 390×844 Playwright(404 0 · 콘솔 에러 0 · 가로 넘침 0px · 핵심 인터랙션 정상) · `validate_tokens.py` 0건 · `validate_i18n.py --all` PASS.
+
 ```bash
-npm install
-npm run dev        # Vite 개발 서버 → http://localhost:5173/pickle-prjs-dash-board/index.vite.html
-npm run typecheck  # tsc --noEmit
-npm run build      # tsc --noEmit && vite build → dist/
+npm ci && npm run dev                # Vite 개발 서버 → http://localhost:5173/pickle-prjs-dash-board/
+npm run typecheck && npm run build   # tsc --noEmit (0 errors) + vite build → dist/
+npm run preview                      # dist/ 미리보기 → http://localhost:4173/pickle-prjs-dash-board/
 ```
 
 ---
