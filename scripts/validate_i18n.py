@@ -8,8 +8,9 @@ UI i18n 검증 (`scripts/validate_i18n.py`)
 검사 항목:
   1. 공통 스키마 — projectId · version(정수 ≥1) · updatedAt(ISO-8601) · defaultLang · langs · strings
   2. 언어(langs) 간 키 누락·추가, 빈 값, `{placeholder}` 불일치
-  3. HTML/JS 미등록 키 참조 — `t('key')` 호출(Daily Express · Dashboard), TLD 는
-     `data-i18n*` 속성과 `tldT('key')` 호출
+  3. HTML/JS(/TS·TSX) 미등록 키 참조 — `t('key')` 호출(Daily Express · Dashboard), TLD 는
+     `data-i18n*` 속성과 `tldT('key')` 호출. Dashboard 는 Vite 전환 Step 4(2026-12-20)부터
+     `src/**/*.{ts,tsx}` 의 `t('key')` 참조도 함께 스캔한다.
   4. (선택) HTML/JS 내장 i18n 사전(`const I18N_BUILTIN`)이 `data/` JSON 의 내용과 같은지
      — Daily Express · Dashboard(`js/dashboard-app.js`) · 세 줄 일기
 
@@ -61,7 +62,8 @@ PROJECTS: dict[str, dict] = {
         "dirs": ["pickle-prjs-dash-board"],
         "file": "data/pickle-prjs-dash-board_i18n.json",
         # 2026-12-20 HTML/CSS/JS 분리: 앱 스크립트(t('key') 참조 · I18N_BUILTIN 내장 사본)는 js/dashboard-app.js 에 있다
-        "scan": ["index.html", "js/dashboard-app.js"],
+        # 2026-12-20 Step 4(Vite+React+TS): src/**/*.{ts,tsx} 의 t('key') 참조도 함께 검증한다 (glob 패턴 지원)
+        "scan": ["index.html", "index.vite.html", "js/dashboard-app.js", "src/**/*.ts", "src/**/*.tsx"],
         "ref_mode": "t",
         "embed_html": ["js/dashboard-app.js"],
     },
@@ -276,13 +278,33 @@ def _read_scan_file(path: Path) -> str | None:
     return text
 
 
+def _iter_scan_files(project_dir: Path, patterns: list[str]) -> list[tuple[str, Path]]:
+    """`scan` 패턴(정확한 상대 경로 또는 `src/**/*.tsx` 같은 glob)을 실제 파일 목록으로 펼친다."""
+    out: list[tuple[str, Path]] = []
+    seen: set[str] = set()
+    for pattern in patterns:
+        if any(ch in pattern for ch in "*?["):
+            paths = sorted(p for p in project_dir.glob(pattern) if p.is_file())
+        else:
+            p = project_dir / pattern
+            paths = [p] if p.is_file() else []
+        for p in paths:
+            try:
+                rel = p.relative_to(project_dir).as_posix()
+            except ValueError:
+                continue
+            if rel not in seen:
+                seen.add(rel)
+                out.append((rel, p))
+    return out
+
+
 def collect_referenced_keys(project_id: str, project_dir: Path) -> tuple[dict[str, set[str]], list[str]]:
-    """스캔 대상 HTML/JS 에서 i18n 키 참조를 모은다. (파일별 참조 키, 스캔한 파일 목록)"""
+    """스캔 대상 HTML/JS(/TS·TSX) 에서 i18n 키 참조를 모은다. (파일별 참조 키, 스캔한 파일 목록)"""
     info = PROJECTS[project_id]
     per_file: dict[str, set[str]] = {}
     scanned: list[str] = []
-    for rel in info.get("scan", []):
-        path = project_dir / rel
+    for rel, path in _iter_scan_files(project_dir, info.get("scan", [])):
         text = _read_scan_file(path)
         if text is None:
             continue
@@ -340,14 +362,9 @@ def validate_builtin_sync(project_id: str, payload: dict, project_dir: Path) -> 
     info = PROJECTS[project_id]
     errors: list[str] = []
     state = "skip"
-    rels: list[str] = []
-    for rel in list(info.get("scan", [])) + list(info.get("embed_html", [])):
-        if rel not in rels:
-            rels.append(rel)
-    for rel in rels:
-        path = project_dir / rel
-        if not path.exists():
-            continue
+    for rel, path in _iter_scan_files(
+        project_dir, list(info.get("scan", [])) + list(info.get("embed_html", []))
+    ):
         text = path.read_text(encoding="utf-8", errors="replace")
         if not BUILTIN_JSON_RE.search(text):
             continue  # 이 파일에는 내장 i18n 사전 선언이 없다
