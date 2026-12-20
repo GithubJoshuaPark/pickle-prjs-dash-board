@@ -1,0 +1,79 @@
+name: Deploy Storage Rules
+
+# main 에 푸시되면 Storage 보안 규칙(firebase/storage.rules · joshua-24f46)을 자동 배포한다.
+# 수동 실행은 Actions 탭 → "Deploy Storage Rules" → Run workflow (workflow_dispatch).
+#
+# 준비(저장소 소유자 1회): GitHub 저장소 → Settings → Secrets and variables → Actions →
+#   New repository secret
+#     Name  : FIREBASE_SERVICE_ACCOUNT_JOSHUA_24F46
+#     Value : Firebase 서비스 계정 키 JSON(joshua-24f46-adminsdk.json) 파일 내용 전체
+#   시크릿이 없으면 배포 단계만 건너뛰고 안내 로그를 남긴다(워크플로우는 실패하지 않음).
+#   키·토큰 값은 이 파일에 절대 넣지 않는다.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'firebase/storage.rules'
+      - 'firebase.json'
+      - '.firebaserc'
+      - '.github/workflows/deploy-storage-rules.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-storage-rules-joshua-24f46
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy storage rules → joshua-24f46
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check secret FIREBASE_SERVICE_ACCOUNT_JOSHUA_24F46
+        id: secret
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JOSHUA_24F46 }}
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Storage Rules 배포 건너뜀::저장소 시크릿 FIREBASE_SERVICE_ACCOUNT_JOSHUA_24F46 이(가) 없습니다. GitHub 저장소 Settings → Secrets and variables → Actions → New repository secret 에서 Name 을 FIREBASE_SERVICE_ACCOUNT_JOSHUA_24F46 으로 하고 Value 에 서비스 계정 키 JSON(joshua-24f46-adminsdk.json) 내용 전체를 넣어 등록하세요. 등록 후 [Run workflow] 또는 다음 main 푸시부터 자동 배포됩니다."
+            echo "## Storage Rules 배포 건너뜀" >> "$GITHUB_STEP_SUMMARY"
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "저장소 시크릿 \`FIREBASE_SERVICE_ACCOUNT_JOSHUA_24F46\` 이(가) 등록되지 않았습니다." >> "$GITHUB_STEP_SUMMARY"
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "1. GitHub 저장소 **Settings → Secrets and variables → Actions**" >> "$GITHUB_STEP_SUMMARY"
+            echo "2. **New repository secret** → Name: \`FIREBASE_SERVICE_ACCOUNT_JOSHUA_24F46\`" >> "$GITHUB_STEP_SUMMARY"
+            echo "3. Value: Firebase 서비스 계정 키 JSON(\`joshua-24f46-adminsdk.json\`) 파일 내용 전체" >> "$GITHUB_STEP_SUMMARY"
+            echo "4. Actions 탭 → **Deploy Storage Rules** → **Run workflow**" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "available=true" >> "$GITHUB_OUTPUT"
+            echo "Repository secret FIREBASE_SERVICE_ACCOUNT_JOSHUA_24F46 확인됨 — 값은 출력하지 않습니다."
+          fi
+
+      - name: "Setup Node.js 22 (Firebase CLI 요구: >=22)"
+        if: steps.secret.outputs.available == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Authenticate to Google Cloud
+        if: steps.secret.outputs.available == 'true'
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JOSHUA_24F46 }}
+          project_id: joshua-24f46
+          create_credentials_file: true
+
+      - name: Deploy Storage Rules (joshua-24f46)
+        if: steps.secret.outputs.available == 'true'
+        run: npx --yes firebase-tools@latest deploy --only storage --project joshua-24f46 --non-interactive --force
+        env:
+          GOOGLE_CLOUD_PROJECT: joshua-24f46
+          GCLOUD_PROJECT: joshua-24f46
