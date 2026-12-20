@@ -474,17 +474,18 @@
       "visibility": "public",
       "createdAt": "2026-12-18",
       "updatedAt": "2026-12-20",
-      "commitsCount": 128,
+      "commitsCount": 142,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
       },
       "summary": {
-        "ko": "유리판 세 줄 일기 · 긴 글(사진 5장) · 검색·닮은 기록 · ✨ 이모지",
-        "en": "Glass diary · blog · search · similar · ✨ emoji"
+        "ko": "React 19 + Vite 6 + TS 5.7 · 세 줄 일기 · 긴 글 · 검색 · ✨",
+        "en": "React 19 + Vite 6 + TS 5.7 · diary · blog · search · ✨"
       },
       "highlights": {
         "ko": [
+          "🚀 React 19 + Vite 6 + TypeScript 5.7 단일 SPA 전환(tld-v42) — index.html 유일 엔트리(index.vite.html 삭제) · src/ layouts·contexts(6)·components·hooks(9) 이관 · MoreSheet·AuthModal 통합 · 레거시 blog.html·write.html·css/·js/·assets/ 삭제 → public/ 정적 자산 · Vite 해시 번들 /assets/index-Bw7sdt1q.js·index-DYxC0A-Q.css · public/sw.js tld-v42(해시 자산 프리캐시 · Network-First 셸) · deploy-pages.yml 2-job(build → deploy) Pages 배포 · blog.html?post=·write.html?edit= URL 리다이렉트 호환 · 라이브 390×844 83/83 PASS · main 커밋 142",
           "🏗️ HTML/CSS/JS 계층화(tld-v41) — index.html·blog.html·write.html 순수 마크업(397·270·230줄) · css/diary.css·blog.css·write.css(3,304줄) · js/diary-app.js·diary-ui-init.js·blog-app.js·write-app.js(4,541줄) · 3페이지 공용 js/tld-i18n-boot.js(44줄 · I18N_BUILTIN 통합) · sw tld-v41(css·js 8개 프리캐시) · validate_i18n scan/embed 갱신 · 라이브 390×844 37/37 PASS · main 커밋 128",
           "✨ 공통 이모지 데코레이터(emoji-decorator.js) — 한/영/일 키워드 1,579개(10분류) · 풍성하게/적당히(max/balanced) · 중복 방지 · 극단적 단순 팝업(openPopup) · 본체 유리판 카드 ✨ 버튼 · write.html ✨ 이모지 버튼 · i18n v4(57키) · sw tld-v40",
           "⚡ 지난 일기 1,000건+ 점진 로딩 — 초기 20건 + IntersectionObserver 센티넬 + 더 보기 · 사전 토큰화 검색(키워드·날짜 · 닮은 기록 칩 findSimilar >= 0.15 · 최대 2) · 여백의 기록 이어서 읽기 · 비슷한 여백 · 공통 모듈 text-similarity.js(역인덱스 TF-IDF · 1,200건 검색 0.2ms · findSimilar 0.7ms) · sw tld-v39",
@@ -511,6 +512,7 @@
           "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle"
         ],
         "en": [
+          "🚀 React 19 + Vite 6 + TypeScript 5.7 single-SPA migration (tld-v42) — index.html sole entry (index.vite.html removed) · src/ layouts, 6 contexts, components & 9 hooks · MoreSheet & AuthModal unified · legacy blog.html, write.html, css/, js/, assets/ removed → public/ static assets · Vite hashed bundle /assets/index-Bw7sdt1q.js & index-DYxC0A-Q.css · public/sw.js tld-v42 (hashed-asset precache · Network-First shell) · deploy-pages.yml 2-job (build → deploy) Pages deploy · blog.html?post= & write.html?edit= URL redirect compat · live 390×844 83/83 PASS · main commit 142",
           "🏗️ HTML/CSS/JS layering (tld-v41) — index.html · blog.html · write.html pure markup (397 · 270 · 230 lines) · css/diary.css · blog.css · write.css (3,304 lines) · js/diary-app.js · diary-ui-init.js · blog-app.js · write-app.js (4,541 lines) · shared js/tld-i18n-boot.js (44 lines · I18N_BUILTIN unified) · sw tld-v41 (8 css/js precached) · validate_i18n scan/embed updated · live 390×844 37/37 PASS · main commit 128",
           "✨ Shared emoji decorator (emoji-decorator.js) — 1,579 KO/EN/JA keywords (10 categories) · max/balanced · duplicate-safe · minimal popup (openPopup) · diary card ✨ button · write.html ✨ emoji button · i18n v4 (57 keys) · sw tld-v40",
           "⚡ Past diary 1,000+ lazy load — first 20 + IntersectionObserver sentinel + More · pre-tokenized search (keyword/date · similar chips findSimilar >= 0.15, max 2) · blog related essays · shared text-similarity.js (inverted-index TF-IDF · 1,200-doc search 0.2ms · findSimilar 0.7ms) · sw tld-v39",
@@ -586,7 +588,7 @@
         },
         {
           "date": "12-20",
-          "count": 26
+          "count": 40
         }
       ]
     }
@@ -857,6 +859,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1220-tld-react-vite",
+      "date": "2026-12-20",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "React 19 + Vite 6 + TS 5.7 전환 · 2-job Pages 배포",
+        "en": "React 19 + Vite 6 + TS 5.7 Migration · 2-job Pages Deploy"
+      },
+      "detail": {
+        "ko": "세 줄 일기 — Step 1~5 완료: index.html Vite 엔트리 전환(index.vite.html 삭제) · 레거시 blog.html·write.html·css/·js/·assets/ 삭제 → public/ 정적 자산 · src/ AppLayout·Context 6종·MoreSheet·AuthModal·FontSelect·월간/연간 회고 이관 · Vite 해시 번들 /assets/index-Bw7sdt1q.js·index-DYxC0A-Q.css · public/sw.js tld-v42(해시 자산 프리캐시 · Network-First 셸) · deploy-pages.yml 2-job(build → deploy) GitHub Actions 배포 전환(run 50627125677 success) · blog.html?post=·blog.html#/post/·write.html?edit= URL 리다이렉트 호환 · 라이브 390×844 83/83 PASS(404 0 · 콘솔·페이지 에러 0 · 가로 넘침 0px · PWA 2단 스플래시 · 3줄 입력/저장/등급/상태 · 달력·월간 회고 1080×1350 · 공유 카드 1080×1350 · 지난 일기 검색·닮은 기록 · 더보기(테마·한/En/日·글씨체·글자 크기·연간 회고) · Blog 목록/상세 · Write 강제 로그인 가드 · SW tld-v42) · main 커밋 142 · 이제 Dashboard · Daily Express · ThreeLinesDiary 3개 웹앱 모두 React + Vite 전환 완료!",
+        "en": "Three Lines Diary — Steps 1~5 complete: index.html switched to the Vite entry (index.vite.html removed) · legacy blog.html, write.html, css/, js/, assets/ removed → public/ static assets · src/ AppLayout, 6 contexts, MoreSheet, AuthModal, FontSelect, monthly/annual review migrated · Vite hashed bundle /assets/index-Bw7sdt1q.js & index-DYxC0A-Q.css · public/sw.js tld-v42 (hashed-asset precache · Network-First shell) · deploy-pages.yml 2-job (build → deploy) GitHub Actions deploy (run 50627125677 success) · blog.html?post= · blog.html#/post/ · write.html?edit= URL redirect compat · live 390×844 83/83 PASS (0 404s · 0 console/page errors · 0px overflow · PWA 2-stage splash · 3-line save/rank/status · calendar & monthly review 1080×1350 · share card 1080×1350 · past search & similar · MoreSheet (theme, ko/En/日, font, font size, annual review) · Blog list/detail · Write forced login guard · SW tld-v42) · main commit 142 · now all three web apps — Dashboard, Daily Express, Three Lines Diary — run on React + Vite!"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
     {
       "id": "tl-1220-de-react-vite",
       "date": "2026-12-20",
