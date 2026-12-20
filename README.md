@@ -29,7 +29,7 @@ Joshua님의 **지식 증강 → 경험·직관 기반 프로젝트 생성·고�
 - **Firebase 데이터 캐시(2026-12-19)**: `localStorage` `pickle-dash:data-cache-v1`(즉시 렌더) → Firestore `dashboard/current` (metaKey 비교·1회 읽기) → 실패/미적재 시 `data/dashboard.json` 정적 폴백. 적재는 `scripts/sync_firebase_dashboard.py`(`--dry-run` 지원 · contentHash 같으면 건너뜀)
 - **UI i18n (2026-12-19)**: UI 문구 정본은 `data/pickle-prjs-dash-board_i18n.json`(ko/en 80키)이고 `assets/rtdb-i18n.js`가 ① 기기 `localStorage` 캐시(`pickle-prjs-dash-board_i18n_v1`) 동기 로드 → ② Firebase RTDB `/i18n/pickle-prjs-dash-board` 버전 비교 후 최신 strings → ③ `./data/pickle-prjs-dash-board_i18n.json` 정적 폴백 → ④ 빌드 번들 사본(`useRtdbI18n.ts`가 `data/pickle-prjs-dash-board_i18n.json`을 import) 순으로 적용한다. 검증·RTDB 동기화 스크립트 `scripts/validate_i18n.py`·`scripts/sync_rtdb_i18n.py`(요청하신 `--validate`·`--bump`·`--diff`·`--deploy`·`--verify`·`--embed`)는 3개 프로젝트 공용이며 `DailyEnglishExpress`·`ThreeLinesDiary`에도 같은 사본이 있습니다.
 - **Firebase 보안 규칙 관리(2026-12-19)**: `firebase/` 의 3개 파일(Firestore · Storage · RTDB 라이브 규칙 백업)과 `scripts/firebase_*_rules.py` 3종(`--get` / `--pull` / `--diff` / `--dry-run` / `--deploy --yes`). 자세한 사용법은 아래 §6
-- **Firebase Functions(Admin 가드) · Custom Claim · Storage CORS(2026-12-19)**: `functions/` 2nd Gen Callable `adminHealth` · `syncAdminClaim`(리전 `asia-northeast3`, `admin: true` Custom Claim 전용 `requireAdmin` 가드 · 런타임 `nodejs22`) + `firebase.json` · `.firebaserc` + `.github/workflows/deploy-functions.yml`(main 푸시 시 자동 배포) + `scripts/firebase_set_admin_claim.py`(claim `--get` / `--set` / `--verify`) · `scripts/firebase_storage_cors.py`(CORS `--get` / `--set` / `--verify`). 자세한 사용법은 아래 §7
+- **Firebase Functions(Admin 가드) · Custom Claim · Storage CORS(2026-12-19)**: `functions/` 2nd Gen Callable `adminHealth` · `syncAdminClaim`(리전 `asia-northeast3`, `admin: true` Custom Claim 전용 `requireAdmin` 가드 · 런타임 `nodejs22`) + `firebase.json` · `.firebaserc` + Firebase 자원별 배포 워크플로우 4종(`deploy-functions.yml` Functions · `deploy-firestore-rules.yml` · `deploy-storage-rules.yml` · `deploy-rtdb-rules.yml` — main 푸시 시 자동 배포) + `scripts/firebase_set_admin_claim.py`(claim `--get` / `--set` / `--verify`) · `scripts/firebase_storage_cors.py`(CORS `--get` / `--set` / `--verify`). 자세한 사용법은 아래 §7
 
 ---
 
@@ -84,7 +84,10 @@ pickle-prjs-dash-board/
 ├── .github/workflows/
 │   ├── ci-vite.yml            # dev push · main PR → Node 22 npm ci → typecheck → build (검증 전용)
 │   ├── deploy-pages.yml       # main push · workflow_dispatch → npm ci → typecheck → build → Pages artifact(dist) 배포
-│   └── deploy-functions.yml   # main 푸시(functions/** · firebase.json · .firebaserc · 워크플로우) 시 Functions 자동 배포
+│   ├── deploy-functions.yml   # main 푸시(functions/** · firebase.json · .firebaserc · 워크플로우) 시 Functions 자동 배포
+│   ├── deploy-firestore-rules.yml  # main 푸시(firebase/firestore.rules · firebase.json · .firebaserc · 워크플로우) 시 Firestore 규칙 자동 배포
+│   ├── deploy-storage-rules.yml    # main 푸시(firebase/storage.rules · firebase.json · .firebaserc · 워크플로우) 시 Storage 규칙 자동 배포
+│   └── deploy-rtdb-rules.yml       # main 푸시(firebase/database.rules.json · firebase.json · .firebaserc · 워크플로우) 시 RTDB 규칙 자동 배포
 ├── data/                      # ★ 정본 데이터 (보존 · public/data/ 와 같은 내용 유지)
 │   ├── dashboard.json         # 프로젝트·학습·Task·타임라인 통합 데이터
 │   └── pickle-prjs-dash-board_i18n.json  # UI i18n 정본 (ko/en 80키)
@@ -143,7 +146,7 @@ python3 scripts/validate_i18n.py --all
 
 1. **작업**: 에이전트는 항상 `dev` 브랜치에서만 작업하고 `git push origin dev` 합니다. `main` 직접 커밋·푸시는 금지입니다.
 2. **PR**: 작업이 끝나면 `dev → main` Pull Request를 생성합니다(`gh pr create --base main --head dev` 또는 `compare/main...dev`).
-3. **머지·배포**: 소유자(Joshua)가 PR을 확인해 `main`으로 머지하면 GitHub Actions `Deploy to GitHub Pages`(`.github/workflows/deploy-pages.yml`)가 `npm ci` → `npm run typecheck` → `npm run build` → `upload-pages-artifact@v3`(`path: dist`) → `deploy-pages@v4`로 배포합니다. `functions/**`·`firebase.json`·`.firebaserc`·워크플로우가 바뀐 경우 `Deploy Firebase Functions`도 함께 자동 배포합니다.
+3. **머지·배포**: 소유자(Joshua)가 PR을 확인해 `main`으로 머지하면 GitHub Actions `Deploy to GitHub Pages`(`.github/workflows/deploy-pages.yml`)가 `npm ci` → `npm run typecheck` → `npm run build` → `upload-pages-artifact@v3`(`path: dist`) → `deploy-pages@v4`로 배포합니다. `functions/**`·`firebase/**`·`firebase.json`·`.firebaserc`·워크플로우가 바뀐 경우 해당 Firebase 자원 워크플로우(`Deploy Firebase Functions` · `Deploy Firestore Rules` · `Deploy Storage Rules` · `Deploy RTDB Rules`)도 함께 자동 배포합니다.
 4. **역머지**: 소유자가 배포 완료를 알리면 `origin/main`을 `dev`로 머지(`main → dev`)해 다음 작업을 준비합니다.
 
 ```bash
@@ -307,6 +310,17 @@ Firebase `joshua-24f46` 의 Admin 전용 **2nd Gen Functions** 골격과 **Custo
 ### 7.1 GitHub Actions 자동 배포 (권장)
 
 `.github/workflows/deploy-functions.yml` 이 `main` 에 `functions/**` · `firebase.json` · `.firebaserc` · 워크플로우 파일이 푸시될 때(또는 Actions 탭 → `Run workflow`) Node 22(Firebase CLI `@latest` 요구 `>=22`, Functions 런타임은 `nodejs22`) → `npm ci` → `google-github-actions/auth@v2` → `npx firebase-tools@latest deploy --only functions --project joshua-24f46 --non-interactive --force` 를 실행합니다.
+
+같은 시크릿(`FIREBASE_SERVICE_ACCOUNT_JOSHUA_24F46`) · Node 22 · `google-github-actions/auth@v2` 패턴으로 **보안 규칙 3종**도 자원별 독립 워크플로우로 자동 배포합니다(2026-12-20 · 총 4개 워크플로우). 각 워크플로우는 해당 규칙 파일 · `firebase.json` · `.firebaserc` · 자기 워크플로우 파일이 `main` 에 푸시될 때만 트리거되고, `concurrency` 그룹이 서로 달라 병렬 배포가 충돌하지 않습니다(`cancel-in-progress: false` · `workflow_dispatch` 포함).
+
+| 워크플로우 | `paths` | 배포 대상 (`--only`) | `concurrency` 그룹 |
+|---|---|---|---|
+| `deploy-functions.yml` (`Deploy Firebase Functions`) | `functions/**` · `firebase.json` · `.firebaserc` · 워크플로우 | `functions` | `deploy-functions-joshua-24f46` |
+| `deploy-firestore-rules.yml` (`Deploy Firestore Rules`) | `firebase/firestore.rules` · `firebase.json` · `.firebaserc` · 워크플로우 | `firestore:rules` | `deploy-firestore-rules-joshua-24f46` |
+| `deploy-storage-rules.yml` (`Deploy Storage Rules`) | `firebase/storage.rules` · `firebase.json` · `.firebaserc` · 워크플로우 | `storage` | `deploy-storage-rules-joshua-24f46` |
+| `deploy-rtdb-rules.yml` (`Deploy RTDB Rules`) | `firebase/database.rules.json` · `firebase.json` · `.firebaserc` · 워크플로우 | `database` | `deploy-rtdb-rules-joshua-24f46` |
+
+배포 명령의 공통 형태는 `npx --yes firebase-tools@latest deploy --only <대상> --project joshua-24f46 --non-interactive --force` 이며, 시크릿이 없으면 각 워크플로우가 `::warning::` + Step Summary 안내만 남기고 실패하지 않습니다. 수동 실행은 Actions 탭 → 해당 워크플로우 → `Run workflow`.
 
 **처음 1회 — 저장소 소유자가 시크릿 등록(1단계)**:
 
