@@ -19,18 +19,19 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-19",
-      "commitsCount": 223,
+      "updatedAt": "2026-12-20",
+      "commitsCount": 304,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
       },
       "summary": {
-        "ko": "요약·시계열 허브 · Google·이메일 로그인 · 실시간 커밋 · 단순 UI",
-        "en": "Summary/Timeline · Google·Email Sign-in · Live Commits"
+        "ko": "React 19 + Vite 6 + TS 5.7 · 요약·시계열·로그인·실시간 커밋 허브",
+        "en": "React 19 + Vite 6 + TS 5.7 · Summary/Timeline · Login"
       },
       "highlights": {
         "ko": [
+          "React 19 + Vite 6 + TypeScript 5.7 전환 — Step 1~5 컴포넌트·훅 이관 · 레거시 js/dashboard-app.js 삭제 · Vite 번들 /assets/index-*.js · deploy-pages.yml 2-job(build → deploy) Pages 배포",
           "보안 강화 — RTDB 루트 .read/.write false(공개 읽기는 /i18n만) · Firestore 규칙·Functions·인증 모듈 관리자 판별 Custom Claim(admin:true) 전환 · 개인 이메일 하드코딩 0건 · Functions 런타임 nodejs22",
           "Firebase Functions Admin 가드 — 2nd Gen Callable(adminHealth · syncAdminClaim · asia-northeast3 · nodejs22) · requireAdmin(admin:true Custom Claim + email_verified) · Custom Claim {admin:true, roles:[user,admin]} · Storage CORS · GitHub Actions main 푸시 자동 배포",
           "Firebase Auth — Google·이메일 로그인/회원가입·인증 메일·비밀번호 찾기 · 이메일 가입 직후 signOut 후 로그인 화면 전환 · Google 로그인 즉시 완료(세션 유지) · 미인증 로그인 차단(이메일 인증 필요 토스트) · user_profile/{uid} isEmailVerified·joinedDt·latestLoginDt·roles(Custom Claim admin:true 기준 · 이메일 하드코딩 없음) · PickleToast 공통 유리 토스트",
@@ -41,6 +42,7 @@
           "더보기 메뉴 공유 복사 & 말랑한 PWA 아이콘 4종"
         ],
         "en": [
+          "React 19 + Vite 6 + TypeScript 5.7 migration — Steps 1–5 components & hooks · legacy js/dashboard-app.js removed · Vite bundle /assets/index-*.js · deploy-pages.yml 2-job (build → deploy) Pages deploy",
           "Security hardening — RTDB root .read/.write false (public read only /i18n) · Custom Claim (admin:true) for Firestore rules, Functions, auth module · zero hardcoded personal email · Functions runtime nodejs22",
           "Firebase Functions admin guard — 2nd Gen callables (adminHealth, syncAdminClaim, asia-northeast3, nodejs22) · requireAdmin (admin:true Custom Claim + email_verified) · Custom Claim {admin:true, roles:[user,admin]} · Storage CORS · GitHub Actions auto-deploy on main push",
           "Firebase Auth — Google & email sign-in/sign-up, verification email, password reset · sign out right after email signup and show login tab · Google login completes immediately · block unverified login (Email verification required toast) · user_profile/{uid} isEmailVerified, joinedDt, latestLoginDt, roles (admin via Custom Claim admin:true — no hardcoded email) · shared PickleToast glass toast",
@@ -61,7 +63,7 @@
           "Add per-project commit sparklines & goal progress"
         ]
       },
-      "lastUpdated": "2026-12-19",
+      "lastUpdated": "2026-12-20",
       "tags": [
         "pickle-prjs-dash-board",
         "pickle-prjs-dash-board"
@@ -93,7 +95,11 @@
         },
         {
           "date": "12-19",
-          "count": 79
+          "count": 89
+        },
+        {
+          "date": "12-20",
+          "count": 71
         }
       ],
       "goalProgress": {
@@ -849,6 +855,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1220-dash-react-vite",
+      "date": "2026-12-20",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "React 19 + Vite 6 + TypeScript 5.7 전환 · 2-job Pages 배포",
+        "en": "React 19 + Vite 6 + TS 5.7 Migration · 2-job Pages Deploy"
+      },
+      "detail": {
+        "ko": "Pickle Dashboard — Step 1~5 완료: 레거시 js/dashboard-app.js·js/dashboard-ui-init.js·css/dashboard.css·index.vite.html 삭제 · src/ 컴포넌트·훅 이관 · Vite 번들 /assets/index-0Lcq7SFo.js·index-BgJg7rKq.css · deploy-pages.yml 2-job(build → deploy) GitHub Actions 배포 전환 · Pages build_type workflow(run 50589188227 success) · 라이브 390×844 PASS(404 0 · 콘솔·페이지 에러 0 · 가로 넘침 0px · 프로젝트 5종·요약↔시계열·상세 시트·더보기 시트·다크 모드) · validate_tokens·validate_i18n --all PASS · main 커밋 304",
+        "en": "Pickle Dashboard — Steps 1~5 complete: legacy js/dashboard-app.js, js/dashboard-ui-init.js, css/dashboard.css, index.vite.html removed · components & hooks moved to src/ · Vite bundle /assets/index-0Lcq7SFo.js & index-BgJg7rKq.css · deploy-pages.yml 2-job (build → deploy) GitHub Actions deploy · Pages build_type workflow (run 50589188227 success) · live 390×844 PASS (0 404s · 0 console/page errors · 0px overflow · 5 projects, summary↔timeline, detail sheet, more sheet, dark mode) · validate_tokens & validate_i18n --all PASS · main commit 304"
+      },
+      "url": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/"
+    },
     {
       "id": "tl-1220-tld-html-css-js-split",
       "date": "2026-12-20",
