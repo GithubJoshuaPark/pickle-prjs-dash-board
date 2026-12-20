@@ -4,12 +4,15 @@ import {
   CalendarChart,
   DetailSheet,
   ExtraLists,
+  FontSelectModal,
+  FontSizeBadge,
   HIDDEN_TOAST,
   Header,
   HeroKpis,
   KeyCopyToast,
   MoreSheet,
   ProjectsSection,
+  PwaSplash,
   SHARE_URL,
   TimelineSection,
   animatePop,
@@ -24,7 +27,10 @@ import {
   authErrorKey,
   useAuth,
   useDashboardData,
+  useFontSelect,
+  useFontSize,
   useKeyCopy,
+  usePrjBtnStyle,
   useRtdbI18n,
   useTheme,
 } from './hooks';
@@ -52,12 +58,15 @@ function readLikes(key: string): Set<string> {
 }
 
 /**
- * Pickle Projects Dashboard — Step 3: 전체 UI 컴포넌트 분할 이관 (2026-12-20)
+ * Pickle Projects Dashboard — Step 3: 전체 UI 컴포넌트 분할 이관 · Step 4: 공통 스크립트·PWA 이관 (2026-12-20)
  *
  *  라이브 바닐라 앱(index.html · js/dashboard-app.js)의 DOM 구조·클래스·id·접근성을
  *  `src/components/` 의 컴포넌트들로 그대로 옮기고, Step 2의 5종 훅
  *  (useTheme · useRtdbI18n · useAuth · useDashboardData · useKeyCopy)과 연결한 실제 대시보드 앱이다.
- *  라이브 파일(index.html · css/ · js/ · assets/ · data/)은 Step 5까지 그대로 보존한다.
+ *  Step 4에서 라이브 공통 스크립트 3종(FontSelect · PickleFontSize · PrjBtnStyle)과
+ *  #pwaSplash 스플래시를 훅/컴포넌트(useFontSelect · useFontSize · usePrjBtnStyle · PwaSplash)로,
+ *  정적 자산은 `public/` 으로 옮겼다. 라이브 파일(index.html · css/ · js/ · assets/ · data/)은
+ *  Step 5까지 그대로 보존한다.
  */
 export default function App() {
   const i18n = useRtdbI18n();
@@ -66,6 +75,10 @@ export default function App() {
   const dashboard = useDashboardData();
   const auth = useAuth();
   const { copyKey, hideToast: hideKeyToast, toast: keyToast, toastKey: keyToastKey } = useKeyCopy();
+  // Step 4 — 라이브 공통 스크립트 3종 이관: 글씨체 시트 · 글자 크기 4단계 · 유리 버튼(PrjBtnStyle)
+  const fontSelect = useFontSelect();
+  const fontSize = useFontSize({ lang });
+  usePrjBtnStyle();
 
   const data = dashboard.data;
 
@@ -376,8 +389,9 @@ export default function App() {
   };
 
   const handleFontSelect = () => {
-    // 라이브 FontSelect 피커는 시트를 닫고 0.65배속 피커를 연다 — 피커 이관은 Step 4
+    // 라이브 FontSelect 피커: 더보기 시트를 닫고 글씨체 선택 시트(.fs-backdrop.open)를 연다
     setMoreOpen(false);
+    fontSelect.openPicker();
   };
 
   const handleOpenAuth = () => {
@@ -434,6 +448,7 @@ export default function App() {
 
   return (
     <>
+      <PwaSplash />
       <div className="app-shell">
         <Header
           lang={lang}
@@ -545,6 +560,10 @@ export default function App() {
         isSignedIn={auth.isSignedIn}
         email={acctEmail}
         showAdminBadge={showAdminBadge}
+        fontName={fontSelect.currentFont.name}
+        fontSizeStep={fontSize.step}
+        fontSizeLabel={fontSize.label}
+        onFontSizeCycle={fontSize.cycle}
       />
 
       <AuthModal
@@ -560,7 +579,16 @@ export default function App() {
         onToast={showToast}
       />
 
+      <FontSelectModal
+        open={fontSelect.open}
+        fonts={fontSelect.fonts}
+        currentId={fontSelect.fontId}
+        onSelect={fontSelect.applyFont}
+        onClose={fontSelect.closePicker}
+      />
+
       <KeyCopyToast toast={activeToast} />
+      <FontSizeBadge badge={fontSize.badge} />
     </>
   );
 }

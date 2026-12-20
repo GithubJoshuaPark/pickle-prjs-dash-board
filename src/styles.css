@@ -1,8 +1,11 @@
-/* Step 3 — 대시보드 UI 컴포넌트 이관 이후 Vite 엔트리 보조 스타일.
+/* Step 4 — 대시보드 보조 스타일.
  * 전역 토큰 · 글래스모피즘 · 라이트/다크 · 390px `overflow-x: hidden` · `touch-action: pan-y` 는
  * `src/styles/dashboard.css`(라이브 `css/dashboard.css` 1,501줄 그대로 이관본)가 담당한다.
- * 이 파일은 라이브에서 FontSelect 기본 글씨체 '개구쟁이'(Gaegu)가 documentElement 인라인으로
- * 넣던 `--app-font` 를 Vite 미리보기에서도 같게 맞추는 기본값만 둔다 (FontSelect 이관은 Step 4). */
+ * 라이브 공통 스크립트가 주입하던 스타일은 Step 4에서 각각 `src/styles/` 로 옮겼다:
+ *   - `font-size.css`  ← assets/font-size-toggle.js (PickleFontSize)
+ *   - `prj-btn.css`    ← assets/prj-btn-style.js (PrjBtnStyle 유리 버튼 · 물 수제비 파동)
+ *   - `font-select.css` ← assets/font-select.js (FontSelect 시트 · @font-face)
+ * 이 파일은 첫 페인트 전(`useFontSelect` 가 `--app-font` 를 심기 전) 기본 글씨체 폴백만 둔다. */
 
 :root {
   --app-font: 'Gaegu', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
