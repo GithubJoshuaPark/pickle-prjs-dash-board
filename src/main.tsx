@@ -10,7 +10,7 @@ import './styles.css';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
-  throw new Error('#root element not found in index.vite.html');
+  throw new Error('#root element not found in index.html');
 }
 
 createRoot(rootElement).render(

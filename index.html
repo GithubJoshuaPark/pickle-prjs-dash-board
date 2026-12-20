@@ -1,334 +1,62 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Pickle Dashboard — Knowledge, Projects & Momentum</title>
-  <meta name="description" content="지식 증강, 프로젝트 실행·고도화, 학습 내역과 Task를 요약과 시계열로 한눈에 보는 개인 대시보드입니다." />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Pickle Dashboard — Knowledge, Projects & Momentum</title>
+    <meta name="description" content="지식 증강, 프로젝트 실행·고도화, 학습 내역과 Task를 요약과 시계열로 한눈에 보는 개인 대시보드입니다." />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0b8f7a" />
+    <meta name="robots" content="noindex" />
 
-  <!-- OpenGraph & Twitter Card -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Pickle Dashboard — Knowledge, Projects & Momentum" />
-  <meta property="og:description" content="지식 증강, 프로젝트 실행·고도화, 학습 내역과 Task를 요약과 시계열로 한눈에 보는 개인 대시보드입니다." />
-  <meta property="og:image" content="https://githubjoshuapark.github.io/pickle-prjs-dash-board/assets/og-thumbnail.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:url" content="https://githubjoshuapark.github.io/pickle-prjs-dash-board/" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Pickle Dashboard — Knowledge, Projects & Momentum" />
-  <meta name="twitter:description" content="지식 증강, 프로젝트 실행·고도화, 학습 내역과 Task를 요약과 시계열로 한눈에 보는 개인 대시보드입니다." />
-  <meta name="twitter:image" content="https://githubjoshuapark.github.io/pickle-prjs-dash-board/assets/og-thumbnail.png" />
+    <!-- OpenGraph & Twitter Card -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Pickle Dashboard — Knowledge, Projects & Momentum" />
+    <meta property="og:description" content="지식 증강, 프로젝트 실행·고도화, 학습 내역과 Task를 요약과 시계열로 한눈에 보는 개인 대시보드입니다." />
+    <meta property="og:image" content="https://githubjoshuapark.github.io/pickle-prjs-dash-board/assets/og-thumbnail.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://githubjoshuapark.github.io/pickle-prjs-dash-board/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pickle Dashboard — Knowledge, Projects & Momentum" />
+    <meta name="twitter:description" content="지식 증강, 프로젝트 실행·고도화, 학습 내역과 Task를 요약과 시계열로 한눈에 보는 개인 대시보드입니다." />
+    <meta name="twitter:image" content="https://githubjoshuapark.github.io/pickle-prjs-dash-board/assets/og-thumbnail.png" />
 
-  <!-- PWA & Apple Mobile Web App -->
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Pickle Dash" />
-  <meta name="theme-color" content="#0b8f7a" />
-  <!-- iOS Native Launch Screens (Light & Dark) -->
-  <link rel="apple-touch-startup-image" href="assets/splash/splash-light-1125x2436.png" media="(prefers-color-scheme: light) and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-  <link rel="apple-touch-startup-image" href="assets/splash/splash-dark-1125x2436.png" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-  <link rel="apple-touch-startup-image" href="assets/splash/splash-light-1170x2532.png" media="(prefers-color-scheme: light) and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-  <link rel="apple-touch-startup-image" href="assets/splash/splash-dark-1170x2532.png" media="(prefers-color-scheme: dark) and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-  <link rel="apple-touch-startup-image" href="assets/splash/splash-light-1179x2556.png" media="(prefers-color-scheme: light) and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-  <link rel="apple-touch-startup-image" href="assets/splash/splash-dark-1179x2556.png" media="(prefers-color-scheme: dark) and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-  <link rel="apple-touch-startup-image" href="assets/splash/splash-light-1206x2622.png" media="(prefers-color-scheme: light) and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-  <link rel="apple-touch-startup-image" href="assets/splash/splash-dark-1206x2622.png" media="(prefers-color-scheme: dark) and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-  <link rel="apple-touch-startup-image" href="assets/splash/splash-light-1290x2796.png" media="(prefers-color-scheme: light) and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-  <link rel="apple-touch-startup-image" href="assets/splash/splash-dark-1290x2796.png" media="(prefers-color-scheme: dark) and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-  <link rel="apple-touch-startup-image" href="assets/splash/splash-light-1320x2868.png" media="(prefers-color-scheme: light) and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-  <link rel="apple-touch-startup-image" href="assets/splash/splash-dark-1320x2868.png" media="(prefers-color-scheme: dark) and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-  <script>
-    try {
-      var t = localStorage.getItem('pickle-dash:theme-v1');
-      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
-    } catch (_e) {}
-  </script>
+    <!-- PWA & Apple Mobile Web App (정적 자산은 public/ 에서 서빙) -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Pickle Dash" />
+    <!-- iOS Native Launch Screens (Light & Dark) -->
+    <link rel="apple-touch-startup-image" href="/assets/splash/splash-light-1125x2436.png" media="(prefers-color-scheme: light) and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/assets/splash/splash-dark-1125x2436.png" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/assets/splash/splash-light-1170x2532.png" media="(prefers-color-scheme: light) and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/assets/splash/splash-dark-1170x2532.png" media="(prefers-color-scheme: dark) and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/assets/splash/splash-light-1179x2556.png" media="(prefers-color-scheme: light) and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/assets/splash/splash-dark-1179x2556.png" media="(prefers-color-scheme: dark) and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/assets/splash/splash-light-1206x2622.png" media="(prefers-color-scheme: light) and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/assets/splash/splash-dark-1206x2622.png" media="(prefers-color-scheme: dark) and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/assets/splash/splash-light-1290x2796.png" media="(prefers-color-scheme: light) and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/assets/splash/splash-dark-1290x2796.png" media="(prefers-color-scheme: dark) and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/assets/splash/splash-light-1320x2868.png" media="(prefers-color-scheme: light) and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/assets/splash/splash-dark-1320x2868.png" media="(prefers-color-scheme: dark) and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
 
-  <link rel="stylesheet" href="css/dashboard.css" />
-</head>
-<body>
-  <div id="pwaSplash" class="pwa-splash" aria-hidden="true">
-    <div class="pwa-splash-stage">
-      <div class="pwa-splash-ring"></div>
-      <div class="pwa-splash-ring r2"></div>
-      <img class="pwa-splash-icon" src="icon-192.png" alt="Pickle Dash" width="96" height="96" />
-    </div>
-    <div class="pwa-splash-title">Pickle Dash</div>
-    <div class="pwa-splash-dots"><span></span><span></span><span></span></div>
-  </div>
-  <div class="app-shell">
-    <header class="top-bar">
-      <div class="brand">
-        <img class="brand-icon" src="icon-192.png" alt="Pickle Dashboard" />
-        <div class="brand-title" id="brandTitle">Pickle</div>
-      </div>
-      <div class="top-actions">
-        <button type="button" class="btn-more" id="btnToggleSearch" aria-label="검색" title="검색">🔍</button>
-        <button type="button" class="btn-share" id="shareBtn" aria-label="공유하기" title="공유하기">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/>
-            <polyline points="16 6 12 2 8 6"/>
-            <line x1="12" y1="2" x2="12" y2="15"/>
-          </svg>
-        </button>
-        <button type="button" class="btn-more" id="btnMore" aria-label="More">···</button>
-      </div>
-    </header>
+    <!-- 첫 페인트 전 테마 적용 (pickle-dash:theme-v1 키 · data-theme 속성) -->
+    <script>
+      try {
+        var t = localStorage.getItem('pickle-dash:theme-v1');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (_e) {}
+    </script>
 
-    <nav class="tab-bar" role="tablist">
-      <button type="button" class="tab-btn active" id="tabSummary" role="tab">요약</button>
-      <button type="button" class="tab-btn" id="tabTimeline" role="tab">시계열</button>
-    </nav>
-
-    <div class="search-wrap hidden" id="searchWrap" role="search">
-      <span class="search-ico" aria-hidden="true">🔍</span>
-      <input type="text" class="search-input" id="searchInput" placeholder="검색 (제목 · 키워드 · 날짜)" autocomplete="off" />
-      <button type="button" class="search-clear hidden" id="btnClearSearch" aria-label="검색 지우기">✕</button>
-    </div>
-
-    <!-- Summary View -->
-    <main id="viewSummary">
-      <section class="hero-card" id="heroCard">
-        <div class="kpi-pill-bar">
-          <span class="kpi-pill-item"><span class="kpi-val" id="kpiDays">-</span><span class="kpi-label" id="kpiDaysLabel">여정</span></span>
-          <span class="kpi-sep">·</span>
-          <span class="kpi-pill-item"><span class="kpi-val" id="kpiProjects">-</span><span class="kpi-label" id="kpiProjectsLabel">프로젝트</span></span>
-          <span class="kpi-sep">·</span>
-          <span class="kpi-pill-item"><span class="kpi-val" id="kpiCommits">-</span><span class="kpi-label" id="kpiCommitsLabel">커밋</span></span>
-        </div>
-      </section>
-
-      <div class="sec-head" style="margin-top:12px;">
-        <div class="sec-title" id="secProjectsTitle">프로젝트</div>
-        <button type="button" class="chip" data-sum-flt="liked" id="sumFltLiked" style="padding:4px 9px; font-size:11px;">❤️ 0</button>
-      </div>
-      <div class="card-list" id="projectList"></div>
-
-      <button type="button" class="collapse-btn" id="btnToggleInsights" aria-expanded="false">
-        <span id="toggleInsightsLabel">▶ 일정 · 주간 통계 보기</span>
-        <span id="toggleInsightsMeta" style="color:var(--muted); font-size:12px;"></span>
-      </button>
-      <div id="insightsWrap" class="hidden">
-        <section class="viz-card" id="calCard">
-          <div class="viz-head">
-            <div class="viz-title" id="calCardTitle">📅 Apple 캘린더 일정</div>
-            <div class="viz-meta" id="calSyncMeta"></div>
-          </div>
-          <div class="cal-list" id="calEventList"></div>
-        </section>
-
-        <section class="viz-card" id="weeklyChartCard">
-          <div class="viz-head">
-            <div class="viz-title" id="weeklyChartTitle">📊 주간 학습 통계</div>
-            <div class="viz-meta" id="weeklyChartMeta"></div>
-          </div>
-          <div class="chart-svg-wrap" id="weeklyChartWrap"></div>
-        </section>
-      </div>
-
-      <button type="button" class="collapse-btn" id="btnToggleExtra" aria-expanded="false">
-        <span id="toggleExtraLabel">▶ 학습 · Task 보기</span>
-        <span id="toggleExtraCount" style="color:var(--muted); font-size:12px;"></span>
-      </button>
-      <div id="extraSummaryWrap" class="hidden">
-        <div class="sec-head" id="secLearningHead" style="margin-top:12px;">
-          <div class="sec-title" id="secLearningTitle">지식 · 학습 내역</div>
-          <div class="sec-sub" id="secLearningCount"></div>
-        </div>
-        <div class="filter-row" id="learningFilterRow" style="margin-bottom:8px;">
-          <button type="button" class="chip active" data-lcat="all" id="lFltAll">전체</button>
-          <button type="button" class="chip" data-lcat="bible" id="lFltBible">📖 말씀·묵상</button>
-          <button type="button" class="chip" data-lcat="lang" id="lFltLang">🗣️ 언어·표현</button>
-        </div>
-        <div class="card-list" id="learningList"></div>
-        <div class="pager-row hidden" id="learnPager" style="margin-top:8px;">
-          <button type="button" class="pager-btn" id="btnLearnPrev">‹ 이전</button>
-          <span class="pager-info" id="learnPageInfo">1 / 1</span>
-          <button type="button" class="pager-btn" id="btnLearnNext">다음 ›</button>
-        </div>
-
-        <div class="sec-head" id="secTaskHead" style="margin-top:14px;">
-          <div class="sec-title" id="secTaskTitle">진행 Task</div>
-          <div class="sec-sub" id="secTaskCount"></div>
-        </div>
-        <div class="filter-row" id="taskFilterRow" style="margin-bottom:8px;">
-          <button type="button" class="chip active" data-tstat="all" id="tFltAll">전체</button>
-          <button type="button" class="chip" data-tstat="in_progress" id="tFltProg">🚀 진행</button>
-          <button type="button" class="chip" data-tstat="done" id="tFltDone">✅ 완료</button>
-        </div>
-        <div class="card-list" id="taskList"></div>
-        <div class="pager-row hidden" id="taskPager" style="margin-top:8px;">
-          <button type="button" class="pager-btn" id="btnTaskPrev">‹ 이전</button>
-          <span class="pager-info" id="taskPageInfo">1 / 1</span>
-          <button type="button" class="pager-btn" id="btnTaskNext">다음 ›</button>
-        </div>
-      </div>
-    </main>
-
-    <!-- Timeline View -->
-    <main id="viewTimeline" class="hidden">
-      <div class="filter-row" id="filterRow">
-        <button type="button" class="chip active" data-cat="all" id="fltAll">전체</button>
-        <button type="button" class="chip" data-cat="project" id="fltProject">프로젝트</button>
-        <button type="button" class="chip" data-cat="learning" id="fltLearning">학습·묵상</button>
-        <button type="button" class="chip" data-cat="commit" id="fltCommit">실시간 커밋</button>
-        <button type="button" class="chip" data-cat="liked" id="fltLiked">❤️ 좋아요 (0)</button>
-      </div>
-      <div class="tl-wrap" id="timelineWrap" style="margin-top:12px;"></div>
-      <div class="pager-row hidden" id="tlPager">
-        <button type="button" class="pager-btn" id="btnTlPrev">‹ 이전</button>
-        <span class="pager-info" id="tlPageInfo">1 / 1</span>
-        <button type="button" class="pager-btn" id="btnTlNext">다음 ›</button>
-      </div>
-    </main>
-  </div>
-
-  <!-- Project Detail Bottom Sheet -->
-  <div class="overlay" id="detailOverlay">
-    <div class="sheet" role="dialog" aria-modal="true">
-      <div class="sheet-head">
-        <div class="sheet-title" id="detailTitle"></div>
-        <button type="button" class="btn-close" id="btnDetailClose">✕</button>
-      </div>
-      <div id="detailSummary" style="font-size:13.5px; color:var(--muted); line-height:1.5;"></div>
-      <div class="sheet-sec" id="detailVizSec">
-        <div class="sheet-label" id="detailVizLabel">커밋 추이 & 목표 진척</div>
-        <div class="goal-box" id="detailGoalBox">
-          <div class="goal-top">
-            <span id="detailGoalName"></span>
-            <span class="goal-pct" id="detailGoalStat"></span>
-          </div>
-          <div class="goal-track"><div class="goal-fill" id="detailGoalFill" style="width:0%"></div></div>
-        </div>
-        <div class="chart-svg-wrap" id="detailCommitChart"></div>
-      </div>
-      <div class="sheet-sec">
-        <div class="sheet-label" id="detailHighLabel">핵심 구현</div>
-        <ul class="sheet-ul" id="detailHighList"></ul>
-        <button type="button" class="btn-subtle-more hidden" id="btnMoreHighlights"></button>
-      </div>
-      <div class="sheet-sec">
-        <div class="sheet-label" id="detailNextLabel">다음 고도화 포인트</div>
-        <ul class="sheet-ul" id="detailNextList"></ul>
-      </div>
-      <div class="detail-footer">
-        <a class="btn-primary" id="detailOpenBtn" href="#" target="_blank" rel="noopener noreferrer" style="margin-top:0; flex:1;">공개 페이지 열기 →</a>
-        <a class="btn-key-pill detail-git-link hidden" id="detailGitLink" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub 저장소 열기">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.34.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.47.11-3.06 0 0 .96-.31 3.16 1.18a11 11 0 0 1 2.88-.39c.98 0 1.96.13 2.88.39 2.2-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.77.11 3.06.73.81 1.18 1.84 1.18 3.1 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
-          </svg>Git
-        </a>
-        <button type="button" class="btn-key-pill" id="detailLikeBtn" style="min-width:44px; padding:11px 12px;" aria-label="좋아요">🤍</button>
-        <button type="button" class="btn-key-pill" id="detailCopyKeyBtn">📋 키 복사</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- More Menu Bottom Sheet -->
-  <div class="overlay" id="moreOverlay">
-    <div class="sheet" role="dialog" aria-modal="true">
-      <div class="sheet-head">
-        <div class="sheet-title" id="moreTitle">더보기</div>
-        <button type="button" class="btn-close" id="btnMoreClose">✕</button>
-      </div>
-      <div class="more-controls-row">
-        <span class="more-ctrl-label" id="moreCtrlLabel">언어 · 글자 크기</span>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <div class="more-font-slot"></div>
-          <div class="lang-pill" role="group" aria-label="Language">
-            <button type="button" id="btnKo" class="active">한</button>
-            <button type="button" id="btnEn">En</button>
-          </div>
-        </div>
-      </div>
-      <button type="button" class="menu-btn" id="menuFontSelect">✍️ <span id="menuFontLabel">글씨체 변경</span> · <strong id="menuFontCurrent" style="color:var(--accent);">개구쟁이</strong></button>
-      <button type="button" class="menu-btn" id="menuTheme">🌙 다크 모드로 전환</button>
-      <button type="button" class="menu-btn" id="menuShare">🔗 대시보드 공유하기 (링크 복사)</button>
-      <button type="button" class="menu-btn" id="menuRefresh">🔄 GitHub 실시간 커밋 다시 불러오기</button>
-      <button type="button" class="menu-btn" id="menuExport">📥 대시보드 JSON 내려받기</button>
-      <button type="button" class="menu-btn" id="menuClearCache">🧹 로컬 캐시 초기화</button>
-      <!-- 실수로 로그아웃이 눌리지 않도록 계정 블록은 시트 맨 아래 -->
-      <div class="acct-block" id="acctBlock">
-        <button type="button" class="menu-btn acct-login-btn" id="acctLoginBtn">🔐 로그인 / 회원가입</button>
-        <div class="acct-user-row hidden" id="acctUserRow">
-          <div class="acct-id">
-            <span class="acct-email" id="acctEmail"></span>
-            <span class="acct-badge hidden" id="acctAdminBadge">admin</span>
-          </div>
-          <button type="button" class="acct-logout-btn" id="acctLogoutBtn">로그아웃</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Auth Bottom Sheet (2026-12-19) -->
-  <div class="overlay" id="authOverlay">
-    <div class="sheet auth-sheet" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-      <div class="sheet-head">
-        <div class="sheet-title" id="authTitle">로그인</div>
-        <button type="button" class="btn-close" id="btnAuthClose">✕</button>
-      </div>
-
-      <div class="auth-seg" id="authSeg" role="tablist">
-        <button type="button" class="auth-seg-btn active" id="authTabLogin" role="tab" aria-selected="true">로그인</button>
-        <button type="button" class="auth-seg-btn" id="authTabSignup" role="tab" aria-selected="false">회원가입</button>
-      </div>
-
-      <div class="auth-body" id="authMainView">
-        <button type="button" class="auth-google-btn" id="authGoogleBtn">
-          <svg class="auth-google-g" viewBox="0 0 48 48" aria-hidden="true">
-            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-          </svg>
-          <span id="authGoogleLabel">Google로 계속하기</span>
-        </button>
-        <div class="auth-divider"><span id="authOrLabel">또는</span></div>
-        <form id="authForm" novalidate>
-          <label class="auth-field">
-            <span class="auth-label" id="authEmailLabel">이메일</span>
-            <input type="email" id="authEmail" class="auth-input" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="name@example.com" />
-          </label>
-          <label class="auth-field">
-            <span class="auth-label" id="authPwLabel">비밀번호</span>
-            <input type="password" id="authPw" class="auth-input" autocomplete="current-password" placeholder="••••••••" />
-          </label>
-          <div class="auth-msg hidden" id="authMsg" role="alert"></div>
-          <button type="submit" class="btn-primary auth-submit" id="authSubmitBtn">로그인</button>
-        </form>
-        <button type="button" class="auth-link" id="authForgotBtn">비밀번호를 잊으셨나요?</button>
-        <button type="button" class="auth-link hidden" id="authResendBtn">인증 메일 다시 보내기</button>
-      </div>
-
-      <div class="auth-body hidden" id="authResetView">
-        <p class="auth-desc" id="authResetDesc">가입한 이메일로 비밀번호 재설정 메일을 보내 드려요.</p>
-        <form id="authResetForm" novalidate>
-          <label class="auth-field">
-            <span class="auth-label" id="authResetEmailLabel">이메일</span>
-            <input type="email" id="authResetEmail" class="auth-input" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="name@example.com" />
-          </label>
-          <div class="auth-msg hidden" id="authResetMsg" role="alert"></div>
-          <button type="submit" class="btn-primary auth-submit" id="authResetSubmitBtn">재설정 메일 보내기</button>
-        </form>
-        <button type="button" class="auth-link" id="authBackLoginBtn">← 로그인으로 돌아가기</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 공통 컴포넌트(assets/*.js) → js/dashboard-app.js → js/dashboard-ui-init.js 순서 -->
-  <script src="assets/pickle-toast.js"></script>
-  <script src="assets/firebase-auth.js"></script>
-  <script src="assets/inapp-browser-guard.js"></script>
-  <script src="assets/firebase-data-cache.js"></script>
-  <script src="assets/rtdb-i18n.js"></script>
-  <script src="assets/font-size-toggle.js"></script>
-  <script src="assets/prj-btn-style.js"></script>
-  <script src="assets/font-select.js"></script>
-  <script src="js/dashboard-app.js"></script>
-  <script src="js/dashboard-ui-init.js"></script>
-</body>
+    <!-- 글씨체 웹폰트(Google Fonts · @font-face)는 useFontSelect 훅이 런타임에 주입한다 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

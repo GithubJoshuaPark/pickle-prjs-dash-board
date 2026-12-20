@@ -122,8 +122,8 @@ sys.exit(1 if errs else 0)
 
 ## 6. 로컬 390×844 검증 → 배포 → 라이브 검증
 
-1. `python3 -m http.server 8000` → `verify-mobile-390` 스킬의 대시보드 스크립트 실행(요약 KPI·새 타임라인 항목 표시·상세 시트·콘솔 에러 0·가로 넘침 0px).
-2. 변경 파일(`data/dashboard.json`, 필요 시 `index.html`·`css/dashboard.css`·`js/*.js`·문서)을 `dev`에 커밋·푸시하고 `dev → main` PR을 만든다(머지·배포는 소유자). 커밋 메시지 예: `dashboard: sync Daily Express deploy — EN 142 · JA 290 · 862 MP3`.
+1. `npm run typecheck && npm run build` → `npm run preview`(→ `http://localhost:4173/pickle-prjs-dash-board/`)에서 `verify-mobile-390` 스킬의 대시보드 스크립트 실행(요약 KPI·새 타임라인 항목 표시·상세 시트·콘솔 에러 0·로컬 404 0·가로 넘침 0px). `data/dashboard.json`을 고쳤으면 `public/data/dashboard.json`도 같은 내용으로 복사한 뒤 빌드한다.
+2. 변경 파일(`data/dashboard.json`, `public/data/dashboard.json`, 필요 시 `src/**`·문서)을 `dev`에 커밋·푸시하고 `dev → main` PR을 만든다(머지·배포는 소유자 · `main` 머지 시 `deploy-pages.yml`이 `dist/`를 Pages 에 배포). 커밋 메시지 예: `dashboard: sync Daily Express deploy — EN 142 · JA 290 · 862 MP3`.
 3. `raw.githubusercontent.com/.../main/data/dashboard.json` HTTP 200·MD5 일치 + 라이브 URL HTTP 200을 확인한다.
 4. 라이브 `verify-mobile-390`을 다시 돌린다(이전 스냅샷이 남아 있으면 새로고침/캐시 초기화 후 확인).
 5. `verify-mobile-390` 스킬 5번 절차로 스크린샷을 남기고 결과를 보고한다.
@@ -141,7 +141,7 @@ sys.exit(1 if errs else 0)
 - [ ] Firestore 반영 시: sync_firebase_dashboard.py 완료(인증 없으면 건너뜀 보고) · 실패/미적재여도 앱은 정적 폴백
 - [ ] 구조 정합성 점검(중복 id, unknown projectId, 필수 필드) OK
 - [ ] 로컬 390×844: KPI·새 항목 표시, 콘솔 에러 0, 가로 넘침 0px
-- [ ] main 커밋·푸시 → raw HTTP 200 + MD5 일치 → 라이브 HTTP 200 + Playwright 재확인
+- [ ] dev 커밋·푸시 → dev → main PR → 소유자 머지·deploy-pages.yml 배포 → raw HTTP 200 + MD5 일치 → 라이브 HTTP 200 + Playwright 재확인
 - [ ] 스크린샷은 저장소 밖에만 있다
 ```
 
@@ -151,8 +151,8 @@ sys.exit(1 if errs else 0)
 
 UI 문구·라벨을 추가·수정하면 같은 작업에서 반드시 함께 처리한다(`00-design-ui.md` §12 · `AGENTS.md` §3.6·§5.3):
 
-1. `data/pickle-prjs-dash-board_i18n.json`의 `strings.ko`·`strings.en` **두 언어 모두** 키를 채운다(빈 값 금지·`{placeholder}` 동일·평탄 키). `js/dashboard-app.js`에서 `t('key')`로 참조한다.
-2. `python3 scripts/sync_rtdb_i18n.py --project pickle-prjs-dash-board --validate --bump --embed --deploy --verify` → (변경 시 `version` +1·`updatedAt` 갱신) `js/dashboard-app.js` 내장 `I18N_BUILTIN` 갱신 → RTDB `/i18n/pickle-prjs-dash-board` 반영 → 공개 GET HTTP 200·version·본문 일치.
-3. `python3 scripts/validate_i18n.py --all` PASS(exit 0): 스키마·언어 정합성·`{placeholder}`·`t('key')` 미등록 참조·내장 사본 일치.
+1. `data/pickle-prjs-dash-board_i18n.json`의 `strings.ko`·`strings.en` **두 언어 모두** 키를 채운다(빈 값 금지·`{placeholder}` 동일·평탄 키). `src/**/*.{ts,tsx}`(또는 `index.html`)에서 `t('key')`로 참조한다.
+2. `python3 scripts/sync_rtdb_i18n.py --project pickle-prjs-dash-board --validate --bump --deploy --verify` → (변경 시 `version` +1·`updatedAt` 갱신) RTDB `/i18n/pickle-prjs-dash-board` 반영 → 공개 GET HTTP 200·version·본문 일치. 이어서 `data/pickle-prjs-dash-board_i18n.json`을 `public/data/`에 맞추고 `npm run build`.
+3. `python3 scripts/validate_i18n.py --all` PASS(exit 0): 스키마·언어 정합성·`{placeholder}`·`t('key')` 미등록 참조(`index.html` + `src/**/*.{ts,tsx}` 스캔 · `builtin skip`).
 4. 배포 후 라이브 390×844에서 `localStorage['pickle-prjs-dash-board_i18n_v1']` 기록·RTDB `version.json` HTTP 200을 확인한다. `🧹 로컬 캐시 초기화`는 이 키를 지우지 않는다.
 5. 인증 키·토큰은 저장소에 넣지 않는다. 정본 스크립트는 이 저장소 `scripts/`, `DailyEnglishExpress`·`ThreeLinesDiary`에도 같은 사본을 둔다.

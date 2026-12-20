@@ -26,7 +26,7 @@
 - [ ] **홈 화면 아이콘 세트**: `apple-touch-icon.png`(180×180), `icon-192.png`, `icon-512.png`, `favicon-32.png`, `manifest.webmanifest`, `apple-mobile-web-app-title`, `theme-color`. 아이콘·썸네일에 숫자/고정 텍스트 금지(3D 파스텔 캐릭터 일러스트 계열 유지).
 - [ ] **PWA 스플래시**: iOS 네이티브 런치 이미지 12종(`assets/splash/`, 6해상도 × light/dark)과 앱 내 `#pwaSplash` 2단 스플래시를 유지한다.
 - [ ] **서비스 워커**: 이 저장소는 `sw.js`가 없다. 새로 도입하지 않는 한 캐시 버전 상향 항목은 해당 없음. 도입 시 `CACHE_NAME` 버전업 + `🧹 로컬 캐시 초기화` 규칙을 함께 갱신한다.
-- [ ] **UI i18n 후속 절차(2026-12-19~)**: UI 문구를 바꿨다면 `data/pickle-prjs-dash-board_i18n.json` 갱신(ko/en) → `python3 scripts/sync_rtdb_i18n.py --project pickle-prjs-dash-board --validate --bump --embed --deploy --verify` → `python3 scripts/validate_i18n.py --all` PASS를 확인한다. 자세한 규칙은 `00-design-ui.md` §12·`AGENTS.md` §3.6·§5.3.
+- [ ] **UI i18n 후속 절차(2026-12-19~)**: UI 문구를 바꿨다면 `data/pickle-prjs-dash-board_i18n.json` 갱신(ko/en) → `python3 scripts/sync_rtdb_i18n.py --project pickle-prjs-dash-board --validate --bump --deploy --verify` → `public/data/` 사본 맞추고 `npm run build` → `python3 scripts/validate_i18n.py --all` PASS를 확인한다(Dashboard 는 React 번들 import 라 `--embed` 대상 아님). 자세한 규칙은 `00-design-ui.md` §12·`AGENTS.md` §3.6·§5.3.
 - [ ] **Firestore 캐시 정합성**: `assets/firebase-data-cache.js`(Firestore `dashboard/current`)와 `pickle-dash:data-cache-v1` 캐시가 동작하고, `data/dashboard.json`을 고쳤으면 `python3 scripts/sync_firebase_dashboard.py`로 Firestore에도 반영한다(인증 없으면 건너뛰고 보고). 필요한 규칙: `match /dashboard/{docId} { allow read: if true; allow write: if false; }`(기존 `essays`·`user_profile` 규칙 유지).
 - [ ] **극단적 UI 단순화·390×844·라이트/다크·`--app-font` 상속·`PrjBtnStyle`·`🧹 로컬캐시 초기화` 사용자 데이터 보존**: `.agents/rules/00-design-ui.md` 체크리스트 통과.
 - [ ] **모션/터치**: 더블 탭 확대 방지(`user-scalable=no`, `touch-action: manipulation`), `prefers-reduced-motion`에서 장식 모션만 축소, iOS `AudioContext.resume()` 재시도.
@@ -41,7 +41,7 @@
 1. **작업 브랜치 = `dev`**: `git fetch origin && git checkout -B dev origin/dev`. 항상 `dev`에서만 작업·커밋한다. **`main` 직접 커밋·푸시는 금지**다.
 2. **푸시**: `git add` → `git commit`(무엇을 왜 바꿨는지) → `git push origin dev`. 셸 푸시가 403 등으로 막히면 GitHub 웹 업로드(`https://github.com/GithubJoshuaPark/pickle-prjs-dash-board/upload/dev`)로 **`dev`에만** 올린다. 하위 폴더는 `/upload/dev/data`처럼 경로를 붙인다. 웹 업로드는 한 번에 100개 파일 제한. `/upload/main`은 쓰지 않는다.
 3. **PR 생성**: `gh pr create --base main --head dev --title "…" --body-file …`. 막히면 브라우저로 `https://github.com/GithubJoshuaPark/pickle-prjs-dash-board/compare/main...dev`를 열어 PR을 만든다. PR 본문에 변경 파일·커밋 해시·검증 결과(raw MD5 · HTTP 200)를 적는다.
-4. **머지·배포(소유자 Joshua)**: 소유자가 PR을 확인한 뒤 `main`으로 머지한다. 머지되면 GitHub Pages(`main` 루트)가 재배포되고, `functions/**`·`firebase.json`·`.firebaserc`·워크플로우 파일이 바뀌었다면 GitHub Actions `Deploy Firebase Functions`가 `main` 푸시로 자동 배포한다. **에이전트는 PR을 머지하지 않고 배포도 하지 않는다.**
+4. **머지·배포(소유자 Joshua)**: 소유자가 PR을 확인한 뒤 `main`으로 머지한다. 머지되면 GitHub Actions `Deploy to GitHub Pages`(`.github/workflows/deploy-pages.yml`: `npm ci` → `npm run typecheck` → `npm run build` → `configure-pages@v5` → `upload-pages-artifact@v3`(`path: dist`) → `deploy-pages@v4`)가 `dist/`를 Pages에 배포하고, `functions/**`·`firebase.json`·`.firebaserc`·워크플로우 파일이 바뀌었다면 `Deploy Firebase Functions`가 함께 자동 배포한다. Pages Source가 **GitHub Actions**로 되어 있어야 `deploy-pages.yml`이 반영된다(소유자 설정 · 에이전트는 열지 않는다). **에이전트는 PR을 머지하지 않고 배포도 하지 않는다.**
 5. **역머지(`main → dev`)**: 소유자가 배포 완료를 알리면 `git fetch origin && git checkout dev && git merge origin/main && git push origin dev`로 `origin/main`을 `dev`에 머지해 다음 작업을 준비한다.
 6. **검증 시점**: `dev`에 올린 직후에는 `raw.githubusercontent.com/GithubJoshuaPark/pickle-prjs-dash-board/dev/<path>`의 HTTP 200·MD5를 확인한다. `main` 기준 raw·라이브 Pages·Functions 배포는 소유자 머지 뒤에 확인한다(아래 E).
 
@@ -68,9 +68,9 @@
 
 ## E. 이중 검증 기준 (로컬 + 라이브)
 
-- [ ] **로컬**: `python3 -m http.server 8000` → `http://localhost:8000/`을 390×844 Playwright로 열어 라이트/다크, 요약/시계열 탭, 상세 시트, 더보기 시트, 콘솔 에러 0, 가로 넘침 0px을 확인한다(→ `../skills/verify-mobile-390/SKILL.md`).
-- [ ] **원격 파일**: 배포한 주요 파일마다 `raw.githubusercontent.com/GithubJoshuaPark/pickle-prjs-dash-board/main/<path>`이 HTTP 200이고 로컬 파일과 **MD5가 일치**하는지 확인한다. `dev` 단계에서는 같은 경로의 `dev/<path>`로 먼저 확인할 수 있다. 최소 대상: `index.html`, `css/dashboard.css`, `js/dashboard-app.js`, `js/dashboard-ui-init.js`, `data/dashboard.json`, `assets/firebase-data-cache.js`, `scripts/sync_firebase_dashboard.py`, `scripts/validate_i18n.py`, `scripts/sync_rtdb_i18n.py`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `.agents/rules/*.md`, `.agents/skills/**/SKILL.md`, `scripts/validate_tokens.py`.
-- [ ] **라이브**: `https://githubjoshuapark.github.io/pickle-prjs-dash-board/` HTTP 200, 응답 HTML의 MD5가 로컬 `index.html`과 일치(또는 Pages 반영 후 일치), 그 URL을 390×844 Playwright로 열어 핵심 동작 + 콘솔 에러 0.
+- [ ] **로컬**: `npm run typecheck && npm run build` → `npm run preview`(→ `http://localhost:4173/pickle-prjs-dash-board/`, 개발 중에는 `npm run dev` → `http://localhost:5173/pickle-prjs-dash-board/`)를 390×844 Playwright로 열어 라이트/다크, 요약/시계열 탭, 상세 시트, 더보기 시트, 콘솔 에러 0, 로컬 404 0, 가로 넘침 0px을 확인한다(→ `../skills/verify-mobile-390/SKILL.md`).
+- [ ] **원격 파일**: 배포한 주요 파일마다 `raw.githubusercontent.com/GithubJoshuaPark/pickle-prjs-dash-board/main/<path>`이 HTTP 200이고 로컬 파일과 **MD5가 일치**하는지 확인한다. `dev` 단계에서는 같은 경로의 `dev/<path>`로 먼저 확인할 수 있다. 최소 대상: `index.html`, `package.json`, `package-lock.json`, `tsconfig.json`, `vite.config.ts`, `src/**`, `public/**`, `.github/workflows/deploy-pages.yml`, `data/dashboard.json`, `scripts/validate_i18n.py`, `scripts/sync_rtdb_i18n.py`, `scripts/validate_tokens.py`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `.agents/rules/*.md`, `.agents/skills/**/SKILL.md`.
+- [ ] **라이브**: `https://githubjoshuapark.github.io/pickle-prjs-dash-board/` HTTP 200, 응답 HTML의 MD5가 로컬 `dist/index.html`과 일치(또는 Pages 반영 후 일치 · 해시가 붙은 `assets/index-*.js`·`css` 도 확인), 그 URL을 390×844 Playwright로 열어 핵심 동작 + 콘솔 에러 0.
 - [ ] 확인 결과(HTTP 코드, 바이트 수, MD5, 스크린샷 경로, 실패 시 원인)를 최종 보고에 남긴다. 도구 한계로 확인하지 못한 것은 숨기지 않고 그대로 적는다.
 
 ---
@@ -85,7 +85,8 @@
 - [ ] AGENTS.md·README.md·.agents/* 가 이번 변경과 일치하게 갱신됐는가?
 - [ ] data/dashboard.json을 건드렸다면: python3 scripts/validate_tokens.py → 0건
 - [ ] 0단계: OG/아이콘/manifest/테마/--app-font/PrjBtnStyle/🧹로컬캐시 보존 확인
-- [ ] 로컬 390×844 Playwright: 콘솔 에러 0 · 가로 넘침 0px · 라이트/다크 통과
+- [ ] data/*.json 을 고쳤다면 public/data/ 사본도 같은 내용인가?
+- [ ] npm run typecheck && npm run build 통과 · npm run preview 390×844 Playwright: 콘솔 에러 0 · 로컬 404 0 · 가로 넘침 0px · 라이트/다크 통과
 - [ ] i18n: `python3 scripts/validate_i18n.py --all` PASS · `sync_rtdb_i18n.py --all --diff` 동일 · `--verify` HTTP 200
 
 [배포 = dev 푸시 + PR]
@@ -96,6 +97,7 @@
 [머지·배포 후 — 소유자가 머지·배포 완료를 알렸을 때]
 - [ ] git fetch origin && git merge origin/main && git push origin dev  (main → dev 역머지)
 - [ ] raw.githubusercontent.com/<계정>/<repo>/main/<path> HTTP 200 · MD5 일치 (주요 파일 전부)
+- [ ] GitHub Actions Deploy to GitHub Pages success (Pages Source = GitHub Actions) 확인
 - [ ] https://githubjoshuapark.github.io/<repo>/ HTTP 200 · MD5 일치
 - [ ] 라이브 URL 390×844: 핵심 동작 · 콘솔 에러 0 · 넘침 0
 - [ ] data/dashboard.json 동기화(commitsCount=실제 main 커밋 수, timeline 추가, meta.updatedAt) → validate 0건 → 재배포

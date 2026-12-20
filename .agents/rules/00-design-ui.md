@@ -2,7 +2,7 @@
 
 > **이 문서의 성격**: 반드시 지켜야 할 **규칙(MUST / MUST NOT)** 체크리스트다.
 > 화면 구조·DOM ID·저장소 키·데이터 스키마 같은 **사실**은 [`../../AGENTS.md`](../../AGENTS.md), 실행 순서는 `.agents/skills/`를 본다. 여기에 사실을 다시 적지 않는다.
-> 적용 시점: `index.html`·`css/dashboard.css`·`js/dashboard-app.js`·`js/dashboard-ui-init.js`·`assets/*.js`·아이콘·OG 이미지·공유 문구·화면 스크린샷을 만들거나 고칠 때 **항상**.
+> 적용 시점: `index.html`·`src/**`(React 컴포넌트·훅·스타일)·`public/**`(정적 자산·`assets/`·`data/` 미러)·루트 `assets/*.js` 공통 모듈·아이콘·OG 이미지·공유 문구·화면 스크린샷을 만들거나 고칠 때 **항상**.
 
 ---
 
@@ -56,17 +56,17 @@
 
 ## 6. 타이포그래피 & `--app-font` 전면 상속
 
-- [ ] 글씨체는 `FontSelect`(`assets/font-select.js`, `storageKey: 'pickle-dash:font-v1'`, `defaultFontId: 'gaegu'`, `cssVar: '--app-font'`)가 관리한다. 새 글씨체를 코드에 직접 박지 않는다.
+- [ ] 글씨체는 `useFontSelect` 훅 + `FontSelectModal`(`src/hooks/useFontSelect.ts` · `src/components/FontSelectModal.tsx`, `storageKey: 'pickle-dash:font-v1'`, `defaultFontId: 'gaegu'`, `cssVar: '--app-font'`)이 관리한다. 새 글씨체를 코드에 직접 박지 않는다. 공통 원본 스크립트는 루트 `assets/font-select.js`다.
 - [ ] **`button`, `input`, `textarea`, `select`, `a`를 포함한 모든 텍스트 요소가 `font-family: inherit` 또는 `var(--app-font, …)`를 상속해야 한다.** iOS Safari는 버튼·입력·시트 내부가 기본 시스템 서체로 남기 쉽다 — 새 요소를 만들 때 `font-family`를 빠뜨리지 않는다.
-- [ ] 글자 크기는 `PickleFontSize`(`assets/font-size-toggle.js`, `storageKey: 'pickle-dash:font-size-step'`, 0/+2/+4/+6px, CSS 변수 `--fs-delta`)로 조절되고, 동적 텍스트까지 자동 스케일된다(`MutationObserver`). 고정 `font-size`만 있는 새 영역은 이 스케일에서 빠지지 않았는지 확인한다. 상단 바·탭 바·미니 버튼처럼 제외된 곳은 `exclude` 배열 규칙을 따른다.
+- [ ] 글자 크기는 `useFontSize` 훅 + `FontSizeToggle`(`src/hooks/useFontSize.ts` · `src/components/FontSizeToggle.tsx`, `storageKey: 'pickle-dash:font-size-step'`, 0/+2/+4/+6px, CSS 변수 `--fs-delta`)로 조절되고, 동적 텍스트까지 자동 스케일된다(`MutationObserver`). 고정 `font-size`만 있는 새 영역은 이 스케일에서 빠지지 않았는지 확인한다. 상단 바·탭 바·미니 버튼처럼 제외된 곳은 `exclude` 배열 규칙을 따른다.
 - [ ] 한글은 `word-break: keep-all`, 숫자/영문은 `font-variant-numeric` 등 가독성 규칙을 유지. 말줄임은 한 줄(`white-space: nowrap; text-overflow: ellipsis; overflow: hidden;`)로 처리한다.
 
 ---
 
 ## 7. 버튼 & `PrjBtnStyle` 공통 컴포넌트
 
-- [ ] 모든 버튼은 `PrjBtnStyle`(`assets/prj-btn-style.js`)의 `.prj-btn` 계열 스타일(투명 유리 `blur(16px) saturate(185%)` + 베벨 + 눌림 `.prj-pressed` `translateY(1.5px) scale(0.92)` + 0/90/180ms 3중 물 수제비 파동 + Web Audio G5 `783.99Hz` 솔 음)을 쓴다. 새 버튼을 위해 글래스 스타일을 따로 작성하지 않는다.
-- [ ] `PrjBtnStyle.init` 옵션(`selector: 'button, .btn-primary, .detail-git-link'`, `primarySelector: '.btn-primary'`, `iconSelector: '.btn-like-mini, .btn-key-mini, .btn-close, .search-clear, .btn-more, .btn-share'`)을 유지한다. 나중에 생기는 동적 버튼(프로젝트 카드 📋, 시계열 카드 🤍/📋, 시트의 닫기 버튼 포함)도 자동으로 향상되는지 확인한다.
+- [ ] 모든 버튼은 `usePrjBtnStyle`(`src/hooks/usePrjBtnStyle.ts` · `src/styles/prj-btn.css`, 공통 원본 `assets/prj-btn-style.js`)의 `.prj-btn` 계열 스타일(투명 유리 `blur(16px) saturate(185%)` + 베벨 + 눌림 `.prj-pressed` `translateY(1.5px) scale(0.92)` + 0/90/180ms 3중 물 수제비 파동 + Web Audio G5 `783.99Hz` 솔 음)을 쓴다. 새 버튼을 위해 글래스 스타일을 따로 작성하지 않는다.
+- [ ] `usePrjBtnStyle` 옵션(`selector: 'button, .btn-primary, .detail-git-link'`, `primarySelector: '.btn-primary'`, `iconSelector: '.btn-like-mini, .btn-key-mini, .btn-close, .search-clear, .btn-more, .btn-share'`)을 유지한다. 나중에 생기는 동적 버튼(프로젝트 카드 📋, 시계열 카드 🤍/📋, 시트의 닫기 버튼 포함)도 자동으로 향상되는지 확인한다.
 - [ ] 주요 행동은 한 화면에 하나만 `primarySelector`(`.btn-primary`) 강조를 준다.
 - [ ] 사운드는 사용자 제스처 뒤에만 낸다(`AudioContext` `suspended`/`interrupted`면 `resume()` 재시도). 음소거 설정이 있는 화면은 이를 존중한다.
 
@@ -110,7 +110,7 @@
 - [ ] 6. 글자 크기(PickleFontSize)와 글씨체(FontSelect)가 새 영역에 적용되는가?
 - [ ] 7. 🧹 로컬 캐시 초기화가 사용자 설정·좋아요·언어·테마·글씨체를 지우지 않는가?
 - [ ] 8. private 표시·KPI 라벨·인식표 형식 등 §10 불변식을 건드리지 않았는가? 새 UI 문구는 `data/pickle-prjs-dash-board_i18n.json`(ko·en)에 반영하고 `validate_i18n.py` PASS·RTDB 반영(§12)을 마쳤는가?
-- [ ] 9. data/dashboard.json을 고쳤다면 python3 scripts/validate_tokens.py 0건인가?
+- [ ] 9. data/dashboard.json을 고쳤다면 python3 scripts/validate_tokens.py 0건 · public/data/ 사본도 맞췄는가? 변경 후 `npm run typecheck && npm run build`를 통과했는가?
 - [ ] 10. .agents/skills/verify-mobile-390/SKILL.md의 콘솔 에러 0 · 가로 넘침 0px · 스크린샷 확인을 통과했는가?
 ```
 
@@ -121,9 +121,9 @@
 UI 문구·라벨·토스트·aria 문구를 **추가·수정할 때는 같은 작업에서 i18n 정본·내장 사본·RTDB까지 반드시 후속 반영**한다.
 
 - [ ] **정본은 `data/pickle-prjs-dash-board_i18n.json`** 한 파일이다. `strings.ko`·`strings.en` **두 언어 모두** 키를 채운다(빈 값 금지). `{placeholder}`는 언어 간 이름을 똑같이 맞춘다. 중첩 객체 대신 평탄한 키로 둔다.
-- [ ] `js/dashboard-app.js`는 `t('key')`로 `I18N[lang][key]`를 읽는다. `I18N` 리터럴을 직접 만들지 않고 정본 JSON을 고친 뒤 `--embed`로 `js/dashboard-app.js`의 `const I18N_BUILTIN = {...};` 내장 사본을 갱신한다.
-- [ ] 키를 추가·수정·삭제했으면 **`version`을 올린다**: `python3 scripts/sync_rtdb_i18n.py --project pickle-prjs-dash-board --bump --embed --deploy --verify` (내용이 바뀌었을 때만 `version` +1 · `updatedAt` KST 자동 갱신 → 내장 사본 갱신 → RTDB `/i18n/pickle-prjs-dash-board` PUT → 공개 GET HTTP 200·version·본문 일치 확인).
-- [ ] `python3 scripts/validate_i18n.py --all` → `[PASS]`(exit 0): 스키마 · 언어 간 키 누락/추가 · 빈 값 · `{placeholder}` 불일치 · `t('key')` 미등록 참조 · 내장 사본(`I18N_BUILTIN`) 일치.
+- [ ] React 소스(`src/**/*.{ts,tsx}`)는 `useRtdbI18n`의 `t('key')`로 `I18N[lang][key]`를 읽는다. `I18N` 리터럴을 직접 만들지 않고 정본 JSON(`data/pickle-prjs-dash-board_i18n.json`)을 고친 뒤 `public/data/` 사본을 맞추고 `npm run build`로 번들을 재생성한다(Dashboard 는 `embed_html` 이 없어 `--embed` 대상이 아니다).
+- [ ] 키를 추가·수정·삭제했으면 **`version`을 올린다**: `python3 scripts/sync_rtdb_i18n.py --project pickle-prjs-dash-board --bump --deploy --verify` (내용이 바뀌었을 때만 `version` +1 · `updatedAt` KST 자동 갱신 → RTDB `/i18n/pickle-prjs-dash-board` PUT → 공개 GET HTTP 200·version·본문 일치 확인). 이어서 `data/pickle-prjs-dash-board_i18n.json`을 `public/data/`에 맞추고 `npm run build`.
+- [ ] `python3 scripts/validate_i18n.py --all` → `[PASS]`(exit 0): 스키마 · 언어 간 키 누락/추가 · 빈 값 · `{placeholder}` 불일치 · `t('key')` 미등록 참조(Dashboard 스캔 = `index.html` + `src/**/*.{ts,tsx}`, `builtin skip`).
 - [ ] 기기 캐시 `localStorage['pickle-prjs-dash-board_i18n_v1']`는 RTDB 버전 비교로 자동 최신화되고, `🧹 로컬 캐시 초기화`는 이 키를 지우지 않는다. 배포 후 390×844 라이브 검증에서 캐시 기록·RTDB `version.json` HTTP 200을 확인한다.
 - [ ] 인증 키(`joshua-24f46-adminsdk.json`)·토큰은 저장소에 절대 넣지 않는다(`GOOGLE_APPLICATION_CREDENTIALS` → `~/.config/firebase/joshua-24f46-adminsdk.json`). 스크립트는 `Path(__file__)` 기준 상대경로 — 정본은 이 저장소 `scripts/`, 각 프로젝트 `scripts/`에 같은 사본을 둔다.
 - [ ] RTDB `/i18n` 규칙은 `.read: true` · `.write: false` · `.validate: "false"`(공개 읽기 전용) — `scripts/firebase_rtdb_rules.py --deploy --yes` 로만 바꾼다.
