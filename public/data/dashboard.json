@@ -123,17 +123,18 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-20",
-      "commitsCount": 197,
+      "commitsCount": 209,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "영어 143 · 일본어 302 · 신경망 MP3 890 · 3D 지식맵 · 학습 회고",
-        "en": "EN 143 · JA 302 · MP3 890 · 3D Knowledge Map · Review"
+        "ko": "React 19 + Vite 6 + TS 5.7 · 영어 143 · 일본어 302 · MP3 890",
+        "en": "React 19 + Vite 6 + TS 5.7 · EN 143 · JA 302 · MP3 890"
       },
       "highlights": {
         "ko": [
+          "React 19 + Vite 6 + TypeScript 5.7 전환 — Step 1~5 src/ 컴포넌트 13종·훅 9종 이관 · 바닐라 레거시(css/daily-express.css 2,678줄 · js/daily-express-app.js 4,742줄 · js/daily-express-ui-init.js · js/daily-express-fallback.js · index.vite.html) 삭제 · Vite 번들 /assets/index-5g51KZAB.js·index-BdWTw7NQ.css · public/sw.js daily-express-sw-v26(해시 자산 프리캐시) · deploy-pages.yml 2-job(build → deploy) Pages 배포 · 라이브 390×844 88/88 PASS",
           "HTML/CSS/JS 분리 — index.html 7,930줄 → css/daily-express.css(2,678) · js/daily-express-app.js(4,742) · js/daily-express-ui-init.js · js/daily-express-fallback.js(build.py 생성 · 내장 DATA 143 · I18N_BUILTIN) · index.html 순수 마크업 460줄 · sw daily-express-sw-v25 · 390×844 로컬·라이브 29/29 PASS",
           "롬 5:8 말씀 표현 4개 확장 — Show it through actions · Take the fall for someone(EN 142~143) · 行動で示す · 身代わりになる(JA 301~302) · JA 302(총 445) · 신경망 MP3 890개 · Firestore·Storage 동기화 · sw daily-express-sw-v24",
           "일본어 접속사 10개 확장 — Facebook Reels Gari Gari(そして·でも·だから·も·なぜなら·または·それから·ところで·例えば·実は · id 291~300) · JA 300(총 441) · 신경망 MP3 882개 · Firestore·Storage 동기화 · sw daily-express-sw-v23",
@@ -159,6 +160,7 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "React 19 + Vite 6 + TypeScript 5.7 migration — Steps 1–5 moved 13 components & 9 hooks into src/ · legacy vanilla files removed (css/daily-express.css 2,678 lines, js/daily-express-app.js 4,742 lines, js/daily-express-ui-init.js, js/daily-express-fallback.js, index.vite.html) · Vite bundle /assets/index-5g51KZAB.js & index-BdWTw7NQ.css · public/sw.js daily-express-sw-v26 (hashed-asset precache) · deploy-pages.yml 2-job (build → deploy) Pages deploy · live 390×844 88/88 PASS",
           "HTML/CSS/JS split — index.html 7,930 lines → css/daily-express.css (2,678) · js/daily-express-app.js (4,742) · js/daily-express-ui-init.js · js/daily-express-fallback.js (build.py generated · DATA 143 · I18N_BUILTIN) · index.html markup 460 lines · sw daily-express-sw-v25 · 390×844 local & live 29/29 PASS",
           "Romans 5:8 expressions +4 — Show it through actions · Take the fall for someone (EN 142–143) · 行動で示す · 身代わりになる (JA 301–302) · JA 302 (445 total) · 890 neural MP3s · Firestore & Storage sync · sw daily-express-sw-v24",
           "Japanese connectors +10 — Facebook Reels Gari Gari (そして·でも·だから·も·なぜなら·または·それから·ところで·例えば·実は, id 291–300) · JA 300 (441 total) · 882 neural MP3s · Firestore & Storage sync · sw daily-express-sw-v23",
@@ -228,7 +230,7 @@
         },
         {
           "date": "12-20",
-          "count": 2
+          "count": 14
         }
       ],
       "goalProgress": {
@@ -855,6 +857,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1220-de-react-vite",
+      "date": "2026-12-20",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "React 19 + Vite 6 + TS 5.7 전환 · 2-job Pages 배포",
+        "en": "React 19 + Vite 6 + TS 5.7 Migration · 2-job Pages Deploy"
+      },
+      "detail": {
+        "ko": "Daily Express — Step 1~5 완료: 레거시 css/daily-express.css(2,678줄)·js/daily-express-app.js(4,742줄)·js/daily-express-ui-init.js·js/daily-express-fallback.js·index.vite.html 삭제 · src/ 컴포넌트 13종·훅 9종 이관 · Vite 번들 /assets/index-5g51KZAB.js·index-BdWTw7NQ.css · public/sw.js daily-express-sw-v26(해시 자산 프리캐시) · deploy-pages.yml 2-job(build → deploy) GitHub Actions 배포 전환 · Pages build_type workflow(run 50609167553 success) · 라이브 390×844 88/88 PASS(404 0 · 콘솔·페이지 에러 0 · 가로 넘침 0px · 라이트·다크 · 한/En/日 · EN↔JA · 찾아보기 · 3D 지식맵 · 퀴즈 · 회고 · PDF · SW v26) · main 커밋 209",
+        "en": "Daily Express — Steps 1~5 complete: legacy css/daily-express.css (2,678 lines), js/daily-express-app.js (4,742 lines), js/daily-express-ui-init.js, js/daily-express-fallback.js and index.vite.html removed · 13 components & 9 hooks moved to src/ · Vite bundle /assets/index-5g51KZAB.js & index-BdWTw7NQ.css · public/sw.js daily-express-sw-v26 (hashed-asset precache) · deploy-pages.yml 2-job (build → deploy) GitHub Actions deploy · Pages build_type workflow (run 50609167553 success) · live 390×844 88/88 PASS (0 404s · 0 console/page errors · 0px overflow · light/dark · ko/En/日 · EN↔JA · Browse · 3D Knowledge Map · Quiz · Review · PDF · SW v26) · main commit 209"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1220-dash-react-vite",
       "date": "2026-12-20",
