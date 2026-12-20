@@ -10,7 +10,8 @@ UI i18n 검증 (`scripts/validate_i18n.py`)
   2. 언어(langs) 간 키 누락·추가, 빈 값, `{placeholder}` 불일치
   3. HTML/JS 미등록 키 참조 — `t('key')` 호출(Daily Express · Dashboard), TLD 는
      `data-i18n*` 속성과 `tldT('key')` 호출
-  4. (선택) index.html 내장 i18n 사전이 `data/` JSON 의 version 과 같은지 — Daily Express
+  4. (선택) HTML/JS 내장 i18n 사전(`const I18N_BUILTIN`)이 `data/` JSON 의 내용과 같은지
+     — Daily Express · Dashboard(`js/dashboard-app.js`) · 세 줄 일기
 
 사용 예 (저장소 루트에서):
     python3 scripts/validate_i18n.py --all
@@ -58,9 +59,10 @@ PROJECTS: dict[str, dict] = {
         "repo": "pickle-prjs-dash-board",
         "dirs": ["pickle-prjs-dash-board"],
         "file": "data/pickle-prjs-dash-board_i18n.json",
-        "scan": ["index.html"],
+        # 2026-12-20 HTML/CSS/JS 분리: 앱 스크립트(t('key') 참조 · I18N_BUILTIN 내장 사본)는 js/dashboard-app.js 에 있다
+        "scan": ["index.html", "js/dashboard-app.js"],
         "ref_mode": "t",
-        "embed_html": ["index.html"],
+        "embed_html": ["js/dashboard-app.js"],
     },
     "three-lines-diary": {
         "repo": "ThreeLinesDiary",
@@ -307,7 +309,7 @@ BUILTIN_JSON_RE = re.compile(r"const\s+I18N_BUILTIN\s*=\s*(\{.*?\});\s*$", re.MU
 
 
 def _extract_builtin_json(text: str):
-    """HTML 안의 `const I18N_BUILTIN = {...};` 내장 사전을 JSON 으로 읽는다."""
+    """HTML/JS 안의 `const I18N_BUILTIN = {...};` 내장 사전을 JSON 으로 읽는다."""
     m = BUILTIN_JSON_RE.search(text)
     if not m:
         return None
@@ -318,7 +320,7 @@ def _extract_builtin_json(text: str):
 
 
 def validate_builtin_sync(project_id: str, payload: dict, project_dir: Path) -> tuple[list[str], str]:
-    """HTML 안의 내장 i18n 사전(`const I18N_BUILTIN = {...};`)이 data 정본과 같은 내용인지 확인한다.
+    """HTML/JS 안의 내장 i18n 사전(`const I18N_BUILTIN = {...};`)이 data 정본과 같은 내용인지 확인한다.
 
     내장 사전이 없는 파일은 건너뛴다(skip). 있으면 version/updatedAt 을 뺀 내용 지문이 정본과
     같아야 한다(문자열이 바뀌었는데 내장 사본을 갱신하지 않은 경우 FAIL).
@@ -328,7 +330,7 @@ def validate_builtin_sync(project_id: str, payload: dict, project_dir: Path) -> 
     state = "skip"
     for rel in info.get("scan", []):
         path = project_dir / rel
-        if not path.exists() or path.suffix != ".html":
+        if not path.exists() or path.suffix not in (".html", ".js"):
             continue
         text = path.read_text(encoding="utf-8", errors="replace")
         if "I18N_BUILTIN" not in text:
