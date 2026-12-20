@@ -9,10 +9,10 @@ UI i18n 검증 (`scripts/validate_i18n.py`)
   1. 공통 스키마 — projectId · version(정수 ≥1) · updatedAt(ISO-8601) · defaultLang · langs · strings
   2. 언어(langs) 간 키 누락·추가, 빈 값, `{placeholder}` 불일치
   3. HTML/JS(/TS·TSX) 미등록 키 참조 — `t('key')` 호출(Daily Express · Dashboard), TLD 는
-     `data-i18n*` 속성과 `tldT('key')` 호출. Dashboard 는 Vite 전환 Step 4(2026-12-20)부터
-     `src/**/*.{ts,tsx}` 의 `t('key')` 참조도 함께 스캔한다.
+     `data-i18n*` 속성과 `tldT('key')` 호출. Dashboard 는 Vite + React 전환 완료(Step 5, 2026-12-20)로
+     `index.html` 과 `src/**/*.{ts,tsx}` 의 `t('key')` 참조를 스캔한다.
   4. (선택) HTML/JS 내장 i18n 사전(`const I18N_BUILTIN`)이 `data/` JSON 의 내용과 같은지
-     — Daily Express · Dashboard(`js/dashboard-app.js`) · 세 줄 일기
+     — Daily Express · 세 줄 일기 (Dashboard 는 React 빌드가 `data/` JSON 을 번들로 import 하므로 해당 없음)
 
 사용 예 (저장소 루트에서):
     python3 scripts/validate_i18n.py --all
@@ -61,11 +61,12 @@ PROJECTS: dict[str, dict] = {
         "repo": "pickle-prjs-dash-board",
         "dirs": ["pickle-prjs-dash-board"],
         "file": "data/pickle-prjs-dash-board_i18n.json",
-        # 2026-12-20 HTML/CSS/JS 분리: 앱 스크립트(t('key') 참조 · I18N_BUILTIN 내장 사본)는 js/dashboard-app.js 에 있다
-        # 2026-12-20 Step 4(Vite+React+TS): src/**/*.{ts,tsx} 의 t('key') 참조도 함께 검증한다 (glob 패턴 지원)
-        "scan": ["index.html", "index.vite.html", "js/dashboard-app.js", "src/**/*.ts", "src/**/*.tsx"],
+        # 2026-12-20 Step 5(Vite+React+TS 라이브 전환): 바닐라 js/dashboard-app.js · index.vite.html 삭제.
+        # 앱 소스(index.html + src/**/*.{ts,tsx})의 t('key') 참조를 스캔한다 (glob 패턴 지원).
+        # 번들 사본은 useRtdbI18n 이 data/pickle-prjs-dash-board_i18n.json 을 import 하므로 내장 사본(embed_html)은 없다.
+        "scan": ["index.html", "src/**/*.ts", "src/**/*.tsx"],
         "ref_mode": "t",
-        "embed_html": ["js/dashboard-app.js"],
+        "embed_html": [],
     },
     "three-lines-diary": {
         "repo": "ThreeLinesDiary",
@@ -354,8 +355,8 @@ def _extract_builtin_json(text: str):
 def validate_builtin_sync(project_id: str, payload: dict, project_dir: Path) -> tuple[list[str], str]:
     """HTML/JS 안의 내장 i18n 사전(`const I18N_BUILTIN = {...};`)이 data 정본과 같은 내용인지 확인한다.
 
-    대상은 `scan` + `embed_html` 파일(예: Dashboard `js/dashboard-app.js`, Daily Express
-    `js/daily-express-fallback.js`) 중 `const I18N_BUILTIN = {...};` 선언을 가진 파일이다.
+    대상은 `scan` + `embed_html` 파일(예: Daily Express `js/daily-express-fallback.js`, 세 줄 일기
+    `js/tld-i18n-boot.js`) 중 `const I18N_BUILTIN = {...};` 선언을 가진 파일이다.
     내장 사전이 없는 파일은 건너뛴다(skip). 있으면 version/updatedAt 을 뺀 내용 지문이 정본과
     같아야 한다(문자열이 바뀌었는데 내장 사본을 갱신하지 않은 경우 FAIL).
     """
