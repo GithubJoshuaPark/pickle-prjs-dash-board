@@ -25,6 +25,46 @@ service cloud.firestore {
         && isValidEssay(request.resource.data);
       allow delete: if request.auth != null
         && resource.data.authorUid == request.auth.uid;
+
+      // 긴 글 공개글 댓글(YouTube 형식) — essays/{essayId}/comments/{commentId}
+      //  · 읽기 : 공개글(visibility != 'private')의 댓글만 누구나
+      //  · 작성 : 로그인한 댓글 작성자 본인(authorUid == auth.uid) + 공개글만
+      //  · 수정 : 댓글 작성자 본인만 — 공개글 · authorUid/createdAt 불변 · updatedAt 은 줄어들 수 없다
+      //  · 삭제 : 댓글 작성자 본인 또는 원글 작성자
+      //  · 문서 필드는 정확히 5개만 허용: authorUid · author · body · createdAt · updatedAt
+      //    (createdAt · updatedAt 은 Timestamp 타입 — 앱은 serverTimestamp() 사용)
+      match /comments/{commentId} {
+        function parentEssay() {
+          return get(/databases/$(database)/documents/essays/$(essayId));
+        }
+        function isPublicEssay() {
+          return parentEssay().data.visibility != 'private';
+        }
+        function isValidComment(d) {
+          return d.keys().hasAll(['authorUid', 'author', 'body', 'createdAt', 'updatedAt'])
+            && d.keys().hasOnly(['authorUid', 'author', 'body', 'createdAt', 'updatedAt'])
+            && d.authorUid is string && d.authorUid == request.auth.uid
+            && d.author is string && d.author.size() >= 1 && d.author.size() <= 30
+            && d.body is string && d.body.size() >= 1 && d.body.size() <= 1000
+            && d.createdAt is timestamp
+            && d.updatedAt is timestamp
+            && d.updatedAt >= d.createdAt;
+        }
+        allow read: if isPublicEssay();
+        allow create: if request.auth != null
+          && isPublicEssay()
+          && isValidComment(request.resource.data);
+        allow update: if request.auth != null
+          && isPublicEssay()
+          && resource.data.authorUid == request.auth.uid
+          && request.resource.data.authorUid == resource.data.authorUid
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt >= resource.data.updatedAt
+          && isValidComment(request.resource.data);
+        allow delete: if request.auth != null
+          && (resource.data.authorUid == request.auth.uid
+              || parentEssay().data.authorUid == request.auth.uid);
+      }
     }
 
     // 사용자 프로필 = Firebase Auth 계정 문서(user_profile/{uid}) — 단일 통합 규칙
