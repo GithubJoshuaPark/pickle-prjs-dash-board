@@ -46,6 +46,10 @@
 - **공통 토스트(`assets/pickle-toast.js`, `window.PickleToast`)**: PrjBtnStyle 결의 반투명 유리 토스트. `PickleToast.show(msg, {type:'info'|'success'|'warning'|'error', duration})` · `PickleToast.warning/success/info/error` · `hide()`. 기존 `showShareToast`는 내부 `showToast()` → `PickleToast.show()`로 통합(다른 프로젝트에서 그대로 재사용).
 - **PWA**: `manifest.webmanifest` + 홈 아이콘 4종 + iOS 네이티브 런치 이미지 12종(`assets/splash/`) + 앱 내 2단 스플래시(`#pwaSplash`, 최소 680ms 뒤 페이드아웃 후 DOM 제거).
 
+### 1.2 React + Vite 전환 골격 (Step 1 · 2026-12-20)
+
+《Pickle Projects Dashboard》를 **Vite + React + TypeScript**로 단계 전환(Step 1~5)하는 첫 단계로, 라이브 앱(`index.html` · `css/` · `js/` · `assets/` · `data/`)은 건드리지 않고 전환용 골격만 추가했다. `package.json`(react·react-dom 19 · vite 6 · typescript 5.7 · `@vitejs/plugin-react` · scripts `dev`/`build`/`typecheck`/`preview`) · `tsconfig.json`(`strict` · `jsx: react-jsx` · `moduleResolution: bundler` · `noEmit` · `include: ["src"]`) · `vite.config.ts`(`base: '/pickle-prjs-dash-board/'` · `build.outDir: 'dist'` · `build.rollupOptions.input: 'index.vite.html'`) · Vite 엔트리 `index.vite.html` + `src/main.tsx` · `src/App.tsx`(대시보드 메타/상태 확인용 최소 셸) · `src/styles.css` · `src/vite-env.d.ts`. Vite 엔트리가 `index.html`이 아니라 `index.vite.html`이므로 이 PR이 `main`에 머지돼도 GitHub Pages 라이브는 그대로 `index.html`을 서빙한다(Step 5에서 `rollupOptions.input`을 `index.html`로 교체). **빌드 CI `.github/workflows/ci-vite.yml`**은 `dev` push와 `main` 대상 PR에서 Node 22로 `npm install`(`package-lock.json`이 없어 `npm ci` 대신) → `npm run typecheck`(`tsc --noEmit`) → `npm run build`(`tsc --noEmit && vite build`) → `test -d dist` · `ls -la dist/assets`를 실행하는 **검증 전용**(배포·Pages 설정 변경 없음) 워크플로우다. `node_modules/` · `dist/` · `.vite/`는 `.gitignore`로 제외한다. 로컬 명령: `npm install` · `npm run dev`(→ `http://localhost:5173/pickle-prjs-dash-board/index.vite.html`) · `npm run typecheck` · `npm run build`.
+
 ---
 
 ## 2. 파일 구조 (저장소 트리, 2026-12-20 기준)
