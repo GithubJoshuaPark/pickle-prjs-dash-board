@@ -69,9 +69,18 @@ PROJECTS: dict[str, dict] = {
         "repo": "ThreeLinesDiary",
         "dirs": ["three-lines-diary-repo", "ThreeLinesDiary"],
         "file": "data/three-lines-diary_i18n.json",
-        "scan": ["index.html", "blog.html", "write.html"],
+        # 2026-12-20 HTML/CSS/JS 분리: 마크업(data-i18n*)은 3개 HTML, tldT 참조는 js/*.js, I18N_BUILTIN 내장 사본은 js/tld-i18n-boot.js
+        "scan": [
+            "index.html",
+            "blog.html",
+            "write.html",
+            "js/diary-app.js",
+            "js/blog-app.js",
+            "js/write-app.js",
+            "js/diary-ui-init.js",
+        ],
         "ref_mode": "tld",
-        "embed_html": ["index.html", "blog.html", "write.html"],
+        "embed_html": ["js/tld-i18n-boot.js"],
     },
 }
 PROJECT_ORDER = ["daily-english-express", "pickle-prjs-dash-board", "three-lines-diary"]
