@@ -1,2 +1,8 @@
 # graft's local graph cache — regenerable, not committed (run `graft build`).
 /graft/
+
+# Node / Vite build artifacts — regenerable, not committed.
+node_modules/
+dist/
+.vite/
+
