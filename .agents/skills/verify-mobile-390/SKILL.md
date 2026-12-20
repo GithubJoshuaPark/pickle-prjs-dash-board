@@ -204,7 +204,7 @@ python3 /tmp/verify390/verify_dashboard_390.py https://githubjoshuapark.github.i
 ## 4. 배포 후 라이브 검증
 
 1. `https://githubjoshuapark.github.io/pickle-prjs-dash-board/`에 같은 스크립트를 돌린다. Pages 반영이 늦으면 20~40초 간격으로 2~3회 재시도한다.
-2. 응답 HTML 바이트 수·MD5를 로컬 `index.html`과 비교한다(→ `../../rules/01-deploy-and-verify.md` E).
+2. 응답 HTML 바이트 수·MD5를 로컬 `index.html`과 비교한다. 2026-12-20 분리 이후에는 `css/dashboard.css`·`js/dashboard-app.js`·`js/dashboard-ui-init.js`도 각각 로컬 파일과 MD5를 대조한다(→ `../../rules/01-deploy-and-verify.md` E).
 3. `data/dashboard.json`(또는 Firestore `dashboard/current`)의 새 타임라인 항목이 시계열 탭에 보이는지 확인한다(캐시 때문에 첫 로드는 옛 데이터일 수 있음 → 새로고침 또는 `🧹 로컬 캐시 초기화`).
 4. `curl -s https://firestore.googleapis.com/v1/projects/joshua-24f46/databases/(default)/documents/dashboard/current?key=…` 로 시드 여부를 확인할 수 있다(공개 읽기 규칙이 없으면 403 → 앱은 정적 폴백, 콘솔 에러 없음).
 
@@ -222,8 +222,8 @@ python3 /tmp/verify390/verify_dashboard_390.py https://githubjoshuapark.github.i
 
 UI 문구·라벨을 추가·수정하면 같은 작업에서 반드시 함께 처리한다(`00-design-ui.md` §12 · `AGENTS.md` §3.6·§5.3):
 
-1. `data/pickle-prjs-dash-board_i18n.json`의 `strings.ko`·`strings.en` **두 언어 모두** 키를 채운다(빈 값 금지·`{placeholder}` 동일·평탄 키). `index.html`에서 `t('key')`로 참조한다.
-2. `python3 scripts/sync_rtdb_i18n.py --project pickle-prjs-dash-board --validate --bump --embed --deploy --verify` → (변경 시 `version` +1·`updatedAt` 갱신) `index.html` 내장 `I18N_BUILTIN` 갱신 → RTDB `/i18n/pickle-prjs-dash-board` 반영 → 공개 GET HTTP 200·version·본문 일치.
+1. `data/pickle-prjs-dash-board_i18n.json`의 `strings.ko`·`strings.en` **두 언어 모두** 키를 채운다(빈 값 금지·`{placeholder}` 동일·평탄 키). `js/dashboard-app.js`에서 `t('key')`로 참조한다.
+2. `python3 scripts/sync_rtdb_i18n.py --project pickle-prjs-dash-board --validate --bump --embed --deploy --verify` → (변경 시 `version` +1·`updatedAt` 갱신) `js/dashboard-app.js` 내장 `I18N_BUILTIN` 갱신 → RTDB `/i18n/pickle-prjs-dash-board` 반영 → 공개 GET HTTP 200·version·본문 일치.
 3. `python3 scripts/validate_i18n.py --all` PASS(exit 0): 스키마·언어 정합성·`{placeholder}`·`t('key')` 미등록 참조·내장 사본 일치.
 4. 배포 후 라이브 390×844에서 `localStorage['pickle-prjs-dash-board_i18n_v1']` 기록·RTDB `version.json` HTTP 200을 확인한다. `🧹 로컬 캐시 초기화`는 이 키를 지우지 않는다.
 5. 인증 키·토큰은 저장소에 넣지 않는다. 정본 스크립트는 이 저장소 `scripts/`, `DailyEnglishExpress`·`ThreeLinesDiary`에도 같은 사본을 둔다.

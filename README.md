@@ -27,7 +27,7 @@ Joshua님의 **지식 증강 → 경험·직관 기반 프로젝트 생성·고�
 - **사전 토큰화 검색 · 코사인 유사도 (`assets/text-similarity.js`, `window.PickleTextSimilarity`, 2026-12-20)**: 의존성 0 공통 모듈 — 한국어 조사·어미 경량 정리 + 한글 2글자 바이그램 + 영문 소문자 + 숫자 토큰화, 역인덱스(`token → Map<id, tf>`) TF-IDF 검색(`search`, 키워드·날짜), 1건 증분 `upsert`/`remove`, 공통 토큰 후보만 추리는 `findSimilar(targetId, {topK, minScore})` 코사인 유사도. 《세 줄 일기》가 지난 일기 1,000건+ 점진 로딩·검색·닮은 기록 칩과 《여백의 기록》 `이어서 읽기 · 비슷한 여백`에 사용합니다(두 저장소 동일 MD5). 파일 하나만 복사해 다른 프로젝트에서 그대로 씁니다
 - **모바일 & PWA**: 390px 모바일 우선 설계, 더블 탭 확대 방지, 홈 화면 아이콘 4종, iOS 네이티브 스플래시 12종(light/dark × 6해상도) + 앱 내 2단 스플래시, `PrjBtnStyle` 투명 유리 버튼
 - **Firebase 데이터 캐시(2026-12-19)**: `localStorage` `pickle-dash:data-cache-v1`(즉시 렌더) → Firestore `dashboard/current` (metaKey 비교·1회 읽기) → 실패/미적재 시 `data/dashboard.json` 정적 폴백. 적재는 `scripts/sync_firebase_dashboard.py`(`--dry-run` 지원 · contentHash 같으면 건너뜀)
-- **UI i18n (2026-12-19)**: UI 문구 정본은 `data/pickle-prjs-dash-board_i18n.json`(ko/en 80키)이고 `assets/rtdb-i18n.js`가 ① 기기 `localStorage` 캐시(`pickle-prjs-dash-board_i18n_v1`) 동기 로드 → ② Firebase RTDB `/i18n/pickle-prjs-dash-board` 버전 비교 후 최신 strings → ③ `./data/pickle-prjs-dash-board_i18n.json` 정적 폴백 → ④ `index.html` 내장 `I18N_BUILTIN` 순으로 적용한다. 검증·RTDB 동기화 스크립트 `scripts/validate_i18n.py`·`scripts/sync_rtdb_i18n.py`(요청하신 `--validate`·`--bump`·`--diff`·`--deploy`·`--verify`·`--embed`)는 3개 프로젝트 공용이며 `DailyEnglishExpress`·`ThreeLinesDiary`에도 같은 사본이 있습니다.
+- **UI i18n (2026-12-19)**: UI 문구 정본은 `data/pickle-prjs-dash-board_i18n.json`(ko/en 80키)이고 `assets/rtdb-i18n.js`가 ① 기기 `localStorage` 캐시(`pickle-prjs-dash-board_i18n_v1`) 동기 로드 → ② Firebase RTDB `/i18n/pickle-prjs-dash-board` 버전 비교 후 최신 strings → ③ `./data/pickle-prjs-dash-board_i18n.json` 정적 폴백 → ④ `js/dashboard-app.js` 내장 `I18N_BUILTIN` 순으로 적용한다. 검증·RTDB 동기화 스크립트 `scripts/validate_i18n.py`·`scripts/sync_rtdb_i18n.py`(요청하신 `--validate`·`--bump`·`--diff`·`--deploy`·`--verify`·`--embed`)는 3개 프로젝트 공용이며 `DailyEnglishExpress`·`ThreeLinesDiary`에도 같은 사본이 있습니다.
 - **Firebase 보안 규칙 관리(2026-12-19)**: `firebase/` 의 3개 파일(Firestore · Storage · RTDB 라이브 규칙 백업)과 `scripts/firebase_*_rules.py` 3종(`--get` / `--pull` / `--diff` / `--dry-run` / `--deploy --yes`). 자세한 사용법은 아래 §6
 - **Firebase Functions(Admin 가드) · Custom Claim · Storage CORS(2026-12-19)**: `functions/` 2nd Gen Callable `adminHealth` · `syncAdminClaim`(리전 `asia-northeast3`, `admin: true` Custom Claim 전용 `requireAdmin` 가드 · 런타임 `nodejs22`) + `firebase.json` · `.firebaserc` + `.github/workflows/deploy-functions.yml`(main 푸시 시 자동 배포) + `scripts/firebase_set_admin_claim.py`(claim `--get` / `--set` / `--verify`) · `scripts/firebase_storage_cors.py`(CORS `--get` / `--set` / `--verify`). 자세한 사용법은 아래 §7
 
@@ -47,7 +47,7 @@ flowchart LR
   GH --> UI
 ```
 
-- 빌드 도구·프레임워크·Service Worker가 없는 단일 `index.html` 앱입니다.
+- 빌드 도구·프레임워크·Service Worker가 없는 정적 웹 앱입니다. 2026-12-20에 3,540줄 `index.html` 하나를 **HTML/CSS/JS로 분리**했습니다 — `index.html`(마크업 334줄 · `<head>` FOUC 방지 인라인 스크립트) + `css/dashboard.css`(1,501줄) + `js/dashboard-app.js`(1,663줄) + `js/dashboard-ui-init.js`(58줄) + `assets/*.js` 공통 모듈.
 - 모든 데이터는 `data/dashboard.json` 한 파일(`meta` · `projects` · `learning` · `tasks` · `timeline` · `calendarEvents` · `weeklyLearning`)에 모읍니다.
 - 상세 스키마·DOM ID·`localStorage` 키는 [`AGENTS.md`](AGENTS.md)가 정본입니다.
 
@@ -57,7 +57,11 @@ flowchart LR
 
 ```text
 pickle-prjs-dash-board/
-├── index.html                 # 2탭 모바일 우선 대시보드 앱 (HTML/CSS/JS)
+├── index.html                 # 2탭 모바일 우선 대시보드 마크업 (FOUC 방지 인라인 스크립트 + css/js 연결)
+├── css/dashboard.css          # 스타일시트 전문 (라이트/다크 · 레이아웃 · 시트 · 모달 · 스플래시 · 모션)
+├── js/
+│   ├── dashboard-app.js       # 메인 앱 스크립트 (전역 상태 · I18N_BUILTIN · 렌더 · 시트 · GitHub 라이브 동기화 · init())
+│   └── dashboard-ui-init.js   # 초기화 (PWA 스플래시 타이머 · PickleFontSize · PrjBtnStyle · FontSelect)
 ├── firebase.json              # Firebase CLI 설정 (functions · firestore · storage · database 규칙 경로)
 ├── .firebaserc                # 기본 프로젝트 joshua-24f46
 ├── functions/                 # Firebase Functions 2nd Gen (nodejs22 · asia-northeast3)

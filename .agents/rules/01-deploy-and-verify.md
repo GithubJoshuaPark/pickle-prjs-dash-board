@@ -69,7 +69,7 @@
 ## E. 이중 검증 기준 (로컬 + 라이브)
 
 - [ ] **로컬**: `python3 -m http.server 8000` → `http://localhost:8000/`을 390×844 Playwright로 열어 라이트/다크, 요약/시계열 탭, 상세 시트, 더보기 시트, 콘솔 에러 0, 가로 넘침 0px을 확인한다(→ `../skills/verify-mobile-390/SKILL.md`).
-- [ ] **원격 파일**: 배포한 주요 파일마다 `raw.githubusercontent.com/GithubJoshuaPark/pickle-prjs-dash-board/main/<path>`이 HTTP 200이고 로컬 파일과 **MD5가 일치**하는지 확인한다. `dev` 단계에서는 같은 경로의 `dev/<path>`로 먼저 확인할 수 있다. 최소 대상: `index.html`, `data/dashboard.json`, `assets/firebase-data-cache.js`, `scripts/sync_firebase_dashboard.py`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `.agents/rules/*.md`, `.agents/skills/**/SKILL.md`, `scripts/validate_tokens.py`.
+- [ ] **원격 파일**: 배포한 주요 파일마다 `raw.githubusercontent.com/GithubJoshuaPark/pickle-prjs-dash-board/main/<path>`이 HTTP 200이고 로컬 파일과 **MD5가 일치**하는지 확인한다. `dev` 단계에서는 같은 경로의 `dev/<path>`로 먼저 확인할 수 있다. 최소 대상: `index.html`, `css/dashboard.css`, `js/dashboard-app.js`, `js/dashboard-ui-init.js`, `data/dashboard.json`, `assets/firebase-data-cache.js`, `scripts/sync_firebase_dashboard.py`, `scripts/validate_i18n.py`, `scripts/sync_rtdb_i18n.py`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `.agents/rules/*.md`, `.agents/skills/**/SKILL.md`, `scripts/validate_tokens.py`.
 - [ ] **라이브**: `https://githubjoshuapark.github.io/pickle-prjs-dash-board/` HTTP 200, 응답 HTML의 MD5가 로컬 `index.html`과 일치(또는 Pages 반영 후 일치), 그 URL을 390×844 Playwright로 열어 핵심 동작 + 콘솔 에러 0.
 - [ ] 확인 결과(HTTP 코드, 바이트 수, MD5, 스크린샷 경로, 실패 시 원인)를 최종 보고에 남긴다. 도구 한계로 확인하지 못한 것은 숨기지 않고 그대로 적는다.
 
