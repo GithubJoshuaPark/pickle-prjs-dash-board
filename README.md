@@ -29,7 +29,7 @@ Joshua님의 **지식 증강 → 경험·직관 기반 프로젝트 생성·고�
 - **Firebase 데이터 캐시(2026-12-19)**: `localStorage` `pickle-dash:data-cache-v1`(즉시 렌더) → Firestore `dashboard/current` (metaKey 비교·1회 읽기) → 실패/미적재 시 `data/dashboard.json` 정적 폴백. 적재는 `scripts/sync_firebase_dashboard.py`(`--dry-run` 지원 · contentHash 같으면 건너뜀)
 - **UI i18n (2026-12-19)**: UI 문구 정본은 `data/pickle-prjs-dash-board_i18n.json`(ko/en 116키 · version 2)이고 `assets/rtdb-i18n.js`가 ① 기기 `localStorage` 캐시(`pickle-prjs-dash-board_i18n_v1`) 동기 로드 → ② Firebase RTDB `/i18n/pickle-prjs-dash-board` 버전 비교 후 최신 strings → ③ `./data/pickle-prjs-dash-board_i18n.json` 정적 폴백 → ④ 빌드 번들 사본(`useRtdbI18n.ts`가 `data/pickle-prjs-dash-board_i18n.json`을 import) 순으로 적용한다. 검증·RTDB 동기화 스크립트 `scripts/validate_i18n.py`·`scripts/sync_rtdb_i18n.py`(요청하신 `--validate`·`--bump`·`--diff`·`--deploy`·`--verify`·`--embed`)는 3개 프로젝트 공용이며 `DailyEnglishExpress`·`ThreeLinesDiary`에도 같은 사본이 있습니다.
 - **Firebase 보안 규칙 관리(2026-12-19)**: `firebase/` 의 3개 파일(Firestore · Storage · RTDB 라이브 규칙 백업)과 `scripts/firebase_*_rules.py` 3종(`--get` / `--pull` / `--diff` / `--dry-run` / `--deploy --yes`). 자세한 사용법은 아래 §6
-- **Firebase Functions(Admin 가드) · Custom Claim · Storage CORS(2026-12-19)**: `functions/` 2nd Gen Callable `adminHealth` · `syncAdminClaim`(리전 `asia-northeast3`, `admin: true` Custom Claim 전용 `requireAdmin` 가드 · 런타임 `nodejs22`) + `firebase.json` · `.firebaserc` + Firebase 자원별 배포 워크플로우 4종(`deploy-functions.yml` Functions · `deploy-firestore-rules.yml` · `deploy-storage-rules.yml` · `deploy-rtdb-rules.yml` — main 푸시 시 자동 배포) + `scripts/firebase_set_admin_claim.py`(claim `--get` / `--set` / `--verify`) · `scripts/firebase_storage_cors.py`(CORS `--get` / `--set` / `--verify`). 자세한 사용법은 아래 §7
+- **Firebase Functions(Admin 가드 · 《세 줄 일기》 글 사진) · Custom Claim · Storage CORS(2026-12-19 · 2026-12-22)**: `functions/` 2nd Gen Callable `adminHealth` · `syncAdminClaim`(리전 `asia-northeast3`, `admin: true` Custom Claim 전용 `requireAdmin` 가드 · 런타임 `nodejs22`) + 《세 줄 일기》(《여백의 기록》) 긴 글 인라인 사진 `uploadEssayImage` · `deleteEssayImages`(이메일 인증 사용자 · 경로/소유권 서버 강제) + Firestore 삭제 트리거 `onEssayDeleted`(고아 이미지 자동 정리) + `firebase.json` · `.firebaserc` + Firebase 자원별 배포 워크플로우 4종(`deploy-functions.yml` Functions · `deploy-firestore-rules.yml` · `deploy-storage-rules.yml` · `deploy-rtdb-rules.yml` — main 푸시 시 자동 배포) + `scripts/firebase_set_admin_claim.py`(claim `--get` / `--set` / `--verify`) · `scripts/firebase_storage_cors.py`(CORS `--get` / `--set` / `--verify`). 자세한 사용법은 아래 §7
 
 ---
 
@@ -77,7 +77,7 @@ pickle-prjs-dash-board/
 ├── firebase.json              # Firebase CLI 설정 (functions · firestore · storage · database 규칙 경로)
 ├── .firebaserc                # 기본 프로젝트 joshua-24f46
 ├── functions/                 # Firebase Functions 2nd Gen (nodejs22 · asia-northeast3)
-│   ├── index.js               # requireAdmin · adminHealth · syncAdminClaim
+│   ├── index.js               # requireAdmin · adminHealth · syncAdminClaim · uploadEssayImage · deleteEssayImages · onEssayDeleted
 │   ├── package.json           # firebase-admin ^12.7.0 · firebase-functions ^6
 │   ├── package-lock.json      # npm ci 잠금
 │   └── .gitignore             # node_modules/ · 로그 · .env 제외
@@ -176,6 +176,8 @@ git fetch origin && git merge origin/main && git push origin dev   # main → de
 **Step 5 (2026-12-20 · PR #14)** — 라이브 엔트리를 최종 전환했습니다. ① `index.html`을 `index.vite.html` 내용으로 교체(제목 `Pickle Dashboard — Knowledge, Projects & Momentum`)하고 `index.vite.html` 삭제, `vite.config.ts`의 `rollupOptions.input` 제거. ② 바닐라 전용 파일 `css/dashboard.css` · `js/dashboard-app.js` · `js/dashboard-ui-init.js` 삭제 — `public/` 전체, 루트 `data/` · `assets/`, `scripts/`, `firebase/`, `functions/`, `.github/workflows/deploy-functions.yml`은 보존. ③ `.github/workflows/deploy-pages.yml` 추가와 `package-lock.json` 커밋, `ci-vite.yml` `npm ci` 정렬. ④ `scripts/validate_i18n.py` Dashboard 스캔 = `index.html` · `src/**/*.{ts,tsx}`(내장 사본 검사는 빈 목록 — 번들 import). ⑤ `npm run typecheck` 0 errors · `npm run build`(`dist/index.html`) · `vite preview` 390×844 Playwright(404 0 · 콘솔 에러 0 · 가로 넘침 0px · 핵심 인터랙션 정상) · `validate_tokens.py` 0건 · `validate_i18n.py --all` PASS.
 
 **PR #25 (2026-12-21 · 📲 더보기 PWA 앱 설치 안내)** — 《세 줄 일기》 PR #19의 공용 `PwaInstallSheet`(`src/components/PwaInstallSheet.tsx` · `src/styles/pwa-install.css`)를 복사·연동했습니다. `usePwaInstall` 훅이 `beforeinstallprompt` 캡처(`canNativeInstall` · `promptNativeInstall()`)와 시트 열림 상태를 맡고, 더보기 시트 `📲 앱 설치 안내`(`#menuPwaInstall` · `data-testid="more-pwa-install"`)를 탭하면 더보기를 닫고 `#pwaInstallBackdrop.open`을 엽니다 — `🍎 iOS`↔`🤖 Android` 탭, `🔗 현재 주소 복사`, `beforeinstallprompt` 원클릭 설치, standalone 배지, Esc·배경 클릭 닫기. `pwa-install.css`에 대시보드 팔레트(`--soft`→`--muted`·`--press`→`--accent-soft`)와 바텀시트 밀착(`.pwa-backdrop` `padding: 0`) 호환을 추가했고 `PrjBtnStyle` selector에서 `.pwa-close`·`.pwa-tab`·`.pwa-native-btn`·`.pwa-copy-btn`을 제외했습니다. i18n은 대시보드의 `ko | en` 정책대로 `strings.ko`·`strings.en`에 `morePwaInstall`·`close`·`pwa*` 36키를 더해 116키×2 · version 2로 올리고 RTDB `/i18n/pickle-prjs-dash-board`에 동기화했습니다(컴포넌트 내장 ko/en/ja 폴백은 유지). 검증: `npm run typecheck` 0 errors · `npm run build` 성공 · `validate_i18n.py --all` PASS · `vite preview` 390×844 Playwright 57/57 PASS(콘솔·페이지·HTTP 에러 0 · 가로 넘침 0px · 라이트/다크 · 한↔En · `downloads/dash-pwa-install-ios-390.png`).
+
+**Step 1 (2026-12-22 · PR #26 · 🚀 Headquarter 《세 줄 일기》 글 사진 Functions)** — 《세 줄 일기》(《여백의 기록》) 긴 글 인라인 사진의 서버 경유 업로드·작성자 전용 비동기 삭제·고아 이미지 자동 정리를 위해 `functions/index.js` 에 2nd Gen Functions 3종을 추가했습니다. ① `uploadEssayImage`(`onCall` · `asia-northeast3` · `cors: CORS_ORIGINS` · `memory: '256MiB'` · `timeoutSeconds: 60`) — `requireVerifiedUser`(로그인 + `email_verified === true`) 가드, `postId`(`^[A-Za-z0-9_-]{4,80}$`) · `fileName`(`^[A-Za-z0-9._-]{1,120}\.(webp|jpg|jpeg|png)$`) · `contentType`(`image/webp|image/jpeg|image/png`) · `dataBase64`(base64 디코딩 후 1바이트~2MB) · `visibility`(`'public'|'private'`, 기본 `'private'`) 검증, 저장 경로를 `essays/{request.auth.uid}/{postId}/{fileName}` 로 서버 강제, `file(path).save(buffer, { resumable: false, metadata: { contentType, cacheControl: 'public, max-age=31536000', metadata: { visibility, postId, uid } } })` → `{ ok: true, path, sizeBytes, contentType }`. ② `deleteEssayImages`(`onCall`) — 같은 인증 가드, `paths` 문자열 배열(최대 20개) + 각 path `essays/{uid}/` 접두사·`..` 금지(위반 `permission-denied`), `file(path).delete({ ignoreNotFound: true })` 병렬 삭제 → `{ ok: true, deleted, failed }`. ③ `onEssayDeleted`(`onDocumentDeleted` · `essays/{essayId}`) — `snap?.data()?.authorUid` 가 있으면 `bucket.deleteFiles({ prefix: 'essays/{authorUid}/{essayId}/', force: true })` 로 고아 이미지 0건 안전망(없거나 위험 문자면 skip). ④ `exports.__test` 에 새 헬퍼·핸들러·함수 노출(비열거). ⑤ `firebase/storage.rules` 는 이번 단계에서 건드리지 않았습니다(Step 4 클라이언트 전환 후 잠금). 검증: `node --check functions/index.js` · 로컬 스텁 단위 테스트 27건 PASS · `npm run typecheck` 0 errors · `npm run build` 성공 · `AGENTS.md`·`README.md` 현행화.
 
 ```bash
 npm ci && npm run dev                # Vite 개발 서버 → http://localhost:5173/pickle-prjs-dash-board/
@@ -296,18 +298,22 @@ python3 scripts/firebase_firestore_rules.py --deploy --yes # 새 ruleset 생성 
 
 ---
 
-## 7. Firebase Functions(Admin 가드) · Custom Claim · Storage CORS (2026-12-19)
+## 7. Firebase Functions(Admin 가드 · 《세 줄 일기》 글 사진) · Custom Claim · Storage CORS (2026-12-19 · 2026-12-22)
 
-Firebase `joshua-24f46` 의 Admin 전용 **2nd Gen Functions** 골격과 **Custom Claim** · **Storage CORS** 관리 스크립트입니다. Functions 는 ID 토큰의 Custom Claim `admin: true`(+ `email_verified === true`)만 통과시키는 서버 측 가드(`requireAdmin`)를 씁니다. 소스에 개인 이메일 하드코딩은 없습니다.
+Firebase `joshua-24f46` 의 **2nd Gen Functions** — Admin 전용 골격과 **Custom Claim** · **Storage CORS** 관리 스크립트, 그리고 《세 줄 일기》(《여백의 기록》) 긴 글 인라인 사진용 `uploadEssayImage` · `deleteEssayImages` · `onEssayDeleted` 입니다. Functions 는 ID 토큰의 Custom Claim `admin: true`(+ `email_verified === true`)만 통과시키는 서버 측 가드(`requireAdmin`)를 쓰고, 글 사진 함수는 이메일 인증 사용자면 누구나 쓸 수 있으며 경로·삭제 소유권을 서버가 `request.auth.uid` 로 강제합니다. 소스에 개인 이메일 하드코딩은 없습니다.
 
 | 함수 (`functions/index.js`) | 종류 | 동작 |
 |---|---|---|
 | `adminHealth` | `onCall` | Admin 인증 상태 · claim · 서버 시각 반환 (`requireAdmin` 가드) |
 | `syncAdminClaim` | `onCall` | `admin: true` claim 보유자(또는 환경변수 `ADMIN_EMAIL` 로 지정된 이메일 본인 — 최초 부트스트랩)가 호출하면 `{ admin: true, roles: ['user', 'admin'] }` custom claim 보장(기존 다른 claim 유지) |
+| `uploadEssayImage` | `onCall` (`memory: '256MiB'` · `timeoutSeconds: 60`) | `requireVerifiedUser`(로그인 + `email_verified === true`) 가드. `postId`(`^[A-Za-z0-9_-]{4,80}$`) · `fileName`(`^[A-Za-z0-9._-]{1,120}\.(webp\|jpg\|jpeg\|png)$`) · `contentType`(`image/webp\|image/jpeg\|image/png`) · `dataBase64`(디코딩 후 1바이트~2MB) · `visibility`(`'public'`/`'private'`, 기본 `'private'`) 검증 → 저장 경로를 `essays/{request.auth.uid}/{postId}/{fileName}` 로 서버 강제 → `file(path).save(buffer, { resumable: false, metadata: { contentType, cacheControl: 'public, max-age=31536000', metadata: { visibility, postId, uid } } })` → `{ ok: true, path, sizeBytes, contentType }` |
+| `deleteEssayImages` | `onCall` | 같은 인증 가드. `paths` 문자열 배열(최대 20개)이고 각 path 가 `essays/{request.auth.uid}/` 접두사 · `..` 없음이어야 함(위반 시 `permission-denied`) → `file(path).delete({ ignoreNotFound: true })` 병렬 삭제 → `{ ok: true, deleted, failed }` |
+| `onEssayDeleted` | `onDocumentDeleted` (`essays/{essayId}`) | 글 문서 삭제 시 `snap?.data()?.authorUid` 가 있으면 `bucket.deleteFiles({ prefix: 'essays/{authorUid}/{essayId}/', force: true })` 로 고아 이미지 자동 정리(없거나 경로 문자가 위험하면 skip) |
 
 - `requireAdmin(request)`: `request.auth != null` · `email_verified === true` · `admin === true`(Custom Claim) 검증, 실패 시 `HttpsError('permission-denied', …)`. 이메일 비교 없음.
+- `requireVerifiedUser(request)`: 글 사진 공통 가드 — `request.auth != null` · `email_verified === true` · uid 존재 검증, 실패 시 `HttpsError('permission-denied', …)`. 업로드는 `invalid-argument`(입력 형식·크기), 삭제 소유권 위반은 `permission-denied` 로 거부합니다.
 - 리전 `asia-northeast3` · CORS `https://githubjoshuapark.github.io` + `http://localhost:*`/`http://127.0.0.1:*` 만 허용. `firebase.json` 이 `functions`(source `functions` · runtime `nodejs22`)와 `firebase/firestore.rules` · `firebase/storage.rules` · `firebase/database.rules.json` 을 연결합니다.
-- 로컬 문법·단위 확인: `node --check functions/index.js` (테스트 하네스와 `node_modules/` 는 저장소에 올리지 않음).
+- 로컬 문법·단위 확인: `node --check functions/index.js` + 스텁 모듈 단위 테스트(2026-12-22 글 사진 3종 포함 27건 PASS: 인증 가드 · 타인 uid/`..` 삭제 거부 · 크기/확장자 검증 · 정상 업로드/삭제 모의 호출 · `onEssayDeleted` · 기존 Admin 가드 회귀). 테스트 하네스와 `node_modules/` 는 저장소에 올리지 않음.
 
 ### 7.1 GitHub Actions 자동 배포 (권장)
 
