@@ -45,5 +45,14 @@ jobs:
         run: |
           test -d dist
           test -f dist/index.html
+          test -f dist/sw.js
+          test -f dist/data/dashboard.json
+          test -f dist/data/pickle-prjs-dash-board_i18n.json
           ls -la dist
           ls -la dist/assets
+
+      - name: Verify Service Worker cache version (auto-injected)
+        run: |
+          grep -Eq "const CACHE_NAME = 'dashboard-sw-[0-9]{8}-[0-9]{6}-[0-9A-Za-z._-]+';" dist/sw.js
+          ! grep -q "const CACHE_NAME = 'dashboard-sw-dev';" dist/sw.js
+          grep -n "const CACHE_NAME" dist/sw.js | head -1
