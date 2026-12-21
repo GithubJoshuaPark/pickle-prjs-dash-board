@@ -58,7 +58,7 @@
 
 - [ ] 글씨체는 `useFontSelect` 훅 + `FontSelectModal`(`src/hooks/useFontSelect.ts` · `src/components/FontSelectModal.tsx`, `storageKey: 'pickle-dash:font-v1'`, `defaultFontId: 'gaegu'`, `cssVar: '--app-font'`)이 관리한다. 새 글씨체를 코드에 직접 박지 않는다. 공통 원본 스크립트는 루트 `assets/font-select.js`다.
 - [ ] **`button`, `input`, `textarea`, `select`, `a`를 포함한 모든 텍스트 요소가 `font-family: inherit` 또는 `var(--app-font, …)`를 상속해야 한다.** iOS Safari는 버튼·입력·시트 내부가 기본 시스템 서체로 남기 쉽다 — 새 요소를 만들 때 `font-family`를 빠뜨리지 않는다.
-- [ ] 글자 크기는 `useFontSize` 훅 + `FontSizeToggle`(`src/hooks/useFontSize.ts` · `src/components/FontSizeToggle.tsx`, `storageKey: 'pickle-dash:font-size-step'`, 0/+2/+4/+6px, CSS 변수 `--fs-delta`)로 조절되고, 동적 텍스트까지 자동 스케일된다(`MutationObserver`). 고정 `font-size`만 있는 새 영역은 이 스케일에서 빠지지 않았는지 확인한다. 상단 바·탭 바·미니 버튼처럼 제외된 곳은 `exclude` 배열 규칙을 따른다.
+- [ ] 글자 크기는 `useFontSize` 훅 + `FontSizeToggle`(`src/hooks/useFontSize.ts` · `src/components/FontSizeToggle.tsx`, `storageKey: 'pickle-dash:font-size-step'`, 0/+2/+4/+6px, CSS 변수 `--fs-delta`)로 조절되고 — **저장값이 없는 첫 진입의 기본값은 step 1(+2px)** 이며 저장값(`0`~`3`)이 있으면 그대로 유지한다(PR #21),, 동적 텍스트까지 자동 스케일된다(`MutationObserver`). 고정 `font-size`만 있는 새 영역은 이 스케일에서 빠지지 않았는지 확인한다. 상단 바·탭 바·미니 버튼처럼 제외된 곳은 `exclude` 배열 규칙을 따른다.
 - [ ] 한글은 `word-break: keep-all`, 숫자/영문은 `font-variant-numeric` 등 가독성 규칙을 유지. 말줄임은 한 줄(`white-space: nowrap; text-overflow: ellipsis; overflow: hidden;`)로 처리한다.
 
 ---

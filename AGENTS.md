@@ -479,7 +479,7 @@ pickle-prjs-dash-board/
 | `pickle-dash:likes:projects` | JSON 배열 — 좋아요한 프로젝트 `id` | `loadDashLikes`/`saveDashLikes` | **유지** |
 | `pickle-dash:likes:timeline` | JSON 배열 — 좋아요한 타임라인 `id` | `loadDashLikes`/`saveDashLikes` | **유지** |
 | `pickle-dash:font-v1` | `FontSelect` 글씨체 id (`gaegu` 기본 / `ryuryu` `kyobo2022` `nanum-pen` `hi-melody` `gamja` `system`) | `assets/font-select.js` (`--app-font`) | **유지** |
-| `pickle-dash:font-size-step` | `"0"`~`"3"` (0/+2/+4/+6px) | `assets/font-size-toggle.js` | **유지** |
+| `pickle-dash:font-size-step` | `"0"`~`"3"` (0/+2/+4/+6px · 미저장 첫 진입 기본 step 1 = +2px) | `src/hooks/useFontSize.ts` | **유지** |
 
 > `FontSelect`가 불러오는 웹폰트(Google Fonts)는 네트워크에서 오며, `--app-font` CSS 변수로 전 화면에 적용된다.
 > Firebase Auth 세션은 SDK가 IndexedDB(`firebaseLocalStorageDb`)에 보관한다 — `localStorage` 키가 아니며 **🧹 로컬 캐시 초기화(세 키 삭제)는 로그인 세션을 건드리지 않는다**.

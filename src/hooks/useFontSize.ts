@@ -6,6 +6,8 @@ import type { LangCode } from '../types/dashboard';
  *
  *  라이브와 같은 것:
  *   - `localStorage` 키 `pickle-dash:font-size-step` · 단계 [0, +2, +4, +6]px
+ *   - 첫 진입 기본 단계는 step 1(+2px) — `localStorage` 에 저장값이 없을 때만 적용하고,
+ *     저장값(`0`/`1`/`2`/`3`)이 있으면 그대로 유지한다(PR #21)
  *   - `html` 의 `--fs-delta` 변수 · `data-fs-step` 속성 · `--fs-delta` 외에 DOM 텍스트 노드를 직접 스케일
  *   - 제외 선택자 `.pkl-fs-btn`, `.pkl-fs-badge`, `[data-fs-lock]` + 대시보드 제외
  *     `.top-bar`, `.tab-bar`, `.btn-key-mini`, `.btn-like-mini`
@@ -16,6 +18,8 @@ import type { LangCode } from '../types/dashboard';
  */
 
 export const FONT_SIZE_STEPS = [0, 2, 4, 6] as const;
+/** 저장값이 없는 첫 진입의 기본 단계 — step 1(+2px) (PR #21) */
+export const FONT_SIZE_DEFAULT_STEP = 1;
 export const FONT_SIZE_STORAGE_KEY = 'pickle-dash:font-size-step';
 export const FONT_SIZE_BASE_EXCLUDE = ['.pkl-fs-btn', '.pkl-fs-badge', '[data-fs-lock]'];
 export const FONT_SIZE_DASHBOARD_EXCLUDE = ['.top-bar', '.tab-bar', '.btn-key-mini', '.btn-like-mini'];
@@ -106,12 +110,15 @@ export function fontSizeBadgeText(delta: number, lang: string): string {
 
 function readStoredStep(storageKey: string): number {
   try {
-    const saved = parseInt(localStorage.getItem(storageKey) || '0', 10);
-    if (saved >= 0 && saved < FONT_SIZE_STEPS.length) return saved;
+    const raw = localStorage.getItem(storageKey);
+    if (raw !== null) {
+      const saved = parseInt(raw, 10);
+      if (saved >= 0 && saved < FONT_SIZE_STEPS.length) return saved;
+    }
   } catch {
-    /* 저장소 사용 불가 → 0단계 */
+    /* 저장소 사용 불가 → 기본 단계 */
   }
-  return 0;
+  return FONT_SIZE_DEFAULT_STEP;
 }
 
 export interface UseFontSizeOptions {
