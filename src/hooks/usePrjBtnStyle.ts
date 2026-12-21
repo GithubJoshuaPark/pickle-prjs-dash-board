@@ -5,7 +5,8 @@ import { useLayoutEffect } from 'react';
  * (라이브 `assets/prj-btn-style.js` 이관, 2026-12-20 Step 4)
  *
  *  라이브와 같은 것:
- *   - selector `button, .btn-primary, .detail-git-link` · primarySelector `.btn-primary` ·
+ *   - selector `button:not(.pwa-close):not(.pwa-tab):not(.pwa-native-btn):not(.pwa-copy-btn), .btn-primary, .detail-git-link`
+ *     (원래 `button, …` — PR #25 에서 PwaInstallSheet 자체 버튼 4종 제외) · primarySelector `.btn-primary` ·
  *     iconSelector `.btn-like-mini, .btn-key-mini, .btn-close, .search-clear, .btn-more, .btn-share`
  *   - 모든 버튼에 `.prj-btn`(+ primary/icon) 클래스 부여, `position: static` 이면 inline `relative`
  *   - pointerdown(45ms 스로틀 G5 사인 783.99Hz + 1567.98Hz) · click(포인터 후 350ms 이내면 소리 없음)
@@ -32,9 +33,11 @@ interface ResolvedPrjBtnOptions {
   soundEnabled: () => boolean;
 }
 
-/** 라이브 `js/dashboard-ui-init.js` 가 `PrjBtnStyle.init` 에 넘기던 옵션 */
+/** 라이브 `js/dashboard-ui-init.js` 가 `PrjBtnStyle.init` 에 넘기던 옵션
+ *  (PR #25: 📲 앱 설치 안내 시트 `PwaInstallSheet` 의 자체 스타일 버튼 4종은 유리 버튼 향상에서 제외한다) */
 export const PRJ_BTN_DEFAULT_OPTIONS = {
-  selector: 'button, .btn-primary, .detail-git-link',
+  selector:
+    'button:not(.pwa-close):not(.pwa-tab):not(.pwa-native-btn):not(.pwa-copy-btn), .btn-primary, .detail-git-link',
   primarySelector: '.btn-primary',
   iconSelector: '.btn-like-mini, .btn-key-mini, .btn-close, .search-clear, .btn-more, .btn-share',
 };

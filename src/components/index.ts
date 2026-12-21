@@ -33,6 +33,14 @@ export type { FontSizeBadgeProps, FontSizeToggleProps } from './FontSizeToggle';
 
 export { PwaSplash } from './PwaSplash';
 
+export { default as PwaInstallSheet, copyToClipboard } from './PwaInstallSheet';
+export type {
+  PwaInstallSheetProps,
+  PwaInstallTab,
+  PwaInstallOutcome,
+  PwaInstallToastType,
+} from './PwaInstallSheet';
+
 export { AuthModal } from './AuthModal';
 export type { AuthModalProps } from './AuthModal';
 
