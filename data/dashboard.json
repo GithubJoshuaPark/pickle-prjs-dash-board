@@ -259,8 +259,8 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-10",
-      "updatedAt": "2026-12-19",
-      "commitsCount": 25,
+      "updatedAt": "2026-12-21",
+      "commitsCount": 27,
       "title": {
         "ko": "Joshua Run",
         "en": "Joshua Run"
@@ -271,6 +271,7 @@
       },
       "highlights": {
         "ko": [
+          "HTML/CSS/JS 계층화 분리(PR #1) — index.html 8,315줄 → 마크업 360줄 + css/joshua-run.css(2,805줄) + js/jr-*.js 6모듈(config-i18n·audio·dom-ui·zrun-weather·engine·boot) · 로드 순서 고정 · 전역 스코프 공유 · 라이브 390×844 PASS · 풀 322노드·플레이 중 createElement 0건",
           "로컬 에이전트 표준화 — AGENTS.md·CLAUDE.md·.agents/rules(디자인·배포)·.agents/skills(390×844 검증·튜닝·풀링)",
           "레벨 5주기 2D↔3D 시점 전환 · Lv6/16/26 3D Z-RUN · Lv11/21 2D SIDE-RUN · 🌀 VIEW SHIFT 배너+0.6초 줌·페이드 · 1.5초 무적",
           "Z축 원근 3레인 도로 캔버스 — 애니메이션 차선·네온 레일·터보/부스트 FOV 확대+방사형 속도선 · 뒷모습 러너(얼굴 팔레트·모자·얼굴 엠블럼·그림자 축소)",
@@ -297,6 +298,7 @@
           "오른손 엄지 점프 버튼 & iOS Safari 모션·오디오 잠금 우회"
         ],
         "en": [
+          "HTML/CSS/JS split (PR #1) — index.html 8,315 lines → 360-line markup + css/joshua-run.css (2,805) + 6 js/jr-*.js modules (config-i18n, audio, dom-ui, zrun-weather, engine, boot) · fixed load order · shared global scope · live 390×844 PASS · 322-node pool, zero createElement in play",
           "Local-agent standardization — AGENTS.md, CLAUDE.md, .agents/rules (design, deploy) & .agents/skills (390×844 verify, tuning, pooling)",
           "5-level 2D↔3D view shift · Lv6/16/26 3D Z-RUN · Lv11/21 2D SIDE-RUN · 🌀 VIEW SHIFT banner + 0.6s zoom/fade · 1.5s invulnerability",
           "Z-axis perspective 3-lane road canvas — animated dashes · neon rails · Turbo/Boost FOV + radial speed lines · back-view runner (face palette · cap · face emblem · shrinking shadow)",
@@ -369,6 +371,10 @@
         {
           "date": "12-19",
           "count": 2
+        },
+        {
+          "date": "12-21",
+          "count": 2
         }
       ],
       "goalProgress": {
@@ -383,7 +389,7 @@
           "en": "items"
         }
       },
-      "lastUpdated": "2026-12-19"
+      "lastUpdated": "2026-12-21"
     },
     {
       "id": "daily-bible-touch-60",
@@ -888,6 +894,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1221-jr-html-css-js-split",
+      "date": "2026-12-21",
+      "category": "project",
+      "projectId": "joshua-run",
+      "title": {
+        "ko": "《Joshua Run》 HTML/CSS/JS 계층화 분리 · PR #1 머지",
+        "en": "Joshua Run HTML/CSS/JS Split · PR #1 Merged"
+      },
+      "detail": {
+        "ko": "index.html 8,315줄 → 마크업 360줄 + css/joshua-run.css(2,805줄) + js/jr-*.js 6모듈(설정·i18n · 오디오 · DOM/UI · Z런/날씨 · 엔진 · 부팅) · 로드 순서 고정 · 전역 스코프 공유 · 라이브 390×844 검증 PASS(HTTP 200·MD5 8/8 일치 · 콘솔·pageerror·404 0 · 가로 넘침 0px · 풀 322노드 · 플레이 중 createElement 0건) · main→dev 역머지 · main 커밋 27",
+        "en": "index.html 8,315 lines → 360-line markup + css/joshua-run.css (2,805) + 6 js/jr-*.js modules (config/i18n · audio · DOM/UI · Z-run/weather · engine · boot) · fixed load order · shared global scope · live 390×844 PASS (HTTP 200, MD5 8/8 match, 0 console/pageerror/404, 0px overflow, 322-node pool, 0 createElement in play) · main→dev reverse merge · main commit 27"
+      },
+      "url": "https://githubjoshuapark.github.io/JoshuaRun/?v=pr1split"
+    },
     {
       "id": "tl-1221-bible-1pet3-18",
       "date": "2026-12-21",
