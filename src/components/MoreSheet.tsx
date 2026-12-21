@@ -1,4 +1,5 @@
 import type { LangCode } from '../types/dashboard';
+import { FONT_SIZE_STEPS } from '../hooks/useFontSize';
 import { FontSizeToggle } from './FontSizeToggle';
 import type { TFn } from './shared';
 
@@ -59,6 +60,7 @@ export function MoreSheet({
 }: MoreSheetProps) {
   const isKo = lang !== 'en';
   const ctrlLabel = isKo ? '언어 · 글자 크기' : 'Language · Font Size';
+  const fontSizeDelta = FONT_SIZE_STEPS[fontSizeStep] ?? 0;
   const themeLabel = isDark
     ? isKo
       ? '☀️ 라이트 모드로 전환'
@@ -87,9 +89,12 @@ export function MoreSheet({
 
         <div className="more-controls-row">
           <span className="more-ctrl-label" id="moreCtrlLabel">
-            {ctrlLabel}
+            <span className="more-ctrl-label-text">{ctrlLabel}</span>
+            <strong className="more-fs-value" id="moreFsValue" style={{ color: 'var(--accent)' }}>
+              {` · +${fontSizeDelta}`}
+            </strong>
           </span>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div className="more-ctrl-actions">
             {/* 글자 크기 순환토글 — 라이브 PickleFontSize 가 .more-font-slot 에 마운트하던 자리 */}
             <div className="more-font-slot">
               <FontSizeToggle step={fontSizeStep} label={fontSizeLabel} onCycle={onFontSizeCycle} />
