@@ -66,7 +66,7 @@
 ## 7. 버튼 & `PrjBtnStyle` 공통 컴포넌트
 
 - [ ] 모든 버튼은 `usePrjBtnStyle`(`src/hooks/usePrjBtnStyle.ts` · `src/styles/prj-btn.css`, 공통 원본 `assets/prj-btn-style.js`)의 `.prj-btn` 계열 스타일(투명 유리 `blur(16px) saturate(185%)` + 베벨 + 눌림 `.prj-pressed` `translateY(1.5px) scale(0.92)` + 0/90/180ms 3중 물 수제비 파동 + Web Audio G5 `783.99Hz` 솔 음)을 쓴다. 새 버튼을 위해 글래스 스타일을 따로 작성하지 않는다.
-- [ ] `usePrjBtnStyle` 옵션(`selector: 'button, .btn-primary, .detail-git-link'`, `primarySelector: '.btn-primary'`, `iconSelector: '.btn-like-mini, .btn-key-mini, .btn-close, .search-clear, .btn-more, .btn-share'`)을 유지한다. 나중에 생기는 동적 버튼(프로젝트 카드 📋, 시계열 카드 🤍/📋, 시트의 닫기 버튼 포함)도 자동으로 향상되는지 확인한다.
+- [ ] `usePrjBtnStyle` 옵션(`selector: 'button:not(.pwa-close):not(.pwa-tab):not(.pwa-native-btn):not(.pwa-copy-btn), .btn-primary, .detail-git-link'`, `primarySelector: '.btn-primary'`, `iconSelector: '.btn-like-mini, .btn-key-mini, .btn-close, .search-clear, .btn-more, .btn-share'`)을 유지한다. 나중에 생기는 동적 버튼(프로젝트 카드 📋, 시계열 카드 🤍/📋, 시트의 닫기 버튼 포함)도 자동으로 향상되는지 확인한다.
 - [ ] 주요 행동은 한 화면에 하나만 `primarySelector`(`.btn-primary`) 강조를 준다.
 - [ ] 사운드는 사용자 제스처 뒤에만 낸다(`AudioContext` `suspended`/`interrupted`면 `resume()` 재시도). 음소거 설정이 있는 화면은 이를 존중한다.
 
@@ -109,7 +109,7 @@
 - [ ] 5. 새 버튼/입력/시트가 PrjBtnStyle(.prj-btn)과 --app-font 상속(font-family: inherit)을 따르는가?
 - [ ] 6. 글자 크기(PickleFontSize)와 글씨체(FontSelect)가 새 영역에 적용되는가?
 - [ ] 7. 🧹 로컬 캐시 초기화가 사용자 설정·좋아요·언어·테마·글씨체를 지우지 않는가?
-- [ ] 8. private 표시·KPI 라벨·인식표 형식 등 §10 불변식을 건드리지 않았는가? 새 UI 문구는 `data/pickle-prjs-dash-board_i18n.json`(ko·en)에 반영하고 `validate_i18n.py` PASS·RTDB 반영(§12)을 마쳤는가?
+- [ ] 8. private 표시·KPI 라벨·인식표 형식 등 §10 불변식을 건드리지 않았는가? 새 UI 문구는 `data/pickle-prjs-dash-board_i18n.json`(ko·en)에 반영하고(📲 `PwaInstallSheet` 시트는 자체 스타일 버튼 4종이 유리 버튼 향상 제외 대상인지 확인) `validate_i18n.py` PASS·RTDB 반영(§12)을 마쳤는가?
 - [ ] 9. data/dashboard.json을 고쳤다면 python3 scripts/validate_tokens.py 0건 · public/data/ 사본도 맞췄는가? 변경 후 `npm run typecheck && npm run build`를 통과했는가?
 - [ ] 10. .agents/skills/verify-mobile-390/SKILL.md의 콘솔 에러 0 · 가로 넘침 0px · 스크린샷 확인을 통과했는가?
 ```

@@ -16,6 +16,8 @@ export interface MoreSheetProps {
   onExport: () => void;
   onClearCache: () => void;
   onFontSelect: () => void;
+  /** 📲 앱 설치 안내(PwaInstallSheet) 열기 — PR #25 */
+  onPwaInstall: () => void;
   onOpenAuth: () => void;
   onLogout: () => void;
   isSignedIn: boolean;
@@ -31,8 +33,8 @@ export interface MoreSheetProps {
 
 /**
  * 더보기 바텀시트(#moreOverlay) — 한/En 언어 순환 · 글씨체/글자 크기 자리 · 테마 전환 ·
- * 공유 링크 복사 · GitHub 실시간 커밋 새로고침 · JSON 내려받기 · 로컬 캐시 초기화,
- * 그리고 시트 맨 아래 계정/로그인/로그아웃 블록(#acctBlock).
+ * 공유 링크 복사 · 📲 앱 설치 안내(PwaInstallSheet · PR #25) · GitHub 실시간 커밋 새로고침 ·
+ * JSON 내려받기 · 로컬 캐시 초기화, 그리고 시트 맨 아래 계정/로그인/로그아웃 블록(#acctBlock).
  * 라이브 index.html 의 DOM 구조·클래스·id 를 그대로 유지한다.
  */
 export function MoreSheet({
@@ -48,6 +50,7 @@ export function MoreSheet({
   onExport,
   onClearCache,
   onFontSelect,
+  onPwaInstall,
   onOpenAuth,
   onLogout,
   isSignedIn,
@@ -121,6 +124,16 @@ export function MoreSheet({
         </button>
         <button type="button" className="menu-btn" id="menuShare" onClick={onShare}>
           {t('menuShare')}
+        </button>
+        {/* PR #25 — 📲 앱 설치 안내(홈 화면에 바로가기 아이콘 추가): iOS·Android 브라우저별 안내 시트 */}
+        <button
+          type="button"
+          className="menu-btn"
+          id="menuPwaInstall"
+          data-testid="more-pwa-install"
+          onClick={onPwaInstall}
+        >
+          {t('morePwaInstall')}
         </button>
         <button type="button" className="menu-btn" id="menuRefresh" onClick={onRefresh}>
           {t('menuRefresh')}

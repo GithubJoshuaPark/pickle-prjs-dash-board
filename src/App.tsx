@@ -12,6 +12,7 @@ import {
   KeyCopyToast,
   MoreSheet,
   ProjectsSection,
+  PwaInstallSheet,
   PwaSplash,
   SHARE_URL,
   TimelineSection,
@@ -31,6 +32,7 @@ import {
   useFontSize,
   useKeyCopy,
   usePrjBtnStyle,
+  usePwaInstall,
   useRtdbI18n,
   useTheme,
 } from './hooks';
@@ -79,6 +81,8 @@ export default function App() {
   const fontSelect = useFontSelect();
   const fontSize = useFontSize({ lang });
   usePrjBtnStyle();
+  // PR #25 — 📲 앱 설치 안내(PwaInstallSheet) · beforeinstallprompt 원클릭 설치
+  const pwaInstall = usePwaInstall();
 
   const data = dashboard.data;
 
@@ -394,6 +398,12 @@ export default function App() {
     fontSelect.openPicker();
   };
 
+  const handlePwaInstall = () => {
+    // PR #25 — 더보기 시트를 닫고 📲 앱 설치 안내(PwaInstallSheet · #pwaInstallBackdrop.open)를 연다
+    setMoreOpen(false);
+    pwaInstall.openPwaInstall();
+  };
+
   const handleOpenAuth = () => {
     setMoreOpen(false);
     setAuthOpen(true);
@@ -555,6 +565,7 @@ export default function App() {
         onExport={handleMenuExport}
         onClearCache={handleMenuClearCache}
         onFontSelect={handleFontSelect}
+        onPwaInstall={handlePwaInstall}
         onOpenAuth={handleOpenAuth}
         onLogout={() => void handleLogout()}
         isSignedIn={auth.isSignedIn}
@@ -585,6 +596,23 @@ export default function App() {
         currentId={fontSelect.fontId}
         onSelect={fontSelect.applyFont}
         onClose={fontSelect.closePicker}
+      />
+
+      {/* PR #25 — 📲 앱 설치 안내(홈 화면에 추가): 공용 PwaInstallSheet (iOS·Android · beforeinstallprompt 원클릭 설치) */}
+      <PwaInstallSheet
+        open={pwaInstall.isPwaInstallOpen}
+        onClose={pwaInstall.closePwaInstall}
+        t={(key) => t(key)}
+        lang={lang}
+        canNativeInstall={pwaInstall.canNativeInstall}
+        onNativeInstall={async () => {
+          const outcome = await pwaInstall.promptNativeInstall();
+          if (outcome === 'accepted') {
+            showToast(t('pwaNativeInstallAccepted'), { type: 'success' });
+          }
+          return outcome;
+        }}
+        onToast={(text, type) => showToast(text, { type })}
       />
 
       <KeyCopyToast toast={activeToast} />

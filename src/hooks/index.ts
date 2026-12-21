@@ -68,3 +68,6 @@ export {
   PRJ_BTN_DEFAULT_OPTIONS,
 } from './usePrjBtnStyle';
 export type { PrjBtnStyleOptions } from './usePrjBtnStyle';
+
+export { usePwaInstall } from './usePwaInstall';
+export type { PwaInstallOutcome, UsePwaInstallResult } from './usePwaInstall';

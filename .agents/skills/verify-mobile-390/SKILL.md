@@ -178,7 +178,7 @@ python3 /tmp/verify390/verify_dashboard_390.py https://githubjoshuapark.github.i
 | 8 | 페이지네이션 | 학습/Task 목록 5건 이하, 시계열 10건 이하 + `#tlPager` 표시 |
 | 9 | 필터·검색 | 시계열 칩 `#fltCommit`/`#fltLiked`, 상단 `#btnToggleSearch`→`#searchInput` 입력 시 목록 즉시 필터 |
 | 10 | 좋아요 | 상세 시트 `#detailLikeBtn` 클릭(또는 시계열 카드 `.btn-like-mini`) → `pickle-dash:likes:projects`(또는 `:timeline`)에 id 추가, `#sumFltLiked`/`#fltLiked` 카운트 갱신, 새로고침 후 유지 |
-| 11 | 더보기 시트 | `한/En`(`#btnKo`/`#btnEn`), `#menuFontSelect`, `.more-font-slot`(Aa), `#menuTheme`, `#menuShare`, `#menuRefresh`, `#menuExport`, `#menuClearCache` 8요소 존재·동작 |
+| 11 | 더보기 시트 | `한/En`(`#btnKo`/`#btnEn`), `#menuFontSelect`, `.more-font-slot`(Aa), `#menuTheme`, `#menuShare`, `#menuPwaInstall`(`data-testid="more-pwa-install"` · `📲 앱 설치 안내` → `#pwaInstallBackdrop.open`), `#menuRefresh`, `#menuExport`, `#menuClearCache` 9요소 존재·동작 |
 | 12 | `--app-font` 상속 | 더보기/상세 시트의 버튼·라벨 computed `font-family`가 `--app-font` 값을 포함(개구쟁이→`Gaegu`) |
 | 13 | 글씨체·글자 크기 | `FontSelect` 선택 시 `pickle-dash:font-v1` 변경·`--app-font` 즉시 반영. Aa 클릭 시 `pickle-dash:font-size-step` 0→1→2→3 순환 |
 | 14 | 🧹 로컬 캐시 초기화 | `pickle-dash:data-cache-v1`·`pickle-dash:snapshot-v1`·`pickle-dash:gh-live-v1` 세 키만 삭제되고 `theme-v1`·`lang-v1`·`likes:*`·`font-v1`·`font-size-step`은 **유지** (새로고침 후 `data-cache-v1`은 다시 생성) |

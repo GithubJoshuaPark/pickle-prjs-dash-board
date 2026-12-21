@@ -6,6 +6,7 @@ import './styles/dashboard.css';
 import './styles/font-size.css';
 import './styles/prj-btn.css';
 import './styles/font-select.css';
+import './styles/pwa-install.css';
 import './styles.css';
 
 const rootElement = document.getElementById('root');
