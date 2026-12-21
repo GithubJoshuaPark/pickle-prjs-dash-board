@@ -330,9 +330,29 @@ html[data-theme="dark"] .btn-share {
 }
 
 .more-ctrl-label {
+  display: inline-flex;
+  align-items: baseline;
+  min-width: 0;
+  white-space: nowrap;
   font-size: 12px;
   font-weight: 700;
   color: var(--muted);
+}
+
+.more-ctrl-label-text,
+.more-fs-value {
+  white-space: nowrap;
+}
+
+.more-fs-value {
+  color: var(--accent);
+}
+
+.more-ctrl-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 /* Section */
