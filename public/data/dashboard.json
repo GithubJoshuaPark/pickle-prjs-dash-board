@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-22",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -122,19 +122,19 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-21",
-      "commitsCount": 212,
+      "updatedAt": "2026-12-22",
+      "commitsCount": 225,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "React 19 + Vite 6 + TS 5.7 · 영어 145 · 일본어 304 · MP3 898",
-        "en": "React 19 + Vite 6 + TS 5.7 · EN 145 · JA 304 · MP3 898"
+        "ko": "React 19 + Vite 6 + TS 5.7 · 영어 147 · 일본어 306 · MP3 906",
+        "en": "React 19 + Vite 6 + TS 5.7 · EN 147 · JA 306 · MP3 906"
       },
       "highlights": {
         "ko": [
-          "벧전 3:18 말씀 표현 4개 확장 — Bring someone closer · Once and for all(EN 144~145) · 距離を縮める · 一度きりで終わらせる(JA 303~304) · JA 304(총 449) · 신경망 MP3 898개 · Firestore·Storage 동기화 · sw daily-express-sw-v28",
+          "엡 2:8-9 말씀 표현 4개 확장 — Take credit for · Out of pure kindness(EN 146~147) · 手柄にする · 当たり前じゃない(JA 305~306) · 총 453표현(EN 147·JA 306) · 신경망 MP3 906개 · Firestore·Storage 동기화 · sw daily-express-sw-v34",
           "React 19 + Vite 6 + TypeScript 5.7 전환 — Step 1~5 src/ 컴포넌트 13종·훅 9종 이관 · 바닐라 레거시(css/daily-express.css 2,678줄 · js/daily-express-app.js 4,742줄 · js/daily-express-ui-init.js · js/daily-express-fallback.js · index.vite.html) 삭제 · Vite 번들 /assets/index-5g51KZAB.js·index-BdWTw7NQ.css · public/sw.js daily-express-sw-v26(해시 자산 프리캐시) · deploy-pages.yml 2-job(build → deploy) Pages 배포 · 라이브 390×844 88/88 PASS",
           "HTML/CSS/JS 분리 — index.html 7,930줄 → css/daily-express.css(2,678) · js/daily-express-app.js(4,742) · js/daily-express-ui-init.js · js/daily-express-fallback.js(build.py 생성 · 내장 DATA 143 · I18N_BUILTIN) · index.html 순수 마크업 460줄 · sw daily-express-sw-v25 · 390×844 로컬·라이브 29/29 PASS",
           "롬 5:8 말씀 표현 4개 확장 — Show it through actions · Take the fall for someone(EN 142~143) · 行動で示す · 身代わりになる(JA 301~302) · JA 302(총 445) · 신경망 MP3 890개 · Firestore·Storage 동기화 · sw daily-express-sw-v24",
@@ -161,7 +161,7 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
-          "1 Peter 3:18 expressions +4 — Bring someone closer · Once and for all (EN 144–145) · 距離を縮める · 一度きりで終わらせる (JA 303–304) · JA 304 (449 total) · 898 neural MP3s · Firestore & Storage sync · sw daily-express-sw-v28",
+          "Ephesians 2:8-9 expressions +4 — Take credit for · Out of pure kindness (EN 146–147) · 手柄にする · 当たり前じゃない (JA 305–306) · 453 total (EN 147·JA 306) · 906 neural MP3s · Firestore & Storage sync · sw daily-express-sw-v34",
           "React 19 + Vite 6 + TypeScript 5.7 migration — Steps 1–5 moved 13 components & 9 hooks into src/ · legacy vanilla files removed (css/daily-express.css 2,678 lines, js/daily-express-app.js 4,742 lines, js/daily-express-ui-init.js, js/daily-express-fallback.js, index.vite.html) · Vite bundle /assets/index-5g51KZAB.js & index-BdWTw7NQ.css · public/sw.js daily-express-sw-v26 (hashed-asset precache) · deploy-pages.yml 2-job (build → deploy) Pages deploy · live 390×844 88/88 PASS",
           "HTML/CSS/JS split — index.html 7,930 lines → css/daily-express.css (2,678) · js/daily-express-app.js (4,742) · js/daily-express-ui-init.js · js/daily-express-fallback.js (build.py generated · DATA 143 · I18N_BUILTIN) · index.html markup 460 lines · sw daily-express-sw-v25 · 390×844 local & live 29/29 PASS",
           "Romans 5:8 expressions +4 — Show it through actions · Take the fall for someone (EN 142–143) · 行動で示す · 身代わりになる (JA 301–302) · JA 302 (445 total) · 890 neural MP3s · Firestore & Storage sync · sw daily-express-sw-v24",
@@ -196,7 +196,7 @@
           "Chinese (🇨🇳) deck & Pinyin expansion with ZH neural audio"
         ]
       },
-      "lastUpdated": "2026-12-21",
+      "lastUpdated": "2026-12-22",
       "tags": [
         "daily-english-express",
         "DailyEnglishExpress"
@@ -237,6 +237,10 @@
         {
           "date": "12-21",
           "count": 1
+        },
+        {
+          "date": "12-22",
+          "count": 1
         }
       ],
       "goalProgress": {
@@ -244,7 +248,7 @@
           "ko": "핵심 표현 1,000개 1차 목표",
           "en": "1,000 Expressions Goal (Phase 1)"
         },
-        "current": 449,
+        "current": 453,
         "target": 1000,
         "unit": {
           "ko": "개",
@@ -607,6 +611,29 @@
   ],
   "learning": [
     {
+      "id": "lrn-1222-bible-eph2-8-9",
+      "date": "2026-12-22",
+      "categoryKey": "bible",
+      "category": {
+        "ko": "말씀 · 묵상",
+        "en": "Bible & Faith"
+      },
+      "title": {
+        "ko": "에베소서 2:8-9 · 선행으로 구원받지 않음 묵상",
+        "en": "Ephesians 2:8-9 · Salvation Not by Works"
+      },
+      "tags": [
+        "에베소서 2:8-9",
+        "가스펠 MP3",
+        "일상 어휘 4건",
+        "영어 묵상"
+      ],
+      "detail": {
+        "ko": "값없이 주신 하나님의 선물 · 선행으로 구원받지 않음 · 가스펠 MP3 · 일상 표현 4건",
+        "en": "By grace, the gift of God, not by works · Salvation Not by Works · Gospel MP3 · 4 daily phrases"
+      }
+    },
+    {
       "id": "lrn-1221-bible-1pet3-18",
       "date": "2026-12-21",
       "categoryKey": "bible",
@@ -894,6 +921,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1222-bible-eph2-8-9",
+      "date": "2026-12-22",
+      "category": "learning",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "엡 2:8-9 아침 말씀 · 일상 표현 4건 추가",
+        "en": "Ephesians 2:8-9 Devotion & 4 Daily Phrases"
+      },
+      "detail": {
+        "ko": "Daily Express — 선행으로 구원받지 않음(엡 2:8-9) · 영어 2건(Take credit for · Out of pure kindness)·일본어 2건(手柄にする · 当たり前じゃない) · 총 453표현(EN 147·JA 306) · 신규 신경망 MP3 8개 → 906개(EN 294·JA 612) · Firestore expressions/meta·track_en·track_ja(453·147·306) + Storage 8개 동기화 · sw daily-express-sw-v34 · 390×844 라이브 23/23 PASS · main 커밋 225",
+        "en": "Daily Express — Ephesians 2:8-9 (Salvation Not by Works) · +2 EN (Take credit for · Out of pure kindness) & +2 JA (手柄にする · 当たり前じゃない) · 453 total (EN 147·JA 306) · +8 neural MP3s → 906 (EN 294·JA 612) · Firestore expressions/meta, track_en & track_ja synced (453·147·306) + Storage 8 files · sw daily-express-sw-v34 · live 390×844 23/23 PASS · main commit 225"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1221-jr-html-css-js-split",
       "date": "2026-12-21",
