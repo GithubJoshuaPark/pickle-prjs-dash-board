@@ -8,18 +8,16 @@ service firebase.storage {
     }
 
     // 《여백의 기록》 긴 글 사진 — essays/{uid}/{postId}/{fileName}
-    //  · 쓰기·삭제: 로그인한 작성자 본인(uid == auth.uid)만 · 최대 2MB · image/webp|jpeg|png
+    //  · 쓰기·수정·삭제(Step 4-c · 2026-12-22 최종 잠금): 클라이언트 직접 접근 전면 차단(allow write: if false).
+    //    Admin SDK 기반 Cloud Functions 만 허용한다 — uploadEssayImage(업로드) · deleteEssayImages(작성자 삭제)
+    //    · updateEssayImageVisibility(🌐↔🔒 공개 범위) · onEssayDeleted(글 문서 삭제 시 고아 이미지 정리).
+    //    이메일 인증 · 소유권(uid) · 최대 2MB · image/webp|jpeg|png · 경로 형식은 각 Function 이 서버에서 검증한다.
     //  · 읽기: 로그인한 작성자 본인 또는 객체 customMetadata.visibility == 'public'
     //    (교차 서비스 규칙 firestore.get 은 이 프로젝트의 Storage Rules 엔진에서 공개 읽기를
-    //     허용하지 않아 403 → customMetadata.visibility 로 대체. 글을 🌐 모두보기로 전환할 때
-    //     앱이 각 이미지의 metadata.visibility 를 'public' 으로 갱신하고, 🔒 로 되돌리면 'private' 로 갱신한다.)
+    //     허용하지 않아 403 → customMetadata.visibility 로 대체. 공개 범위 전환은
+    //     updateEssayImageVisibility Function 이 각 이미지의 metadata.visibility 를 서버에서 갱신한다.)
     match /essays/{uid}/{postId}/{fileName} {
-      allow write, delete: if request.auth != null
-        && request.auth.uid == uid
-        && (request.resource == null || (
-          request.resource.size <= 2 * 1024 * 1024
-          && request.resource.contentType.matches('image/(webp|jpeg|png)')
-        ));
+      allow write: if false;
       allow read: if (request.auth != null && request.auth.uid == uid)
         || (resource != null && resource.metadata.get('visibility', '') == 'public');
     }
