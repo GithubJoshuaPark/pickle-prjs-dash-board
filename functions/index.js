@@ -13,6 +13,7 @@
  *   - syncAdminClaim    : admin claim 보유자(또는 ADMIN_EMAIL 환경변수 대상)가 호출하면 admin·roles claim 보장
  *   - uploadEssayImage  : 《여백의 기록》 긴 글 인라인 사진 업로드 (이메일 인증 사용자 · 서버가 essays/{uid}/{postId}/{fileName} 경로 강제)
  *   - deleteEssayImages : 작성자 본인 사진 비동기 삭제 (essays/{uid}/ 접두사 소유권 강제 · 최대 20개)
+ *   - updateEssayImageVisibility : 작성자 본인 사진 공개 범위(customMetadata.visibility) 갱신 (essays/{uid}/{postId}/{fileName} · 최대 20개)
  *
  * 내보낸 Firestore 트리거:
  *   - onEssayDeleted    : essays/{essayId} 문서 삭제 시 Storage essays/{authorUid}/{essayId}/ 접두사 고아 사진 자동 정리
@@ -44,6 +45,7 @@ const ESSAY_IMAGE_MAX_BASE64_LENGTH = Math.ceil(ESSAY_IMAGE_MAX_BYTES / 3) * 4 +
 const ESSAY_IMAGE_CONTENT_TYPES = Object.freeze(['image/webp', 'image/jpeg', 'image/png']);
 const ESSAY_VISIBILITY_VALUES = Object.freeze(['public', 'private']);
 const ESSAY_DELETE_MAX_PATHS = 20;
+const ESSAY_VISIBILITY_MAX_PATHS = 20;
 const ESSAY_POST_ID_RE = /^[A-Za-z0-9_-]{4,80}$/;
 const ESSAY_FILE_NAME_RE = /^[A-Za-z0-9._-]{1,120}\.(?:webp|jpg|jpeg|png)$/;
 const ESSAY_BASE64_RE = /^[A-Za-z0-9+/]+={0,2}$/;
@@ -227,6 +229,55 @@ function validateEssayDeletePaths(uid, paths) {
   return validated;
 }
 
+/**
+ * 공개 범위 갱신 경로 검증 — 문자열 배열(1~20개)이고 각 path 가 essays/{uid}/{postId}/{fileName} 형식이어야 한다.
+ *  · 비배열 · 0개 · 20개 초과 · 비문자열/빈 항목 → invalid-argument
+ *  · 타인 uid · '..' 포함 · 파일명 없음(세그먼트 불일치) → permission-denied (혼합 배열도 전체 거부)
+ * 통과 시 [{ path, postId }] 를 반환한다.
+ */
+function validateEssayVisibilityPaths(uid, paths) {
+  if (!Array.isArray(paths)) {
+    throw new HttpsError('invalid-argument', 'paths 는 문자열 배열이어야 합니다.');
+  }
+  if (paths.length < 1) {
+    throw new HttpsError('invalid-argument', 'paths 가 비어 있습니다.');
+  }
+  if (paths.length > ESSAY_VISIBILITY_MAX_PATHS) {
+    throw new HttpsError('invalid-argument', `한 번에 최대 ${ESSAY_VISIBILITY_MAX_PATHS}개 경로만 갱신할 수 있습니다.`);
+  }
+  const prefix = `${ESSAY_IMAGE_ROOT}/${uid}/`;
+  const validated = [];
+  for (const item of paths) {
+    if (typeof item !== 'string' || !item) {
+      throw new HttpsError('invalid-argument', 'paths 의 각 항목은 비어 있지 않은 문자열이어야 합니다.');
+    }
+    if (!item.startsWith(prefix) || item.length <= prefix.length || item.includes('..')) {
+      throw new HttpsError('permission-denied', '본인 글의 이미지만 공개 범위를 바꿀 수 있습니다.');
+    }
+    const parts = item.slice(prefix.length).split('/');
+    if (parts.length !== 2 || !parts[0] || !parts[1]) {
+      throw new HttpsError('permission-denied', '이미지 경로 형식이 올바르지 않습니다. (essays/{uid}/{postId}/{fileName})');
+    }
+    validated.push({ path: item, postId: parts[0] });
+  }
+  return validated;
+}
+
+/** 공개 범위 값 검증 — 'public' 또는 'private' 만 허용한다(기본값 없음). */
+function validateEssayVisibilityValue(value) {
+  if (typeof value !== 'string' || !ESSAY_VISIBILITY_VALUES.includes(value)) {
+    throw new HttpsError('invalid-argument', "visibility 는 'public' 또는 'private' 여야 합니다.");
+  }
+  return value;
+}
+
+/** Storage 객체 없음(404 · object-not-found) 판별 — 이미 없는 객체는 동기화할 것이 없으므로 성공으로 본다. */
+function isStorageNotFoundError(err) {
+  const code = String((err && err.code) || '');
+  const status = Number(err && (err.statusCode || err.status));
+  return status === 404 || code === '404' || /not[-_ ]?found/i.test(code);
+}
+
 /** Admin 인증 상태·claim·서버 시각 반환 */
 const adminHealth = onCall({ region: REGION, cors: CORS_ORIGINS }, (request) => {
   const admin = requireAdmin(request);
@@ -349,6 +400,53 @@ async function handleDeleteEssayImages(request) {
 const deleteEssayImages = onCall({ region: REGION, cors: CORS_ORIGINS }, handleDeleteEssayImages);
 
 /**
+ * 《여백의 기록》 긴 글 사진 공개 범위 갱신 핸들러.
+ * 각 path 의 customMetadata { visibility, postId, uid } 를 Admin SDK 로 갱신한다(글 🌐↔🔒 전환 · 수정 시 사용).
+ * file.setMetadata({ metadata: { visibility, postId, uid } }) 를 병렬 실행하고 { ok: true, updated, failed } 를 반환한다.
+ */
+async function handleUpdateEssayImageVisibility(request) {
+  const user = requireVerifiedUser(request);
+  const data = (request && request.data) || {};
+  const visibility = validateEssayVisibilityValue(data.visibility);
+  const items = validateEssayVisibilityPaths(user.uid, data.paths);
+
+  const bucket = getStorage().bucket();
+  const results = await Promise.all(
+    items.map(async ({ path, postId }) => {
+      try {
+        await bucket.file(path).setMetadata({
+          metadata: { visibility, postId, uid: user.uid },
+        });
+        return { ok: true, path };
+      } catch (err) {
+        if (isStorageNotFoundError(err)) {
+          return { ok: true, path };
+        }
+        return {
+          ok: false,
+          path,
+          code: String((err && err.code) || 'error'),
+          message: String((err && err.message) || err || '공개 범위를 바꾸지 못했습니다.'),
+        };
+      }
+    }),
+  );
+
+  const updated = [];
+  const failed = [];
+  for (const result of results) {
+    if (result.ok) updated.push(result.path);
+    else failed.push({ path: result.path, code: result.code, message: result.message });
+  }
+  return { ok: true, updated, failed };
+}
+
+const updateEssayImageVisibility = onCall(
+  { region: REGION, cors: CORS_ORIGINS },
+  handleUpdateEssayImageVisibility,
+);
+
+/**
  * essays/{essayId} 문서 삭제 트리거 — 고아 이미지 0건 안전망.
  * snap.data().authorUid 가 있으면 Storage essays/{authorUid}/{essayId}/ 접두사 파일을 일괄 삭제한다.
  */
@@ -381,6 +479,7 @@ exports.adminHealth = adminHealth;
 exports.syncAdminClaim = syncAdminClaim;
 exports.uploadEssayImage = uploadEssayImage;
 exports.deleteEssayImages = deleteEssayImages;
+exports.updateEssayImageVisibility = updateEssayImageVisibility;
 exports.onEssayDeleted = onEssayDeleted;
 
 // 로컬 단위 테스트용(열거되지 않아 Firebase CLI 가 함수로 배포하지 않는다).
@@ -397,8 +496,12 @@ Object.defineProperty(exports, '__test', {
     decodeEssayImageBase64,
     buildEssayImagePath,
     validateEssayDeletePaths,
+    validateEssayVisibilityPaths,
+    validateEssayVisibilityValue,
+    isStorageNotFoundError,
     handleUploadEssayImage,
     handleDeleteEssayImages,
+    handleUpdateEssayImageVisibility,
     handleEssayDeleted,
     ADMIN_CLAIMS,
     REGION,
@@ -406,12 +509,14 @@ Object.defineProperty(exports, '__test', {
     ESSAY_IMAGE_ROOT,
     ESSAY_IMAGE_MAX_BYTES,
     ESSAY_DELETE_MAX_PATHS,
+    ESSAY_VISIBILITY_MAX_PATHS,
     ESSAY_IMAGE_CONTENT_TYPES,
     ESSAY_VISIBILITY_VALUES,
     adminHealth,
     syncAdminClaim,
     uploadEssayImage,
     deleteEssayImages,
+    updateEssayImageVisibility,
     onEssayDeleted,
   }),
   enumerable: false,
