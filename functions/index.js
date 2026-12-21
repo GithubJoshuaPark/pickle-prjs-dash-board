@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pickle Projects Dashboard — Firebase Functions (2nd Gen · Admin 가드)
+ * Pickle Projects Dashboard — Firebase Functions (2nd Gen · Admin 가드 + 《세 줄 일기》 글 사진)
  *
  * 프로젝트: joshua-24f46 · 리전: asia-northeast3
  * Admin 판별은 ID 토큰의 Custom Claim `admin: true` 만 본다(이메일 하드코딩 없음 · 이메일 인증 완료 포함).
@@ -9,26 +9,45 @@
  * Cloud Functions 환경변수 `ADMIN_EMAIL` 을 설정해 syncAdminClaim 이 그 이메일 본인을 허용하게 한다.
  *
  * 내보낸 Callable 함수:
- *   - adminHealth      : Admin 인증 상태·claim·서버 시각 반환 (requireAdmin 가드)
- *   - syncAdminClaim   : admin claim 보유자(또는 ADMIN_EMAIL 환경변수 대상)가 호출하면 admin·roles claim 보장
+ *   - adminHealth       : Admin 인증 상태·claim·서버 시각 반환 (requireAdmin 가드)
+ *   - syncAdminClaim    : admin claim 보유자(또는 ADMIN_EMAIL 환경변수 대상)가 호출하면 admin·roles claim 보장
+ *   - uploadEssayImage  : 《여백의 기록》 긴 글 인라인 사진 업로드 (이메일 인증 사용자 · 서버가 essays/{uid}/{postId}/{fileName} 경로 강제)
+ *   - deleteEssayImages : 작성자 본인 사진 비동기 삭제 (essays/{uid}/ 접두사 소유권 강제 · 최대 20개)
+ *
+ * 내보낸 Firestore 트리거:
+ *   - onEssayDeleted    : essays/{essayId} 문서 삭제 시 Storage essays/{authorUid}/{essayId}/ 접두사 고아 사진 자동 정리
  *
  * 배포(로컬 맥에서 Firebase CLI 로그인 후):
  *   firebase deploy --only functions --project joshua-24f46
  *
  * 클라이언트 호출 예 (Firebase JS SDK v10 modular, 토큰 갱신 후):
- *   const fn = httpsCallable(getFunctions(app, 'asia-northeast3'), 'adminHealth');
- *   const { data } = await fn();
+ *   const fn = httpsCallable(getFunctions(app, 'asia-northeast3'), 'uploadEssayImage');
+ *   const { data } = await fn({ postId, fileName, contentType, dataBase64, visibility });
  */
 
 const { onCall, HttpsError } = require('firebase-functions/v2/https');
+const { onDocumentDeleted } = require('firebase-functions/v2/firestore');
 const { setGlobalOptions } = require('firebase-functions/v2');
 const { initializeApp } = require('firebase-admin/app');
 const { getAuth } = require('firebase-admin/auth');
+const { getStorage } = require('firebase-admin/storage');
 
 initializeApp();
 
 const REGION = 'asia-northeast3';
 const ADMIN_CLAIMS = Object.freeze({ admin: true, roles: ['user', 'admin'] });
+
+// 《여백의 기록》 긴 글 사진 — Storage essays/{uid}/{postId}/{fileName}
+const ESSAY_IMAGE_ROOT = 'essays';
+const ESSAY_IMAGE_MAX_BYTES = 2 * 1024 * 1024;
+const ESSAY_IMAGE_MAX_BASE64_LENGTH = Math.ceil(ESSAY_IMAGE_MAX_BYTES / 3) * 4 + 4;
+const ESSAY_IMAGE_CONTENT_TYPES = Object.freeze(['image/webp', 'image/jpeg', 'image/png']);
+const ESSAY_VISIBILITY_VALUES = Object.freeze(['public', 'private']);
+const ESSAY_DELETE_MAX_PATHS = 20;
+const ESSAY_POST_ID_RE = /^[A-Za-z0-9_-]{4,80}$/;
+const ESSAY_FILE_NAME_RE = /^[A-Za-z0-9._-]{1,120}\.(?:webp|jpg|jpeg|png)$/;
+const ESSAY_BASE64_RE = /^[A-Za-z0-9+/]+={0,2}$/;
+const ESSAY_PATH_SEGMENT_RE = /^[A-Za-z0-9_-]{1,128}$/;
 
 // GitHub Pages 라이브 + 로컬 개발 origin 만 허용한다.
 const CORS_ORIGINS = [
@@ -99,6 +118,115 @@ function requireSyncAdminCaller(request) {
   };
 }
 
+/**
+ * 《세 줄 일기》 글 사진 공통 가드 — 로그인(request.auth != null) + 이메일 인증(email_verified === true).
+ * 미충족 시 HttpsError('permission-denied') 를 던지고, 통과 시 { uid, email, emailVerified } 를 반환한다.
+ */
+function requireVerifiedUser(request) {
+  if (!request || !request.auth) {
+    throw new HttpsError('permission-denied', '로그인이 필요합니다.');
+  }
+  const token = request.auth.token || {};
+  if (token.email_verified !== true) {
+    throw new HttpsError('permission-denied', '이메일 인증이 필요합니다.');
+  }
+  const uid = typeof request.auth.uid === 'string' ? request.auth.uid.trim() : '';
+  if (!uid) {
+    throw new HttpsError('permission-denied', '로그인이 필요합니다.');
+  }
+  return { uid, email: token.email || '', emailVerified: true };
+}
+
+/** postId 검증 — ^[A-Za-z0-9_-]{4,80}$ */
+function validateEssayPostId(value) {
+  if (typeof value !== 'string' || !ESSAY_POST_ID_RE.test(value)) {
+    throw new HttpsError('invalid-argument', 'postId 형식이 올바르지 않습니다.');
+  }
+  return value;
+}
+
+/** fileName 검증 — ^[A-Za-z0-9._-]{1,120}\.(webp|jpg|jpeg|png)$ */
+function validateEssayFileName(value) {
+  if (typeof value !== 'string' || !ESSAY_FILE_NAME_RE.test(value)) {
+    throw new HttpsError('invalid-argument', 'fileName 형식이 올바르지 않습니다. (webp · jpg · jpeg · png)');
+  }
+  return value;
+}
+
+/** contentType 검증 — image/webp · image/jpeg · image/png */
+function validateEssayContentType(value) {
+  const normalized = typeof value === 'string' ? value.trim().toLowerCase() : '';
+  if (!ESSAY_IMAGE_CONTENT_TYPES.includes(normalized)) {
+    throw new HttpsError('invalid-argument', 'contentType 은 image/webp · image/jpeg · image/png 중 하나여야 합니다.');
+  }
+  return normalized;
+}
+
+/** visibility 검증 — 'public' 또는 'private' (기본값 'private') */
+function normalizeEssayVisibility(value) {
+  if (value === undefined || value === null || value === '') return 'private';
+  if (typeof value !== 'string' || !ESSAY_VISIBILITY_VALUES.includes(value)) {
+    throw new HttpsError('invalid-argument', "visibility 는 'public' 또는 'private' 여야 합니다.");
+  }
+  return value;
+}
+
+/** dataBase64 디코딩 — 유효한 base64 인지 확인한 뒤 1 <= bytes <= 2MB 검증 */
+function decodeEssayImageBase64(dataBase64) {
+  if (typeof dataBase64 !== 'string') {
+    throw new HttpsError('invalid-argument', 'dataBase64 가 필요합니다.');
+  }
+  const raw = dataBase64.trim();
+  if (!raw) {
+    throw new HttpsError('invalid-argument', '이미지 데이터가 비어 있습니다.');
+  }
+  if (raw.length > ESSAY_IMAGE_MAX_BASE64_LENGTH) {
+    throw new HttpsError('invalid-argument', '이미지는 최대 2MB 까지 업로드할 수 있습니다.');
+  }
+  if (raw.length % 4 !== 0 || !ESSAY_BASE64_RE.test(raw)) {
+    throw new HttpsError('invalid-argument', 'dataBase64 형식이 올바르지 않습니다.');
+  }
+  const buffer = Buffer.from(raw, 'base64');
+  const canonical = raw.replace(/=+$/, '');
+  if (buffer.length === 0 || buffer.toString('base64').replace(/=+$/, '') !== canonical) {
+    throw new HttpsError('invalid-argument', 'dataBase64 형식이 올바르지 않습니다.');
+  }
+  if (buffer.length < 1 || buffer.length > ESSAY_IMAGE_MAX_BYTES) {
+    throw new HttpsError('invalid-argument', '이미지는 최대 2MB 까지 업로드할 수 있습니다.');
+  }
+  return buffer;
+}
+
+/** Storage 경로 강제 — 서버가 request.auth.uid 로 essays/{uid}/{postId}/{fileName} 를 만든다 */
+function buildEssayImagePath(uid, postId, fileName) {
+  return `${ESSAY_IMAGE_ROOT}/${uid}/${postId}/${fileName}`;
+}
+
+/**
+ * 삭제 경로 검증 — 문자열 배열(최대 20개) + 각 path 가 essays/{uid}/ 로 시작하고 '..' 를 포함하지 않아야 한다.
+ * 소유권(접두사) 위반은 permission-denied.
+ */
+function validateEssayDeletePaths(uid, paths) {
+  if (!Array.isArray(paths)) {
+    throw new HttpsError('invalid-argument', 'paths 는 문자열 배열이어야 합니다.');
+  }
+  if (paths.length > ESSAY_DELETE_MAX_PATHS) {
+    throw new HttpsError('invalid-argument', `한 번에 최대 ${ESSAY_DELETE_MAX_PATHS}개 경로만 삭제할 수 있습니다.`);
+  }
+  const prefix = `${ESSAY_IMAGE_ROOT}/${uid}/`;
+  const validated = [];
+  for (const item of paths) {
+    if (typeof item !== 'string' || !item) {
+      throw new HttpsError('invalid-argument', 'paths 의 각 항목은 비어 있지 않은 문자열이어야 합니다.');
+    }
+    if (!item.startsWith(prefix) || item.length <= prefix.length || item.includes('..')) {
+      throw new HttpsError('permission-denied', '본인 글의 이미지만 삭제할 수 있습니다.');
+    }
+    validated.push(item);
+  }
+  return validated;
+}
+
 /** Admin 인증 상태·claim·서버 시각 반환 */
 const adminHealth = onCall({ region: REGION, cors: CORS_ORIGINS }, (request) => {
   const admin = requireAdmin(request);
@@ -146,20 +274,145 @@ const syncAdminClaim = onCall({ region: REGION, cors: CORS_ORIGINS }, async (req
   };
 });
 
+/**
+ * 《여백의 기록》 긴 글 인라인 사진 업로드 핸들러.
+ * 인증 가드 → 입력 검증 → 서버가 정한 경로(essays/{uid}/{postId}/{fileName})에 저장.
+ * 반환: { ok: true, path, sizeBytes, contentType }
+ */
+async function handleUploadEssayImage(request) {
+  const user = requireVerifiedUser(request);
+  const data = (request && request.data) || {};
+  const postId = validateEssayPostId(data.postId);
+  const fileName = validateEssayFileName(data.fileName);
+  const contentType = validateEssayContentType(data.contentType);
+  const visibility = normalizeEssayVisibility(data.visibility);
+  const buffer = decodeEssayImageBase64(data.dataBase64);
+  const path = buildEssayImagePath(user.uid, postId, fileName);
+
+  await getStorage()
+    .bucket()
+    .file(path)
+    .save(buffer, {
+      resumable: false,
+      metadata: {
+        contentType,
+        cacheControl: 'public, max-age=31536000',
+        metadata: { visibility, postId, uid: user.uid },
+      },
+    });
+
+  return { ok: true, path, sizeBytes: buffer.length, contentType };
+}
+
+const uploadEssayImage = onCall(
+  { region: REGION, cors: CORS_ORIGINS, memory: '256MiB', timeoutSeconds: 60 },
+  handleUploadEssayImage,
+);
+
+/**
+ * 《여백의 기록》 긴 글 사진 작성자 전용 비동기 삭제 핸들러.
+ * 각 path 가 essays/{uid}/ 로 시작하고 '..' 가 없어야 한다(위반 시 permission-denied).
+ * file(path).delete({ ignoreNotFound: true }) 를 병렬 실행하고 { ok: true, deleted, failed } 를 반환한다.
+ */
+async function handleDeleteEssayImages(request) {
+  const user = requireVerifiedUser(request);
+  const data = (request && request.data) || {};
+  const paths = validateEssayDeletePaths(user.uid, data.paths);
+  if (!paths.length) return { ok: true, deleted: [], failed: [] };
+
+  const bucket = getStorage().bucket();
+  const results = await Promise.all(
+    paths.map(async (path) => {
+      try {
+        await bucket.file(path).delete({ ignoreNotFound: true });
+        return { ok: true, path };
+      } catch (err) {
+        return {
+          ok: false,
+          path,
+          code: String((err && err.code) || 'error'),
+          message: String((err && err.message) || err || '삭제하지 못했습니다.'),
+        };
+      }
+    }),
+  );
+
+  const deleted = [];
+  const failed = [];
+  for (const result of results) {
+    if (result.ok) deleted.push(result.path);
+    else failed.push({ path: result.path, code: result.code, message: result.message });
+  }
+  return { ok: true, deleted, failed };
+}
+
+const deleteEssayImages = onCall({ region: REGION, cors: CORS_ORIGINS }, handleDeleteEssayImages);
+
+/**
+ * essays/{essayId} 문서 삭제 트리거 — 고아 이미지 0건 안전망.
+ * snap.data().authorUid 가 있으면 Storage essays/{authorUid}/{essayId}/ 접두사 파일을 일괄 삭제한다.
+ */
+async function handleEssayDeleted(event) {
+  const snap = event && event.data;
+  const data = snap && typeof snap.data === 'function' ? snap.data() : null;
+  const authorUid = data && typeof data.authorUid === 'string' ? data.authorUid.trim() : '';
+  const essayId =
+    (event && event.params && typeof event.params.essayId === 'string' && event.params.essayId) ||
+    (snap && typeof snap.id === 'string' ? snap.id : '');
+
+  if (!authorUid || !essayId) {
+    return { ok: true, skipped: true, reason: 'authorUid 또는 essayId 없음' };
+  }
+  if (!ESSAY_PATH_SEGMENT_RE.test(authorUid) || !ESSAY_PATH_SEGMENT_RE.test(essayId)) {
+    return { ok: true, skipped: true, reason: '경로 문자 검증 실패' };
+  }
+
+  const prefix = `${ESSAY_IMAGE_ROOT}/${authorUid}/${essayId}/`;
+  await getStorage().bucket().deleteFiles({ prefix, force: true });
+  return { ok: true, skipped: false, essayId, prefix };
+}
+
+const onEssayDeleted = onDocumentDeleted(
+  { document: 'essays/{essayId}', region: REGION },
+  handleEssayDeleted,
+);
+
 exports.adminHealth = adminHealth;
 exports.syncAdminClaim = syncAdminClaim;
+exports.uploadEssayImage = uploadEssayImage;
+exports.deleteEssayImages = deleteEssayImages;
+exports.onEssayDeleted = onEssayDeleted;
 
 // 로컬 단위 테스트용(열거되지 않아 Firebase CLI 가 함수로 배포하지 않는다).
 Object.defineProperty(exports, '__test', {
   value: Object.freeze({
     requireAdmin,
     requireSyncAdminCaller,
+    requireVerifiedUser,
     bootstrapAdminEmail,
+    validateEssayPostId,
+    validateEssayFileName,
+    validateEssayContentType,
+    normalizeEssayVisibility,
+    decodeEssayImageBase64,
+    buildEssayImagePath,
+    validateEssayDeletePaths,
+    handleUploadEssayImage,
+    handleDeleteEssayImages,
+    handleEssayDeleted,
     ADMIN_CLAIMS,
     REGION,
     CORS_ORIGINS,
+    ESSAY_IMAGE_ROOT,
+    ESSAY_IMAGE_MAX_BYTES,
+    ESSAY_DELETE_MAX_PATHS,
+    ESSAY_IMAGE_CONTENT_TYPES,
+    ESSAY_VISIBILITY_VALUES,
     adminHealth,
     syncAdminClaim,
+    uploadEssayImage,
+    deleteEssayImages,
+    onEssayDeleted,
   }),
   enumerable: false,
 });
