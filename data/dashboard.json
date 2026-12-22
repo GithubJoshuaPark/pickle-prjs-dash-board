@@ -19,18 +19,20 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-20",
-      "commitsCount": 304,
+      "updatedAt": "2026-12-22",
+      "commitsCount": 340,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
       },
       "summary": {
-        "ko": "React 19 + Vite 6 + TS 5.7 · 요약·시계열·로그인·실시간 커밋 허브",
-        "en": "React 19 + Vite 6 + TS 5.7 · Summary/Timeline · Login"
+        "ko": "React 19 + Vite 6 + TS 5.7 · 허브 · Functions · 자동 스탬프 SW",
+        "en": "React 19 + Vite 6 + TS 5.7 · Hub · Functions · Auto SW"
       },
       "highlights": {
         "ko": [
+          "Headquarter 《세 줄 일기》 글 사진 Functions 3종·공개 범위 Callable(PR #26~#28) — uploadEssayImage · deleteEssayImages · onEssayDeleted · updateEssayImageVisibility(asia-northeast3 · 이메일 인증 가드 · 경로 서버 강제) · firebase/storage.rules essays/{uid}/{postId}/{fileName} allow write: if false 최종 잠금(클라이언트 직접 쓰기·수정·삭제 전면 차단) · 단위 테스트 36건 PASS",
+          "자동 스탬프 Service Worker 도입(PR #30) — public/sw.js · vite.config.ts sw-cache-version 플러그인이 dist/sw.js CACHE_NAME 을 dashboard-sw-YYYYMMDD-HHmmss-shortSha 로 자동 주입 · activate 는 dashboard-sw-* 캐시만 정리(tld-* · daily-express-sw-* 보존) · 데이터 JSON·HTML Network-First / 정적 자산 Cache-First · CI 정규식 검증",
           "React 19 + Vite 6 + TypeScript 5.7 전환 — Step 1~5 컴포넌트·훅 이관 · 레거시 js/dashboard-app.js 삭제 · Vite 번들 /assets/index-*.js · deploy-pages.yml 2-job(build → deploy) Pages 배포",
           "보안 강화 — RTDB 루트 .read/.write false(공개 읽기는 /i18n만) · Firestore 규칙·Functions·인증 모듈 관리자 판별 Custom Claim(admin:true) 전환 · 개인 이메일 하드코딩 0건 · Functions 런타임 nodejs22",
           "Firebase Functions Admin 가드 — 2nd Gen Callable(adminHealth · syncAdminClaim · asia-northeast3 · nodejs22) · requireAdmin(admin:true Custom Claim + email_verified) · Custom Claim {admin:true, roles:[user,admin]} · Storage CORS · GitHub Actions main 푸시 자동 배포",
@@ -42,6 +44,8 @@
           "더보기 메뉴 공유 복사 & 말랑한 PWA 아이콘 4종"
         ],
         "en": [
+          "Headquarter essay-photo Functions & visibility callable (PR #26–#28) — uploadEssayImage · deleteEssayImages · onEssayDeleted · updateEssayImageVisibility (asia-northeast3 · verified-user guard · server-enforced path) · firebase/storage.rules essays/{uid}/{postId}/{fileName} allow write: if false final lock (all client create/update/delete blocked) · 36 unit tests PASS",
+          "Auto-stamp Service Worker (PR #30) — public/sw.js · vite.config.ts sw-cache-version plugin injects dashboard-sw-YYYYMMDD-HHmmss-shortSha into dist/sw.js CACHE_NAME · activate clears only dashboard-sw-* caches (keeps tld-*, daily-express-sw-*) · Network-First data JSON & HTML, Cache-First static assets · CI regex check",
           "React 19 + Vite 6 + TypeScript 5.7 migration — Steps 1–5 components & hooks · legacy js/dashboard-app.js removed · Vite bundle /assets/index-*.js · deploy-pages.yml 2-job (build → deploy) Pages deploy",
           "Security hardening — RTDB root .read/.write false (public read only /i18n) · Custom Claim (admin:true) for Firestore rules, Functions, auth module · zero hardcoded personal email · Functions runtime nodejs22",
           "Firebase Functions admin guard — 2nd Gen callables (adminHealth, syncAdminClaim, asia-northeast3, nodejs22) · requireAdmin (admin:true Custom Claim + email_verified) · Custom Claim {admin:true, roles:[user,admin]} · Storage CORS · GitHub Actions auto-deploy on main push",
@@ -63,7 +67,7 @@
           "Add per-project commit sparklines & goal progress"
         ]
       },
-      "lastUpdated": "2026-12-20",
+      "lastUpdated": "2026-12-22",
       "tags": [
         "pickle-prjs-dash-board",
         "pickle-prjs-dash-board"
@@ -99,7 +103,15 @@
         },
         {
           "date": "12-20",
-          "count": 71
+          "count": 83
+        },
+        {
+          "date": "12-21",
+          "count": 12
+        },
+        {
+          "date": "12-22",
+          "count": 12
         }
       ],
       "goalProgress": {
@@ -123,17 +135,21 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-22",
-      "commitsCount": 225,
+      "commitsCount": 234,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "React 19 + Vite 6 + TS 5.7 · 영어 147 · 일본어 306 · MP3 906",
-        "en": "React 19 + Vite 6 + TS 5.7 · EN 147 · JA 306 · MP3 906"
+        "ko": "React 19 + Vite 6 + TS 5.7 · 영어 157 · 일본어 306 · MP3 926",
+        "en": "React 19 + Vite 6 + TS 5.7 · EN 157 · JA 306 · MP3 926"
       },
       "highlights": {
         "ko": [
+          "🇺🇸 Facebook 릴스 영어 표현 10개(PR #13 · EN 148~157) — Why bother? · It's on me. · Get it together. · It is what it is. · Count me in. · Count me out. · Fair enough. · No big deal. · Suit yourself. · We'll figure it out. · Oneenglishjiwon · Facebook Reels · 총 463표현(EN 157·JA 306) · 신경망 MP3 926개(EN 314·JA 612) · cosSimilarity Top-5 재계산",
+          "🎧 카드 넘김 소리 3종 선택 이식(PR #15 · i18n v5 199키) — 기본 · 책 넘김 · 빗자루 · 독립 모듈 src/utils/flipSound.ts · 공용 FlipSoundRow.tsx · audio/flip-book.mp3 fetch+decodeAudioData AudioBuffer 프리로드(0ms 지연 재생 · 합성 폴백) · More 메뉴 순환 + 미리 듣기",
+          "🔍 More 메뉴 글자 크기 연동(PR #14) — FONT_SIZE_REINCLUDE .more-menu 로 .topbar 제외를 무시하고 0/+2/+4/+6px 실시간 스케일 · +6px 새로고침 시 +12px 이중 적용 결함 수정 · 잠금 선택자 고정",
+          "⚡ 자동 스탬프 Service Worker(PR #12) — vite.config.ts sw-cache-version 플러그인이 dist/sw.js CACHE_NAME 을 daily-express-sw-YYYYMMDD-HHmmss-shortSha 로 자동 주입 · activate 는 daily-express-sw-* 캐시만 정리 · CI 정규식 검증 · 수동 버전 범프 불필요",
           "엡 2:8-9 말씀 표현 4개 확장 — Take credit for · Out of pure kindness(EN 146~147) · 手柄にする · 当たり前じゃない(JA 305~306) · 총 453표현(EN 147·JA 306) · 신경망 MP3 906개 · Firestore·Storage 동기화 · sw daily-express-sw-v34",
           "React 19 + Vite 6 + TypeScript 5.7 전환 — Step 1~5 src/ 컴포넌트 13종·훅 9종 이관 · 바닐라 레거시(css/daily-express.css 2,678줄 · js/daily-express-app.js 4,742줄 · js/daily-express-ui-init.js · js/daily-express-fallback.js · index.vite.html) 삭제 · Vite 번들 /assets/index-5g51KZAB.js·index-BdWTw7NQ.css · public/sw.js daily-express-sw-v26(해시 자산 프리캐시) · deploy-pages.yml 2-job(build → deploy) Pages 배포 · 라이브 390×844 88/88 PASS",
           "HTML/CSS/JS 분리 — index.html 7,930줄 → css/daily-express.css(2,678) · js/daily-express-app.js(4,742) · js/daily-express-ui-init.js · js/daily-express-fallback.js(build.py 생성 · 내장 DATA 143 · I18N_BUILTIN) · index.html 순수 마크업 460줄 · sw daily-express-sw-v25 · 390×844 로컬·라이브 29/29 PASS",
@@ -161,6 +177,10 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "🇺🇸 10 English expressions from Facebook Reels (PR #13 · EN 148–157) — Why bother? · It's on me. · Get it together. · It is what it is. · Count me in. · Count me out. · Fair enough. · No big deal. · Suit yourself. · We'll figure it out. · Oneenglishjiwon · Facebook Reels · 463 total (EN 157·JA 306) · 926 neural MP3s (EN 314·JA 612) · cosSimilarity Top-5 recomputed",
+          "🎧 Card flip sound ×3 ported in (PR #15 · i18n v5, 199 keys) — default · book · broom · standalone src/utils/flipSound.ts · shared FlipSoundRow.tsx · audio/flip-book.mp3 preloaded via fetch + decodeAudioData AudioBuffer (0 ms latency · synth fallback) · More menu cycle + preview",
+          "🔍 More menu font size scaling (PR #14) — FONT_SIZE_REINCLUDE .more-menu overrides the .topbar exclusion so labels and stats follow 0/+2/+4/+6px · fixed double-scaling to +12px after reload at +6px · locked selectors stay fixed",
+          "⚡ Auto-stamp Service Worker (PR #12) — vite.config.ts sw-cache-version plugin injects daily-express-sw-YYYYMMDD-HHmmss-shortSha into dist/sw.js CACHE_NAME · activate clears only daily-express-sw-* caches · CI regex check · no manual version bump",
           "Ephesians 2:8-9 expressions +4 — Take credit for · Out of pure kindness (EN 146–147) · 手柄にする · 当たり前じゃない (JA 305–306) · 453 total (EN 147·JA 306) · 906 neural MP3s · Firestore & Storage sync · sw daily-express-sw-v34",
           "React 19 + Vite 6 + TypeScript 5.7 migration — Steps 1–5 moved 13 components & 9 hooks into src/ · legacy vanilla files removed (css/daily-express.css 2,678 lines, js/daily-express-app.js 4,742 lines, js/daily-express-ui-init.js, js/daily-express-fallback.js, index.vite.html) · Vite bundle /assets/index-5g51KZAB.js & index-BdWTw7NQ.css · public/sw.js daily-express-sw-v26 (hashed-asset precache) · deploy-pages.yml 2-job (build → deploy) Pages deploy · live 390×844 88/88 PASS",
           "HTML/CSS/JS split — index.html 7,930 lines → css/daily-express.css (2,678) · js/daily-express-app.js (4,742) · js/daily-express-ui-init.js · js/daily-express-fallback.js (build.py generated · DATA 143 · I18N_BUILTIN) · index.html markup 460 lines · sw daily-express-sw-v25 · 390×844 local & live 29/29 PASS",
@@ -232,15 +252,15 @@
         },
         {
           "date": "12-20",
-          "count": 14
+          "count": 16
         },
         {
           "date": "12-21",
-          "count": 1
+          "count": 13
         },
         {
           "date": "12-22",
-          "count": 1
+          "count": 10
         }
       ],
       "goalProgress": {
@@ -248,7 +268,7 @@
           "ko": "핵심 표현 1,000개 1차 목표",
           "en": "1,000 Expressions Goal (Phase 1)"
         },
-        "current": 453,
+        "current": 463,
         "target": 1000,
         "unit": {
           "ko": "개",
@@ -377,8 +397,16 @@
           "count": 2
         },
         {
+          "date": "12-20",
+          "count": 0
+        },
+        {
           "date": "12-21",
           "count": 2
+        },
+        {
+          "date": "12-22",
+          "count": 0
         }
       ],
       "goalProgress": {
@@ -402,8 +430,8 @@
       "status": "active",
       "visibility": "private",
       "createdAt": "2025-11-01",
-      "updatedAt": "2026-12-18",
-      "commitsCount": 908,
+      "updatedAt": "2026-12-22",
+      "commitsCount": 916,
       "title": {
         "ko": "Daily Bible Touch 60",
         "en": "Daily Bible Touch 60"
@@ -432,7 +460,7 @@
           "dev branch feature upgrades and multilingual audio polish"
         ]
       },
-      "lastUpdated": "2026-12-18",
+      "lastUpdated": "2026-12-22",
       "tags": [
         "Next.js 15",
         "Firebase",
@@ -467,6 +495,18 @@
         {
           "date": "12-19",
           "count": 0
+        },
+        {
+          "date": "12-20",
+          "count": 1
+        },
+        {
+          "date": "12-21",
+          "count": 4
+        },
+        {
+          "date": "12-22",
+          "count": 3
         }
       ],
       "goalProgress": {
@@ -474,7 +514,7 @@
           "ko": "dev 브랜치 고도화",
           "en": "dev Branch Polish"
         },
-        "current": 908,
+        "current": 916,
         "target": 900,
         "unit": {
           "ko": "커밋",
@@ -489,18 +529,26 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-18",
-      "updatedAt": "2026-12-20",
-      "commitsCount": 142,
+      "updatedAt": "2026-12-22",
+      "commitsCount": 236,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
       },
       "summary": {
-        "ko": "React 19 + Vite 6 + TS 5.7 · 세 줄 일기 · 긴 글 · 검색 · ✨",
-        "en": "React 19 + Vite 6 + TS 5.7 · diary · blog · search · ✨"
+        "ko": "React 19 + Vite 6 + TS 5.7 · 세 줄 일기 · 긴 글 · 3D 플립 · 사운드",
+        "en": "React 19 + Vite 6 + TS 5.7 · diary · blog · flip sound"
       },
       "highlights": {
         "ko": [
+          "🎧 카드 넘김 소리 3종 컴포넌트화(PR #36) — typingPulse.ts 에서 독립 엔진 src/lib/flipSound.ts(createFlipSoundEngine · React·앱 의존 0) + 공용 src/components/FlipSoundRow.tsx 분리 · public/audio/flip-book.mp3 · 다른 React+Vite 프로젝트에 파일째 복사 재사용 · 동작·호환 100% 유지",
+          "📚 오늘로 좌르륵(Book Riffle) 리플 · 버튼 리디자인(PR #34) · 🧹 하단 ○ 기본 버튼 삭제 · ✨ 우측 정렬(PR #35) — 과거 카드에서 오늘로 가상 종이 넘김 3D 리플 · HUD 날짜 카운트업 + 팝 · ChevronsRight 유리 필 · 우선순위 배너 하나로 통합 · 이월 해제 롤백",
+          "🧭 사명 선언문 프리미엄 모달 MissionModal(PR #33 · i18n v21 189키) — 금빛↔민트 2중 유리 림 · 오로라 후광 · 스프링 모션 · 상단 사명 탭 수정 · textarea keep-all",
+          "🎧 카드 플립 효과음 3종(PR #31~#32·i18n v20 181키) — 기본 · 책 넘김 · 빗자루 순환 + 미리 듣기(tld_flip_sound_v1) · 실제 하드커버 책장 넘김 Wikimedia Commons Public Domain flip-book.mp3(0.96s · 12.2KB) · AudioBuffer 프리로드 0ms 지연 재생",
+          "⚡ 자동 스탬프 Service Worker(PR #28) · 🔘 더보기 MoreDotsIcon SVG(PR #29) · 🧹 각 줄 Reset × 버튼(PR #30 · i18n v19 175키) — tld-YYYYMMDD-HHmmss-shortSha 자동 주입 · 폰트 독립 3점 SVG · 텍스트 있는 줄에만 원형 × · 이월 해제 롤백",
+          "🏷️ 오늘의 우선순위 배너 · 3D 플립 스와이프 · 책장 넘김 효과음(PR #23~#25 · tld-v60~v62) — 달력 기준 하루 전·다음 날 3D 플립(460ms) · 오늘 상한 바운스 · Web Audio 합성 책장 넘김 소리 · 날짜 풍선 팝 · 옅은 실버 과거 카드",
+          "🖼️ 여백의 기록 첫 이미지 헤더 배경 · 과거 스와이프 하한(PR #26~#27 · tld-v63~v64) — 목록 카드 첫 이미지를 낮은 투명도·페이드아웃 헤더 배경(IndexedDB 캐시) · 최초 가입·기록일까지 하한(없으면 어제)",
+          "🌫️ 인라인 사진 가장자리 페더링 블러 · updateEssayImageVisibility Callable 전환(PR #22 · tld-v59) — 가로·세로 교차 mask-image 페더 · 글 사진 공개 범위 갱신을 Functions 경유로 일원화",
           "🚀 React 19 + Vite 6 + TypeScript 5.7 단일 SPA 전환(tld-v42) — index.html 유일 엔트리(index.vite.html 삭제) · src/ layouts·contexts(6)·components·hooks(9) 이관 · MoreSheet·AuthModal 통합 · 레거시 blog.html·write.html·css/·js/·assets/ 삭제 → public/ 정적 자산 · Vite 해시 번들 /assets/index-Bw7sdt1q.js·index-DYxC0A-Q.css · public/sw.js tld-v42(해시 자산 프리캐시 · Network-First 셸) · deploy-pages.yml 2-job(build → deploy) Pages 배포 · blog.html?post=·write.html?edit= URL 리다이렉트 호환 · 라이브 390×844 83/83 PASS · main 커밋 142",
           "🏗️ HTML/CSS/JS 계층화(tld-v41) — index.html·blog.html·write.html 순수 마크업(397·270·230줄) · css/diary.css·blog.css·write.css(3,304줄) · js/diary-app.js·diary-ui-init.js·blog-app.js·write-app.js(4,541줄) · 3페이지 공용 js/tld-i18n-boot.js(44줄 · I18N_BUILTIN 통합) · sw tld-v41(css·js 8개 프리캐시) · validate_i18n scan/embed 갱신 · 라이브 390×844 37/37 PASS · main 커밋 128",
           "✨ 공통 이모지 데코레이터(emoji-decorator.js) — 한/영/일 키워드 1,579개(10분류) · 풍성하게/적당히(max/balanced) · 중복 방지 · 극단적 단순 팝업(openPopup) · 본체 유리판 카드 ✨ 버튼 · write.html ✨ 이모지 버튼 · i18n v4(57키) · sw tld-v40",
@@ -528,6 +576,14 @@
           "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle"
         ],
         "en": [
+          "🎧 Card flip sound module (PR #36) — standalone engine src/lib/flipSound.ts (createFlipSoundEngine, zero React/app dependency) + shared src/components/FlipSoundRow.tsx split out of typingPulse.ts · public/audio/flip-book.mp3 · copy-and-use across React+Vite projects · behaviour 100% unchanged",
+          "📚 Book Riffle back to today · button redesign (PR #34) · 🧹 removed bottom ○ default button, ✨ right-aligned (PR #35) — virtual page riffle from past card to today · HUD date count-up + pop · ChevronsRight glass pill · unified into priority banner · carry rollback",
+          "🧭 Mission statement premium modal MissionModal (PR #33 · i18n v21, 189 keys) — gold↔mint double glass rim · aurora glow · spring motion · tap the top statement to edit · textarea keep-all",
+          "🎧 Card flip sounds ×3 (PR #31–#32 · i18n v20, 181 keys) — default · book · broom cycle + preview (tld_flip_sound_v1) · real hardcover page-turn flip-book.mp3 from Wikimedia Commons Public Domain (0.96 s · 12.2 KB) · AudioBuffer preload, 0 ms latency",
+          "⚡ Auto-stamp Service Worker (PR #28) · 🔘 MoreDotsIcon SVG (PR #29) · 🧹 per-line Reset × button (PR #30 · i18n v19, 175 keys) — tld-YYYYMMDD-HHmmss-shortSha auto-inject · font-independent 3-dot SVG · round × only on non-empty lines · carry rollback",
+          "🏷️ Today's priority banner · 3D flip swipe · page-flip sound (PR #23–#25 · tld-v60–v62) — calendar-based 3D flip between days (460 ms) · today upper-bound bounce · Web Audio page-flip sound · date balloon pop · pale silver past cards",
+          "🖼️ Blog first-image header background · past swipe lower bound (PR #26–#27 · tld-v63–v64) — first image as faded header background on list cards (IndexedDB cache) · lower bound at first joined/recorded day (else yesterday)",
+          "🌫️ Inline photo feathered-edge blur · updateEssayImageVisibility callable (PR #22 · tld-v59) — crossed horizontal/vertical mask-image feather · visibility updates routed through Functions",
           "🚀 React 19 + Vite 6 + TypeScript 5.7 single-SPA migration (tld-v42) — index.html sole entry (index.vite.html removed) · src/ layouts, 6 contexts, components & 9 hooks · MoreSheet & AuthModal unified · legacy blog.html, write.html, css/, js/, assets/ removed → public/ static assets · Vite hashed bundle /assets/index-Bw7sdt1q.js & index-DYxC0A-Q.css · public/sw.js tld-v42 (hashed-asset precache · Network-First shell) · deploy-pages.yml 2-job (build → deploy) Pages deploy · blog.html?post= & write.html?edit= URL redirect compat · live 390×844 83/83 PASS · main commit 142",
           "🏗️ HTML/CSS/JS layering (tld-v41) — index.html · blog.html · write.html pure markup (397 · 270 · 230 lines) · css/diary.css · blog.css · write.css (3,304 lines) · js/diary-app.js · diary-ui-init.js · blog-app.js · write-app.js (4,541 lines) · shared js/tld-i18n-boot.js (44 lines · I18N_BUILTIN unified) · sw tld-v41 (8 css/js precached) · validate_i18n scan/embed updated · live 390×844 37/37 PASS · main commit 128",
           "✨ Shared emoji decorator (emoji-decorator.js) — 1,579 KO/EN/JA keywords (10 categories) · max/balanced · duplicate-safe · minimal popup (openPopup) · diary card ✨ button · write.html ✨ emoji button · i18n v4 (57 keys) · sw tld-v40",
@@ -559,7 +615,7 @@
         "ko": [],
         "en": []
       },
-      "lastUpdated": "2026-12-20",
+      "lastUpdated": "2026-12-22",
       "tags": [
         "HTML5",
         "Glassmorphism",
@@ -605,6 +661,14 @@
         {
           "date": "12-20",
           "count": 40
+        },
+        {
+          "date": "12-21",
+          "count": 49
+        },
+        {
+          "date": "12-22",
+          "count": 45
         }
       ]
     }
@@ -922,6 +986,171 @@
   ],
   "timeline": [
     {
+      "id": "tl-1222-tld-flip-sound-module",
+      "date": "2026-12-22",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "카드 넘김 소리 3종 컴포넌트화 · flipSound.ts · FlipSoundRow.tsx",
+        "en": "Card Flip Sound Module · flipSound.ts · FlipSoundRow.tsx"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #36 — typingPulse.ts 에 함께 있던 카드 넘김 소리 3종(default·book·broom · public/audio/flip-book.mp3)을 독립 엔진 src/lib/flipSound.ts(createFlipSoundEngine · React·앱 Context·import.meta.env 의존 0)와 공용 컴포넌트 src/components/FlipSoundRow.tsx로 분리 · MoreSheet 순환 행 교체 · 동작·호환 100% 유지 · sw 자동 스탬프 tld-YYYYMMDD-HHmmss-shortSha · main 커밋 236",
+        "en": "Three Lines Diary PR #36 — card flip sounds (default · book · broom, public/audio/flip-book.mp3) moved out of typingPulse.ts into a standalone engine src/lib/flipSound.ts (createFlipSoundEngine, zero React/context/env dependency) and shared component src/components/FlipSoundRow.tsx · MoreSheet cycle row swapped in · behaviour and compatibility 100% unchanged · auto-stamp SW tld-YYYYMMDD-HHmmss-shortSha · main commit 236"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1222-de-flip-sound",
+      "date": "2026-12-22",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "카드 넘김 소리 3종 이식 · flipSound.ts · FlipSoundRow.tsx · i18n v5",
+        "en": "Card Flip Sound ×3 · flipSound · FlipSoundRow · i18n v5"
+      },
+      "detail": {
+        "ko": "Daily Express PR #15 — 세 줄 일기 카드 넘김 소리 3종(기본·책 넘김·빗자루)을 독립 모듈 src/utils/flipSound.ts(configureFlipSound · getFlipSound·setFlipSound·cycleFlipSound·playFlipSound·preloadBookFlipAudio)와 공용 src/components/FlipSoundRow.tsx로 이식 · audio/flip-book.mp3 fetch+decodeAudioData AudioBuffer 프리로드(0ms 지연 재생 · 실패 시 합성 폴백) · More 메뉴 순환 + 미리 듣기 · i18n v5 199키 · main 커밋 234",
+        "en": "Daily Express PR #15 — ported Three Lines Diary's 3-way card flip sound (default · book · broom) into standalone src/utils/flipSound.ts (configureFlipSound, getFlipSound, setFlipSound, cycleFlipSound, playFlipSound, preloadBookFlipAudio) and shared src/components/FlipSoundRow.tsx · audio/flip-book.mp3 preloaded with fetch + decodeAudioData AudioBuffer (0 ms latency, synth fallback) · More menu cycle + preview · i18n v5, 199 keys · main commit 234"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1222-tld-default-btn-remove",
+      "date": "2026-12-22",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "카드 하단 ○ 기본 버튼 삭제 · ✨ 우측 정렬 · 이월 해제 롤백",
+        "en": "○ Default Button Removed · ✨ Right-aligned · Carry Rollback"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #35 — 유리판 카드 하단 ○ 기본 실행 기호 버튼(status-cycle) 삭제 · ✨ 버튼 우측 정렬 · 상태 순환은 상단 오늘의 우선순위 배너(#priorityChip) 하나로 통합 · → 이월 시 오늘 3번째 줄·등급 B 복사, × 취소 시 줄 비움·등급 A 롤백 · i18n v21 189키 그대로 · sw 자동 스탬프 tld-20261222-041635-d3f55ef · main 커밋 236",
+        "en": "Three Lines Diary PR #35 — removed the bottom ○ default status-cycle button · ✨ button right-aligned · status cycling unified in the top priority banner (#priorityChip) · → carry copies the text to today's line 3 and grade B, × cancel clears the line and restores grade A · i18n v21 189 keys unchanged · auto-stamp SW tld-20261222-041635-d3f55ef · main commit 236"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1222-de-more-fontsize",
+      "date": "2026-12-22",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "More 메뉴 글자 크기 연동 · 0/+2/+4/+6px · +12px 이중 적용 수정",
+        "en": "More Menu Font Size · 0/+2/+4/+6px · Double-scale Fix"
+      },
+      "detail": {
+        "ko": "Daily Express PR #14 — FONT_SIZE_REINCLUDE 에 .more-menu 추가(.topbar 제외를 무시하고 More 메뉴 항목·라벨·통계 텍스트 실시간 스케일) · +6px 새로고침 시 strong·span 이 +12px 로 부푸는 이중 적용 결함 수정 · 잠금 선택자(.pkl-fs-btn·.pkl-fs-badge·[data-fs-lock]) 항상 고정 · 390×844 39/39 PASS · main 커밋 234",
+        "en": "Daily Express PR #14 — added .more-menu to FONT_SIZE_REINCLUDE so More menu labels and stats follow 0/+2/+4/+6px regardless of the .topbar exclusion · fixed double-scaling that inflated strong/span to +12px after reload at +6px · locked selectors (.pkl-fs-btn, .pkl-fs-badge, [data-fs-lock]) stay fixed · 390×844 39/39 PASS · main commit 234"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1222-tld-book-riffle",
+      "date": "2026-12-22",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "오늘로 좌르륵 리플 · 버튼 리디자인 · MissionModal keep-all",
+        "en": "Book Riffle · Button Redesign · MissionModal keep-all"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #34 — 과거 카드에서 오늘로 탭 시 diffDays>=2 면 가상 종이 좌르륵(Book Riffle) 3D 리플 · HUD 날짜 카운트업 + 팝 · 연속 리플 효과음 · 오늘로 버튼 ChevronsRight 인라인 SVG + 민트·에메랄드 유리 필 리디자인 · MissionModal textarea keep-all · 390×844 42/42 PASS · main 커밋 236",
+        "en": "Three Lines Diary PR #34 — tapping 오늘로 on a past card with diffDays >= 2 plays a virtual page riffle (Book Riffle) 3D animation · HUD date count-up + pop · riffle sound · 오늘로 button redesigned with inline ChevronsRight SVG and mint/emerald glass pill · MissionModal textarea keep-all · 390×844 42/42 PASS · main commit 236"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1222-tld-mission-modal",
+      "date": "2026-12-22",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "사명 선언문 MissionModal · i18n v21 189키 · 문서 현행화",
+        "en": "Mission Statement MissionModal · i18n v21, 189 Keys"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #33 — 상단 사명 선언문(#missionSub) 탭 → 프리미엄 글래스 MissionModal(금빛↔민트 2중 림 · 오로라 후광 · 스프링 모션 · 백드롭 블러 18px) · MissionSheet 삭제 · 달력 시트 #missionBtn 도 같은 모달 · i18n v21 ko/en/ja 189키 · main 커밋 236",
+        "en": "Three Lines Diary PR #33 — tapping the top mission statement (#missionSub) opens a premium glass MissionModal (gold↔mint double rim · aurora glow · spring motion · 18px backdrop blur) · MissionSheet removed · calendar #missionBtn opens the same modal · i18n v21, 189 keys in ko/en/ja · main commit 236"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1222-de-reels-en10",
+      "date": "2026-12-22",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "Facebook 릴스 영어 표현 10개 · 총 463표현 · MP3 926개",
+        "en": "Facebook Reels: 10 EN Expressions · 463 Total · 926 MP3s"
+      },
+      "detail": {
+        "ko": "Daily Express PR #13 — Oneenglishjiwon · Facebook Reels 에서 영어 표현 10개 추가(EN 148~157 · Why bother? · It's on me. · Get it together. · It is what it is. · Count me in. · Count me out. · Fair enough. · No big deal. · Suit yourself. · We'll figure it out.) · 총 463표현(EN 157·JA 306) · 신경망 MP3 20개 추가 → 926개(EN 314·JA 612) · cosSimilarity Top-5 재계산 · validate_deck·build PASS · main 커밋 234",
+        "en": "Daily Express PR #13 — added 10 English expressions from Oneenglishjiwon · Facebook Reels (EN 148–157: Why bother? · It's on me. · Get it together. · It is what it is. · Count me in. · Count me out. · Fair enough. · No big deal. · Suit yourself. · We'll figure it out.) · 463 total (EN 157·JA 306) · +20 neural MP3s → 926 (EN 314·JA 612) · cosSimilarity Top-5 recomputed · validate_deck & build PASS · main commit 234"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1222-tld-flip-sounds-3",
+      "date": "2026-12-22",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "카드 플립 효과음 3종 · 실제 책 넘김 flip-book.mp3",
+        "en": "Card Flip Sounds ×3 · Real Page-turn flip-book.mp3"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #31~#32 — 카드 넘김 효과음 3종(기본·책 넘김·빗자루) 선택 · 더보기 효과음 행에서 순환 + 미리 듣기(tld_flip_sound_v1) · 책 넘김을 Wikimedia Commons Public Domain 하드커버 녹음 flip-book.mp3(0.96s · 12.2KB · 피크 -1.5dB)로 교체 · fetch+decodeAudioData AudioBuffer 프리로드(iOS Safari 0ms 지연) · 기본·빗자루 합성 유지 · i18n v20 181키 · main 커밋 236",
+        "en": "Three Lines Diary PR #31–#32 — 3 card flip sounds (default · book · broom) cycled and previewed from the More sound row (tld_flip_sound_v1) · book sound replaced with Wikimedia Commons Public Domain hardcover recording flip-book.mp3 (0.96 s · 12.2 KB · -1.5 dB peak) · AudioBuffer preload via fetch + decodeAudioData (0 ms on iOS Safari) · default and broom synth kept · i18n v20, 181 keys · main commit 236"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1222-tld-line-reset",
+      "date": "2026-12-22",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "각 줄 Reset(×) 버튼 · 이월 해제 롤백 · i18n v19",
+        "en": "Per-line Reset (×) Button · Carry Rollback · i18n v19"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #30 — 각 줄 라벨 행 오른쪽 끝에 텍스트가 있을 때만 나타나는 원형 × Reset 버튼(line-clear-1|2|3 · 22×22px · 히트 36×36px) · 탭 시 그 줄만 즉시 비움 + 포커스 유지 + 줄을 비웠어요 토스트 · i18n v19 ko/en/ja 175키 · sw 자동 스탬프 tld-20261222-012003-a26ef84 · 390×844 112/112 PASS · main 커밋 236",
+        "en": "Three Lines Diary PR #30 — a round × reset button appears at the right of each line label row only when the line has text (line-clear-1|2|3 · 22×22 px · 36×36 px hit area) · tap clears only that line, keeps focus and shows a toast · i18n v19, 175 keys in ko/en/ja · auto-stamp SW tld-20261222-012003-a26ef84 · 390×844 112/112 PASS · main commit 236"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1222-sw-auto-stamp",
+      "date": "2026-12-22",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "자동 스탬프 Service Worker 3앱 도입 · 수동 버전 범프 종료",
+        "en": "Auto-stamp Service Worker in 3 Apps · No More Manual Bump"
+      },
+      "detail": {
+        "ko": "Dashboard PR #30 · Daily Express PR #12 · 세 줄 일기 PR #28 — vite.config.ts sw-cache-version 플러그인이 빌드 시 dist/sw.js CACHE_NAME 을 접두사-YYYYMMDD-HHmmss-shortSha 로 자동 주입(dashboard-sw- · daily-express-sw- · tld-) · activate 는 자기 접두사 캐시만 삭제해 다른 앱 캐시 보존 · 데이터 JSON·HTML Network-First / 정적 자산 Cache-First · CI 정규식 검증 · 수동 버전 범프 불필요",
+        "en": "Dashboard PR #30 · Daily Express PR #12 · Three Lines Diary PR #28 — vite.config.ts sw-cache-version plugin injects PREFIX-YYYYMMDD-HHmmss-shortSha into dist/sw.js CACHE_NAME at build time (dashboard-sw- · daily-express-sw- · tld-) · activate clears only its own prefix so other apps' caches survive · Network-First for data JSON & HTML, Cache-First for static assets · CI regex check · no manual version bump"
+      },
+      "url": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/"
+    },
+    {
+      "id": "tl-1222-tld-more-dots",
+      "date": "2026-12-22",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "더보기(…) 버튼 MoreDotsIcon SVG 시인성 개선",
+        "en": "More (…) Button MoreDotsIcon SVG Legibility"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #29 — 폰트 독립 인라인 SVG MoreDotsIcon(20×20 · 3점 r=2.2 · currentColor) · 더보기 버튼 5곳 전부 교체 · 유리 스타일·명암 대비 강화로 파스텔 헤더에서도 또렷 · 글씨체·OS 무관 정중앙 3점 · main 커밋 236",
+        "en": "Three Lines Diary PR #29 — font-independent inline SVG MoreDotsIcon (20×20 · three dots r=2.2 · currentColor) · replaced all five more buttons · glass style and contrast strengthened for pastel headers · crisp centered dots regardless of font or OS · main commit 236"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
       "id": "tl-1222-bible-eph2-8-9",
       "date": "2026-12-22",
       "category": "learning",
@@ -935,6 +1164,66 @@
         "en": "Daily Express — Ephesians 2:8-9 (Salvation Not by Works) · +2 EN (Take credit for · Out of pure kindness) & +2 JA (手柄にする · 当たり前じゃない) · 453 total (EN 147·JA 306) · +8 neural MP3s → 906 (EN 294·JA 612) · Firestore expressions/meta, track_en & track_ja synced (453·147·306) + Storage 8 files · sw daily-express-sw-v34 · live 390×844 23/23 PASS · main commit 225"
       },
       "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1222-tld-swipe-limit",
+      "date": "2026-12-22",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "여백의 기록 첫 이미지 헤더 배경 · 과거 스와이프 하한",
+        "en": "Blog First-image Header Background · Past Swipe Lower Bound"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #26~#27 — 여백의 기록 목록 카드 첫 이미지를 낮은 투명도·페이드아웃 헤더 배경으로 표시(IndexedDB 캐시 우선 · 실패 시 기존 카드) · 3D 플립 오른쪽 스와이프 과거 하한 minDateKey(로컬 최초 기록일·Auth 가입일 중 이른 날짜 · 없으면 어제) · 하한 도달 시 거울 바운스 + 토스트 · i18n v18 · main 커밋 236",
+        "en": "Three Lines Diary PR #26–#27 — blog list cards show their first image as a low-opacity, fade-out header background (IndexedDB cache first, silent fallback) · past swipe lower bound minDateKey (earliest local record day or Auth creation day, else yesterday) · mirrored bounce + toast at the bound · i18n v18 · main commit 236"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1222-tld-swipe-3d-flip",
+      "date": "2026-12-22",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "오늘의 우선순위 배너 · 3D 플립 스와이프 · 책장 넘김 효과음",
+        "en": "Today's Priority Banner · 3D Flip Swipe · Page-flip Sound"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #23~#25 — 상단 우선순위 배너 캡션 오늘의 우선순위 · 달력 기준 하루 전·다음 날 3D 플립 스와이프(460ms · 오늘 상한 바운스) · Web Audio 합성 책장 넘김 효과음 · 날짜 풍선 팝 · 과거 카드 옅은 실버 유리 톤 · 더보기 ✨ 효과음·리액션 통합 토글 · i18n v15~v17 · main 커밋 236",
+        "en": "Three Lines Diary PR #23–#25 — priority banner caption Today's priority · calendar-based 3D flip swipe between days (460 ms · bounce at today) · Web Audio page-flip sound · date balloon pop · past cards restyled to pale silver glass · unified ✨ effects & reactions toggle · i18n v15–v17 · main commit 236"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1222-tld-inline-image-feather",
+      "date": "2026-12-22",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "인라인 이미지 페더링 블러 · updateEssayImageVisibility Callable",
+        "en": "Inline Image Feather · updateEssayImageVisibility Callable"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #22 — 여백의 기록 인라인 사진 가장자리에 가로·세로 교차 mask-image 페더링 블러(mask-composite intersect · 라이트·다크 배경으로 자연스럽게 소멸) · 글 사진 공개 범위 갱신을 Storage SDK updateMetadata 대신 Callable updateEssayImageVisibility 로 일원화 · sw tld-v59 · main 커밋 236",
+        "en": "Three Lines Diary PR #22 — feathered blur on inline photo edges with crossed horizontal/vertical mask-image (mask-composite intersect, edges melt into light/dark background) · photo visibility toggle now calls the updateEssayImageVisibility callable instead of Storage SDK updateMetadata · sw tld-v59 · main commit 236"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1222-hq-essay-photo-functions",
+      "date": "2026-12-22",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "《세 줄 일기》 글 사진 Functions 3종 · storage.rules 최종 잠금",
+        "en": "Essay Photo Functions ×3 · storage.rules Final Lock"
+      },
+      "detail": {
+        "ko": "Headquarter PR #26~#28 — 2nd Gen Functions uploadEssayImage·deleteEssayImages·onEssayDeleted · updateEssayImageVisibility(asia-northeast3 · 이메일 인증 가드 · 경로 서버 강제) · firebase/storage.rules essays/{uid}/{postId}/{fileName} allow write: if false 최종 잠금(클라이언트 직접 쓰기·수정·삭제 전면 차단) · 글 사진 쓰기·수정·삭제 Functions 경유 일원화 · 단위 테스트 36건 PASS · main 커밋 340",
+        "en": "Headquarter PR #26–#28 — 2nd Gen Functions uploadEssayImage, deleteEssayImages, onEssayDeleted · updateEssayImageVisibility (asia-northeast3, verified-user guard, server-enforced path) · firebase/storage.rules essays/{uid}/{postId}/{fileName} allow write: if false final lock (all client create/update/delete blocked) · photo writes, edits and deletes only through Functions · 36 unit tests PASS · main commit 340"
+      },
+      "url": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/"
     },
     {
       "id": "tl-1221-jr-html-css-js-split",
