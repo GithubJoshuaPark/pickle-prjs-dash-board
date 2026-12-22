@@ -384,7 +384,49 @@ export default function App() {
       /* 무시 */
     }
     setMoreOpen(false);
-    window.location.reload();
+    // Service Worker 캐시 정리 — 이 앱의 `dashboard-sw-*` 캐시만 지운다(같은 github.io 오리진의
+    // `tld-*` · `daily-express-sw-*` 등 다른 앱 캐시는 절대 건드리지 않는다).
+    // 이 앱 스코프(BASE_URL)의 SW 등록만 해제한 뒤 `?_cb=` 로 캐시를 우회해 새로고침한다.
+    void (async () => {
+      try {
+        if (typeof caches !== 'undefined' && typeof caches.keys === 'function') {
+          const keys = await caches.keys();
+          await Promise.all(
+            keys.filter((k) => k.startsWith('dashboard-sw-')).map((k) => caches.delete(k)),
+          );
+        }
+      } catch {
+        /* Cache API 불가 무시 */
+      }
+      try {
+        if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+          const basePath = new URL(import.meta.env.BASE_URL, window.location.origin).pathname;
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(
+            regs
+              .filter((reg) => {
+                try {
+                  return new URL(reg.scope).pathname.startsWith(basePath);
+                } catch {
+                  return false;
+                }
+              })
+              .map((reg) => reg.unregister()),
+          );
+        }
+      } catch {
+        /* SW 불가 무시 */
+      }
+      let nextUrl = window.location.href;
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set('_cb', String(Date.now()));
+        nextUrl = u.toString();
+      } catch {
+        /* URL 파싱 불가 무시 */
+      }
+      window.location.replace(nextUrl);
+    })();
   };
 
   const handleMenuTheme = () => {

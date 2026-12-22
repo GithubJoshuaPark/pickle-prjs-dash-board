@@ -77,7 +77,7 @@
 - [ ] 이 앱의 `#menuClearCache`("🧹 로컬 캐시 초기화")는 **사용자 설정·기록을 남기고 캐시만** 비운다. 지워도 되는 것은 `pickle-dash:data-cache-v1`(Firebase 데이터 캐시)·`pickle-dash:snapshot-v1`(정적 데이터 스냅샷)·`pickle-dash:gh-live-v1`(GitHub 라이브 캐시) **세 키뿐**이다.
 - [ ] **절대 지우지 않는다**: `pickle-dash:theme-v1`, `pickle-dash:lang-v1`, `pickle-dash:likes:projects`, `pickle-dash:likes:timeline`, `pickle-dash:font-v1`, `pickle-dash:font-size-step`.
 - [ ] 캐시 초기화 후에는 `location.reload()`로 최신 데이터를 다시 받는다(Firestore → `data/dashboard.json` 폴백). 확인 문구(토스트/라벨)는 `🧹 로컬 캐시 초기화`로 유지한다.
-- [ ] (현재 이 앱은 서비스 워커가 없다. 나중에 `sw.js`를 도입한다면 ① 캐시 이름 버전을 올리고 ② 초기화 시 `caches.keys()` 삭제 + SW 해제 + `?_cb=` 캐시 우회를 함께 해야 하며, 이 규칙 파일과 `01-deploy-and-verify.md`를 함께 갱신한다.)
+- [ ] **서비스 워커 캐시 (자동 스탬프 · PR #30)**: 이 앱은 `public/sw.js` → `dist/sw.js` 자동 스탬프 Service Worker를 쓴다 — `CACHE_NAME` 은 빌드 시 `dashboard-sw-YYYYMMDD-HHmmss-shortSha` 로 자동 주입(`public/sw.js` 기본값 `dashboard-sw-dev`)되므로 **수동 범프는 필요 없다**. `activate` 는 현재 `CACHE_NAME` 외 이전 `dashboard-sw-*` 캐시만 삭제하고, 같은 `github.io` 오리진의 다른 앱 캐시(`tld-*` · `daily-express-sw-*`)는 절대 지우지 않는다. 새 정적 자산을 추가하면 `public/sw.js` `CORE_ASSETS` 에도 넣는다. `🧹 로컬 캐시 초기화`(`#menuClearCache`)는 `dashboard-sw-*` 캐시만 삭제 + 이 앱 스코프(`BASE_URL`)의 SW 등록만 해제 + `?_cb=` 캐시 우회 새로고침을 함께 수행한다.
 
 ---
 
