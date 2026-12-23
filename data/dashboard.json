@@ -19,8 +19,8 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-22",
-      "commitsCount": 340,
+      "updatedAt": "2026-12-23",
+      "commitsCount": 344,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -67,7 +67,7 @@
           "Add per-project commit sparklines & goal progress"
         ]
       },
-      "lastUpdated": "2026-12-22",
+      "lastUpdated": "2026-12-23",
       "tags": [
         "pickle-prjs-dash-board",
         "pickle-prjs-dash-board"
@@ -111,7 +111,11 @@
         },
         {
           "date": "12-22",
-          "count": 12
+          "count": 14
+        },
+        {
+          "date": "12-23",
+          "count": 2
         }
       ],
       "goalProgress": {
@@ -135,7 +139,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-23",
-      "commitsCount": 250,
+      "commitsCount": 268,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -146,6 +150,12 @@
       },
       "highlights": {
         "ko": [
+          "📄 PDF 내보내기 안전 상한(P0-5 · PR #31 · i18n v15 238키) — MAX_PDF_ITEMS = 200 · 최대 74p(표지 1 + 목차 6 + 본문 67) · 잘림 시 파일명 daily-express-ja-200-ko.pdf · 표지·통계·머리글을 실제 포함 수/페이지로 표시 · pdfCappedToast warning 2줄 wrap 카드 · EN 159개 59p · JA 308→200개 74p 실측 · 27/27 + 4/4 PASS",
+          "🐢 찾아보기 지연 인덱스(P0-6 · PR #29 · i18n v13 236키) — BrowseSheet 첫 오픈에만 인덱스 1회 빌드 · BROWSE_SEARCH_DEBOUNCE_MS = 120 · BROWSE_PAGE_SIZE = 100 + 더 보기 (+N) 알약 버튼(100→200→300→400→467) · 전체 건수 배지 유지 · 94/94 PASS",
+          "⚡ 카탈로그 IndexedDB 이전(P0-1~P0-4 · PR #27 · i18n v12 235키) — de_catalog_cache_v1(object store catalog) · 레거시 localStorage 이중 쓰기 제거 + 구 캐시 1회 마이그레이션 · expressions.json JS 인라인·?url 삭제(dist 사본 3벌→1벌) · SW CORE_ASSETS 2.89MB→0.98MB(−66.0%) · JS gzip 238.7KB→143.6KB(−39.8%) · CatalogStateCard 로딩·재시도 · 66/66 PASS",
+          "🍃 지식맵 유리 알약 TabBar + 레이어형 NN diagram(PR #26 · i18n v11 231키) — Sphere ↔ NN diagram 세그먼트 탭(role tablist·roving tabindex·←/→/Home/End) · EN 밴드·허브·JA 밴드 3층(467노드·1,496엣지) + cosSimilarity Top-5 리본 · 탭 전환에도 검색어·범위·범례 유지 · 71/71 PASS",
+          "🔔 유리 알약 토스트 + 2줄 카운트다운 + 팡파레(PR #24~#25 · #28 · #30 · i18n v9·v10·v14 237키) — 《세 줄 일기》 tld-toast 차용(blur 16px saturate 170% · 4톤) · 1회 본 것 info · 2~4회 2줄 카운트다운 · 5회 알아요 success + 하프 아르페지오 팡파레 + 캔버스 색종이 · 6회 이상 반복은 장기기억의 필수 ~ 화이팅 2줄 · 카드 헤더 아래 top 98px 완전 플로팅(padding-top 80px 제거 · 레이아웃 시프트 0px) · 32/62/55/44 PASS",
+          "🎧 듣기 완료=본 것·5회=알아요 3단계 학습 상태(PR #23) — audio.onended 정상 완료만 listenCounts 기록 · 1회 seen 자동 · 5회 LISTEN_KNOWN_THRESHOLD known 자동 + Leitner box 1 · 지식맵 헤더 #wcFilterCount 알약 배지(대비 6.61:1 / 9.90:1 AA) · 38/38 PASS",
           "딛 3:5 말씀 표현 4개 확장 — Out of the goodness of one's heart · Turn over a new leaf(EN 158~159) · 気持ちだけで十分 · 心を入れ替える(JA 307~308) · 총 467표현(EN 159·JA 308) · 신경망 MP3 935개 · Firestore·Storage 동기화 · 자동 스탬프 SW",
           "🇺🇸 Facebook 릴스 영어 표현 10개(PR #13 · EN 148~157) — Why bother? · It's on me. · Get it together. · It is what it is. · Count me in. · Count me out. · Fair enough. · No big deal. · Suit yourself. · We'll figure it out. · Oneenglishjiwon · Facebook Reels · 총 463표현(EN 157·JA 306) · 신경망 MP3 926개(EN 314·JA 612) · cosSimilarity Top-5 재계산",
           "🎧 카드 넘김 소리 3종 선택 이식(PR #15 · i18n v5 199키) — 기본 · 책 넘김 · 빗자루 · 독립 모듈 src/utils/flipSound.ts · 공용 FlipSoundRow.tsx · audio/flip-book.mp3 fetch+decodeAudioData AudioBuffer 프리로드(0ms 지연 재생 · 합성 폴백) · More 메뉴 순환 + 미리 듣기",
@@ -177,6 +187,12 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "📄 PDF export safety cap (P0-5 · PR #31 · i18n v15, 238 keys) — MAX_PDF_ITEMS = 200 · up to 74p (cover 1 + TOC 6 + body 67) · truncated filename daily-express-ja-200-ko.pdf · cover, stats & headers show the actual included count/pages · pdfCappedToast warning 2-line wrap card · EN 159 → 59p · JA 308 → 200 items, 74p measured · 27/27 + 4/4 PASS",
+          "🐢 Browse lazy index (P0-6 · PR #29 · i18n v13, 236 keys) — BrowseSheet builds its index once on first open · BROWSE_SEARCH_DEBOUNCE_MS = 120 · BROWSE_PAGE_SIZE = 100 + Show more (+N) pill button (100→200→300→400→467) · total count badge kept · 94/94 PASS",
+          "⚡ Catalog moved to IndexedDB (P0-1–P0-4 · PR #27 · i18n v12, 235 keys) — de_catalog_cache_v1 (object store catalog) · legacy localStorage double write removed + one-time migration · expressions.json JS inline & ?url removed (3 copies → 1) · SW CORE_ASSETS 2.89 MB → 0.98 MB (−66.0%) · JS gzip 238.7 KB → 143.6 KB (−39.8%) · CatalogStateCard loading & retry · 66/66 PASS",
+          "🍃 Knowledge map glass pill TabBar + layered NN diagram (PR #26 · i18n v11, 231 keys) — Sphere ↔ NN diagram segmented tab (role tablist · roving tabindex · ←/→/Home/End) · EN band–hub–JA band (467 nodes · 1,496 edges) + cosSimilarity Top-5 ribbons · search, scope & legend kept on tab switch · 71/71 PASS",
+          "🔔 Glass pill toast + 2-line countdown + fanfare (PR #24–#25 · #28 · #30 · i18n v9·v10·v14, 237 keys) — tld-toast glass pill borrowed from Three Lines Diary (blur 16px saturate 170% · 4 tones) · 1st listen seen info · 2–4 listens 2-line countdown · 5th listen known success + harp arpeggio fanfare + canvas confetti · 6+ listens 'Repetition builds long-term memory ~ Keep going' · floating at top 98px under the card header (padding-top 80px removed · 0px layout shift) · 32/62/55/44 PASS",
+          "🎧 3-step listen-based learning state (PR #23) — listenCounts only on normal audio.onended · 1st listen auto seen · 5th listen LISTEN_KNOWN_THRESHOLD auto known + Leitner box 1 · knowledge-map header #wcFilterCount pill badge (contrast 6.61:1 / 9.90:1 AA) · 38/38 PASS",
           "Titus 3:5 expressions +4 — Out of the goodness of one's heart · Turn over a new leaf (EN 158–159) · 気持ちだけで十分 · 心を入れ替える (JA 307–308) · 467 total (EN 159·JA 308) · 935 neural MP3s · Firestore & Storage sync · auto-stamped SW",
           "🇺🇸 10 English expressions from Facebook Reels (PR #13 · EN 148–157) — Why bother? · It's on me. · Get it together. · It is what it is. · Count me in. · Count me out. · Fair enough. · No big deal. · Suit yourself. · We'll figure it out. · Oneenglishjiwon · Facebook Reels · 463 total (EN 157·JA 306) · 926 neural MP3s (EN 314·JA 612) · cosSimilarity Top-5 recomputed",
           "🎧 Card flip sound ×3 ported in (PR #15 · i18n v5, 199 keys) — default · book · broom · standalone src/utils/flipSound.ts · shared FlipSoundRow.tsx · audio/flip-book.mp3 preloaded via fetch + decodeAudioData AudioBuffer (0 ms latency · synth fallback) · More menu cycle + preview",
@@ -260,11 +276,11 @@
         },
         {
           "date": "12-22",
-          "count": 10
+          "count": 25
         },
         {
           "date": "12-23",
-          "count": 1
+          "count": 19
         }
       ],
       "goalProgress": {
@@ -411,6 +427,10 @@
         {
           "date": "12-22",
           "count": 0
+        },
+        {
+          "date": "12-23",
+          "count": 0
         }
       ],
       "goalProgress": {
@@ -434,8 +454,8 @@
       "status": "active",
       "visibility": "private",
       "createdAt": "2025-11-01",
-      "updatedAt": "2026-12-22",
-      "commitsCount": 916,
+      "updatedAt": "2026-12-23",
+      "commitsCount": 922,
       "title": {
         "ko": "Daily Bible Touch 60",
         "en": "Daily Bible Touch 60"
@@ -446,11 +466,17 @@
       },
       "highlights": {
         "ko": [
+          "🔤 하드코딩 폰트 스택 정리 + 일본어 system 보호(PR #17) — font-sans·font-serif → font-body·font-headline 25곳 8파일(잔존 0) · fontFamily.mono·code 를 var(--dbt-app-font) 추종(168곳) · html[lang=ja] system 에서 Noto Sans JP 보호 · 관리자 축복 카드 캔버스 미리보기 fontFamily 연결 · 35/35 PASS",
+          "🎛️ 설정·메뉴 Bold 700 스코프 확대 + SVG text 예외(PR #16) — data-menu-bold=1 33개 컴포넌트 35곳 · body :not(svg *) + html[data-handwriting=1] svg { font-weight: 400 } 로 SVG text 원래 위계 유지 · 83/83 PASS",
+          "🔤 손글씨체 앱 전체 기본 Bold 700 + 설정·메뉴 Bold(TLD PR #39 차용 · PR #15) — html[data-handwriting=1] 손글씨 6종 선택 시 전역 700(font-synthesis: weight) · 기본 폰트 위계 유지 · 프로필 설정 카드·FontSelectModal 상시 700 · 34/34 PASS",
           "Google Genkit(Gemini 2.5 Flash) AI 암송·묵상 플랫폼",
           "ListenVerse 배속·BGM · 브랜드 글래스모피즘 버튼",
           "GitHub Actions CI/CD · 텔레그램 배포 알림 연동"
         ],
         "en": [
+          "🔤 Hard-coded font stacks cleaned + Japanese system protected (PR #17) — font-sans · font-serif → font-body · font-headline in 25 places across 8 files (0 left) · fontFamily.mono & code follow var(--dbt-app-font) (168 places) · Noto Sans JP protected for html[lang=ja] system · admin blessing-card canvas preview gets fontFamily · 35/35 PASS",
+          "🎛️ Settings/menu Bold 700 scope expanded + SVG text exception (PR #16) — data-menu-bold=1 on 33 components (35 places) · body :not(svg *) + html[data-handwriting=1] svg { font-weight: 400 } keeps SVG text hierarchy · 83/83 PASS",
+          "🔤 Handwriting fonts default Bold 700 app-wide + menu Bold (ported from TLD PR #39 · PR #15) — html[data-handwriting=1] makes the 6 handwriting fonts Bold 700 app-wide (font-synthesis: weight) · default font hierarchy kept · profile settings card & FontSelectModal always 700 · 34/34 PASS",
           "Google Genkit (Gemini 2.5 Flash) Bible & meditation app",
           "ListenVerse speed/BGM & brand glassmorphism buttons",
           "GitHub Actions CI/CD with Telegram deploy alerts"
@@ -464,7 +490,7 @@
           "dev branch feature upgrades and multilingual audio polish"
         ]
       },
-      "lastUpdated": "2026-12-22",
+      "lastUpdated": "2026-12-23",
       "tags": [
         "Next.js 15",
         "Firebase",
@@ -510,7 +536,11 @@
         },
         {
           "date": "12-22",
-          "count": 3
+          "count": 4
+        },
+        {
+          "date": "12-23",
+          "count": 5
         }
       ],
       "goalProgress": {
@@ -533,8 +563,8 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-18",
-      "updatedAt": "2026-12-22",
-      "commitsCount": 236,
+      "updatedAt": "2026-12-23",
+      "commitsCount": 258,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
@@ -545,6 +575,9 @@
       },
       "highlights": {
         "ko": [
+          "🖼️ 월간 회고 카드 대표 기록 줄바꿈 보존(PR #46) — wrapText 가 문단 분리 + 빈 줄('') 행 보존(끝 빈 줄만 제외) · 최대 6행 넘침 시 … 말줄임 · 단일 줄 324조합 기존과 픽셀 diff 0 · 87/87 PASS",
+          "📅 캘린더 내보내기 다중 줄 보존(PR #45) — 제목은 첫 줄, 3번째 줄 2행 이후는 우선순위: 블록으로 DESCRIPTION·details 에 보존 · 미리보기 「첫 줄」 외 N줄 · icsEscape CRLF 통일 · foldIcsLine UTF-8 75옥텟 기준 RFC 5545 폴딩 · 174/174 PASS",
+          "📝 오늘의 우선순위 배너 줄바꿈 보존(PR #44) — .pc-text white-space: pre-wrap · overflow-wrap: anywhere · -webkit-line-clamp: unset(2줄 클램프 해제) · 빈 줄 포함 3줄도 잘림 없이 · 이월(→)·removeCarriedText 무변경 · 142/142 PASS",
           "🎧 카드 넘김 소리 3종 컴포넌트화(PR #36) — typingPulse.ts 에서 독립 엔진 src/lib/flipSound.ts(createFlipSoundEngine · React·앱 의존 0) + 공용 src/components/FlipSoundRow.tsx 분리 · public/audio/flip-book.mp3 · 다른 React+Vite 프로젝트에 파일째 복사 재사용 · 동작·호환 100% 유지",
           "📚 오늘로 좌르륵(Book Riffle) 리플 · 버튼 리디자인(PR #34) · 🧹 하단 ○ 기본 버튼 삭제 · ✨ 우측 정렬(PR #35) — 과거 카드에서 오늘로 가상 종이 넘김 3D 리플 · HUD 날짜 카운트업 + 팝 · ChevronsRight 유리 필 · 우선순위 배너 하나로 통합 · 이월 해제 롤백",
           "🧭 사명 선언문 프리미엄 모달 MissionModal(PR #33 · i18n v21 189키) — 금빛↔민트 2중 유리 림 · 오로라 후광 · 스프링 모션 · 상단 사명 탭 수정 · textarea keep-all",
@@ -580,6 +613,9 @@
           "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle"
         ],
         "en": [
+          "🖼️ Monthly review card keeps line breaks (PR #46) — wrapText splits paragraphs and keeps blank lines as rows (trailing blank dropped) · ellipsis at the 6-row cap · 324 single-line combos pixel-identical · 87/87 PASS",
+          "📅 Calendar export keeps multi-line text (PR #45) — title keeps the first line; later lines of the 3rd line go into DESCRIPTION/details as a 우선순위: block · preview 「first line」 + N more · icsEscape normalizes CRLF · foldIcsLine folds at 75 UTF-8 octets per RFC 5545 · 174/174 PASS",
+          "📝 Today's priority banner keeps line breaks (PR #44) — .pc-text white-space: pre-wrap · overflow-wrap: anywhere · -webkit-line-clamp: unset (2-line clamp removed) · 3 lines with a blank line show uncut · carry-over (→) & removeCarriedText unchanged · 142/142 PASS",
           "🎧 Card flip sound module (PR #36) — standalone engine src/lib/flipSound.ts (createFlipSoundEngine, zero React/app dependency) + shared src/components/FlipSoundRow.tsx split out of typingPulse.ts · public/audio/flip-book.mp3 · copy-and-use across React+Vite projects · behaviour 100% unchanged",
           "📚 Book Riffle back to today · button redesign (PR #34) · 🧹 removed bottom ○ default button, ✨ right-aligned (PR #35) — virtual page riffle from past card to today · HUD date count-up + pop · ChevronsRight glass pill · unified into priority banner · carry rollback",
           "🧭 Mission statement premium modal MissionModal (PR #33 · i18n v21, 189 keys) — gold↔mint double glass rim · aurora glow · spring motion · tap the top statement to edit · textarea keep-all",
@@ -619,7 +655,7 @@
         "ko": [],
         "en": []
       },
-      "lastUpdated": "2026-12-22",
+      "lastUpdated": "2026-12-23",
       "tags": [
         "HTML5",
         "Glassmorphism",
@@ -672,7 +708,11 @@
         },
         {
           "date": "12-22",
-          "count": 45
+          "count": 61
+        },
+        {
+          "date": "12-23",
+          "count": 6
         }
       ]
     }
@@ -1013,6 +1053,186 @@
   ],
   "timeline": [
     {
+      "id": "tl-1223-de-pr31-pdf-cap",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "PDF 내보내기 상한 200개 · 최대 74p · 3언어 안내 토스트",
+        "en": "PDF export cap 200 · max 74p · 3-language notice toast"
+      },
+      "detail": {
+        "ko": "Daily Express PR #31(P0-5 · i18n v15 238키) — MAX_PDF_ITEMS = 200 · 표지 1 + 목차 6 + 본문 67 = 최대 74p · 잘림 시 파일명 daily-express-ja-200-ko.pdf · 표지·통계·머리글을 실제 포함 수/페이지로 표시 · pdfCappedToast warning 2줄 wrap 카드 · EN 159개 59p(잘림 없음) · JA 308개 → 200개 74p 실측 · UI 27/27 + 모듈 메타 4/4 PASS · main 커밋 268",
+        "en": "Daily Express PR #31 (P0-5 · i18n v15, 238 keys) — MAX_PDF_ITEMS = 200 · cover 1 + TOC 6 + body 67 = up to 74p · truncated filename daily-express-ja-200-ko.pdf · cover, stats & headers show the actual included count/pages · pdfCappedToast warning 2-line wrap card · EN 159 → 59p (no truncation) · JA 308 → 200 items 74p measured · UI 27/27 + module meta 4/4 PASS · main commit 268"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1223-de-pr30-repeat6-toast",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "6회 이상 듣기 완료 2줄 유리 토스트 · 반복은 장기기억의 필수",
+        "en": "6+ listen 2-line glass toast · repetition boosts memory"
+      },
+      "detail": {
+        "ko": "Daily Express PR #30(i18n v14 237키) — 6회 이상 정상 완료 시 info 2줄 유리 카드(🎧 {count}회 듣기 완료 / 반복은 장기기억의 필수 ~ 화이팅) · 팡파레·색종이 축포는 5회 신규 known 1회만 · 1~5회 흐름 유지 · 44/44 PASS · main 커밋 268",
+        "en": "Daily Express PR #30 (i18n v14, 237 keys) — from the 6th normal completion, info 2-line glass card (🎧 Listen {count} done / Repetition builds long-term memory ~ Keep going) · fanfare & confetti only once at the 5th listen newly becoming known · 1–5 flow kept · 44/44 PASS · main commit 268"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1223-de-pr29-browse-lazy",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "찾아보기 지연 인덱스 · 120ms 디바운스 · 100건 상한 · 더 보기",
+        "en": "Browse lazy index · 120 ms debounce · 100-item cap"
+      },
+      "detail": {
+        "ko": "Daily Express PR #29(P0-6 · i18n v13 236키) — BrowseSheet 첫 오픈에만 인덱스 1회 빌드 · BROWSE_SEARCH_DEBOUNCE_MS = 120 · BROWSE_PAGE_SIZE = 100 + 더 보기 (+N) 알약 버튼(100→200→300→400→467) · 전체 건수 배지 유지 · 94/94 PASS · main 커밋 268",
+        "en": "Daily Express PR #29 (P0-6 · i18n v13, 236 keys) — BrowseSheet index built once on first open · BROWSE_SEARCH_DEBOUNCE_MS = 120 · BROWSE_PAGE_SIZE = 100 + Show more (+N) pill button (100→200→300→400→467) · total count badge kept · 94/94 PASS · main commit 268"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1223-de-pr28-toast-floating",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "토스트 완전 플로팅 · padding-top 80px 제거 · 레이아웃 시프트 0px",
+        "en": "Toast fully floating · 0px layout shift"
+      },
+      "detail": {
+        "ko": "Daily Express PR #28 — 뒷면 .back-scroll padding-top 80px 밀림 보정 제거 · 앞·뒷면 모두 position: fixed · z-index 10050 · pointer-events: none · 토스트 표시 중 #backExpr 이동 0.0px · 55/55 PASS · main 커밋 268",
+        "en": "Daily Express PR #28 — removed the back-face .back-scroll padding-top 80px push · front & back both position: fixed · z-index 10050 · pointer-events: none · #backExpr movement 0.0px while toast shows · 55/55 PASS · main commit 268"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1223-de-pr27-catalog-idb",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "카탈로그 IndexedDB 이전 · expressions.json 인라인 제거 · SW 경량화",
+        "en": "Catalog IndexedDB · no JSON inlining · lighter SW"
+      },
+      "detail": {
+        "ko": "Daily Express PR #27(P0-1~P0-4 · i18n v12 235키) — de_catalog_cache_v1(object store catalog) · 레거시 localStorage 이중 쓰기 제거 + 구 캐시 1회 마이그레이션 · expressions.json JS 인라인·?url 삭제(dist 사본 3벌→1벌) · SW CORE_ASSETS 2.89MB→0.98MB(−66.0%) · JS gzip 238.7KB→143.6KB(−39.8%) · CatalogStateCard 로딩·재시도 · 66/66 PASS · main 커밋 268",
+        "en": "Daily Express PR #27 (P0-1–P0-4 · i18n v12, 235 keys) — de_catalog_cache_v1 (object store catalog) · legacy localStorage double write removed + one-time migration · expressions.json JS inline & ?url removed (3 copies → 1) · SW CORE_ASSETS 2.89 MB → 0.98 MB (−66.0%) · JS gzip 238.7 KB → 143.6 KB (−39.8%) · CatalogStateCard loading & retry · 66/66 PASS · main commit 268"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1223-de-pr26-kmap-tabbar-nn",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "지식맵 유리 알약 TabBar · 레이어형 NN diagram",
+        "en": "Knowledge map glass pill TabBar · layered NN diagram"
+      },
+      "detail": {
+        "ko": "Daily Express PR #26(i18n v11 231키) — Sphere ↔ NN diagram 유리 알약 세그먼트 탭(role tablist·roving tabindex·←/→/Home/End) · EN 밴드·허브·JA 밴드 3층(467노드 · 1,496엣지) + cosSimilarity Top-5 리본 · 탭 전환에도 검색어·범위·범례 유지 · 71/71 PASS · main 커밋 268",
+        "en": "Daily Express PR #26 (i18n v11, 231 keys) — Sphere ↔ NN diagram glass pill segmented tab (role tablist · roving tabindex · ←/→/Home/End) · EN band–hub–JA band 3 layers (467 nodes · 1,496 edges) + cosSimilarity Top-5 ribbons · search, scope & legend kept across tab switch · 71/71 PASS · main commit 268"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1223-de-pr25-toast-top-fanfare",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "토스트 상단 이동 · 1~4회 2줄 카운트다운 · 5회 팡파레·색종이",
+        "en": "Toast to top · 2-line countdown · 5th-listen fanfare"
+      },
+      "detail": {
+        "ko": "Daily Express PR #25(i18n v10 229키) — #shareToast 를 카드 헤더 아래(top 98px)로 이동 · 1~4회 2줄 카운트다운(암기까지 -N 번 반복 ~ 화이팅 ~) · 5회 신규 known 1회만 하프 아르페지오 팡파레 + 캔버스 색종이 축포 · celebrateFanfare.ts 신규 · 62/62 PASS · main 커밋 268",
+        "en": "Daily Express PR #25 (i18n v10, 229 keys) — #shareToast moved under the card header (top 98px) · 1–4 listens show a 2-line countdown (N more listens to memorize ~ Keep going) · only the 5th listen newly becoming known plays the harp arpeggio fanfare + canvas confetti · new celebrateFanfare.ts · 62/62 PASS · main commit 268"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1223-de-pr24-glass-toast",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "《세 줄 일기》 유리 알약 토스트 차용 · 듣기 1회/5회 완료 토스트",
+        "en": "Glass pill toast · 1st/5th listen toasts · i18n v9"
+      },
+      "detail": {
+        "ko": "Daily Express PR #24(i18n v9 227키) — #shareToast 를 tld-toast 유리 알약(blur 16px saturate 170% · border-radius 999px · 4톤 info/success/warning/error)으로 · showToast(message, opts) 확장 · 1회 본 것 info · 5회 알아요 success 자동 마킹 토스트 연결 · 32/32 PASS · main 커밋 268",
+        "en": "Daily Express PR #24 (i18n v9, 227 keys) — #shareToast upgraded to the tld-toast glass pill (blur 16px saturate 170% · border-radius 999px · 4 tones info/success/warning/error) · showToast(message, opts) extended · auto-marking toasts on 1st listen (seen, info) and 5th listen (known, success) · 32/32 PASS · main commit 268"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1223-tld-pr46-reviewcard-multiline",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "월간 회고 카드 대표 기록 줄바꿈 보존",
+        "en": "Monthly review card keeps line breaks"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #46 — reviewCard.ts wrapText 가 \\r\\n|\\r|\\n 문단 분리 + 빈 줄('') 행 보존(끝 빈 줄만 제외) · 최대 6행 넘침 시 … 말줄임 · 단일 줄 324조합 기존과 픽셀 diff 0 · 87/87 PASS · main 커밋 258",
+        "en": "Three Lines Diary PR #46 — reviewCard.ts wrapText splits paragraphs on \\r\\n|\\r|\\n and keeps blank lines as rows (trailing blank dropped) · ellipsis at the 6-row cap · 324 single-line combos pixel-identical to before · 87/87 PASS · main commit 258"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1223-tld-pr45-export-multiline",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "캘린더 내보내기 다중 줄 보존 · 한글 RFC 5545 폴딩",
+        "en": "Calendar export keeps multi-line · Hangul RFC 5545 folding"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #45 — ExportSheet 제목은 첫 줄, 3번째 줄 2행 이후는 우선순위: 블록으로 DESCRIPTION·details 에 보존 · 미리보기 「첫 줄」 외 N줄 · icsEscape CRLF 통일 · foldIcsLine UTF-8 75옥텟 기준 폴딩 · 174/174 PASS · main 커밋 258",
+        "en": "Three Lines Diary PR #45 — ExportSheet title keeps the first line; later lines of the 3rd line go into DESCRIPTION/details as a priority block · preview first line + N more · icsEscape normalizes CRLF · foldIcsLine folds at 75 UTF-8 octets · 174/174 PASS · main commit 258"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1223-tld-pr44-priority-multiline",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "오늘의 우선순위 배너 줄바꿈 보존 · 2줄 클램프 해제",
+        "en": "Today's priority banner keeps line breaks · clamp removed"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #44 — .pc-text white-space: pre-wrap · overflow-wrap: anywhere · -webkit-line-clamp: unset · 빈 줄 포함 3줄도 잘림 없이 · 이월(→)·removeCarriedText 무변경 · 142/142 PASS · main 커밋 258",
+        "en": "Three Lines Diary PR #44 — .pc-text white-space: pre-wrap · overflow-wrap: anywhere · -webkit-line-clamp: unset · 3 lines with a blank line show uncut · carry-over (→) & removeCarriedText unchanged · 142/142 PASS · main commit 258"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1223-de-pr23-listen3",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "듣기 완료 3단계 학습 상태 · 지식맵 필터 배지",
+        "en": "Listen-based 3-step state · knowledge-map filter badge"
+      },
+      "detail": {
+        "ko": "Daily Express PR #23 — audio.onended 정상 완료만 listenCounts 기록(중간 정지는 제외) · 1회 seen 자동 · 5회 LISTEN_KNOWN_THRESHOLD known 자동 + Leitner box 1 · 지식맵 헤더 #wcFilterCount 알약 배지(필터·검색 실시간 노드 수 · 대비 6.61:1 / 9.90:1 AA) · 38/38 PASS · main 커밋 268",
+        "en": "Daily Express PR #23 — listenCounts recorded only on normal audio.onended (stops excluded) · 1st listen auto seen · 5th listen (LISTEN_KNOWN_THRESHOLD) auto known + Leitner box 1 · knowledge-map header #wcFilterCount pill badge (live node count for filter & search · contrast 6.61:1 / 9.90:1 AA) · 38/38 PASS · main commit 268"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
       "id": "tl-1223-bible-titus-3-5",
       "date": "2026-12-23",
       "category": "learning",
@@ -1026,6 +1246,51 @@
         "en": "Daily Express — Titus 3:5 (Salvation Not by Works) · +2 EN (Out of the goodness of one's heart · Turn over a new leaf) & +2 JA (気持ちだけで十分 · 心を入れ替える) · 467 total (EN 159·JA 308) · +8 neural MP3s → 935 (EN 319·JA 616) · Firestore expressions/meta, track_en & track_ja synced (467·159·308) + Storage · auto-stamped SW daily-express-sw-20261222-220807-101a785 · live 390×844 23/23 PASS · main commit 250"
       },
       "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1223-dbt-pr17-font-stack-ja-system",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "daily-bible-touch-60",
+      "title": {
+        "ko": "하드코딩 폰트 스택 정리 · 일본어 system 보호 · 캔버스 fontFamily",
+        "en": "Hard-coded font stacks cleaned · Japanese system protected"
+      },
+      "detail": {
+        "ko": "Daily Bible Touch 60 PR #17 — font-sans·font-serif → font-body·font-headline 25곳 8파일(잔존 0) · fontFamily.mono·code 를 var(--dbt-app-font) 추종(168곳) · html[lang=ja] system 에서 Noto Sans JP 보호 · 관리자 축복 카드 캔버스 미리보기 fontFamily 연결 · 35/35 PASS · main 커밋 922",
+        "en": "Daily Bible Touch 60 PR #17 — font-sans · font-serif → font-body · font-headline in 25 places across 8 files (0 left) · fontFamily.mono & code follow var(--dbt-app-font) (168 places) · Noto Sans JP protected for html[lang=ja] system · admin blessing-card canvas preview gets fontFamily · 35/35 PASS · main commit 922"
+      },
+      "url": "https://dailybibletouch60.web.app/"
+    },
+    {
+      "id": "tl-1223-dbt-pr16-menu-bold-svg-except",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "daily-bible-touch-60",
+      "title": {
+        "ko": "설정·메뉴 Bold 700 확대 · SVG text 예외",
+        "en": "Settings/menu Bold 700 expanded · SVG text exception"
+      },
+      "detail": {
+        "ko": "Daily Bible Touch 60 PR #16 — data-menu-bold=1 33개 컴포넌트 35곳 · body :not(svg *) + html[data-handwriting=1] svg { font-weight: 400 } 로 SVG text 원래 위계 유지 · 83/83 PASS · main 커밋 922",
+        "en": "Daily Bible Touch 60 PR #16 — data-menu-bold=1 on 33 components (35 places) · body :not(svg *) + html[data-handwriting=1] svg { font-weight: 400 } keeps SVG text hierarchy · 83/83 PASS · main commit 922"
+      },
+      "url": "https://dailybibletouch60.web.app/"
+    },
+    {
+      "id": "tl-1223-dbt-pr15-handwriting-bold",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "daily-bible-touch-60",
+      "title": {
+        "ko": "손글씨체 앱 전체 기본 Bold 700 · 설정·메뉴 Bold",
+        "en": "Handwriting fonts default Bold 700 app-wide · menu Bold"
+      },
+      "detail": {
+        "ko": "Daily Bible Touch 60 PR #15(TLD PR #39 차용) — html[data-handwriting=1] 손글씨 6종 선택 시 전역 700(font-synthesis: weight) · 기본 폰트 위계 유지 · 프로필 설정 카드·FontSelectModal 상시 700 · 34/34 PASS · main 커밋 922",
+        "en": "Daily Bible Touch 60 PR #15 (ported from TLD PR #39) — html[data-handwriting=1] makes the 6 handwriting fonts Bold 700 app-wide (font-synthesis: weight) · default font hierarchy kept · profile settings card & FontSelectModal always 700 · 34/34 PASS · main commit 922"
+      },
+      "url": "https://dailybibletouch60.web.app/"
     },
     {
       "id": "tl-1222-tld-flip-sound-module",
