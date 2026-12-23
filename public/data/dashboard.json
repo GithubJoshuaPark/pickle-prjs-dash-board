@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-24",
-      "commitsCount": 352,
+      "commitsCount": 355,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -121,7 +121,7 @@
         },
         {
           "date": "12-24",
-          "count": 0
+          "count": 2
         }
       ],
       "goalProgress": {
@@ -145,17 +145,18 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-24",
-      "commitsCount": 277,
+      "commitsCount": 278,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "React 19 + Vite 6 + TS 5.7 · 영어 159 · 일본어 308 · MP3 935",
-        "en": "React 19 + Vite 6 + TS 5.7 · EN 159 · JA 308 · MP3 935"
+        "ko": "React 19 + Vite 6 + TS 5.7 · 영어 161 · 일본어 310 · MP3 942",
+        "en": "React 19 + Vite 6 + TS 5.7 · EN 161 · JA 310 · MP3 942"
       },
       "highlights": {
         "ko": [
+          "요 1:12 말씀 표현 4개 확장 — Have the right to · Believe in someone(EN 160~161) · 受け入れる · 力を与える(JA 309~310) · 총 471표현(EN 161·JA 310) · 신경망 MP3 942개 · Firestore·Storage 동기화 · 자동 스탬프 SW",
           "✕ 찾아보기 검색창 지우기 버튼(PR #35) — BrowseSheet #sheetBrowseClear · 검색어 있을 때만 표시(36×36px · aria-label 검색 지우기 · 기존 i18n 키 재사용 · i18n 변경 0) · 탭 시 setQuery('')+setDebouncedQuery('') 디바운스 대기 없이 즉시 전체 467개 복원(22.7ms) · 입력창 포커스 유지 · 입력 padding-right 52px(긴 검색어 겹침 0px) · 대비 라이트 4.85:1 · 다크 6.12:1 · typecheck 0 · build PASS · 390×844 68/68 PASS · 라이브 20/20 PASS",
           "🧪 validate_deck.py Storage 전용 정비(PR #34) — --audio-mode {storage,local,skip} 기본 storage · Firebase Storage daily-express/audio/ 객체 935개 1회 일괄 조회 · Storage MP3 934/934 PASS(EN 318/318 · JA 616/616 · 누락 0 · 0바이트 0) · 자격 증명 없으면 공개 list API 존재만 확인 + WARN · 네트워크 실패 rc 2 · sync_after_add.py 업로드 전 local·업로드 후 storage 검증 · 467표현 · typecheck 0 · build PASS · 라이브 10/10 PASS",
           "🗂 Git audio/ 학습 MP3 934개 추적 해제(P1-1 · PR #33) — en 318 · ja 616 git rm · flip-book.mp3 1개만 유지 · .gitignore audio/*.mp3·audio/ja/·!audio/flip-book.mp3 · build.py flip-book.mp3 만 검사 · sync_after_add.py Git 가드 + Firebase Storage 업로드 필수 · Storage 935객체 무변경 · build.py OK",
@@ -166,7 +167,6 @@
           "🍃 지식맵 유리 알약 TabBar + 레이어형 NN diagram(PR #26 · i18n v11 231키) — Sphere ↔ NN diagram 세그먼트 탭(role tablist·roving tabindex·←/→/Home/End) · EN 밴드·허브·JA 밴드 3층(467노드·1,496엣지) + cosSimilarity Top-5 리본 · 탭 전환에도 검색어·범위·범례 유지 · 71/71 PASS",
           "🔔 유리 알약 토스트 + 2줄 카운트다운 + 팡파레(PR #24~#25 · #28 · #30 · i18n v9·v10·v14 237키) — 《세 줄 일기》 tld-toast 차용(blur 16px saturate 170% · 4톤) · 1회 본 것 info · 2~4회 2줄 카운트다운 · 5회 알아요 success + 하프 아르페지오 팡파레 + 캔버스 색종이 · 6회 이상 반복은 장기기억의 필수 ~ 화이팅 2줄 · 카드 헤더 아래 top 98px 완전 플로팅(padding-top 80px 제거 · 레이아웃 시프트 0px) · 32/62/55/44 PASS",
           "🎧 듣기 완료=본 것·5회=알아요 3단계 학습 상태(PR #23) — audio.onended 정상 완료만 listenCounts 기록 · 1회 seen 자동 · 5회 LISTEN_KNOWN_THRESHOLD known 자동 + Leitner box 1 · 지식맵 헤더 #wcFilterCount 알약 배지(대비 6.61:1 / 9.90:1 AA) · 38/38 PASS",
-          "딛 3:5 말씀 표현 4개 확장 — Out of the goodness of one's heart · Turn over a new leaf(EN 158~159) · 気持ちだけで十分 · 心を入れ替える(JA 307~308) · 총 467표현(EN 159·JA 308) · 신경망 MP3 935개 · Firestore·Storage 동기화 · 자동 스탬프 SW",
           "🇺🇸 Facebook 릴스 영어 표현 10개(PR #13 · EN 148~157) — Why bother? · It's on me. · Get it together. · It is what it is. · Count me in. · Count me out. · Fair enough. · No big deal. · Suit yourself. · We'll figure it out. · Oneenglishjiwon · Facebook Reels · 총 463표현(EN 157·JA 306) · 신경망 MP3 926개(EN 314·JA 612) · cosSimilarity Top-5 재계산",
           "🎧 카드 넘김 소리 3종 선택 이식(PR #15 · i18n v5 199키) — 기본 · 책 넘김 · 빗자루 · 독립 모듈 src/utils/flipSound.ts · 공용 FlipSoundRow.tsx · audio/flip-book.mp3 fetch+decodeAudioData AudioBuffer 프리로드(0ms 지연 재생 · 합성 폴백) · More 메뉴 순환 + 미리 듣기",
           "🔍 More 메뉴 글자 크기 연동(PR #14) — FONT_SIZE_REINCLUDE .more-menu 로 .topbar 제외를 무시하고 0/+2/+4/+6px 실시간 스케일 · +6px 새로고침 시 +12px 이중 적용 결함 수정 · 잠금 선택자 고정",
@@ -197,6 +197,7 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "John 1:12 expressions +4 — Have the right to · Believe in someone (EN 160–161) · 受け入れる · 力を与える (JA 309–310) · 471 total (EN 161·JA 310) · 942 neural MP3s · Firestore & Storage sync · auto-stamped SW",
           "✕ Browse search clear button (PR #35) — BrowseSheet #sheetBrowseClear · shown only when query is non-empty (36×36px · aria-label reuses existing i18n key · 0 i18n changes) · tap runs setQuery('') + setDebouncedQuery('') and restores all 467 expressions instantly (22.7ms) keeping input focus · input padding-right 52px (0px overlap with long queries) · contrast light 4.85:1 · dark 6.12:1 · typecheck 0 · build PASS · 390×844 68/68 PASS · live 20/20 PASS",
           "🧪 validate_deck.py Storage-only overhaul (PR #34) — --audio-mode {storage,local,skip}, default storage · one bulk list of 935 Firebase Storage daily-express/audio/ objects · Storage MP3 934/934 PASS (EN 318/318 · JA 616/616 · 0 missing · 0 zero-byte) · without credentials falls back to public list API and WARNs · network failure rc 2 · sync_after_add.py validates local before upload and storage after · 467 expressions · typecheck 0 · build PASS · live 10/10 PASS",
           "🗂 Untrack 934 learning MP3s in git audio/ (P1-1 · PR #33) — en 318 · ja 616 git rm · only flip-book.mp3 kept · .gitignore audio/*.mp3 · audio/ja/ · !audio/flip-book.mp3 · build.py checks flip-book.mp3 only · sync_after_add.py git guard + Firebase Storage upload required · 935 Storage objects untouched · build.py OK",
@@ -207,7 +208,6 @@
           "🍃 Knowledge map glass pill TabBar + layered NN diagram (PR #26 · i18n v11, 231 keys) — Sphere ↔ NN diagram segmented tab (role tablist · roving tabindex · ←/→/Home/End) · EN band–hub–JA band (467 nodes · 1,496 edges) + cosSimilarity Top-5 ribbons · search, scope & legend kept on tab switch · 71/71 PASS",
           "🔔 Glass pill toast + 2-line countdown + fanfare (PR #24–#25 · #28 · #30 · i18n v9·v10·v14, 237 keys) — tld-toast glass pill borrowed from Three Lines Diary (blur 16px saturate 170% · 4 tones) · 1st listen seen info · 2–4 listens 2-line countdown · 5th listen known success + harp arpeggio fanfare + canvas confetti · 6+ listens 'Repetition builds long-term memory ~ Keep going' · floating at top 98px under the card header (padding-top 80px removed · 0px layout shift) · 32/62/55/44 PASS",
           "🎧 3-step listen-based learning state (PR #23) — listenCounts only on normal audio.onended · 1st listen auto seen · 5th listen LISTEN_KNOWN_THRESHOLD auto known + Leitner box 1 · knowledge-map header #wcFilterCount pill badge (contrast 6.61:1 / 9.90:1 AA) · 38/38 PASS",
-          "Titus 3:5 expressions +4 — Out of the goodness of one's heart · Turn over a new leaf (EN 158–159) · 気持ちだけで十分 · 心を入れ替える (JA 307–308) · 467 total (EN 159·JA 308) · 935 neural MP3s · Firestore & Storage sync · auto-stamped SW",
           "🇺🇸 10 English expressions from Facebook Reels (PR #13 · EN 148–157) — Why bother? · It's on me. · Get it together. · It is what it is. · Count me in. · Count me out. · Fair enough. · No big deal. · Suit yourself. · We'll figure it out. · Oneenglishjiwon · Facebook Reels · 463 total (EN 157·JA 306) · 926 neural MP3s (EN 314·JA 612) · cosSimilarity Top-5 recomputed",
           "🎧 Card flip sound ×3 ported in (PR #15 · i18n v5, 199 keys) — default · book · broom · standalone src/utils/flipSound.ts · shared FlipSoundRow.tsx · audio/flip-book.mp3 preloaded via fetch + decodeAudioData AudioBuffer (0 ms latency · synth fallback) · More menu cycle + preview",
           "🔍 More menu font size scaling (PR #14) — FONT_SIZE_REINCLUDE .more-menu overrides the .topbar exclusion so labels and stats follow 0/+2/+4/+6px · fixed double-scaling to +12px after reload at +6px · locked selectors stay fixed",
@@ -298,7 +298,7 @@
         },
         {
           "date": "12-24",
-          "count": 0
+          "count": 1
         }
       ],
       "goalProgress": {
@@ -306,7 +306,7 @@
           "ko": "핵심 표현 1,000개 1차 목표",
           "en": "1,000 Expressions Goal (Phase 1)"
         },
-        "current": 467,
+        "current": 471,
         "target": 1000,
         "unit": {
           "ko": "개",
@@ -594,7 +594,7 @@
       "visibility": "public",
       "createdAt": "2026-12-18",
       "updatedAt": "2026-12-24",
-      "commitsCount": 270,
+      "commitsCount": 278,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
@@ -605,6 +605,10 @@
       },
       "highlights": {
         "ko": [
+          "🧭 신규 사용자 기본 사명 문구 교체(PR #56 · i18n v34 231키) — 개인 신앙 고백 비노출 · missionDefault ko「나의 사명 선언문 작성하기…」· en「Write my mission statement…」· ja「私の使命宣言を書く…」 · 기기 저장 tld_mission_v1 유지 · MissionModal·DiaryView 폴백 통일 · RTDB version 34 HTTP 200 · typecheck 0 · build PASS · 390×844 41/41 PASS",
+          "🎯 오늘의 우선순위 × 취소 → 새 오늘의 목표 입력 모달(PR #55 · i18n v33 231키) — NewGoalModal 신규(MissionModal 유리 모달 통일 · #goalInput 최대 120자 · 공백만 입력 시 인라인 안내) · × 취소 선택 시 자동 오픈 · 어제 원본 j|어제|3 보존 · 오늘 전용 goalOverride 오버라이드 · 배너 새 목표(data-source=override) · 오버라이드 4상태·carry 회수 · typecheck 0 · build PASS · 390×844 75/75 PASS",
+          "📏 《여백의 기록》 상세 제목 1줄 동적 폰트 피팅(PR #54) — 신규 src/lib/postTitleFit.ts · 28×font-scale 기본에서 넘치면 18px 하한까지 0.5px 이진 탐색 · 초장문 18px+.is-fit-wrap 균형 줄바꿈 · fonts.ready·ResizeObserver·MutationObserver 재계산 · data-title-fit single|wrap · typecheck 0 · build PASS · 390×844 23/23 + 최종 6/6 PASS",
+          "🧭 오늘의 우선순위 배너 1탭 상태 선택 팝업(PR #53 · i18n v32 224키) — 즉시 순환 → 유리 팝업 #priorityMenu 4항목(✓ 완료 · ● 진행 중 · → 오늘의 세 째 줄 · × 취소 · 44px · aria-checked) · carry 후 다른 상태 변경 시 3번째 줄 복사분 리셋 · Escape·바깥 클릭 닫힘 · 저장 키 변경 0 · typecheck 0 · build PASS · 390×844 52/52 PASS",
           "😊 FireflyCursor 이모지 삽입 팔레트 + 발행하기/수정 저장 메뉴(PR #52 · i18n v30 219키) — fireflyMenuItems 3항목(📷 이미지 삽입 · 😊 이모지 삽입 · 💾 발행하기/수정 저장) · EmojiPalette 36개 6열 그리드 + localStorage 최근 6개(tld_recent_emojis_v1) · selectionStart/End 스냅샷 정확한 커서 위치 삽입·선택 텍스트 치환 · applyUserBodyChange 로 사진 토큰·초안 자동저장 유지 · Escape·바깥 클릭·× 닫힘 · typecheck 0 · build PASS · 390×844 47/47 PASS · 라이브 게스트 13/13 PASS",
           "🧭 상세 상단 배지 1탭 액션 메뉴 + 삭제 ConfirmDialog(PR #51 · i18n v28 212키) — 작성자 #postVisBadge → button.vis-badge-btn 1탭 팝오버 #postVisMenu 5항목(🌐 모두보기 · 🔒 나만보기 · ✨ 공유 · ✏️ 수정 · 🗑 삭제) · 공개 범위 전환 toggleVisibility 1회 · 삭제 ConfirmDialog 확인 후 removeEssay · Escape·바깥 클릭 닫힘·배지 포커스 복귀 · 비작성자·게스트 정적 SPAN 유지 · typecheck 0 · build PASS · vite preview 40/40 PASS · 라이브 20/20 PASS",
           "💬 공개글 댓글 페이지네이션 20건 + 댓글 더 보기(PR #50 · i18n v27 203키) — COMMENTS_PAGE_SIZE = 20 · onSnapshot orderBy createdAt desc + limit 20 실시간 최신 창 · loadMore startAfter 커서 20건 · olderComments ID 중복 제거 병합 · 밀려난 댓글 보존 · 응답 <20 hasMore=false · #commentsMoreBtn 댓글 더 보기 · 새 복합 인덱스 0(단일 필드 자동) · typecheck 0 · build PASS · vite preview 31/31 · 라이브 18/18 PASS",
@@ -649,6 +653,10 @@
           "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle"
         ],
         "en": [
+          "🧭 New-user default mission text replaced (PR #56 · i18n v34, 231 keys) — personal faith statement no longer shown to new users · missionDefault ko/en/ja · device-saved tld_mission_v1 preserved · MissionModal & DiaryView fallbacks unified · RTDB version 34 HTTP 200 · typecheck 0 · build PASS · 390×844 41/41 PASS",
+          "🎯 Today's priority cancel → new goal modal (PR #55 · i18n v33, 231 keys) — new NewGoalModal reusing MissionModal glass modal · #goalInput max 120 chars · whitespace guard inline alert · auto-opens on × cancel · yesterday's j|yesterday|3 kept · today-only goalOverride · banner shows new goal (data-source=override) · all 4 statuses + carry cleanup · typecheck 0 · build PASS · 390×844 75/75 PASS",
+          "📏 Blog post title single-line dynamic font fit (PR #54) — new src/lib/postTitleFit.ts · from 28×font-scale down to 18px floor via 0.5px binary search · very long titles 18px + .is-fit-wrap balanced wrap · recompute on fonts.ready, ResizeObserver, MutationObserver · data-title-fit single|wrap · typecheck 0 · build PASS · 390×844 23/23 + final 6/6 PASS",
+          "🧭 Today's priority banner 1-tap status popup (PR #53 · i18n v32, 224 keys) — tap opens glass popup #priorityMenu with 4 items (✓ Done · ● Doing · → Line 3: copy to tomorrow's priority · × Cancel · 44px · aria-checked) · switching away from carry resets line 3 copy · Escape / outside click closes · storage keys unchanged · typecheck 0 · build PASS · 390×844 52/52 PASS",
           "😊 FireflyCursor emoji insert palette + Publish/Save edit menu (PR #52 · i18n v30, 219 keys) — 3 fireflyMenuItems (📷 Insert image · 😊 Insert emoji · 💾 Publish / Save edit) · EmojiPalette 36 emojis in a 6-column grid + recent 6 in localStorage (tld_recent_emojis_v1) · inserts at exact cursor via selectionStart/End snapshot, replaces selected text · applyUserBodyChange keeps photo tokens & draft autosave · closes on Escape / outside click / × · typecheck 0 · build PASS · 390×844 47/47 PASS · live guest 13/13 PASS",
           "🧭 Detail top badge 1-tap action menu + delete ConfirmDialog (PR #51 · i18n v28, 212 keys) — author #postVisBadge → button.vis-badge-btn opens #postVisMenu popover with 5 items (🌐 Public · 🔒 Private · ✨ Share · ✏️ Edit · 🗑 Delete) · visibility toggle runs toggleVisibility once · delete waits for ConfirmDialog before removeEssay · Escape / outside click closes and returns focus · non-author & guest keep static SPAN · typecheck 0 · build PASS · vite preview 40/40 PASS · live 20/20 PASS",
           "💬 Essay comments pagination 20 + Load more comments (PR #50 · i18n v27, 203 keys) — COMMENTS_PAGE_SIZE = 20 · onSnapshot orderBy createdAt desc + limit 20 live window · loadMore startAfter cursor 20 · olderComments merged with ID dedupe · evicted comment kept · <20 response sets hasMore=false · #commentsMoreBtn Load more comments · 0 new composite indexes (auto single-field) · typecheck 0 · build PASS · vite preview 31/31 · live 18/18 PASS",
@@ -758,12 +766,35 @@
         },
         {
           "date": "12-24",
-          "count": 4
+          "count": 12
         }
       ]
     }
   ],
   "learning": [
+    {
+      "id": "lrn-1224-bible-john-1-12",
+      "date": "2026-12-24",
+      "categoryKey": "bible",
+      "category": {
+        "ko": "말씀 · 묵상",
+        "en": "Bible & Faith"
+      },
+      "title": {
+        "ko": "요한복음 1:12 · 그리스도를 모셔야 함 묵상",
+        "en": "John 1:12 · Must Receive Christ"
+      },
+      "tags": [
+        "요한복음 1:12",
+        "가스펠 MP3",
+        "일상 어휘 4건",
+        "영어 묵상"
+      ],
+      "detail": {
+        "ko": "영접하는 자 곧 그 이름을 믿는 자들에게는 하나님의 자녀가 되는 권세 · 그리스도를 모셔야 함 · 가스펠 MP3 · 일상 표현 4건",
+        "en": "Yet to all who did receive him, to those who believed in his name, he gave the right to become children of God · Must Receive Christ · Gospel MP3 · 4 daily phrases"
+      }
+    },
     {
       "id": "lrn-1223-bible-titus-3-5",
       "date": "2026-12-23",
@@ -1098,6 +1129,81 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1224-bible-john-1-12",
+      "date": "2026-12-24",
+      "category": "learning",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "요 1:12 아침 말씀 · 일상 표현 4건 추가",
+        "en": "John 1:12 Devotion & 4 Daily Phrases"
+      },
+      "detail": {
+        "ko": "Daily Express — 그리스도를 모셔야 함(요 1:12) · 영어 2건(Have the right to · Believe in someone) · 일본어 2건(受け入れる · 力を与える) · 총 471표현(EN 161·JA 310) · 신규 신경망 MP3 8개 → 942개(EN 322·JA 620) · Firestore expressions/meta·track_en·track_ja(471·161·310) + Storage 동기화(신규 8개 HTTP 200) · main 직접 커밋 a58cad5(CI·Deploy success · SW daily-express-sw-20261223-220832-a58cad5) · dev 동기화 0/0 · main 커밋 278",
+        "en": "Daily Express — John 1:12 (Must Receive Christ) · +2 EN (Have the right to · Believe in someone) & +2 JA (受け入れる · 力を与える) · 471 total (EN 161·JA 310) · +8 neural MP3s → 942 (EN 322·JA 620) · Firestore expressions/meta, track_en & track_ja synced (471·161·310) + Storage (8 new HTTP 200) · direct main commit a58cad5 (CI & Deploy success · SW daily-express-sw-20261223-220832-a58cad5) · dev synced 0/0 · main commit 278"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1224-tld-pr56-default-mission",
+      "date": "2026-12-24",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "신규 사용자 기본 사명 문구 교체 · i18n v34",
+        "en": "New-user default mission text · i18n v34"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #56(+14/−13 · 5파일 · 06:57 KST 머지) — 공유 URL 신규 사용자에게 개인 신앙 고백 비노출 · missionDefault ko「나의 사명 선언문 작성하기…」· en「Write my mission statement…」· ja「私の使命宣言を書く…」 · 기기 저장 tld_mission_v1 유지 · MissionModal·DiaryView 폴백 통일 · i18n v34 231키 · typecheck 0 · build PASS · 390×844 Playwright 41/41 PASS · main 커밋 278",
+        "en": "Three Lines Diary PR #56 (+14/−13 · 5 files · merged 06:57 KST) — personal faith statement no longer shown to new users from shared URLs · missionDefault replaced (ko · en · ja) · device-saved tld_mission_v1 preserved · MissionModal & DiaryView fallbacks unified · i18n v34 (231 keys) · typecheck 0 · build PASS · 390×844 Playwright 41/41 PASS · main commit 278"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1224-tld-pr55-new-goal-modal",
+      "date": "2026-12-24",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "오늘의 우선순위 × 취소 → 새 오늘의 목표 입력 모달",
+        "en": "Today's priority cancel → new goal modal"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #55(+424/−36 · 8파일 · 06:44 KST 머지) — NewGoalModal 신규(MissionModal 유리 모달 통일 · #goalInput 최대 120자 · 공백만 입력 시 인라인 안내 · 취소/저장 50px) · × 취소 선택 시 모달 자동 오픈 · 어제 원본 j|어제|3·어제 status 보존하고 오늘 전용 goalOverride 오버라이드 · 배너 새 목표 표시(data-source=override) · 오버라이드 4상태·carry 회수 · i18n v33 231키 · typecheck 0 · build PASS · 390×844 Playwright 75/75 PASS · main 커밋 278",
+        "en": "Three Lines Diary PR #55 (+424/−36 · 8 files · merged 06:44 KST) — new NewGoalModal reusing MissionModal glass modal (#goalInput max 120 chars · whitespace inline alert · 50px buttons) · opens automatically on × cancel · yesterday's j|yesterday|3 & status untouched, today-only goalOverride · banner shows new goal (data-source=override) · all 4 statuses & carry cleanup · i18n v33 (231 keys) · typecheck 0 · build PASS · 390×844 Playwright 75/75 PASS · main commit 278"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1224-tld-pr54-title-fit",
+      "date": "2026-12-24",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "《여백의 기록》 상세 제목 1줄 동적 폰트 피팅",
+        "en": "Blog post title single-line dynamic font fit"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #54(+262/−5 · 6파일 · 06:32 KST 머지) — 신규 src/lib/postTitleFit.ts fitPostTitle · 28×font-scale 기본 크기에서 넘치면 18px 하한까지 0.5px 이진 탐색으로 1줄 최대 크기 · 초장문(40자+) 18px + .is-fit-wrap 균형 줄바꿈 · document.fonts.ready·ResizeObserver·MutationObserver 재계산 · data-title-fit single|wrap · i18n v32 224키 유지 · typecheck 0 · build PASS · 390×844 Playwright 23/23 + 최종 6/6 PASS · main 커밋 278",
+        "en": "Three Lines Diary PR #54 (+262/−5 · 6 files · merged 06:32 KST) — new src/lib/postTitleFit.ts fitPostTitle · shrinks from 28×font-scale down to an 18px floor via 0.5px binary search to fit one line · very long titles 18px + .is-fit-wrap balanced wrap · recompute on fonts.ready, ResizeObserver, MutationObserver · data-title-fit single|wrap · i18n v32 (224 keys) unchanged · typecheck 0 · build PASS · 390×844 Playwright 23/23 + final 6/6 PASS · main commit 278"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1224-tld-pr53-priority-menu",
+      "date": "2026-12-24",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "오늘의 우선순위 1탭 상태 선택 팝업 · i18n v32",
+        "en": "Today's priority 1-tap status popup · i18n v32"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #53(+268/−34 · 8파일 · 06:15 KST 머지) — #priorityChip 즉시 순환 → 유리 팝업 #priorityMenu(role=menu · 4항목 ✓ 완료 · ● 진행 중 · → 오늘의 세 째 줄: 내일 우선순위로 복사 · × 취소 · 44px · aria-checked) · carry 후 다른 상태로 변경 시 3번째 줄 복사분 즉시 리셋 · Escape·바깥 클릭 닫힘·배너 포커스 복귀 · 저장 키 변경 0 · i18n v32 224키 · typecheck 0 · build PASS · 390×844 Playwright 52/52 PASS · main 커밋 278",
+        "en": "Three Lines Diary PR #53 (+268/−34 · 8 files · merged 06:15 KST) — #priorityChip immediate cycle → glass popup #priorityMenu (role=menu · 4 items ✓ Done · ● Doing · → Line 3: copy to tomorrow's priority · × Cancel · 44px · aria-checked) · switching away from carry resets line 3 copy immediately · Escape / outside click closes and returns focus · storage keys unchanged · i18n v32 (224 keys) · typecheck 0 · build PASS · 390×844 Playwright 52/52 PASS · main commit 278"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
     {
       "id": "tl-1224-tld-pr52-emoji-palette-firefly-menu",
       "date": "2026-12-24",
