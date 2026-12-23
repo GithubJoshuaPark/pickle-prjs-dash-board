@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-23",
-      "commitsCount": 348,
+      "commitsCount": 350,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -117,7 +117,7 @@
         },
         {
           "date": "12-23",
-          "count": 6
+          "count": 8
         }
       ],
       "goalProgress": {
@@ -141,7 +141,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-23",
-      "commitsCount": 273,
+      "commitsCount": 275,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -152,6 +152,7 @@
       },
       "highlights": {
         "ko": [
+          "🧪 validate_deck.py Storage 전용 정비(PR #34) — --audio-mode {storage,local,skip} 기본 storage · Firebase Storage daily-express/audio/ 객체 935개 1회 일괄 조회 · Storage MP3 934/934 PASS(EN 318/318 · JA 616/616 · 누락 0 · 0바이트 0) · 자격 증명 없으면 공개 list API 존재만 확인 + WARN · 네트워크 실패 rc 2 · sync_after_add.py 업로드 전 local·업로드 후 storage 검증 · 467표현 · typecheck 0 · build PASS · 라이브 10/10 PASS",
           "🗂 Git audio/ 학습 MP3 934개 추적 해제(P1-1 · PR #33) — en 318 · ja 616 git rm · flip-book.mp3 1개만 유지 · .gitignore audio/*.mp3·audio/ja/·!audio/flip-book.mp3 · build.py flip-book.mp3 만 검사 · sync_after_add.py Git 가드 + Firebase Storage 업로드 필수 · Storage 935객체 무변경 · build.py OK",
           "📦 dist/ 학습 MP3 935→1 제외(P1-1 · PR #32) — RUNTIME_DIRS ['data','assets'] · dist/audio flip-book.mp3 1개만(12,480 B) · dist/ 23,836,625 B(971파일) → 5,379,425 B(37파일) −77.43% · ci-vite.yml dist MP3 정확히 1개 검증 · IndexedDB de_audio_cache_v1 → Firebase Storage 전용 재생 · 390×844 24/24 PASS",
           "📄 PDF 내보내기 안전 상한(P0-5 · PR #31 · i18n v15 238키) — MAX_PDF_ITEMS = 200 · 최대 74p(표지 1 + 목차 6 + 본문 67) · 잘림 시 파일명 daily-express-ja-200-ko.pdf · 표지·통계·머리글을 실제 포함 수/페이지로 표시 · pdfCappedToast warning 2줄 wrap 카드 · EN 159개 59p · JA 308→200개 74p 실측 · 27/27 + 4/4 PASS",
@@ -191,6 +192,7 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "🧪 validate_deck.py Storage-only overhaul (PR #34) — --audio-mode {storage,local,skip}, default storage · one bulk list of 935 Firebase Storage daily-express/audio/ objects · Storage MP3 934/934 PASS (EN 318/318 · JA 616/616 · 0 missing · 0 zero-byte) · without credentials falls back to public list API and WARNs · network failure rc 2 · sync_after_add.py validates local before upload and storage after · 467 expressions · typecheck 0 · build PASS · live 10/10 PASS",
           "🗂 Untrack 934 learning MP3s in git audio/ (P1-1 · PR #33) — en 318 · ja 616 git rm · only flip-book.mp3 kept · .gitignore audio/*.mp3 · audio/ja/ · !audio/flip-book.mp3 · build.py checks flip-book.mp3 only · sync_after_add.py git guard + Firebase Storage upload required · 935 Storage objects untouched · build.py OK",
           "📦 dist/ learning MP3s 935 → 1 (P1-1 · PR #32) — RUNTIME_DIRS ['data','assets'] · dist/audio keeps flip-book.mp3 only (12,480 B) · dist/ 23,836,625 B (971 files) → 5,379,425 B (37 files) −77.43% · ci-vite.yml verifies exactly 1 dist MP3 · playback only via IndexedDB de_audio_cache_v1 → Firebase Storage · 390×844 24/24 PASS",
           "📄 PDF export safety cap (P0-5 · PR #31 · i18n v15, 238 keys) — MAX_PDF_ITEMS = 200 · up to 74p (cover 1 + TOC 6 + body 67) · truncated filename daily-express-ja-200-ko.pdf · cover, stats & headers show the actual included count/pages · pdfCappedToast warning 2-line wrap card · EN 159 → 59p · JA 308 → 200 items, 74p measured · 27/27 + 4/4 PASS",
@@ -286,7 +288,7 @@
         },
         {
           "date": "12-23",
-          "count": 24
+          "count": 26
         }
       ],
       "goalProgress": {
@@ -570,7 +572,7 @@
       "visibility": "public",
       "createdAt": "2026-12-18",
       "updatedAt": "2026-12-23",
-      "commitsCount": 264,
+      "commitsCount": 266,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
@@ -581,6 +583,7 @@
       },
       "highlights": {
         "ko": [
+          "💬 공개글 댓글 페이지네이션 20건 + 댓글 더 보기(PR #50 · i18n v27 203키) — COMMENTS_PAGE_SIZE = 20 · onSnapshot orderBy createdAt desc + limit 20 실시간 최신 창 · loadMore startAfter 커서 20건 · olderComments ID 중복 제거 병합 · 밀려난 댓글 보존 · 응답 <20 hasMore=false · #commentsMoreBtn 댓글 더 보기 · 새 복합 인덱스 0(단일 필드 자동) · typecheck 0 · build PASS · vite preview 31/31 · 라이브 18/18 PASS",
           "🛡️ QuotaExceededError 용량 초과 경고 토스트 + 긴 글 초안 IndexedDB 자동저장/복원(PR #49 · i18n v26 201키) — tld:storage-error · 15초 쿨다운 warning 토스트 · data-storage-error=quota · tld_draft_db drafts(new·edit:postId) 800ms 디바운스 · ConfirmDialog 이어 쓰기/버리기 · pendingImages Blob·local:// 토큰 연결 · 저장 성공 시 자동 삭제 · 33/33 + 16/16 PASS",
           "🖼️ 《여백의 기록》 이미지 지연 로딩 + 재요청 0회 + content-visibility(PR #48) — IntersectionObserver(rootMargin 250px) · cardBgEntriesRef 로 더 보기 후 기존 카드 재요청·깜빡임 0 · object URL 정리 · 상세 loading=lazy · content-visibility: auto + contain-intrinsic-size: auto 168px · 모의 45건 28/28 · 모의 1,000건 21/21 PASS(초기 20카드 638ms · 49페이지 평균 60.9ms) · 실제 Firestore 스모크 13/13",
           "⚡ 《여백의 기록》 essays 커서 페이지네이션 20건 + 이중 조회 제거(PR #47 · i18n v25 196키) — ESSAYS_PAGE_SIZE = 20 · startAfter 커서 · 더 보기 버튼 + sentinel IntersectionObserver(200px) · 로그인 복원 시 공개 쿼리 1회만 · 직링크 getDoc 단건 폴백 · 43/43 PASS · 실제 joshua-24f46 쿼리 200(failed-precondition 0)",
@@ -622,6 +625,7 @@
           "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle"
         ],
         "en": [
+          "💬 Essay comments pagination 20 + Load more comments (PR #50 · i18n v27, 203 keys) — COMMENTS_PAGE_SIZE = 20 · onSnapshot orderBy createdAt desc + limit 20 live window · loadMore startAfter cursor 20 · olderComments merged with ID dedupe · evicted comment kept · <20 response sets hasMore=false · #commentsMoreBtn Load more comments · 0 new composite indexes (auto single-field) · typecheck 0 · build PASS · vite preview 31/31 · live 18/18 PASS",
           "🛡️ QuotaExceededError quota warning toast + long-post draft autosave/restore in IndexedDB (PR #49 · i18n v26, 201 keys) — tld:storage-error · 15s-cooldown warning toast · data-storage-error=quota · tld_draft_db drafts (new · edit:postId) 800ms debounce · ConfirmDialog restore/discard · pendingImages Blobs & local:// tokens · auto-delete after save · 33/33 + 16/16 PASS",
           "🖼️ Blog image lazy loading + zero refetch + content-visibility (PR #48) — IntersectionObserver (rootMargin 250px) · cardBgEntriesRef prevents refetch/flicker after Show more · object URLs revoked · detail loading=lazy · content-visibility: auto + contain-intrinsic-size: auto 168px · 45-post mock 28/28 · 1,000-post mock 21/21 PASS (first 20 cards 638ms · 49 pages avg 60.9ms) · live Firestore smoke 13/13",
           "⚡ Blog essays cursor pagination 20 + no double fetch (PR #47 · i18n v25, 196 keys) — ESSAYS_PAGE_SIZE = 20 · startAfter cursor · Show more button + sentinel IntersectionObserver (200px) · public query once on login restore · direct-link getDoc fallback · 43/43 PASS · live joshua-24f46 query 200 (0 failed-precondition)",
@@ -724,7 +728,7 @@
         },
         {
           "date": "12-23",
-          "count": 12
+          "count": 14
         }
       ]
     }
@@ -1064,6 +1068,36 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1223-de-pr34-validate-storage",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "validate_deck.py --audio-mode 3종 · Storage MP3 934/934 PASS",
+        "en": "--audio-mode storage/local/skip · Storage 934/934 PASS"
+      },
+      "detail": {
+        "ko": "Daily Express PR #34(+316/−107 · 3파일) — validate_deck.py --audio-mode {storage,local,skip} 기본 storage · Firebase Storage daily-express/audio/ 객체 935개 1회 일괄 조회 · 각 표현 -e.mp3·-ex.mp3 누락·0바이트 검사 · OK [en] 159개 318/318 · OK [ja] 308개 616/616 = 467표현 · 학습 MP3 934/934 PASS · 자격 증명 없으면 공개 list API 존재만 확인 + WARN · 네트워크 실패 rc 2 · sync_after_add.py 업로드 전 local·업로드 후 storage 검증 · typecheck 0 · build PASS · 라이브 10/10 PASS · main 커밋 275",
+        "en": "Daily Express PR #34 (+316/−107 · 3 files) — validate_deck.py --audio-mode {storage,local,skip}, default storage · one bulk list of 935 Firebase Storage daily-express/audio/ objects · checks each expression's -e.mp3 · -ex.mp3 for missing or zero-byte · OK [en] 159 items 318/318 · OK [ja] 308 items 616/616 = 467 expressions · learning MP3 934/934 PASS · without credentials falls back to public list API and WARNs · network failure rc 2 · sync_after_add.py validates local before upload and storage after · typecheck 0 · build PASS · live 10/10 PASS · main commit 275"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1223-tld-pr50-comments-pagination",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "공개글 댓글 페이지네이션 20건 · 댓글 더 보기 커서 · onSnapshot limit",
+        "en": "Essay comments pagination 20 · Load more · onSnapshot limit"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #50(+199/−34 · 6파일 · i18n v27 203키) — useEssayComments COMMENTS_PAGE_SIZE = 20 · 무제한 onSnapshot → query orderBy createdAt desc + limit 20 실시간 최신 창 · loadMore() startAfter(lastDoc) 20건 olderComments ID 중복 제거 병합 · 새 댓글 유입 시 밀려난 댓글 보존 · 응답 <20 hasMore=false(exhaustedRef) · EssayComments #commentsMoreBtn 댓글 더 보기(불러오는 중… · disabled · aria-busy) · 단일 필드 인덱스 자동(복합 인덱스 0) · typecheck 0 · build PASS · vite preview 390×844 31/31 PASS · 실제 joshua-24f46 읽기 스모크 PASS · 라이브 18/18 PASS · main 커밋 266",
+        "en": "Three Lines Diary PR #50 (+199/−34 · 6 files · i18n v27, 203 keys) — useEssayComments COMMENTS_PAGE_SIZE = 20 · unlimited onSnapshot → query orderBy createdAt desc + limit 20 live window · loadMore() startAfter(lastDoc) 20 items merged into olderComments with ID dedupe · evicted comment kept when a new one arrives · <20 response sets hasMore=false (exhaustedRef) · EssayComments #commentsMoreBtn Load more comments (Loading… · disabled · aria-busy) · auto single-field index (0 composite indexes) · typecheck 0 · build PASS · vite preview 390×844 31/31 PASS · live joshua-24f46 read smoke PASS · live 18/18 PASS · main commit 266"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
     {
       "id": "tl-1223-tld-pr49-quota-draft",
       "date": "2026-12-23",
