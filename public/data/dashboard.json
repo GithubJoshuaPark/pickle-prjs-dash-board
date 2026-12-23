@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-24",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -19,7 +19,7 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-23",
+      "updatedAt": "2026-12-24",
       "commitsCount": 352,
       "title": {
         "ko": "Pickle Projects Dashboard",
@@ -69,7 +69,7 @@
           "Add per-project commit sparklines & goal progress"
         ]
       },
-      "lastUpdated": "2026-12-23",
+      "lastUpdated": "2026-12-24",
       "tags": [
         "pickle-prjs-dash-board",
         "pickle-prjs-dash-board"
@@ -118,6 +118,10 @@
         {
           "date": "12-23",
           "count": 10
+        },
+        {
+          "date": "12-24",
+          "count": 0
         }
       ],
       "goalProgress": {
@@ -140,7 +144,7 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-23",
+      "updatedAt": "2026-12-24",
       "commitsCount": 277,
       "title": {
         "ko": "Daily Express",
@@ -242,7 +246,7 @@
           "Chinese (🇨🇳) deck & Pinyin expansion with ZH neural audio"
         ]
       },
-      "lastUpdated": "2026-12-23",
+      "lastUpdated": "2026-12-24",
       "tags": [
         "daily-english-express",
         "DailyEnglishExpress"
@@ -291,6 +295,10 @@
         {
           "date": "12-23",
           "count": 28
+        },
+        {
+          "date": "12-24",
+          "count": 0
         }
       ],
       "goalProgress": {
@@ -313,7 +321,7 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-10",
-      "updatedAt": "2026-12-23",
+      "updatedAt": "2026-12-24",
       "commitsCount": 27,
       "title": {
         "ko": "Joshua Run",
@@ -441,6 +449,10 @@
         {
           "date": "12-23",
           "count": 0
+        },
+        {
+          "date": "12-24",
+          "count": 0
         }
       ],
       "goalProgress": {
@@ -455,7 +467,7 @@
           "en": "items"
         }
       },
-      "lastUpdated": "2026-12-23"
+      "lastUpdated": "2026-12-24"
     },
     {
       "id": "daily-bible-touch-60",
@@ -464,7 +476,7 @@
       "status": "active",
       "visibility": "private",
       "createdAt": "2025-11-01",
-      "updatedAt": "2026-12-23",
+      "updatedAt": "2026-12-24",
       "commitsCount": 928,
       "title": {
         "ko": "Daily Bible Touch 60",
@@ -504,7 +516,7 @@
           "dev branch feature upgrades and multilingual audio polish"
         ]
       },
-      "lastUpdated": "2026-12-23",
+      "lastUpdated": "2026-12-24",
       "tags": [
         "Next.js 15",
         "Firebase",
@@ -555,6 +567,10 @@
         {
           "date": "12-23",
           "count": 11
+        },
+        {
+          "date": "12-24",
+          "count": 0
         }
       ],
       "goalProgress": {
@@ -577,8 +593,8 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-18",
-      "updatedAt": "2026-12-23",
-      "commitsCount": 266,
+      "updatedAt": "2026-12-24",
+      "commitsCount": 270,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
@@ -589,6 +605,8 @@
       },
       "highlights": {
         "ko": [
+          "😊 FireflyCursor 이모지 삽입 팔레트 + 발행하기/수정 저장 메뉴(PR #52 · i18n v30 219키) — fireflyMenuItems 3항목(📷 이미지 삽입 · 😊 이모지 삽입 · 💾 발행하기/수정 저장) · EmojiPalette 36개 6열 그리드 + localStorage 최근 6개(tld_recent_emojis_v1) · selectionStart/End 스냅샷 정확한 커서 위치 삽입·선택 텍스트 치환 · applyUserBodyChange 로 사진 토큰·초안 자동저장 유지 · Escape·바깥 클릭·× 닫힘 · typecheck 0 · build PASS · 390×844 47/47 PASS · 라이브 게스트 13/13 PASS",
+          "🧭 상세 상단 배지 1탭 액션 메뉴 + 삭제 ConfirmDialog(PR #51 · i18n v28 212키) — 작성자 #postVisBadge → button.vis-badge-btn 1탭 팝오버 #postVisMenu 5항목(🌐 모두보기 · 🔒 나만보기 · ✨ 공유 · ✏️ 수정 · 🗑 삭제) · 공개 범위 전환 toggleVisibility 1회 · 삭제 ConfirmDialog 확인 후 removeEssay · Escape·바깥 클릭 닫힘·배지 포커스 복귀 · 비작성자·게스트 정적 SPAN 유지 · typecheck 0 · build PASS · vite preview 40/40 PASS · 라이브 20/20 PASS",
           "💬 공개글 댓글 페이지네이션 20건 + 댓글 더 보기(PR #50 · i18n v27 203키) — COMMENTS_PAGE_SIZE = 20 · onSnapshot orderBy createdAt desc + limit 20 실시간 최신 창 · loadMore startAfter 커서 20건 · olderComments ID 중복 제거 병합 · 밀려난 댓글 보존 · 응답 <20 hasMore=false · #commentsMoreBtn 댓글 더 보기 · 새 복합 인덱스 0(단일 필드 자동) · typecheck 0 · build PASS · vite preview 31/31 · 라이브 18/18 PASS",
           "🛡️ QuotaExceededError 용량 초과 경고 토스트 + 긴 글 초안 IndexedDB 자동저장/복원(PR #49 · i18n v26 201키) — tld:storage-error · 15초 쿨다운 warning 토스트 · data-storage-error=quota · tld_draft_db drafts(new·edit:postId) 800ms 디바운스 · ConfirmDialog 이어 쓰기/버리기 · pendingImages Blob·local:// 토큰 연결 · 저장 성공 시 자동 삭제 · 33/33 + 16/16 PASS",
           "🖼️ 《여백의 기록》 이미지 지연 로딩 + 재요청 0회 + content-visibility(PR #48) — IntersectionObserver(rootMargin 250px) · cardBgEntriesRef 로 더 보기 후 기존 카드 재요청·깜빡임 0 · object URL 정리 · 상세 loading=lazy · content-visibility: auto + contain-intrinsic-size: auto 168px · 모의 45건 28/28 · 모의 1,000건 21/21 PASS(초기 20카드 638ms · 49페이지 평균 60.9ms) · 실제 Firestore 스모크 13/13",
@@ -631,6 +649,8 @@
           "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle"
         ],
         "en": [
+          "😊 FireflyCursor emoji insert palette + Publish/Save edit menu (PR #52 · i18n v30, 219 keys) — 3 fireflyMenuItems (📷 Insert image · 😊 Insert emoji · 💾 Publish / Save edit) · EmojiPalette 36 emojis in a 6-column grid + recent 6 in localStorage (tld_recent_emojis_v1) · inserts at exact cursor via selectionStart/End snapshot, replaces selected text · applyUserBodyChange keeps photo tokens & draft autosave · closes on Escape / outside click / × · typecheck 0 · build PASS · 390×844 47/47 PASS · live guest 13/13 PASS",
+          "🧭 Detail top badge 1-tap action menu + delete ConfirmDialog (PR #51 · i18n v28, 212 keys) — author #postVisBadge → button.vis-badge-btn opens #postVisMenu popover with 5 items (🌐 Public · 🔒 Private · ✨ Share · ✏️ Edit · 🗑 Delete) · visibility toggle runs toggleVisibility once · delete waits for ConfirmDialog before removeEssay · Escape / outside click closes and returns focus · non-author & guest keep static SPAN · typecheck 0 · build PASS · vite preview 40/40 PASS · live 20/20 PASS",
           "💬 Essay comments pagination 20 + Load more comments (PR #50 · i18n v27, 203 keys) — COMMENTS_PAGE_SIZE = 20 · onSnapshot orderBy createdAt desc + limit 20 live window · loadMore startAfter cursor 20 · olderComments merged with ID dedupe · evicted comment kept · <20 response sets hasMore=false · #commentsMoreBtn Load more comments · 0 new composite indexes (auto single-field) · typecheck 0 · build PASS · vite preview 31/31 · live 18/18 PASS",
           "🛡️ QuotaExceededError quota warning toast + long-post draft autosave/restore in IndexedDB (PR #49 · i18n v26, 201 keys) — tld:storage-error · 15s-cooldown warning toast · data-storage-error=quota · tld_draft_db drafts (new · edit:postId) 800ms debounce · ConfirmDialog restore/discard · pendingImages Blobs & local:// tokens · auto-delete after save · 33/33 + 16/16 PASS",
           "🖼️ Blog image lazy loading + zero refetch + content-visibility (PR #48) — IntersectionObserver (rootMargin 250px) · cardBgEntriesRef prevents refetch/flicker after Show more · object URLs revoked · detail loading=lazy · content-visibility: auto + contain-intrinsic-size: auto 168px · 45-post mock 28/28 · 1,000-post mock 21/21 PASS (first 20 cards 638ms · 49 pages avg 60.9ms) · live Firestore smoke 13/13",
@@ -677,7 +697,7 @@
         "ko": [],
         "en": []
       },
-      "lastUpdated": "2026-12-23",
+      "lastUpdated": "2026-12-24",
       "tags": [
         "HTML5",
         "Glassmorphism",
@@ -735,6 +755,10 @@
         {
           "date": "12-23",
           "count": 14
+        },
+        {
+          "date": "12-24",
+          "count": 4
         }
       ]
     }
@@ -1074,6 +1098,36 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1224-tld-pr52-emoji-palette-firefly-menu",
+      "date": "2026-12-24",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "FireflyCursor 이모지 삽입 팔레트 · 발행하기/수정 저장 메뉴",
+        "en": "FireflyCursor emoji palette · Publish/Save edit menu"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #52(+578/−15 · 6파일 · 00:54 KST 머지) — fireflyMenuItems 3항목(📷 이미지 삽입 · 😊 이모지 삽입 · 💾 발행하기/수정 저장) · EmojiPalette 신규(감성·일기 이모지 36개 6열 그리드 · localStorage 최근 6개 tld_recent_emojis_v1) · selectionStart/End 스냅샷 정확한 커서 삽입·선택 텍스트 치환 · applyUserBodyChange 로 사진 토큰·초안 자동저장 유지 · Escape·바깥 클릭·× 닫힘 · 발행하기 빈 제목 검증·saving disabled · i18n v30 7키 추가(219키) · typecheck 0 · build PASS · 390×844 Playwright 47/47 PASS · 라이브 게스트 13/13 PASS · main 커밋 270",
+        "en": "Three Lines Diary PR #52 (+578/−15 · 6 files · merged 00:54 KST) — 3 fireflyMenuItems (📷 Insert image · 😊 Insert emoji · 💾 Publish / Save edit) · new EmojiPalette (36 mood & diary emojis in a 6-column grid · recent 6 in localStorage tld_recent_emojis_v1) · insertion at exact cursor via selectionStart/End snapshot, replaces selected text · applyUserBodyChange keeps photo tokens & draft autosave · closes on Escape / outside click / × · Publish validates empty title, saving disabled · i18n v30 adds 7 keys (219 keys) · typecheck 0 · build PASS · 390×844 Playwright 47/47 PASS · live guest 13/13 PASS · main commit 270"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1224-tld-pr51-vis-badge-menu-confirm",
+      "date": "2026-12-24",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "상세 상단 배지 1탭 액션 메뉴 · 삭제 ConfirmDialog",
+        "en": "Detail top badge 1-tap action menu · delete ConfirmDialog"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #51(+358/−29 · 7파일 · 00:33 KST 머지) — 작성자 #postVisBadge → button.vis-badge-btn(aria-haspopup=menu · aria-expanded · ⌄ 캐럿) · 1탭 팝오버 #postVisMenu 5항목(🌐 모두보기 · 🔒 나만보기 · ✨ 공유 · ✏️ 수정 · 🗑 삭제) · 공개 범위 전환은 toggleVisibility 1회 · 삭제는 ConfirmDialog 확인 후 removeEssay · Escape·바깥 클릭 닫힘·배지 포커스 복귀 · 비작성자·게스트 정적 SPAN 유지 · 하단 .post-actions 유지 · i18n v28 9키 추가(212키) · typecheck 0 · build PASS · vite preview 390×844 40/40 PASS · 라이브 20/20 PASS · main 커밋 270",
+        "en": "Three Lines Diary PR #51 (+358/−29 · 7 files · merged 00:33 KST) — author #postVisBadge → button.vis-badge-btn (aria-haspopup=menu · aria-expanded · ⌄ caret) · 1-tap popover #postVisMenu with 5 items (🌐 Public · 🔒 Private · ✨ Share · ✏️ Edit · 🗑 Delete) · visibility toggle runs toggleVisibility once · delete waits for ConfirmDialog before removeEssay · Escape / outside click closes and returns focus · non-author & guest keep static SPAN · bottom .post-actions kept · i18n v28 adds 9 keys (212 keys) · typecheck 0 · build PASS · vite preview 390×844 40/40 PASS · live 20/20 PASS · main commit 270"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
     {
       "id": "tl-1223-dbt-pr19-memorize-top-oneline",
       "date": "2026-12-23",
