@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-23",
-      "commitsCount": 350,
+      "commitsCount": 352,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -117,7 +117,7 @@
         },
         {
           "date": "12-23",
-          "count": 8
+          "count": 10
         }
       ],
       "goalProgress": {
@@ -141,7 +141,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-23",
-      "commitsCount": 275,
+      "commitsCount": 277,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -152,6 +152,7 @@
       },
       "highlights": {
         "ko": [
+          "✕ 찾아보기 검색창 지우기 버튼(PR #35) — BrowseSheet #sheetBrowseClear · 검색어 있을 때만 표시(36×36px · aria-label 검색 지우기 · 기존 i18n 키 재사용 · i18n 변경 0) · 탭 시 setQuery('')+setDebouncedQuery('') 디바운스 대기 없이 즉시 전체 467개 복원(22.7ms) · 입력창 포커스 유지 · 입력 padding-right 52px(긴 검색어 겹침 0px) · 대비 라이트 4.85:1 · 다크 6.12:1 · typecheck 0 · build PASS · 390×844 68/68 PASS · 라이브 20/20 PASS",
           "🧪 validate_deck.py Storage 전용 정비(PR #34) — --audio-mode {storage,local,skip} 기본 storage · Firebase Storage daily-express/audio/ 객체 935개 1회 일괄 조회 · Storage MP3 934/934 PASS(EN 318/318 · JA 616/616 · 누락 0 · 0바이트 0) · 자격 증명 없으면 공개 list API 존재만 확인 + WARN · 네트워크 실패 rc 2 · sync_after_add.py 업로드 전 local·업로드 후 storage 검증 · 467표현 · typecheck 0 · build PASS · 라이브 10/10 PASS",
           "🗂 Git audio/ 학습 MP3 934개 추적 해제(P1-1 · PR #33) — en 318 · ja 616 git rm · flip-book.mp3 1개만 유지 · .gitignore audio/*.mp3·audio/ja/·!audio/flip-book.mp3 · build.py flip-book.mp3 만 검사 · sync_after_add.py Git 가드 + Firebase Storage 업로드 필수 · Storage 935객체 무변경 · build.py OK",
           "📦 dist/ 학습 MP3 935→1 제외(P1-1 · PR #32) — RUNTIME_DIRS ['data','assets'] · dist/audio flip-book.mp3 1개만(12,480 B) · dist/ 23,836,625 B(971파일) → 5,379,425 B(37파일) −77.43% · ci-vite.yml dist MP3 정확히 1개 검증 · IndexedDB de_audio_cache_v1 → Firebase Storage 전용 재생 · 390×844 24/24 PASS",
@@ -192,6 +193,7 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "✕ Browse search clear button (PR #35) — BrowseSheet #sheetBrowseClear · shown only when query is non-empty (36×36px · aria-label reuses existing i18n key · 0 i18n changes) · tap runs setQuery('') + setDebouncedQuery('') and restores all 467 expressions instantly (22.7ms) keeping input focus · input padding-right 52px (0px overlap with long queries) · contrast light 4.85:1 · dark 6.12:1 · typecheck 0 · build PASS · 390×844 68/68 PASS · live 20/20 PASS",
           "🧪 validate_deck.py Storage-only overhaul (PR #34) — --audio-mode {storage,local,skip}, default storage · one bulk list of 935 Firebase Storage daily-express/audio/ objects · Storage MP3 934/934 PASS (EN 318/318 · JA 616/616 · 0 missing · 0 zero-byte) · without credentials falls back to public list API and WARNs · network failure rc 2 · sync_after_add.py validates local before upload and storage after · 467 expressions · typecheck 0 · build PASS · live 10/10 PASS",
           "🗂 Untrack 934 learning MP3s in git audio/ (P1-1 · PR #33) — en 318 · ja 616 git rm · only flip-book.mp3 kept · .gitignore audio/*.mp3 · audio/ja/ · !audio/flip-book.mp3 · build.py checks flip-book.mp3 only · sync_after_add.py git guard + Firebase Storage upload required · 935 Storage objects untouched · build.py OK",
           "📦 dist/ learning MP3s 935 → 1 (P1-1 · PR #32) — RUNTIME_DIRS ['data','assets'] · dist/audio keeps flip-book.mp3 only (12,480 B) · dist/ 23,836,625 B (971 files) → 5,379,425 B (37 files) −77.43% · ci-vite.yml verifies exactly 1 dist MP3 · playback only via IndexedDB de_audio_cache_v1 → Firebase Storage · 390×844 24/24 PASS",
@@ -288,7 +290,7 @@
         },
         {
           "date": "12-23",
-          "count": 26
+          "count": 28
         }
       ],
       "goalProgress": {
@@ -311,7 +313,7 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-10",
-      "updatedAt": "2026-12-21",
+      "updatedAt": "2026-12-23",
       "commitsCount": 27,
       "title": {
         "ko": "Joshua Run",
@@ -453,7 +455,7 @@
           "en": "items"
         }
       },
-      "lastUpdated": "2026-12-21"
+      "lastUpdated": "2026-12-23"
     },
     {
       "id": "daily-bible-touch-60",
@@ -463,7 +465,7 @@
       "visibility": "private",
       "createdAt": "2025-11-01",
       "updatedAt": "2026-12-23",
-      "commitsCount": 922,
+      "commitsCount": 928,
       "title": {
         "ko": "Daily Bible Touch 60",
         "en": "Daily Bible Touch 60"
@@ -474,6 +476,8 @@
       },
       "highlights": {
         "ko": [
+          "📱 암송 카드 모바일 상단 2줄 → 1줄 통합(PR #19) — MemorizeVerseViewer 선택적 leadingSlot prop · 난이도 드롭다운 [초급 ⌄] + 아이콘 그룹 한 줄 · 기존 2-A 래퍼·구분선 제거 · PC 1280px 2줄 레이아웃 픽셀 동일 · 카드 높이 564.5 → 511.5px(−53.0px) · 난이도↔아이콘 Y축 중앙 오차 0.0px · /memorize 390×844 50/50 PASS · 하네스 94/94 PASS · typecheck 0 · build PASS 27/27",
+          "📅 시즌 특별 연출·엠비언트 BGM 월별 하단 Caption + 관리자 전용 메뉴 가드(PR #18) — ProfilePreferencesCard m01~m11 월별 문구·m12 기존 유지 · i18n home.m01~m11AmbientBgmDesc 55키(11개월 × 5언어) · isAdmin일 때만 seasonal·ambient 행 렌더(비관리자·미로그인 0건, 동작·기본값 ON 유지) · 하네스 13/13 PASS · 게스트 실화면 6/6 PASS · typecheck 0 · build PASS 27/27 · 라이브 12/12 PASS",
           "🔤 하드코딩 폰트 스택 정리 + 일본어 system 보호(PR #17) — font-sans·font-serif → font-body·font-headline 25곳 8파일(잔존 0) · fontFamily.mono·code 를 var(--dbt-app-font) 추종(168곳) · html[lang=ja] system 에서 Noto Sans JP 보호 · 관리자 축복 카드 캔버스 미리보기 fontFamily 연결 · 35/35 PASS",
           "🎛️ 설정·메뉴 Bold 700 스코프 확대 + SVG text 예외(PR #16) — data-menu-bold=1 33개 컴포넌트 35곳 · body :not(svg *) + html[data-handwriting=1] svg { font-weight: 400 } 로 SVG text 원래 위계 유지 · 83/83 PASS",
           "🔤 손글씨체 앱 전체 기본 Bold 700 + 설정·메뉴 Bold(TLD PR #39 차용 · PR #15) — html[data-handwriting=1] 손글씨 6종 선택 시 전역 700(font-synthesis: weight) · 기본 폰트 위계 유지 · 프로필 설정 카드·FontSelectModal 상시 700 · 34/34 PASS",
@@ -482,6 +486,8 @@
           "GitHub Actions CI/CD · 텔레그램 배포 알림 연동"
         ],
         "en": [
+          "📱 Memorize card mobile top 2 rows → 1 row (PR #19) — MemorizeVerseViewer optional leadingSlot prop · difficulty dropdown [초급 ⌄] + icon group on one row · old 2-A wrapper & divider removed · PC 1280px 2-row layout pixel-identical · card height 564.5 → 511.5px (−53.0px) · 0.0px Y-centre offset between dropdown & icons · /memorize 390×844 50/50 PASS · harness 94/94 PASS · typecheck 0 · build PASS 27/27",
+          "📅 Seasonal & ambient BGM monthly bottom captions + admin-only menu guard (PR #18) — ProfilePreferencesCard m01~m11 month copy, m12 kept · i18n home.m01~m11AmbientBgmDesc 55 keys (11 months × 5 languages) · seasonal·ambient rows rendered only when isAdmin (0 rows for non-admin/guest, behaviour & default ON kept) · harness 13/13 PASS · guest live 6/6 PASS · typecheck 0 · build PASS 27/27 · live 12/12 PASS",
           "🔤 Hard-coded font stacks cleaned + Japanese system protected (PR #17) — font-sans · font-serif → font-body · font-headline in 25 places across 8 files (0 left) · fontFamily.mono & code follow var(--dbt-app-font) (168 places) · Noto Sans JP protected for html[lang=ja] system · admin blessing-card canvas preview gets fontFamily · 35/35 PASS",
           "🎛️ Settings/menu Bold 700 scope expanded + SVG text exception (PR #16) — data-menu-bold=1 on 33 components (35 places) · body :not(svg *) + html[data-handwriting=1] svg { font-weight: 400 } keeps SVG text hierarchy · 83/83 PASS",
           "🔤 Handwriting fonts default Bold 700 app-wide + menu Bold (ported from TLD PR #39 · PR #15) — html[data-handwriting=1] makes the 6 handwriting fonts Bold 700 app-wide (font-synthesis: weight) · default font hierarchy kept · profile settings card & FontSelectModal always 700 · 34/34 PASS",
@@ -548,7 +554,7 @@
         },
         {
           "date": "12-23",
-          "count": 5
+          "count": 11
         }
       ],
       "goalProgress": {
@@ -1068,6 +1074,51 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1223-dbt-pr19-memorize-top-oneline",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "daily-bible-touch-60",
+      "title": {
+        "ko": "암송 카드 모바일 상단 2줄 → 1줄 통합 · 세로 −53.0px",
+        "en": "Memorize card top 2 rows → 1 row · 53px saved"
+      },
+      "detail": {
+        "ko": "Daily Bible Touch 60 PR #19(+374/−162 · 3파일 · 23:37 KST 머지) — MemorizeVerseViewer 선택적 leadingSlot prop(모바일 flex-nowrap 한 줄 · PC 기존 flex-wrap 툴바 유지) · MemorizeChallengeCard 모바일 난이도 드롭다운 [초급 ⌄] + Sheet를 leadingSlot으로 이동 · 기존 2-A 래퍼·구분선 제거 · 카드 높이 564.5 → 511.5px(−53.0px) · 난이도↔아이콘 centerY 오차 0.0px · PC 1280px 스크린샷 MD5 동일 · 실화면 /memorize 390×844 50/50 PASS · 하네스 94/94 PASS · typecheck 0 · build PASS 27/27 · main 커밋 928",
+        "en": "Daily Bible Touch 60 PR #19 (+374/−162 · 3 files · merged 23:37 KST) — MemorizeVerseViewer optional leadingSlot prop (mobile flex-nowrap single row · PC keeps flex-wrap toolbar) · MemorizeChallengeCard moves mobile difficulty dropdown [초급 ⌄] + Sheet into leadingSlot · old 2-A wrapper & divider removed · card height 564.5 → 511.5px (−53.0px) · 0.0px centerY offset between dropdown & icons · PC 1280px screenshots MD5-identical · live /memorize 390×844 50/50 PASS · harness 94/94 PASS · typecheck 0 · build PASS 27/27 · main commit 928"
+      },
+      "url": "https://dailybibletouch60.web.app/"
+    },
+    {
+      "id": "tl-1223-dbt-pr18-seasonal-caption-admin-guard",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "daily-bible-touch-60",
+      "title": {
+        "ko": "시즌 연출·엠비언트 BGM 월별 Caption · 관리자 전용 메뉴 가드",
+        "en": "Seasonal/ambient BGM monthly captions · admin-only guard"
+      },
+      "detail": {
+        "ko": "Daily Bible Touch 60 PR #18(+312/−13 · 4파일 · 23:03 KST 머지) — ProfilePreferencesCard 시즌 특별 연출·엠비언트 BGM 하단 Caption 월별 동적 전환(m12는 기존 성탄 문구 · m01~m11 월별 문구) · seasonalUx.ts descKey/defaultDesc 매핑 · i18n home.m01~m11AmbientBgmDesc 55키(11개월 × 5언어) · isAdmin일 때만 seasonal·ambient 행 렌더(비관리자·미로그인 DOM 0건 · 일반 성도 동작·기본값 ON 유지) · 게스트 실화면 6/6 PASS · 하네스 13/13 PASS · typecheck 0 · build PASS 27/27 · 라이브 12/12 PASS · main 커밋 928",
+        "en": "Daily Bible Touch 60 PR #18 (+312/−13 · 4 files · merged 23:03 KST) — ProfilePreferencesCard seasonal & ambient BGM bottom captions switch by month (m12 keeps Christmas copy · m01~m11 month copy) · seasonalUx.ts descKey/defaultDesc mapping · i18n home.m01~m11AmbientBgmDesc 55 keys (11 months × 5 languages) · seasonal·ambient rows rendered only when isAdmin (0 DOM rows for non-admin/guest · member behaviour & default ON kept) · guest live 6/6 PASS · harness 13/13 PASS · typecheck 0 · build PASS 27/27 · live 12/12 PASS · main commit 928"
+      },
+      "url": "https://dailybibletouch60.web.app/"
+    },
+    {
+      "id": "tl-1223-de-pr35-browse-clear",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "찾아보기 검색창 ✕ 지우기 버튼 · 즉시 초기화·전체 복원",
+        "en": "Browse search ✕ clear button · instant reset & full restore"
+      },
+      "detail": {
+        "ko": "Daily Express PR #35(+51/−0 · 3파일 · 22:29 KST 머지) — BrowseSheet #sheetBrowseClear(검색어 있을 때만 inline-flex · 36×36px · aria-label 검색 지우기 기존 i18n 키 재사용 · i18n 변경 0) · 탭 시 setQuery('')+setDebouncedQuery('') 즉시 전체 467개·카드 100 복원(22.7ms) · 입력창 포커스 유지 · .search-box-wrap relative · 입력 padding-right 52px(긴 검색어 74자 겹침 0px·간격 8px) · 대비 라이트 4.85:1 · 다크 6.12:1 · typecheck 0 · build PASS · 390×844 68/68 PASS(라이트 34·다크 34) · 라이브 20/20 PASS · main 커밋 277",
+        "en": "Daily Express PR #35 (+51/−0 · 3 files · merged 22:29 KST) — BrowseSheet #sheetBrowseClear (inline-flex only when query non-empty · 36×36px · aria-label reuses existing i18n key · 0 i18n changes) · tap runs setQuery('') + setDebouncedQuery('') and restores all 467 expressions & 100 cards instantly (22.7ms) · input focus kept · .search-box-wrap relative · input padding-right 52px (0px overlap with 74-char query · 8px gap) · contrast light 4.85:1 · dark 6.12:1 · typecheck 0 · build PASS · 390×844 68/68 PASS (light 34 · dark 34) · live 20/20 PASS · main commit 277"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1223-de-pr34-validate-storage",
       "date": "2026-12-23",
