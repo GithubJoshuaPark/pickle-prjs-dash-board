@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-23",
-      "commitsCount": 344,
+      "commitsCount": 348,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -31,6 +31,7 @@
       },
       "highlights": {
         "ko": [
+          "🗂 Firestore essays 복합 인덱스 2종 정의 + 라이브 READY(PR #34) — firebase/firestore.indexes.json 신규 · firebase.json firestore.indexes 등록 · 공개 목록 visibility ASC→date DESC→createdAt DESC · 내 비공개 목록 authorUid ASC→visibility ASC→date DESC→createdAt DESC · joshua-24f46 essays 인덱스 2종 READY(CICAgOjXh4EK · CICAgOjXh4EJ) · typecheck 0 · build PASS",
           "Headquarter 《세 줄 일기》 글 사진 Functions 3종·공개 범위 Callable(PR #26~#28) — uploadEssayImage · deleteEssayImages · onEssayDeleted · updateEssayImageVisibility(asia-northeast3 · 이메일 인증 가드 · 경로 서버 강제) · firebase/storage.rules essays/{uid}/{postId}/{fileName} allow write: if false 최종 잠금(클라이언트 직접 쓰기·수정·삭제 전면 차단) · 단위 테스트 36건 PASS",
           "자동 스탬프 Service Worker 도입(PR #30) — public/sw.js · vite.config.ts sw-cache-version 플러그인이 dist/sw.js CACHE_NAME 을 dashboard-sw-YYYYMMDD-HHmmss-shortSha 로 자동 주입 · activate 는 dashboard-sw-* 캐시만 정리(tld-* · daily-express-sw-* 보존) · 데이터 JSON·HTML Network-First / 정적 자산 Cache-First · CI 정규식 검증",
           "React 19 + Vite 6 + TypeScript 5.7 전환 — Step 1~5 컴포넌트·훅 이관 · 레거시 js/dashboard-app.js 삭제 · Vite 번들 /assets/index-*.js · deploy-pages.yml 2-job(build → deploy) Pages 배포",
@@ -44,6 +45,7 @@
           "더보기 메뉴 공유 복사 & 말랑한 PWA 아이콘 4종"
         ],
         "en": [
+          "🗂 Firestore essays composite indexes defined + live READY (PR #34) — new firebase/firestore.indexes.json · firebase.json registers firestore.indexes · public list visibility ASC → date DESC → createdAt DESC · own private list authorUid ASC → visibility ASC → date DESC → createdAt DESC · joshua-24f46 essays indexes READY (CICAgOjXh4EK · CICAgOjXh4EJ) · typecheck 0 · build PASS",
           "Headquarter essay-photo Functions & visibility callable (PR #26–#28) — uploadEssayImage · deleteEssayImages · onEssayDeleted · updateEssayImageVisibility (asia-northeast3 · verified-user guard · server-enforced path) · firebase/storage.rules essays/{uid}/{postId}/{fileName} allow write: if false final lock (all client create/update/delete blocked) · 36 unit tests PASS",
           "Auto-stamp Service Worker (PR #30) — public/sw.js · vite.config.ts sw-cache-version plugin injects dashboard-sw-YYYYMMDD-HHmmss-shortSha into dist/sw.js CACHE_NAME · activate clears only dashboard-sw-* caches (keeps tld-*, daily-express-sw-*) · Network-First data JSON & HTML, Cache-First static assets · CI regex check",
           "React 19 + Vite 6 + TypeScript 5.7 migration — Steps 1–5 components & hooks · legacy js/dashboard-app.js removed · Vite bundle /assets/index-*.js · deploy-pages.yml 2-job (build → deploy) Pages deploy",
@@ -115,7 +117,7 @@
         },
         {
           "date": "12-23",
-          "count": 2
+          "count": 6
         }
       ],
       "goalProgress": {
@@ -139,7 +141,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-23",
-      "commitsCount": 268,
+      "commitsCount": 273,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -150,6 +152,8 @@
       },
       "highlights": {
         "ko": [
+          "🗂 Git audio/ 학습 MP3 934개 추적 해제(P1-1 · PR #33) — en 318 · ja 616 git rm · flip-book.mp3 1개만 유지 · .gitignore audio/*.mp3·audio/ja/·!audio/flip-book.mp3 · build.py flip-book.mp3 만 검사 · sync_after_add.py Git 가드 + Firebase Storage 업로드 필수 · Storage 935객체 무변경 · build.py OK",
+          "📦 dist/ 학습 MP3 935→1 제외(P1-1 · PR #32) — RUNTIME_DIRS ['data','assets'] · dist/audio flip-book.mp3 1개만(12,480 B) · dist/ 23,836,625 B(971파일) → 5,379,425 B(37파일) −77.43% · ci-vite.yml dist MP3 정확히 1개 검증 · IndexedDB de_audio_cache_v1 → Firebase Storage 전용 재생 · 390×844 24/24 PASS",
           "📄 PDF 내보내기 안전 상한(P0-5 · PR #31 · i18n v15 238키) — MAX_PDF_ITEMS = 200 · 최대 74p(표지 1 + 목차 6 + 본문 67) · 잘림 시 파일명 daily-express-ja-200-ko.pdf · 표지·통계·머리글을 실제 포함 수/페이지로 표시 · pdfCappedToast warning 2줄 wrap 카드 · EN 159개 59p · JA 308→200개 74p 실측 · 27/27 + 4/4 PASS",
           "🐢 찾아보기 지연 인덱스(P0-6 · PR #29 · i18n v13 236키) — BrowseSheet 첫 오픈에만 인덱스 1회 빌드 · BROWSE_SEARCH_DEBOUNCE_MS = 120 · BROWSE_PAGE_SIZE = 100 + 더 보기 (+N) 알약 버튼(100→200→300→400→467) · 전체 건수 배지 유지 · 94/94 PASS",
           "⚡ 카탈로그 IndexedDB 이전(P0-1~P0-4 · PR #27 · i18n v12 235키) — de_catalog_cache_v1(object store catalog) · 레거시 localStorage 이중 쓰기 제거 + 구 캐시 1회 마이그레이션 · expressions.json JS 인라인·?url 삭제(dist 사본 3벌→1벌) · SW CORE_ASSETS 2.89MB→0.98MB(−66.0%) · JS gzip 238.7KB→143.6KB(−39.8%) · CatalogStateCard 로딩·재시도 · 66/66 PASS",
@@ -187,6 +191,8 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "🗂 Untrack 934 learning MP3s in git audio/ (P1-1 · PR #33) — en 318 · ja 616 git rm · only flip-book.mp3 kept · .gitignore audio/*.mp3 · audio/ja/ · !audio/flip-book.mp3 · build.py checks flip-book.mp3 only · sync_after_add.py git guard + Firebase Storage upload required · 935 Storage objects untouched · build.py OK",
+          "📦 dist/ learning MP3s 935 → 1 (P1-1 · PR #32) — RUNTIME_DIRS ['data','assets'] · dist/audio keeps flip-book.mp3 only (12,480 B) · dist/ 23,836,625 B (971 files) → 5,379,425 B (37 files) −77.43% · ci-vite.yml verifies exactly 1 dist MP3 · playback only via IndexedDB de_audio_cache_v1 → Firebase Storage · 390×844 24/24 PASS",
           "📄 PDF export safety cap (P0-5 · PR #31 · i18n v15, 238 keys) — MAX_PDF_ITEMS = 200 · up to 74p (cover 1 + TOC 6 + body 67) · truncated filename daily-express-ja-200-ko.pdf · cover, stats & headers show the actual included count/pages · pdfCappedToast warning 2-line wrap card · EN 159 → 59p · JA 308 → 200 items, 74p measured · 27/27 + 4/4 PASS",
           "🐢 Browse lazy index (P0-6 · PR #29 · i18n v13, 236 keys) — BrowseSheet builds its index once on first open · BROWSE_SEARCH_DEBOUNCE_MS = 120 · BROWSE_PAGE_SIZE = 100 + Show more (+N) pill button (100→200→300→400→467) · total count badge kept · 94/94 PASS",
           "⚡ Catalog moved to IndexedDB (P0-1–P0-4 · PR #27 · i18n v12, 235 keys) — de_catalog_cache_v1 (object store catalog) · legacy localStorage double write removed + one-time migration · expressions.json JS inline & ?url removed (3 copies → 1) · SW CORE_ASSETS 2.89 MB → 0.98 MB (−66.0%) · JS gzip 238.7 KB → 143.6 KB (−39.8%) · CatalogStateCard loading & retry · 66/66 PASS",
@@ -280,7 +286,7 @@
         },
         {
           "date": "12-23",
-          "count": 19
+          "count": 24
         }
       ],
       "goalProgress": {
@@ -564,7 +570,7 @@
       "visibility": "public",
       "createdAt": "2026-12-18",
       "updatedAt": "2026-12-23",
-      "commitsCount": 258,
+      "commitsCount": 264,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
@@ -575,6 +581,9 @@
       },
       "highlights": {
         "ko": [
+          "🛡️ QuotaExceededError 용량 초과 경고 토스트 + 긴 글 초안 IndexedDB 자동저장/복원(PR #49 · i18n v26 201키) — tld:storage-error · 15초 쿨다운 warning 토스트 · data-storage-error=quota · tld_draft_db drafts(new·edit:postId) 800ms 디바운스 · ConfirmDialog 이어 쓰기/버리기 · pendingImages Blob·local:// 토큰 연결 · 저장 성공 시 자동 삭제 · 33/33 + 16/16 PASS",
+          "🖼️ 《여백의 기록》 이미지 지연 로딩 + 재요청 0회 + content-visibility(PR #48) — IntersectionObserver(rootMargin 250px) · cardBgEntriesRef 로 더 보기 후 기존 카드 재요청·깜빡임 0 · object URL 정리 · 상세 loading=lazy · content-visibility: auto + contain-intrinsic-size: auto 168px · 모의 45건 28/28 · 모의 1,000건 21/21 PASS(초기 20카드 638ms · 49페이지 평균 60.9ms) · 실제 Firestore 스모크 13/13",
+          "⚡ 《여백의 기록》 essays 커서 페이지네이션 20건 + 이중 조회 제거(PR #47 · i18n v25 196키) — ESSAYS_PAGE_SIZE = 20 · startAfter 커서 · 더 보기 버튼 + sentinel IntersectionObserver(200px) · 로그인 복원 시 공개 쿼리 1회만 · 직링크 getDoc 단건 폴백 · 43/43 PASS · 실제 joshua-24f46 쿼리 200(failed-precondition 0)",
           "🖼️ 월간 회고 카드 대표 기록 줄바꿈 보존(PR #46) — wrapText 가 문단 분리 + 빈 줄('') 행 보존(끝 빈 줄만 제외) · 최대 6행 넘침 시 … 말줄임 · 단일 줄 324조합 기존과 픽셀 diff 0 · 87/87 PASS",
           "📅 캘린더 내보내기 다중 줄 보존(PR #45) — 제목은 첫 줄, 3번째 줄 2행 이후는 우선순위: 블록으로 DESCRIPTION·details 에 보존 · 미리보기 「첫 줄」 외 N줄 · icsEscape CRLF 통일 · foldIcsLine UTF-8 75옥텟 기준 RFC 5545 폴딩 · 174/174 PASS",
           "📝 오늘의 우선순위 배너 줄바꿈 보존(PR #44) — .pc-text white-space: pre-wrap · overflow-wrap: anywhere · -webkit-line-clamp: unset(2줄 클램프 해제) · 빈 줄 포함 3줄도 잘림 없이 · 이월(→)·removeCarriedText 무변경 · 142/142 PASS",
@@ -613,6 +622,9 @@
           "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle"
         ],
         "en": [
+          "🛡️ QuotaExceededError quota warning toast + long-post draft autosave/restore in IndexedDB (PR #49 · i18n v26, 201 keys) — tld:storage-error · 15s-cooldown warning toast · data-storage-error=quota · tld_draft_db drafts (new · edit:postId) 800ms debounce · ConfirmDialog restore/discard · pendingImages Blobs & local:// tokens · auto-delete after save · 33/33 + 16/16 PASS",
+          "🖼️ Blog image lazy loading + zero refetch + content-visibility (PR #48) — IntersectionObserver (rootMargin 250px) · cardBgEntriesRef prevents refetch/flicker after Show more · object URLs revoked · detail loading=lazy · content-visibility: auto + contain-intrinsic-size: auto 168px · 45-post mock 28/28 · 1,000-post mock 21/21 PASS (first 20 cards 638ms · 49 pages avg 60.9ms) · live Firestore smoke 13/13",
+          "⚡ Blog essays cursor pagination 20 + no double fetch (PR #47 · i18n v25, 196 keys) — ESSAYS_PAGE_SIZE = 20 · startAfter cursor · Show more button + sentinel IntersectionObserver (200px) · public query once on login restore · direct-link getDoc fallback · 43/43 PASS · live joshua-24f46 query 200 (0 failed-precondition)",
           "🖼️ Monthly review card keeps line breaks (PR #46) — wrapText splits paragraphs and keeps blank lines as rows (trailing blank dropped) · ellipsis at the 6-row cap · 324 single-line combos pixel-identical · 87/87 PASS",
           "📅 Calendar export keeps multi-line text (PR #45) — title keeps the first line; later lines of the 3rd line go into DESCRIPTION/details as a 우선순위: block · preview 「first line」 + N more · icsEscape normalizes CRLF · foldIcsLine folds at 75 UTF-8 octets per RFC 5545 · 174/174 PASS",
           "📝 Today's priority banner keeps line breaks (PR #44) — .pc-text white-space: pre-wrap · overflow-wrap: anywhere · -webkit-line-clamp: unset (2-line clamp removed) · 3 lines with a blank line show uncut · carry-over (→) & removeCarriedText unchanged · 142/142 PASS",
@@ -712,7 +724,7 @@
         },
         {
           "date": "12-23",
-          "count": 6
+          "count": 12
         }
       ]
     }
@@ -1052,6 +1064,96 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1223-tld-pr49-quota-draft",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "QuotaExceededError 경고 토스트 · 긴 글 초안 IndexedDB 자동저장·복원",
+        "en": "QuotaExceededError toast · long-post draft restore"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #49(i18n v26 201키) — localStorage QuotaExceededError 시 15초 쿨다운 warning 토스트(data-storage-error=quota) · tld_draft_db drafts(new · edit:postId) 800ms 디바운스 자동저장 · 재진입 ConfirmDialog 이어 쓰기/버리기 · pendingImages Blob·local:// 토큰 연결 · 저장 성공 시 자동 삭제 · 33/33 PASS + 3뷰 16/16 PASS · main 커밋 264",
+        "en": "Three Lines Diary PR #49 (i18n v26, 201 keys) — 15s-cooldown warning toast on localStorage QuotaExceededError (data-storage-error=quota) · tld_draft_db drafts (new · edit:postId) autosaved at 800ms debounce · ConfirmDialog restore/discard on re-entry · pendingImages Blobs & local:// tokens restored · auto-delete after save · 33/33 PASS + 3-view 16/16 PASS · main commit 264"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1223-tld-pr48-lazy-images",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "《여백의 기록》 이미지 지연 로딩 · 재요청 0회 · content-visibility 가속",
+        "en": "Blog image lazy loading · 0 refetch · content-visibility"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #48 — IntersectionObserver(rootMargin 250px · threshold 0.01)로 화면 가까운 카드만 대표 이미지 로드 · cardBgEntriesRef 로 더 보기 후 기존 카드 재요청·깜빡임 0 · object URL 정리(누수 0) · 상세 이미지 loading=lazy · content-visibility: auto + contain-intrinsic-size: auto 168px · 모의 45건 28/28 PASS · 모의 1,000건 벤치마크 21/21 PASS(초기 20카드 638ms · 확장 49페이지 평균 60.9ms · 재요청 0) · 실제 Firestore 읽기 스모크 13/13 PASS · main 커밋 264",
+        "en": "Three Lines Diary PR #48 — IntersectionObserver (rootMargin 250px · threshold 0.01) loads card images near the viewport only · cardBgEntriesRef keeps loaded cards from refetching or flickering after Show more · object URLs revoked (no leaks) · detail images loading=lazy · content-visibility: auto + contain-intrinsic-size: auto 168px · 45-post mock 28/28 PASS · 1,000-post mock benchmark 21/21 PASS (first 20 cards 638ms · 49 expansion pages avg 60.9ms · 0 refetch) · live read-only Firestore smoke 13/13 PASS · main commit 264"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1223-tld-pr47-essays-pagination",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "《여백의 기록》 essays 커서 페이지네이션 20건 · 이중 조회 제거 · 더 보기",
+        "en": "Blog essays cursor pagination 20 · no double fetch"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #47(i18n v25 196키) — ESSAYS_PAGE_SIZE = 20 · 공개 visibility==public + orderBy date desc·createdAt desc + limit 20 · 비공개 authorUid==uid 쿼리 · startAfter 커서 · 더 보기 버튼 + sentinel IntersectionObserver(rootMargin 200px) · 로그인 복원 시 공개 목록 이중 조회 0 · 직링크 첫 페이지 밖 글 getDoc 단건 폴백 · 43/43 PASS · 실제 joshua-24f46 쿼리 200(failed-precondition 0) · main 커밋 264",
+        "en": "Three Lines Diary PR #47 (i18n v25, 196 keys) — ESSAYS_PAGE_SIZE = 20 · public query visibility==public + orderBy date desc, createdAt desc + limit 20 · private query authorUid==uid · startAfter cursor · Show more button + sentinel IntersectionObserver (rootMargin 200px) · no duplicate public fetch on login restore · direct-link out-of-page post falls back to getDoc · 43/43 PASS · live joshua-24f46 query 200 (0 failed-precondition) · main commit 264"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1223-dash-pr34-essays-indexes",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "Firestore essays 복합 인덱스 2종 정의 · 라이브 READY 확인",
+        "en": "Firestore essays composite indexes defined · live READY"
+      },
+      "detail": {
+        "ko": "Dashboard PR #34 — firebase/firestore.indexes.json 신규 · firebase.json firestore.indexes 등록 · 공개 목록(visibility ASC → date DESC → createdAt DESC) · 내 비공개 목록(authorUid ASC → visibility ASC → date DESC → createdAt DESC) · 라이브 joshua-24f46 essays 인덱스 2종 READY(CICAgOjXh4EK · CICAgOjXh4EJ) · 서비스 계정 생성 403 은 소유자 CLI 배포로 해소 · typecheck 0 · build PASS · main 커밋 348",
+        "en": "Dashboard PR #34 — new firebase/firestore.indexes.json · firebase.json registers firestore.indexes · public list (visibility ASC → date DESC → createdAt DESC) · own private list (authorUid ASC → visibility ASC → date DESC → createdAt DESC) · live joshua-24f46 essays indexes READY (CICAgOjXh4EK · CICAgOjXh4EJ) · service-account create 403 resolved by owner CLI deploy · typecheck 0 · build PASS · main commit 348"
+      },
+      "url": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/"
+    },
+    {
+      "id": "tl-1223-de-pr33-audio-untrack",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "Git audio/ 학습 MP3 934개 추적 해제 · .gitignore · Storage 전용 가드",
+        "en": "Untrack 934 learning MP3s · .gitignore · Storage-only guard"
+      },
+      "detail": {
+        "ko": "Daily Express PR #33(P1-1 · 942파일 +141/−56) — audio/ 학습 MP3 934개(en 318 · ja 616) git rm · audio/flip-book.mp3 1개만 유지 · .gitignore audio/*.mp3 · audio/ja/ · !audio/flip-book.mp3 · build.py 는 flip-book.mp3 만 검사 · sync_after_add.py Git 가드 + Firebase Storage 동기화 필수 · git ls-files audio 1개 · Storage 객체 935개 무변경 · typecheck 0 · build PASS · build.py OK · main 커밋 273",
+        "en": "Daily Express PR #33 (P1-1 · 942 files +141/−56) — git rm 934 learning MP3s (en 318 · ja 616) · only audio/flip-book.mp3 kept · .gitignore audio/*.mp3 · audio/ja/ · !audio/flip-book.mp3 · build.py checks flip-book.mp3 only · sync_after_add.py git guard + Firebase Storage sync required · git ls-files audio = 1 · 935 Storage objects untouched · typecheck 0 · build PASS · build.py OK · main commit 273"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1223-de-pr32-dist-mp3",
+      "date": "2026-12-23",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "dist/ 학습 MP3 935→1 제외 · 배포 크기 −77.4% · Firebase Storage 전용",
+        "en": "dist/ learning MP3s 935 → 1 · −77.4% deploy size"
+      },
+      "detail": {
+        "ko": "Daily Express PR #32(P1-1) — RUNTIME_DIRS ['data','assets'] · dist/audio 는 flip-book.mp3 1개(12,480 B)만 · dist/ 23,836,625 B(971파일) → 5,379,425 B(37파일) −18,457,200 B(−77.43%) · ci-vite.yml dist MP3 정확히 1개(flip-book.mp3) 검증 · 재생은 IndexedDB de_audio_cache_v1 → Firebase Storage daily-express/audio/** 경로만 · 390×844 24/24 PASS(EN·JA Storage 200 · 동일 오리진 MP3 요청 0) · main 커밋 273",
+        "en": "Daily Express PR #32 (P1-1) — RUNTIME_DIRS ['data','assets'] · dist/audio keeps flip-book.mp3 only (12,480 B) · dist/ 23,836,625 B (971 files) → 5,379,425 B (37 files), −18,457,200 B (−77.43%) · ci-vite.yml verifies exactly 1 dist MP3 (flip-book.mp3) · playback only via IndexedDB de_audio_cache_v1 → Firebase Storage daily-express/audio/** · 390×844 24/24 PASS (EN & JA Storage 200 · 0 same-origin MP3 requests) · main commit 273"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1223-de-pr31-pdf-cap",
       "date": "2026-12-23",
