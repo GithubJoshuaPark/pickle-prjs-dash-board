@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-24",
-      "commitsCount": 356,
+      "commitsCount": 358,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -121,7 +121,7 @@
         },
         {
           "date": "12-24",
-          "count": 3
+          "count": 5
         }
       ],
       "goalProgress": {
@@ -145,7 +145,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-24",
-      "commitsCount": 278,
+      "commitsCount": 280,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -156,6 +156,7 @@
       },
       "highlights": {
         "ko": [
+          "🃏 3D 카드 거울상 비침·검은 GPU 영역 제거(PR #36) — .face 불투명 면 backdrop-filter 제거(WebKit backface-visibility·preserve-3d 보존) · 중복 overflow-y·-webkit-overflow-scrolling 제거 · ::before/::after 밴드 모서리 27px · 앞 rotateY(0deg)·뒤 rotateY(180deg) translateZ(±1px) Z 분리 · 비활성 면 visibility hidden(90° 0.21s · reduced-motion 0.05s) · 다크 배경 #171c24 · FlashCard endDrag rotateY(0deg) 키프레임 · i18n 변경 0 · typecheck 0 · build PASS · 390×844 로컬 90/90 · 라이브 35/35 PASS · SW daily-express-sw-20261224-012146-1f40f09",
           "요 1:12 말씀 표현 4개 확장 — Have the right to · Believe in someone(EN 160~161) · 受け入れる · 力を与える(JA 309~310) · 총 471표현(EN 161·JA 310) · 신경망 MP3 942개 · Firestore·Storage 동기화 · 자동 스탬프 SW",
           "✕ 찾아보기 검색창 지우기 버튼(PR #35) — BrowseSheet #sheetBrowseClear · 검색어 있을 때만 표시(36×36px · aria-label 검색 지우기 · 기존 i18n 키 재사용 · i18n 변경 0) · 탭 시 setQuery('')+setDebouncedQuery('') 디바운스 대기 없이 즉시 전체 467개 복원(22.7ms) · 입력창 포커스 유지 · 입력 padding-right 52px(긴 검색어 겹침 0px) · 대비 라이트 4.85:1 · 다크 6.12:1 · typecheck 0 · build PASS · 390×844 68/68 PASS · 라이브 20/20 PASS",
           "🧪 validate_deck.py Storage 전용 정비(PR #34) — --audio-mode {storage,local,skip} 기본 storage · Firebase Storage daily-express/audio/ 객체 935개 1회 일괄 조회 · Storage MP3 934/934 PASS(EN 318/318 · JA 616/616 · 누락 0 · 0바이트 0) · 자격 증명 없으면 공개 list API 존재만 확인 + WARN · 네트워크 실패 rc 2 · sync_after_add.py 업로드 전 local·업로드 후 storage 검증 · 467표현 · typecheck 0 · build PASS · 라이브 10/10 PASS",
@@ -197,6 +198,7 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "🃏 3D card mirror ghosting & black GPU tile removed (PR #36) — dropped backdrop-filter on opaque .face (keeps WebKit backface-visibility & preserve-3d) · removed duplicate overflow-y & -webkit-overflow-scrolling · ::before/::after band radius 27px · front rotateY(0deg) / back rotateY(180deg) translateZ(±1px) Z separation · inactive face visibility hidden (90° at 0.21s · reduced-motion 0.05s) · dark bg #171c24 · FlashCard endDrag rotateY(0deg) keyframe · 0 i18n changes · typecheck 0 · build PASS · 390×844 local 90/90 · live 35/35 PASS · SW daily-express-sw-20261224-012146-1f40f09",
           "John 1:12 expressions +4 — Have the right to · Believe in someone (EN 160–161) · 受け入れる · 力を与える (JA 309–310) · 471 total (EN 161·JA 310) · 942 neural MP3s · Firestore & Storage sync · auto-stamped SW",
           "✕ Browse search clear button (PR #35) — BrowseSheet #sheetBrowseClear · shown only when query is non-empty (36×36px · aria-label reuses existing i18n key · 0 i18n changes) · tap runs setQuery('') + setDebouncedQuery('') and restores all 467 expressions instantly (22.7ms) keeping input focus · input padding-right 52px (0px overlap with long queries) · contrast light 4.85:1 · dark 6.12:1 · typecheck 0 · build PASS · 390×844 68/68 PASS · live 20/20 PASS",
           "🧪 validate_deck.py Storage-only overhaul (PR #34) — --audio-mode {storage,local,skip}, default storage · one bulk list of 935 Firebase Storage daily-express/audio/ objects · Storage MP3 934/934 PASS (EN 318/318 · JA 616/616 · 0 missing · 0 zero-byte) · without credentials falls back to public list API and WARNs · network failure rc 2 · sync_after_add.py validates local before upload and storage after · 467 expressions · typecheck 0 · build PASS · live 10/10 PASS",
@@ -298,7 +300,7 @@
         },
         {
           "date": "12-24",
-          "count": 1
+          "count": 3
         }
       ],
       "goalProgress": {
@@ -1135,6 +1137,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1224-dee-pr36-flashcard-3d-fix",
+      "date": "2026-12-24",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "3D 카드 거울상 비침 · 검은 GPU 영역 제거",
+        "en": "3D card ghosting · black GPU tile fix"
+      },
+      "detail": {
+        "ko": "Daily Express PR #36(+28/−9 · 2파일 · 10:21 KST 머지 · 1f40f09) — .face 불투명 면 backdrop-filter 제거(WebKit backface-visibility·preserve-3d 보존) · 중복 overflow-y·-webkit-overflow-scrolling 제거 · ::before/::after 상·하단 밴드 27px · 앞 rotateY(0deg)·뒤 rotateY(180deg) translateZ(±1px) Z 분리 · 비활성 면 visibility hidden(90° 중간점 0.21s · reduced-motion 0.05s) · 다크 배경 #171c24 · FlashCard endDrag rotateY(0deg) 키프레임 · i18n·expressions·audio 변경 0 · typecheck 0 · build PASS · 로컬 Chromium 90/90 · 라이브 35/35 PASS · SW daily-express-sw-20261224-012146-1f40f09 · main 커밋 280",
+        "en": "Daily Express PR #36 (+28/−9 · 2 files · merged 10:21 KST · 1f40f09) — removed backdrop-filter from opaque .face (keeps WebKit backface-visibility & preserve-3d) · removed duplicate overflow-y & -webkit-overflow-scrolling · ::before/::after top/bottom bands radius 27px · front rotateY(0deg) / back rotateY(180deg) translateZ(±1px) Z separation · inactive face visibility hidden (90° midpoint 0.21s · reduced-motion 0.05s) · dark bg #171c24 · FlashCard endDrag rotateY(0deg) keyframe · 0 changes to i18n, expressions, audio · typecheck 0 · build PASS · local Chromium 90/90 · live 35/35 PASS · SW daily-express-sw-20261224-012146-1f40f09 · main commit 280"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1224-tld-pr59-diary-firefly-emoji",
       "date": "2026-12-24",
