@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-24",
+    "updatedAt": "2026-12-25",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-24",
-      "commitsCount": 372,
+      "commitsCount": 374,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -144,18 +144,19 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-24",
-      "commitsCount": 298,
+      "updatedAt": "2026-12-25",
+      "commitsCount": 299,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "React 19 + Vite 6 + TS 5.7 · 영어 161 · 일본어 310 · MP3 942",
-        "en": "React 19 + Vite 6 + TS 5.7 · EN 161 · JA 310 · MP3 942"
+        "ko": "React 19 + Vite 6 + TS 5.7 · 영어 163 · 일본어 312 · MP3 950",
+        "en": "React 19 + Vite 6 + TS 5.7 · EN 163 · JA 312 · MP3 950"
       },
       "highlights": {
         "ko": [
+          "계 3:20 말씀 표현 4개 확장 — Answer the door · Have someone over (for a meal)(EN 162~163) · 声をかける · 食卓を囲む(JA 311~312) · 총 475표현(EN 163·JA 312) · 신경망 MP3 950개 · Firestore·Storage 동기화 · 자동 스탬프 SW",
           "🎨 카드 학습 상태 색 연동 — 본 것(Red) / 암송(Blue)(PR #45) — #cardFlipper data-study-status(known > seen > new) · --status-seen-ink / --status-known-ink 단일 소스(라이트 #be123c / #1d4ed8 · 다크 #fda4af / #93c5fd) · 앞면 표현 제목(#frontExpr) · 뒷면 예문(#backExample) 2곳만 상태 색 · PR #44 헤더 진도 라벨도 같은 변수로 통합 · ✓ 토글 즉시 리로드 없이 전환 · AA 6.14~9.48:1 · i18n 변경 0 · typecheck 0 · build PASS · Playwright 98/98 PASS · Deploy 51563855114 success · SW daily-express-sw-20261224-101727-8ee5117",
           "🎨 진도 막대 인라인 색상 라벨(본 것 Red / 암송 Blue) + i18n v16(PR #44) — StudyProgressBars 각 행 [라벨][막대 트랙][카운트] 그리드 · .card-progress-label(data-fs-lock=1) 막대 왼쪽 인라인 · 새 전용 키 progressSeen(ko 본 것 · en Seen · ja 見た · 라이트 #be123c · 다크 #fda4af) · progressKnown(ko 암송 · en Known · ja 暗記 · 라이트 #1d4ed8 · 다크 #93c5fd) · 기존 seenUnit·knownUnit 값·참조 보존 · aria-label 본 것 72/161 · 암송 24/161 · 라벨 칸 34px 고정 두 막대 트랙 시작 X 69.91/69.91(deltaX 0.00px) · 헤더 밴드 rect·36px ::before·뒷면 #backScroll 37.02px 불변(PR #43 기준 0.00px) · AA 5.41~8.65:1 · i18n v16 240키 ko/en/ja(3언어 각 238→240 · RTDB PUT 200 25,995B · GET 200) · src/components/FlashCard.tsx +14/−6 · src/styles/daily-express.css +32/−3 · data/daily-english-express_i18n.json +8/−2 · typecheck 0 · build PASS · 122/122 PASS(라이브 33/33 PASS) · PR CI 51553339025 success · Deploy 51553710841 success · dev CI 51553901432 success · SW daily-express-sw-20261224-090904-1bf3b72",
           "🧹 하단 복사 버튼 제거·5열 그리드 1:2:1 확장 + 뒷면 헤더 비침 수정(PR #43) — #dockCopyBtn 제거(예문 상자 #btnCopyExample 유지) · .dock-row 5열 그리드 42px/1fr/2fr/1fr/42px(390px 61.5/123/61.5 · 360px 54/108/54 · gap 7px · ≤420px 6px) · .btn-dock-copy CSS 3블록 제거 · .face-back padding-top 12→36px(36px 헤더 밴드 아래 클립 · scrollTopFromCardTop 37.02px) · .back-scroll padding-top 4px · .expr-title margin-top 28→0 · ::before/::after 불투명 #e3f1ee/#1b3835 · 헤더 밴드 픽셀 diff 0px · PR #36 제약 유지(backdrop-filter none · overflow visible) · src/components/FlashCard.tsx +1/−51 · src/styles/daily-express.css +28/−42 · i18n 변경 0 · typecheck 0 · build PASS · 390×844 32/33 PASS · Deploy 51547666416 success · SW daily-express-sw-20261224-084056-1bf3b72",
@@ -166,7 +167,6 @@
           "📜 뒷면 예문 자동 부드러운 스크롤(PR #38) — 플립 후 460ms 뒤 #backScroll 안 #exampleBox 잘림 시 최소 부드러운 스크롤(아래 여백 16px · 예문 위쪽 우선 보존) · 잘림 판정 clientHeight+4 · 짧은 카드는 scrollTop 0 유지 · touchstart·wheel·pointerdown·수동 scroll 1px↑·앞면 복귀·카드/언어 전환·언마운트 시 즉시 취소 · prefers-reduced-motion 즉시 auto · src/components/FlashCard.tsx +51/−0 · i18n 변경 0 · typecheck 0 · build PASS · 로컬 390×844 61/61 PASS · 라이브 13/13 PASS · SW daily-express-sw-20261224-031702-fea5239",
           "⚡ 앞면 듣기 완료 → 토스트 → 450ms 자동 플립(PR #37) — handlePlayComplete 토스트·팡파레 로직 무변경 · 최신 ref 4종(flippedRef·currentItemIdRef·keyboardActiveRef·handleFlipRef) · 가드 4종(앞면·kind 'e'·같은 카드·모달/시트 없음)을 예약·콜백 양쪽 재확인 · flipped·currentItemId·keyboardActive·언마운트 시 clearAutoFlip · 수동 handleFlip 경로 재사용 · src/App.tsx +49/−3 · i18n 변경 0 · typecheck 0 · build PASS · 390×844 103/103 PASS · SW daily-express-sw-20261224-030353-eb49792",
           "🃏 3D 카드 거울상 비침·검은 GPU 영역 제거(PR #36) — .face 불투명 면 backdrop-filter 제거(WebKit backface-visibility·preserve-3d 보존) · 중복 overflow-y·-webkit-overflow-scrolling 제거 · ::before/::after 밴드 모서리 27px · 앞 rotateY(0deg)·뒤 rotateY(180deg) translateZ(±1px) Z 분리 · 비활성 면 visibility hidden(90° 0.21s · reduced-motion 0.05s) · 다크 배경 #171c24 · FlashCard endDrag rotateY(0deg) 키프레임 · i18n 변경 0 · typecheck 0 · build PASS · 390×844 로컬 90/90 · 라이브 35/35 PASS · SW daily-express-sw-20261224-012146-1f40f09",
-          "요 1:12 말씀 표현 4개 확장 — Have the right to · Believe in someone(EN 160~161) · 受け入れる · 力を与える(JA 309~310) · 총 471표현(EN 161·JA 310) · 신경망 MP3 942개 · Firestore·Storage 동기화 · 자동 스탬프 SW",
           "✕ 찾아보기 검색창 지우기 버튼(PR #35) — BrowseSheet #sheetBrowseClear · 검색어 있을 때만 표시(36×36px · aria-label 검색 지우기 · 기존 i18n 키 재사용 · i18n 변경 0) · 탭 시 setQuery('')+setDebouncedQuery('') 디바운스 대기 없이 즉시 전체 467개 복원(22.7ms) · 입력창 포커스 유지 · 입력 padding-right 52px(긴 검색어 겹침 0px) · 대비 라이트 4.85:1 · 다크 6.12:1 · typecheck 0 · build PASS · 390×844 68/68 PASS · 라이브 20/20 PASS",
           "🧪 validate_deck.py Storage 전용 정비(PR #34) — --audio-mode {storage,local,skip} 기본 storage · Firebase Storage daily-express/audio/ 객체 935개 1회 일괄 조회 · Storage MP3 934/934 PASS(EN 318/318 · JA 616/616 · 누락 0 · 0바이트 0) · 자격 증명 없으면 공개 list API 존재만 확인 + WARN · 네트워크 실패 rc 2 · sync_after_add.py 업로드 전 local·업로드 후 storage 검증 · 467표현 · typecheck 0 · build PASS · 라이브 10/10 PASS",
           "🗂 Git audio/ 학습 MP3 934개 추적 해제(P1-1 · PR #33) — en 318 · ja 616 git rm · flip-book.mp3 1개만 유지 · .gitignore audio/*.mp3·audio/ja/·!audio/flip-book.mp3 · build.py flip-book.mp3 만 검사 · sync_after_add.py Git 가드 + Firebase Storage 업로드 필수 · Storage 935객체 무변경 · build.py OK",
@@ -207,6 +207,7 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "Revelation 3:20 expressions +4 — Answer the door · Have someone over (for a meal) (EN 162–163) · 声をかける · 食卓を囲む (JA 311–312) · 475 total (EN 163·JA 312) · 950 neural MP3s · Firestore & Storage sync · auto-stamped SW",
           "🎨 Card study-status text colours — Seen (Red) / Known (Blue) (PR #45) — #cardFlipper data-study-status (known > seen > new) · --status-seen-ink / --status-known-ink single source (light #be123c / #1d4ed8 · dark #fda4af / #93c5fd) · only front expression title (#frontExpr) and back example (#backExample) recoloured · PR #44 header progress labels share the same variables · ✓ toggle updates instantly without reload · AA 6.14–9.48:1 · 0 i18n changes · typecheck 0 · build PASS · Playwright 98/98 PASS · Deploy 51563855114 success · SW daily-express-sw-20261224-101727-8ee5117",
           "🎨 Progress bar inline colour labels (Seen Red / Known Blue) + i18n v16 (PR #44) — each StudyProgressBars row is a [label][track][count] grid with .card-progress-label (data-fs-lock=1) inline left of the bar · new dedicated keys progressSeen (ko 본 것 · en Seen · ja 見た · light #be123c · dark #fda4af) · progressKnown (ko 암송 · en Known · ja 暗記 · light #1d4ed8 · dark #93c5fd) · existing seenUnit/knownUnit values & references kept · aria-label Seen 72/161 · Known 24/161 · 34px fixed label column, both tracks start at X 69.91/69.91 (deltaX 0.00px) · header band rect, 36px ::before and back #backScroll 37.02px unchanged (0.00px vs PR #43) · AA 5.41–8.65:1 · i18n v16 240 keys ko/en/ja (238→240 each · RTDB PUT 200 25,995 B · GET 200) · src/components/FlashCard.tsx +14/−6 · src/styles/daily-express.css +32/−3 · data/daily-english-express_i18n.json +8/−2 · typecheck 0 · build PASS · 122/122 PASS (live 33/33 PASS) · PR CI 51553339025 success · Deploy 51553710841 success · dev CI 51553901432 success · SW daily-express-sw-20261224-090904-1bf3b72",
           "🧹 Dock copy button removed · 5-column 1:2:1 dock + back header bleed fix (PR #43) — #dockCopyBtn removed (#btnCopyExample kept) · .dock-row 5-col grid 42px/1fr/2fr/1fr/42px (390px 61.5/123/61.5 · 360px 54/108/54 · 7px gap · ≤420px 6px) · .btn-dock-copy CSS blocks removed · .face-back padding-top 12→36px (clipped under 36px header band · scrollTopFromCardTop 37.02px) · .back-scroll padding-top 4px · .expr-title margin-top 28→0 · opaque ::before/::after #e3f1ee/#1b3835 · header band pixel diff 0px · PR #36 constraints kept (backdrop-filter none · overflow visible) · src/components/FlashCard.tsx +1/−51 · src/styles/daily-express.css +28/−42 · 0 i18n changes · typecheck 0 · build PASS · 390×844 32/33 PASS · Deploy 51547666416 success · SW daily-express-sw-20261224-084056-1bf3b72",
@@ -217,7 +218,6 @@
           "📜 Back-face example auto smooth scroll (PR #38) — 460ms after flip, minimal smooth scroll of #backScroll when #exampleBox is clipped (16px bottom gap · keeps example header on top if taller) · clipping check clientHeight+4 · short cards keep scrollTop 0 · cancels immediately on touchstart, wheel, pointerdown, manual scroll >1px, flip to front, card/lang change, unmount · prefers-reduced-motion scrolls at once with auto · src/components/FlashCard.tsx +51/−0 · 0 i18n changes · typecheck 0 · build PASS · local 390×844 61/61 PASS · live 13/13 PASS · SW daily-express-sw-20261224-031702-fea5239",
           "⚡ Front listen complete → toast → 450ms auto flip (PR #37) — handlePlayComplete toast & fanfare logic untouched · 4 latest refs (flippedRef, currentItemIdRef, keyboardActiveRef, handleFlipRef) · 4 guards (front face, kind 'e', same card, no modal/sheet) re-checked at schedule and callback · clearAutoFlip on flipped, currentItemId, keyboardActive, unmount · reuses manual handleFlip path · src/App.tsx +49/−3 · 0 i18n changes · typecheck 0 · build PASS · 390×844 103/103 PASS · SW daily-express-sw-20261224-030353-eb49792",
           "🃏 3D card mirror ghosting & black GPU tile removed (PR #36) — dropped backdrop-filter on opaque .face (keeps WebKit backface-visibility & preserve-3d) · removed duplicate overflow-y & -webkit-overflow-scrolling · ::before/::after band radius 27px · front rotateY(0deg) / back rotateY(180deg) translateZ(±1px) Z separation · inactive face visibility hidden (90° at 0.21s · reduced-motion 0.05s) · dark bg #171c24 · FlashCard endDrag rotateY(0deg) keyframe · 0 i18n changes · typecheck 0 · build PASS · 390×844 local 90/90 · live 35/35 PASS · SW daily-express-sw-20261224-012146-1f40f09",
-          "John 1:12 expressions +4 — Have the right to · Believe in someone (EN 160–161) · 受け入れる · 力を与える (JA 309–310) · 471 total (EN 161·JA 310) · 942 neural MP3s · Firestore & Storage sync · auto-stamped SW",
           "✕ Browse search clear button (PR #35) — BrowseSheet #sheetBrowseClear · shown only when query is non-empty (36×36px · aria-label reuses existing i18n key · 0 i18n changes) · tap runs setQuery('') + setDebouncedQuery('') and restores all 467 expressions instantly (22.7ms) keeping input focus · input padding-right 52px (0px overlap with long queries) · contrast light 4.85:1 · dark 6.12:1 · typecheck 0 · build PASS · 390×844 68/68 PASS · live 20/20 PASS",
           "🧪 validate_deck.py Storage-only overhaul (PR #34) — --audio-mode {storage,local,skip}, default storage · one bulk list of 935 Firebase Storage daily-express/audio/ objects · Storage MP3 934/934 PASS (EN 318/318 · JA 616/616 · 0 missing · 0 zero-byte) · without credentials falls back to public list API and WARNs · network failure rc 2 · sync_after_add.py validates local before upload and storage after · 467 expressions · typecheck 0 · build PASS · live 10/10 PASS",
           "🗂 Untrack 934 learning MP3s in git audio/ (P1-1 · PR #33) — en 318 · ja 616 git rm · only flip-book.mp3 kept · .gitignore audio/*.mp3 · audio/ja/ · !audio/flip-book.mp3 · build.py checks flip-book.mp3 only · sync_after_add.py git guard + Firebase Storage upload required · 935 Storage objects untouched · build.py OK",
@@ -266,7 +266,7 @@
           "Chinese (🇨🇳) deck & Pinyin expansion with ZH neural audio"
         ]
       },
-      "lastUpdated": "2026-12-24",
+      "lastUpdated": "2026-12-25",
       "tags": [
         "daily-english-express",
         "DailyEnglishExpress"
@@ -319,6 +319,10 @@
         {
           "date": "12-24",
           "count": 21
+        },
+        {
+          "date": "12-25",
+          "count": 1
         }
       ],
       "goalProgress": {
@@ -326,7 +330,7 @@
           "ko": "핵심 표현 1,000개 1차 목표",
           "en": "1,000 Expressions Goal (Phase 1)"
         },
-        "current": 471,
+        "current": 475,
         "target": 1000,
         "unit": {
           "ko": "개",
@@ -819,6 +823,29 @@
   ],
   "learning": [
     {
+      "id": "lrn-1225-bible-rev-3-20",
+      "date": "2026-12-25",
+      "categoryKey": "bible",
+      "category": {
+        "ko": "말씀 · 묵상",
+        "en": "Bible & Faith"
+      },
+      "title": {
+        "ko": "요한계시록 3:20 · 그리스도를 모셔야 함 묵상",
+        "en": "Revelation 3:20 · Must Receive Christ"
+      },
+      "tags": [
+        "요한계시록 3:20",
+        "가스펠 MP3",
+        "일상 어휘 4건",
+        "영어 묵상"
+      ],
+      "detail": {
+        "ko": "볼지어다 내가 문밖에 서서 두드리노니 · 그리스도를 모셔야 함 · 가스펠 MP3 · 일상 표현 4건",
+        "en": "Here I am! I stand at the door and knock · Must Receive Christ · Gospel MP3 · 4 daily phrases"
+      }
+    },
+    {
       "id": "lrn-1224-bible-john-1-12",
       "date": "2026-12-24",
       "categoryKey": "bible",
@@ -1175,6 +1202,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1225-bible-rev-3-20",
+      "date": "2026-12-25",
+      "category": "learning",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "계 3:20 아침 말씀 · 일상 표현 4건 추가",
+        "en": "Revelation 3:20 Devotion & 4 Daily Phrases"
+      },
+      "detail": {
+        "ko": "Daily Express — 그리스도를 모셔야 함(계 3:20) · 성탄절 아침 어쿠스틱 발라드 가스펠 MP3(2:00) · 새 자켓 · 1024×1024 리릭 비디오(1:56) · 영어 2건(Answer the door · Have someone over (for a meal))·일본어 2건(声をかける · 食卓を囲む) · 총 475표현(EN 163·JA 312) · 신규 신경망 MP3 8개 → 950개(EN 326·JA 624) · Firestore expressions/meta·track_en·track_ja(475·163·312) + Storage 동기화(신규 8개 HTTP 200 · 원격 객체 951) · main 직접 커밋 e0c2ff3(Deploy run 51675564111 success · SW daily-express-sw-20261224-220820-e0c2ff3) · dev 동기화 0/0 · main 커밋 299",
+        "en": "Daily Express — Revelation 3:20 (Must Receive Christ) · Christmas morning acoustic ballad Gospel MP3 (2:00) · new jacket · 1024×1024 lyric video (1:56) · +2 EN (Answer the door · Have someone over (for a meal)) & +2 JA (声をかける · 食卓を囲む) · 475 total (EN 163·JA 312) · +8 neural MP3s → 950 (EN 326·JA 624) · Firestore expressions/meta, track_en & track_ja synced (475·163·312) + Storage (8 new HTTP 200 · 951 remote objects) · direct main commit e0c2ff3 (Deploy run 51675564111 success · SW daily-express-sw-20261224-220820-e0c2ff3) · dev synced 0/0 · main commit 299"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1224-tld-pr67-lexical-emoji-decorate-typingpulse",
       "date": "2026-12-24",
