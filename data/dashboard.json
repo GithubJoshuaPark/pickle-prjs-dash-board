@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-24",
-      "commitsCount": 370,
+      "commitsCount": 372,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -121,7 +121,7 @@
         },
         {
           "date": "12-24",
-          "count": 17
+          "count": 19
         }
       ],
       "goalProgress": {
@@ -145,7 +145,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-24",
-      "commitsCount": 296,
+      "commitsCount": 298,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -156,6 +156,7 @@
       },
       "highlights": {
         "ko": [
+          "🎨 카드 학습 상태 색 연동 — 본 것(Red) / 암송(Blue)(PR #45) — #cardFlipper data-study-status(known > seen > new) · --status-seen-ink / --status-known-ink 단일 소스(라이트 #be123c / #1d4ed8 · 다크 #fda4af / #93c5fd) · 앞면 표현 제목(#frontExpr) · 뒷면 예문(#backExample) 2곳만 상태 색 · PR #44 헤더 진도 라벨도 같은 변수로 통합 · ✓ 토글 즉시 리로드 없이 전환 · AA 6.14~9.48:1 · i18n 변경 0 · typecheck 0 · build PASS · Playwright 98/98 PASS · Deploy 51563855114 success · SW daily-express-sw-20261224-101727-8ee5117",
           "🎨 진도 막대 인라인 색상 라벨(본 것 Red / 암송 Blue) + i18n v16(PR #44) — StudyProgressBars 각 행 [라벨][막대 트랙][카운트] 그리드 · .card-progress-label(data-fs-lock=1) 막대 왼쪽 인라인 · 새 전용 키 progressSeen(ko 본 것 · en Seen · ja 見た · 라이트 #be123c · 다크 #fda4af) · progressKnown(ko 암송 · en Known · ja 暗記 · 라이트 #1d4ed8 · 다크 #93c5fd) · 기존 seenUnit·knownUnit 값·참조 보존 · aria-label 본 것 72/161 · 암송 24/161 · 라벨 칸 34px 고정 두 막대 트랙 시작 X 69.91/69.91(deltaX 0.00px) · 헤더 밴드 rect·36px ::before·뒷면 #backScroll 37.02px 불변(PR #43 기준 0.00px) · AA 5.41~8.65:1 · i18n v16 240키 ko/en/ja(3언어 각 238→240 · RTDB PUT 200 25,995B · GET 200) · src/components/FlashCard.tsx +14/−6 · src/styles/daily-express.css +32/−3 · data/daily-english-express_i18n.json +8/−2 · typecheck 0 · build PASS · 122/122 PASS(라이브 33/33 PASS) · PR CI 51553339025 success · Deploy 51553710841 success · dev CI 51553901432 success · SW daily-express-sw-20261224-090904-1bf3b72",
           "🧹 하단 복사 버튼 제거·5열 그리드 1:2:1 확장 + 뒷면 헤더 비침 수정(PR #43) — #dockCopyBtn 제거(예문 상자 #btnCopyExample 유지) · .dock-row 5열 그리드 42px/1fr/2fr/1fr/42px(390px 61.5/123/61.5 · 360px 54/108/54 · gap 7px · ≤420px 6px) · .btn-dock-copy CSS 3블록 제거 · .face-back padding-top 12→36px(36px 헤더 밴드 아래 클립 · scrollTopFromCardTop 37.02px) · .back-scroll padding-top 4px · .expr-title margin-top 28→0 · ::before/::after 불투명 #e3f1ee/#1b3835 · 헤더 밴드 픽셀 diff 0px · PR #36 제약 유지(backdrop-filter none · overflow visible) · src/components/FlashCard.tsx +1/−51 · src/styles/daily-express.css +28/−42 · i18n 변경 0 · typecheck 0 · build PASS · 390×844 32/33 PASS · Deploy 51547666416 success · SW daily-express-sw-20261224-084056-1bf3b72",
           "🟢 앞면 SEEN 배지 하단 바 오른쪽 이동(PR #42) — #tagSeen을 .card-top-actions-front에서 .card-bottom-bar-front 오른쪽 끝(← 뒤로 반대편 · 뒷면 출처 자리)으로 이동 · 뒷면 카드 현행 유지(JSX·CSS 변경 0) · 앞·뒷면 상단 헤더 폭·좌표 100% 동일(진도 막대 x 30.88 w 232.17 right 263.05 · ♡ 271.05 · ✓ 302.08 · ⤢ 333.10) · SEEN pill right 359.12 = 바 right · 세로 중심 오차 0.01px · 360px right 329.11 = 바 right · data-fs-lock=1 · src/components/FlashCard.tsx +7/−7 · src/styles/daily-express.css +9/−3 · i18n 변경 0 · typecheck 0 · build PASS · 390×844 29/29 PASS · Deploy 51540625679 success · SW daily-express-sw-20261224-082412-9402846",
@@ -206,6 +207,7 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "🎨 Card study-status text colours — Seen (Red) / Known (Blue) (PR #45) — #cardFlipper data-study-status (known > seen > new) · --status-seen-ink / --status-known-ink single source (light #be123c / #1d4ed8 · dark #fda4af / #93c5fd) · only front expression title (#frontExpr) and back example (#backExample) recoloured · PR #44 header progress labels share the same variables · ✓ toggle updates instantly without reload · AA 6.14–9.48:1 · 0 i18n changes · typecheck 0 · build PASS · Playwright 98/98 PASS · Deploy 51563855114 success · SW daily-express-sw-20261224-101727-8ee5117",
           "🎨 Progress bar inline colour labels (Seen Red / Known Blue) + i18n v16 (PR #44) — each StudyProgressBars row is a [label][track][count] grid with .card-progress-label (data-fs-lock=1) inline left of the bar · new dedicated keys progressSeen (ko 본 것 · en Seen · ja 見た · light #be123c · dark #fda4af) · progressKnown (ko 암송 · en Known · ja 暗記 · light #1d4ed8 · dark #93c5fd) · existing seenUnit/knownUnit values & references kept · aria-label Seen 72/161 · Known 24/161 · 34px fixed label column, both tracks start at X 69.91/69.91 (deltaX 0.00px) · header band rect, 36px ::before and back #backScroll 37.02px unchanged (0.00px vs PR #43) · AA 5.41–8.65:1 · i18n v16 240 keys ko/en/ja (238→240 each · RTDB PUT 200 25,995 B · GET 200) · src/components/FlashCard.tsx +14/−6 · src/styles/daily-express.css +32/−3 · data/daily-english-express_i18n.json +8/−2 · typecheck 0 · build PASS · 122/122 PASS (live 33/33 PASS) · PR CI 51553339025 success · Deploy 51553710841 success · dev CI 51553901432 success · SW daily-express-sw-20261224-090904-1bf3b72",
           "🧹 Dock copy button removed · 5-column 1:2:1 dock + back header bleed fix (PR #43) — #dockCopyBtn removed (#btnCopyExample kept) · .dock-row 5-col grid 42px/1fr/2fr/1fr/42px (390px 61.5/123/61.5 · 360px 54/108/54 · 7px gap · ≤420px 6px) · .btn-dock-copy CSS blocks removed · .face-back padding-top 12→36px (clipped under 36px header band · scrollTopFromCardTop 37.02px) · .back-scroll padding-top 4px · .expr-title margin-top 28→0 · opaque ::before/::after #e3f1ee/#1b3835 · header band pixel diff 0px · PR #36 constraints kept (backdrop-filter none · overflow visible) · src/components/FlashCard.tsx +1/−51 · src/styles/daily-express.css +28/−42 · 0 i18n changes · typecheck 0 · build PASS · 390×844 32/33 PASS · Deploy 51547666416 success · SW daily-express-sw-20261224-084056-1bf3b72",
           "🟢 Front SEEN badge moved to bottom bar right (PR #42) — #tagSeen moved from .card-top-actions-front to the right end of .card-bottom-bar-front (opposite ← back · back-face source slot) · back card unchanged (0 JSX/CSS changes) · front/back top headers 100% identical in width and coordinates (progress x 30.88 w 232.17 right 263.05 · ♡ 271.05 · ✓ 302.08 · ⤢ 333.10) · SEEN pill right 359.12 = bar right · vertical centre offset 0.01px · 360px right 329.11 = bar right · data-fs-lock=1 · src/components/FlashCard.tsx +7/−7 · src/styles/daily-express.css +9/−3 · 0 i18n changes · typecheck 0 · build PASS · 390×844 29/29 PASS · Deploy 51540625679 success · SW daily-express-sw-20261224-082412-9402846",
@@ -316,7 +318,7 @@
         },
         {
           "date": "12-24",
-          "count": 19
+          "count": 21
         }
       ],
       "goalProgress": {
@@ -616,7 +618,7 @@
       "visibility": "public",
       "createdAt": "2026-12-18",
       "updatedAt": "2026-12-24",
-      "commitsCount": 286,
+      "commitsCount": 300,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
@@ -627,6 +629,13 @@
       },
       "highlights": {
         "ko": [
+          "✨ Lexical 편집기 ✨ 이모지 꾸미기 모달(선택 범위/현재 블록) + typingPulse 타자기 사운드·펄스(PR #67 · i18n 변경 0 · 245키) — 기존 EmojiPopup 시트 재사용 · LexicalForThreeLines 선택 범위/블록 제자리 치환(HISTORY_PUSH_TAG ↶/↷ · 사진 토큰 원문 보존) · 툴바 ✨ 버튼(toolbar-decorate) 9버튼 1줄 · blur()로 iOS 키보드 내림 · Playwright 51/51 PASS · Deploy 51609500633 success · SW tld-20261224-145710-c2f8ed2",
+          "📸 인라인 사진 라이브 미리보기 + 크기·블러 40/70/100 · #w 25~100 · #b 0~12(PR #66 · i18n v37 245키) — 토큰 #w=70&b=6 선택 확장(blur 0이면 미출력 · 기존 토큰 호환) · 편집기 동기화 프리뷰 카드 · 크기 40/70/100 · 슬라이더 25–100 · 블러 선명/은은/흐림 · LexicalEssayReader·plain 렌더러 반영 · RTDB v37 배포 · Playwright 58/58 PASS · Deploy 51603959462 success",
+          "✍️ LexicalForThreeLines 리네임 + XSS-safe LexicalEssayReader + 손글씨 Bold 700/900(PR #65) — bodyFormat lexical + 유효 bodyLexical일 때만 렌더 · Lexical 패키지 import 0 · dangerouslySetInnerHTML 0 · 깨진 JSON plain 폴백 · 손글씨체 6종 Bold 700 · B는 900+0.35px · DiaryView·i18n v36 240키 무변경 · Playwright 48/48 PASS · Deploy 51598218700 success",
+          "💾 Lexical 초안 자동저장(bodyLexical)·인라인 사진 토큰 연동(PR #64) — draftStore·WriteView가 bodyFormat·bodyLexical 보관 · 서식만 바뀌어도 800ms 디바운스 저장 · lexical 복원 + lexicalMountKey 범프 · 깨진 JSON은 serializePlainToLexicalJson 폴백 · 사진 토큰 삽입·삭제 · i18n v36 240키 유지 · Playwright 41/41 PASS · Deploy 51595545224 success",
+          "✒️ 미니멀 7버튼 캡슐 툴바 + i18n v36(PR #63 · ko/en/ja 240키) — B·I·H·”·•·😊·↶/↷ 한 줄 유리 알약 40px · 활성 민트 틴트 · data-fs-lock · 기존 EmojiPalette 재사용 · IME 조합 중 명령 차단 · 키 9종 editorToolbarAria 외 추가 · RTDB v36 PUT/GET 200 · Playwright 67/67 PASS · Deploy 51589317386 success",
+          "⌨️ Lexical 기본 편집기 연결 · IME 안전 · 기능 플래그(PR #62 · 기본 OFF) — editorFlag ?editor=lexical 또는 tld_editor_mode · LexicalEssayEditor lazy 연결 · 한글 조합 중 maxLength 자르기 건너뜀 · essayStore bodyFormat·bodyLexical 선택 저장 · DiaryView·BlogView·PastView·i18n 변경 0 · Playwright 65/65 PASS · Deploy 51586374464 success",
+          "🧱 Lexical(MIT) 0.54.0 1단계 기반 · 타입 · lazy 청크(PR #61 · 동작 변경 0) — lexical 패키지 7종 MIT exact 0.54.0 · EssayBodyFormat·bodyLexical 선택 타입 · lexicalTheme · serializePlainToLexicalJson↔extractPlainText · 초기 번들 증가 0 · firestore.rules 무변경 감사 · Playwright 21/21 PASS · Deploy 51580841845 success",
           "😊 세 줄 페이지 이모지 삽입 → 키보드 내림 + ✨ 이모지 꾸미기 바텀 시트(PR #60 · i18n 변경 0 · 231키) — onFireflyMenuSelect insert-emoji → setEmojiOpen(true) 기존 EmojiPopup(#emojiDecoBtn 공용 · PickleEmojiDecorator openPopup) · activeElement.blur()로 iOS 소프트 키보드 내림 · lastFocusedLineRef 대상 줄 보존(2번째 줄 prefill · 그 줄만 적용 · j|날짜|2 즉시 저장) · EmojiPalette import·상태·헬퍼·JSX 제거(DiaryView.tsx만 · 공용 EmojiPalette.tsx·firefly-cursor.css·WriteView.tsx 유지) · src/views/DiaryView.tsx +17/−127(−110) · typecheck 0 · build PASS · 390×844 33/33 PASS · Deploy 51547731622 success · SW tld-20261224-084108-6a4fe68",
           "😊 세 줄 페이지 FireflyCursor 이모지 삽입(PR #59 · i18n 변경 0 · 231키) — FireflyCursor contextMenuItems 😊 이모지 삽입 1항목 · EmojiPalette 스타일 write.css → firefly-cursor.css 공용 이관(중복 0) · 세 줄 커서 스냅샷 삽입·즉시 flush 저장·포커스 복구 · tld_recent_emojis_v1 WriteView 공유 · PastView 가드 · typecheck 0 · build PASS · 390×844 95/95 PASS",
           "✍️ 더보기 메뉴 「긴 글 (여백의 기록)」 i18n v35 + 상세 상단 배경 이미지(PR #58 · 231키) — moreBlog ko/en/ja 3언어 · #postView .post-hero-bg 390×210 · opacity 라이트 .24/다크 .22 · 목록 카드 blob URL 재사용(추가 요청 0) · 이미지 없는 글 0건 · RTDB version 35 HTTP 200 · typecheck 0 · build PASS · 390×844 44/44 PASS",
@@ -679,6 +688,13 @@
           "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle"
         ],
         "en": [
+          "✨ Lexical emoji decorate modal (selection / current block) + typingPulse typing sound & pulse (PR #67 · 0 i18n changes · 245 keys) — reuses EmojiPopup sheet · LexicalForThreeLines in-place replace of selection or block (HISTORY_PUSH_TAG undo/redo · photo token text preserved) · toolbar ✨ button (toolbar-decorate) keeps 9 buttons in one row · blur() dismisses iOS keyboard · Playwright 51/51 PASS · Deploy 51609500633 success · SW tld-20261224-145710-c2f8ed2",
+          "📸 Inline photo live preview + size/blur 40/70/100 · #w 25–100 · #b 0–12 (PR #66 · i18n v37 245 keys) — optional #w=70&b=6 token extension (omitted when blur 0 · existing tokens compatible) · synced preview card inside editor · size 40/70/100 · slider 25–100 · blur sharp/soft/strong · applied in LexicalEssayReader and plain renderer · RTDB v37 deployed · Playwright 58/58 PASS · Deploy 51603959462 success",
+          "✍️ LexicalForThreeLines rename + XSS-safe LexicalEssayReader + handwriting Bold 700/900 (PR #65) — renders only when bodyFormat is lexical and bodyLexical is valid · 0 Lexical package imports · no dangerouslySetInnerHTML · broken JSON falls back to plain · 6 handwriting fonts Bold 700 · B is 900 + 0.35px · DiaryView and i18n v36 240 keys unchanged · Playwright 48/48 PASS · Deploy 51598218700 success",
+          "💾 Lexical draft autosave (bodyLexical) · inline photo token integration (PR #64) — draftStore and WriteView keep bodyFormat and bodyLexical · 800ms debounce save even on formatting-only edits · lexical restore + lexicalMountKey bump · broken JSON falls back to serializePlainToLexicalJson · photo token insert and remove · i18n v36 240 keys kept · Playwright 41/41 PASS · Deploy 51595545224 success",
+          "✒️ Minimal 7-button capsule toolbar + i18n v36 (PR #63 · ko/en/ja 240 keys) — B·I·H·”·•·😊·↶/↷ one-row glass pill 40px · mint tint when active · data-fs-lock · reuses EmojiPalette · commands blocked during IME composition · 9 new keys incl. editorToolbarAria · RTDB v36 PUT/GET 200 · Playwright 67/67 PASS · Deploy 51589317386 success",
+          "⌨️ Lexical default editor wiring · IME safe · feature flag (PR #62 · default OFF) — editorFlag ?editor=lexical or tld_editor_mode · lazy LexicalEssayEditor mount · maxLength trim skipped during Korean composition · essayStore optional bodyFormat/bodyLexical save · DiaryView, BlogView, PastView, i18n unchanged · Playwright 65/65 PASS · Deploy 51586374464 success",
+          "🧱 Lexical (MIT) 0.54.0 phase-1 foundation · types · lazy chunk (PR #61 · 0 behaviour changes) — 7 lexical packages exact 0.54.0 MIT · optional EssayBodyFormat/bodyLexical types · lexicalTheme · serializePlainToLexicalJson↔extractPlainText · 0 initial bundle growth · firestore.rules unchanged audit · Playwright 21/21 PASS · Deploy 51580841845 success",
           "😊 Diary page emoji insert → keyboard dismissed + ✨ emoji decorate bottom sheet (PR #60 · 0 i18n changes, 231 keys) — onFireflyMenuSelect insert-emoji now calls setEmojiOpen(true) for the existing EmojiPopup (shared with #emojiDecoBtn · PickleEmojiDecorator openPopup) · activeElement.blur() dismisses the iOS soft keyboard · lastFocusedLineRef keeps the target line (2nd-line prefill · only that line updated · j|date|2 saved instantly) · EmojiPalette import, state, helpers and JSX removed (DiaryView.tsx only · shared EmojiPalette.tsx, firefly-cursor.css, WriteView.tsx kept) · src/views/DiaryView.tsx +17/−127 (−110) · typecheck 0 · build PASS · 390×844 33/33 PASS · Deploy 51547731622 success · SW tld-20261224-084108-6a4fe68",
           "😊 Diary page FireflyCursor emoji insert (PR #59 · 0 i18n changes, 231 keys) — FireflyCursor contextMenuItems single 😊 Insert emoji · EmojiPalette CSS moved write.css → shared firefly-cursor.css (0 duplicates) · cursor snapshot insert + immediate flush save + focus restore · tld_recent_emojis_v1 shared with WriteView · PastView guard · typecheck 0 · build PASS · 390×844 95/95 PASS",
           "✍️ More menu “Long writing (Notes in the Margin)” i18n v35 + detail hero background (PR #58 · 231 keys) — moreBlog ko/en/ja · #postView .post-hero-bg 390×210 · opacity light .24 / dark .22 · reuses list card blob URL (0 extra requests) · 0 hero on posts without images · RTDB version 35 HTTP 200 · typecheck 0 · build PASS · 390×844 44/44 PASS",
@@ -796,7 +812,7 @@
         },
         {
           "date": "12-24",
-          "count": 20
+          "count": 34
         }
       ]
     }
@@ -1159,6 +1175,126 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1224-tld-pr67-lexical-emoji-decorate-typingpulse",
+      "date": "2026-12-24",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "Lexical 이모지 꾸미기 모달 · typingPulse 타자기 사운드",
+        "en": "Lexical decorate modal · typingPulse typing sound"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #67(+456/−18 · 5파일 · 23:56 KST 머지 · c2f8ed2) — LexicalForThreeLines에 선택 범위/현재 블록 ✨ 이모지 꾸미기 + 기존 typingPulse.ts(tld_typing_fx_v1) 타자기 사운드·펄스 연결 · 기존 EmojiPopup 시트 재사용(initialText · onApply) · replaceDecorateTarget이 선택 범위/블록만 제자리 치환(HISTORY_PUSH_TAG ↶/↷ · 사진 토큰 원문 보존) · 툴바 ✨ 버튼(data-testid toolbar-decorate) 9버튼 1줄 유지 · blur()로 iOS 키보드 내림 · i18n v37 245키 무변경 · DiaryView·BlogView·PastView·firestore.rules 무변경 · typecheck 0 · build PASS · Playwright 51/51 PASS · PR CI 51608195122 success · Deploy 51609500633 success · dev CI 51609669281 success · SW tld-20261224-145710-c2f8ed2 · main 커밋 300",
+        "en": "Three Lines Diary PR #67 (+456/−18 · 5 files · merged 23:56 KST · c2f8ed2) — LexicalForThreeLines gains ✨ emoji decorate for the selected range or current block and wiring to the existing typingPulse.ts (tld_typing_fx_v1) typing sound & pulse · reuses existing EmojiPopup sheet (initialText · onApply) · replaceDecorateTarget replaces only the selection or block in place (HISTORY_PUSH_TAG undo/redo · photo token text preserved) · toolbar ✨ button (data-testid toolbar-decorate) keeps 9 buttons in one row · blur() dismisses the iOS keyboard · i18n v37 245 keys unchanged · DiaryView, BlogView, PastView, firestore.rules unchanged · typecheck 0 · build PASS · Playwright 51/51 PASS · PR CI 51608195122 success · Deploy 51609500633 success · dev CI 51609669281 success · SW tld-20261224-145710-c2f8ed2 · main commit 300"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1224-tld-pr66-inline-photo-preview-blur",
+      "date": "2026-12-24",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "인라인 사진 라이브 미리보기 · 크기/블러(#w·#b) · i18n v37",
+        "en": "Inline photo live preview · size/blur (#w, #b) · i18n v37"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #66(+726/−63 · 12파일 · 23:23 KST 머지 · 4a0cc75) — 인라인 사진 토큰 #w=70&b=6 선택 확장(blur 0~12 · 0이면 기존 형식 그대로) · LexicalForThreeLines 동기화 프리뷰 카드(실제 폭 · filter blur) · 크기 40/70/100% · 슬라이더 25~100 · 블러 선명(0)/은은(4)/흐림(10) · 기본 textarea 사진 목록에도 블러 프리셋 · LexicalEssayReader·plain 렌더러 반영 · i18n v36→v37(ko/en/ja 각 245키 · 5키 추가 · RTDB v37 배포 HTTP 200) · typecheck 0 · build PASS · Playwright 58/58 PASS · PR CI 51603591013 success · Deploy 51603959462 success · dev CI 51604107170 success · main 커밋 298",
+        "en": "Three Lines Diary PR #66 (+726/−63 · 12 files · merged 23:23 KST · 4a0cc75) — inline photo token extended with optional #w=70&b=6 (blur 0–12 · omitted when 0, existing format kept) · synced preview card in LexicalForThreeLines (real width · CSS filter blur) · size 40/70/100% · slider 25–100 · blur presets sharp(0)/soft(4)/strong(10) · blur presets in the default textarea photo list · applied in LexicalEssayReader and plain renderer · i18n v36→v37 (ko/en/ja 245 keys each · 5 keys added · RTDB v37 deployed HTTP 200) · typecheck 0 · build PASS · Playwright 58/58 PASS · PR CI 51603591013 success · Deploy 51603959462 success · dev CI 51604107170 success · main commit 298"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1224-tld-pr65-lexical-reader-rename-handwriting",
+      "date": "2026-12-24",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "LexicalForThreeLines 리네임 · XSS-safe 읽기 렌더러 · 손글씨 Bold",
+        "en": "LexicalForThreeLines rename · XSS-safe reader · Bold"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #65(+611/−93 · 11파일 · 22:49 KST 머지 · 61e9ff2) — LexicalEssayEditor → LexicalForThreeLines 리네임(컴포넌트·핸들·props·lazy 로더) · BlogView에 XSS-safe LexicalEssayReader 신규(bodyFormat lexical + 유효 bodyLexical일 때만 · Lexical 패키지 import 0 · dangerouslySetInnerHTML 없음 · 깨진 JSON은 plain 폴백) · lexical-editor.css 하드코딩 font-weight 400 제거 + 손글씨체 6종 Bold 700 동기화(굵게 B 900 + 0.35px 스트로크) · i18n v36 240키·DiaryView·firestore.rules 무변경 · typecheck 0 · build PASS · Playwright 48/48 PASS · PR CI 51597693086 success · Deploy 51598218700 success · dev CI 51598555017 success · main 커밋 296",
+        "en": "Three Lines Diary PR #65 (+611/−93 · 11 files · merged 22:49 KST · 61e9ff2) — LexicalEssayEditor renamed to LexicalForThreeLines (component, handle, props, lazy loader) · new XSS-safe LexicalEssayReader in BlogView (only when bodyFormat is lexical and bodyLexical is valid · 0 Lexical package imports · no dangerouslySetInnerHTML · broken JSON falls back to plain) · hardcoded font-weight 400 removed from lexical-editor.css + 6 handwriting fonts synced to Bold 700 (bold B 900 + 0.35px stroke) · i18n v36 240 keys, DiaryView, firestore.rules unchanged · typecheck 0 · build PASS · Playwright 48/48 PASS · PR CI 51597693086 success · Deploy 51598218700 success · dev CI 51598555017 success · main commit 296"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1224-tld-pr64-lexical-draft-autosave-photo-tokens",
+      "date": "2026-12-24",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "Lexical 초안 자동저장(bodyLexical) · 인라인 사진 토큰 연동",
+        "en": "Lexical draft autosave (bodyLexical) · inline photo tokens"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #64(+723/−269 · 5파일 · 22:32 KST 머지 · 46fc67d) — draftStore·WriteView가 bodyFormat·bodyLexical 보관 · 서식만 바뀌어도 800ms 디바운스 저장 · lexical 복원 시 lexicalMountKey 범프 · 예전/깨진 초안은 serializePlainToLexicalJson 폴백(데이터 손실 0) · LexicalEssayEditor ref 핸들(insertTextAtCursor·removeTokenFromLexical·replaceTokenInLexical) · 사진 토큰을 커서/선택 자리에 문단 블록 삽입 · 삭제 ConfirmDialog 흐름 · i18n v36 240키 유지 · typecheck 0 · build PASS · Playwright 41/41 PASS · PR CI 51595192658 success · Deploy 51595545224 success · dev CI 51595673838 success · main 커밋 294",
+        "en": "Three Lines Diary PR #64 (+723/−269 · 5 files · merged 22:32 KST · 46fc67d) — draftStore and WriteView keep bodyFormat and bodyLexical · 800ms debounce save triggers even on formatting-only edits · lexical restore bumps lexicalMountKey · old or broken drafts fall back to serializePlainToLexicalJson (0 data loss) · LexicalEssayEditor ref handle (insertTextAtCursor, removeTokenFromLexical, replaceTokenInLexical) · photo token inserted as a paragraph block at cursor/selection · delete ConfirmDialog flow · i18n v36 240 keys kept · typecheck 0 · build PASS · Playwright 41/41 PASS · PR CI 51595192658 success · Deploy 51595545224 success · dev CI 51595673838 success · main commit 294"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1224-tld-pr63-capsule-toolbar-i18n-v36",
+      "date": "2026-12-24",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "미니멀 7버튼 캡슐 툴바 · i18n v36(240키)",
+        "en": "Minimal 7-button capsule toolbar · i18n v36 (240 keys)"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #63(+676/−33 · 6파일 · 21:54 KST 머지 · bc68ef8) — LexicalToolbar 신규 · B·I·H·”·•·😊·↶/↷ 한 줄 캡슐 툴바(높이 40px · 활성 민트 틴트 · data-fs-lock · aria-pressed 실시간) · 기존 공용 EmojiPalette 재사용 · IME 조합 중 명령 차단 · i18n v35→v36(ko/en/ja 각 231→240키 · 9키 editorToolbarAria·editorBold·editorItalic·editorHeading·editorQuote·editorList·editorEmoji·editorUndo·editorRedo · RTDB PUT/GET HTTP 200) · @lexical/selection 0.54.0 직접 의존성 추가 · DiaryView·BlogView·firestore.rules 무변경 · typecheck 0 · build PASS · Playwright 67/67 PASS · PR CI 51588985475 success · Deploy 51589317386 success · dev CI 51589430714 success · main 커밋 292",
+        "en": "Three Lines Diary PR #63 (+676/−33 · 6 files · merged 21:54 KST · bc68ef8) — new LexicalToolbar · B·I·H·”·•·😊·↶/↷ single-row capsule toolbar (40px tall · mint tint when active · data-fs-lock · live aria-pressed) · reuses shared EmojiPalette · commands blocked during IME composition · i18n v35→v36 (ko/en/ja 231→240 keys each · 9 keys editorToolbarAria, editorBold, editorItalic, editorHeading, editorQuote, editorList, editorEmoji, editorUndo, editorRedo · RTDB PUT/GET HTTP 200) · @lexical/selection 0.54.0 added as direct dependency · DiaryView, BlogView, firestore.rules unchanged · typecheck 0 · build PASS · Playwright 67/67 PASS · PR CI 51588985475 success · Deploy 51589317386 success · dev CI 51589430714 success · main commit 292"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1224-tld-pr62-lexical-default-editor-ime-flag",
+      "date": "2026-12-24",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "Lexical 기본 편집기 연결 · IME 안전 · 기능 플래그(기본 OFF)",
+        "en": "Lexical default editor · IME safe · flag (default OFF)"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #62(+408/−52 · 5파일 · 21:36 KST 머지 · 6c939d4) — 기능 플래그 editorFlag(?editor=lexical 또는 localStorage tld_editor_mode · 기본 OFF · 기존 textarea 유지) · LexicalEssayEditor lazy 연결 · 한글 IME 조합(isComposing) 중 maxLength 자르기 건너뜀 · essayStore bodyFormat·bodyLexical 선택 저장 · bodyLexical local:// → storage:// 치환 · DiaryView·BlogView·PastView·i18n v35 231키 무변경 · typecheck 0 · build PASS · Playwright 65/65 PASS · PR CI 51586070214 success · Deploy 51586374464 success · dev CI 51586477659 success · main 커밋 290",
+        "en": "Three Lines Diary PR #62 (+408/−52 · 5 files · merged 21:36 KST · 6c939d4) — feature flag editorFlag (?editor=lexical or localStorage tld_editor_mode · default OFF · existing textarea kept) · lazy LexicalEssayEditor mount · maxLength trim skipped during Korean IME composition (isComposing) · essayStore optional bodyFormat/bodyLexical save · bodyLexical local:// → storage:// replacement · DiaryView, BlogView, PastView, i18n v35 231 keys unchanged · typecheck 0 · build PASS · Playwright 65/65 PASS · PR CI 51586070214 success · Deploy 51586374464 success · dev CI 51586477659 success · main commit 290"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1224-tld-pr61-lexical-foundation-lazy-chunk",
+      "date": "2026-12-24",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "Lexical 0.54.0 MIT 1단계 기반 · 타입 · lazy 청크",
+        "en": "Lexical 0.54.0 MIT foundation · types · lazy chunk"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #61(+1112/−2 · 8파일 · 21:02 KST 머지 · 5e89f2b) — lexical 패키지 7종 MIT exact 0.54.0 고정 · src/types/diary.ts EssayBodyFormat('plain'|'lexical')·bodyLexical 선택 타입 + DraftRecord · lexicalTheme(tld-lexical-* 클래스) · LexicalEssayEditor 최소 래퍼 + serializePlainToLexicalJson↔extractPlainText 헬퍼 · lazy 청크 분리로 초기 번들 증가 0 · firestore.rules 무변경 감사(body ≤20,000자 규칙 유지) · DiaryView·BlogView·PastView·WriteView·i18n 무변경 · typecheck 0 · build PASS · Playwright 21/21 PASS · PR CI 51580480030 success · Deploy 51580841845 success · dev CI 51581021900 success · main 커밋 288",
+        "en": "Three Lines Diary PR #61 (+1112/−2 · 8 files · merged 21:02 KST · 5e89f2b) — 7 lexical packages pinned to exact MIT 0.54.0 · src/types/diary.ts adds optional EssayBodyFormat('plain'|'lexical') and bodyLexical types + DraftRecord · lexicalTheme (tld-lexical-* classes) · minimal LexicalEssayEditor wrapper + serializePlainToLexicalJson↔extractPlainText helpers · lazy chunk keeps initial bundle growth at 0 · firestore.rules unchanged audit (body ≤20,000 char rule kept) · DiaryView, BlogView, PastView, WriteView, i18n unchanged · typecheck 0 · build PASS · Playwright 21/21 PASS · PR CI 51580480030 success · Deploy 51580841845 success · dev CI 51581021900 success · main commit 288"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1224-dee-pr45-study-status-colors",
+      "date": "2026-12-24",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "카드 학습 상태 색 연동 본 것(Red) / 암송(Blue)",
+        "en": "Card study-status colours · Seen (Red) · Known (Blue)"
+      },
+      "detail": {
+        "ko": "Daily Express PR #45(+35/−14 · 2파일 · 19:17 KST 머지 · 8ee5117) — #cardFlipper에 data-study-status(known > seen > new) 부여 · :root --status-seen-ink #be123c / --status-known-ink #1d4ed8 · 다크 #fda4af / #93c5fd 단일 소스 · 앞면 표현 제목 .expr-main · 뒷면 예문 .example-box .body-text 2곳만 상태 색 적용 · PR #44 헤더 진도 라벨도 같은 변수로 통합 · ✓ 토글 시 리로드 없이 즉시 전환 · AA 대비 6.14~9.48:1 · i18n 변경 0 · src/components/FlashCard.tsx +5 · src/styles/daily-express.css +30/−14 · typecheck 0 · build PASS · Playwright 98/98 PASS · PR CI 51561848792 success · Deploy 51563855114 success · dev CI 51564009611 success · SW daily-express-sw-20261224-101727-8ee5117 · main 커밋 298",
+        "en": "Daily Express PR #45 (+35/−14 · 2 files · merged 19:17 KST · 8ee5117) — #cardFlipper gets data-study-status (known > seen > new) · :root --status-seen-ink #be123c / --status-known-ink #1d4ed8 · dark #fda4af / #93c5fd as single source · only 2 targets recoloured: front expression title .expr-main and back example .example-box .body-text · PR #44 header progress labels now share the same variables · ✓ toggle switches instantly without reload · AA contrast 6.14–9.48:1 · 0 i18n changes · src/components/FlashCard.tsx +5 · src/styles/daily-express.css +30/−14 · typecheck 0 · build PASS · Playwright 98/98 PASS · PR CI 51561848792 success · Deploy 51563855114 success · dev CI 51564009611 success · SW daily-express-sw-20261224-101727-8ee5117 · main commit 298"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1224-dee-pr44-progress-bar-labels",
       "date": "2026-12-24",
