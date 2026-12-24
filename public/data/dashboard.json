@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-24",
-      "commitsCount": 364,
+      "commitsCount": 366,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -121,7 +121,7 @@
         },
         {
           "date": "12-24",
-          "count": 11
+          "count": 13
         }
       ],
       "goalProgress": {
@@ -145,7 +145,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-24",
-      "commitsCount": 284,
+      "commitsCount": 290,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -156,6 +156,9 @@
       },
       "highlights": {
         "ko": [
+          "📊 카드 헤더 우측 정렬 + 본/암기 2행 진도 막대(PR #41) — .card-top-header.no-flip 단일 flex 행 · ♡·✓·⤢ 앞·뒷면 모두 우측 14px 동일 정렬 · 앞면 SEEN 인라인 pill(♡ 왼쪽) · StudyProgressBars 공용 컴포넌트(본 분홍 #f472b6→#ec4899 · 암기 파랑 #60a5fa→#3b82f6 · role=progressbar · aria-valuenow/min/max · 0%·초과값 클램프) · 필 transition width 240ms · prefers-reduced-motion 즉시 · data-fs-lock 글자 크기 고정 · src/components/FlashCard.tsx +73/−5 · src/App.tsx +2 · src/styles/daily-express.css +88/−8 · i18n 변경 0 · typecheck 0 · build PASS · 390×844 35/35 PASS · 다크 대비 15.1:1 · Deploy 51536378990 success · SW daily-express-sw-20261224-073019-0570fe1",
+          "💾 학습 진도 전체 IndexedDB 이관(PR #40) — seen·known·likes·leitner·quiz-history·listen-counts·de_daily_log_v1을 전용 de_progress_v1(store progress · deck:en·deck:ja·dailyLog)로 이관 · IDB가 비면 기존 localStorage를 1회 자동 이전(손실 0) · localStorage 키는 미러·폴백 유지(0-flash 첫 렌더 · IDB 차단 대비) · open 타임아웃 1500ms · 쓰기 100ms 디바운스 + pagehide·visibilitychange(hidden) 즉시 flush · 읽기 전 로컬 변경 더티 병합 · 8개 진도 액션 모두 IDB+미러 동시 기록 · UseProgressResult API 변경 0 · src/utils/progressCache.ts 신규 +438 · src/hooks/useProgress.ts +229/−3 · i18n 변경 0 · typecheck 0 · build PASS · 390×844 25/25 PASS · Deploy 51526536795 success",
+          "↩️ IndexedDB 이어보기 세션 복원(PR #39) — 덱별 마지막 카드(itemId)·뒤집힘·순서 모드를 de_session_state_v1(store session · last:en·last:ja·meta)에 저장 · 첫 로드·트랙 전환·카탈로그 도착 시 useLayoutEffect로 첫 프레임부터 복원(카드 1 깜빡임 0) · pendingJumpRef·?deck= 명시 덱 우선 · 삭제·손상 itemId는 pos 0 폴백 · 복원 시 handleFlip 미호출(markSeen·플립 소리·자동 플립·팡파레 0) · 포인터 미러 de_last_card_ptr_v1 즉시 + IDB 150ms 디바운스 · pagehide·visibilitychange·언마운트 flush · IDB 차단 시 de_session_fallback_v1 폴백 · open 타임아웃 1500ms · src/utils/sessionCache.ts 신규 +391 · src/App.tsx +184/−15 · i18n 변경 0 · typecheck 0 · build PASS · 390×844 49/49 PASS · Deploy 51522423937 success",
           "📜 뒷면 예문 자동 부드러운 스크롤(PR #38) — 플립 후 460ms 뒤 #backScroll 안 #exampleBox 잘림 시 최소 부드러운 스크롤(아래 여백 16px · 예문 위쪽 우선 보존) · 잘림 판정 clientHeight+4 · 짧은 카드는 scrollTop 0 유지 · touchstart·wheel·pointerdown·수동 scroll 1px↑·앞면 복귀·카드/언어 전환·언마운트 시 즉시 취소 · prefers-reduced-motion 즉시 auto · src/components/FlashCard.tsx +51/−0 · i18n 변경 0 · typecheck 0 · build PASS · 로컬 390×844 61/61 PASS · 라이브 13/13 PASS · SW daily-express-sw-20261224-031702-fea5239",
           "⚡ 앞면 듣기 완료 → 토스트 → 450ms 자동 플립(PR #37) — handlePlayComplete 토스트·팡파레 로직 무변경 · 최신 ref 4종(flippedRef·currentItemIdRef·keyboardActiveRef·handleFlipRef) · 가드 4종(앞면·kind 'e'·같은 카드·모달/시트 없음)을 예약·콜백 양쪽 재확인 · flipped·currentItemId·keyboardActive·언마운트 시 clearAutoFlip · 수동 handleFlip 경로 재사용 · src/App.tsx +49/−3 · i18n 변경 0 · typecheck 0 · build PASS · 390×844 103/103 PASS · SW daily-express-sw-20261224-030353-eb49792",
           "🃏 3D 카드 거울상 비침·검은 GPU 영역 제거(PR #36) — .face 불투명 면 backdrop-filter 제거(WebKit backface-visibility·preserve-3d 보존) · 중복 overflow-y·-webkit-overflow-scrolling 제거 · ::before/::after 밴드 모서리 27px · 앞 rotateY(0deg)·뒤 rotateY(180deg) translateZ(±1px) Z 분리 · 비활성 면 visibility hidden(90° 0.21s · reduced-motion 0.05s) · 다크 배경 #171c24 · FlashCard endDrag rotateY(0deg) 키프레임 · i18n 변경 0 · typecheck 0 · build PASS · 390×844 로컬 90/90 · 라이브 35/35 PASS · SW daily-express-sw-20261224-012146-1f40f09",
@@ -200,6 +203,9 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "📊 Card header right-aligned + seen/known 2-row progress bars (PR #41) — single .card-top-header.no-flip flex row · ♡·✓·⤢ right-aligned at 14px on both faces · front SEEN inline pill left of ♡ · shared StudyProgressBars component (seen pink #f472b6→#ec4899 · known blue #60a5fa→#3b82f6 · role=progressbar · aria-valuenow/min/max · 0%/overflow clamps) · fill transition width 240ms · instant under prefers-reduced-motion · data-fs-lock keeps counts fixed · src/components/FlashCard.tsx +73/−5 · src/App.tsx +2 · src/styles/daily-express.css +88/−8 · 0 i18n changes · typecheck 0 · build PASS · 390×844 35/35 PASS · dark contrast 15.1:1 · Deploy 51536378990 success · SW daily-express-sw-20261224-073019-0570fe1",
+          "💾 Full learning progress moved to IndexedDB (PR #40) — seen, known, likes, leitner, quiz-history, listen-counts, de_daily_log_v1 moved to dedicated de_progress_v1 (store progress · deck:en·deck:ja·dailyLog) · one-time automatic migration from localStorage when IDB is empty (zero loss) · localStorage keys kept as mirror/fallback (0-flash first render · blocked IDB) · 1500ms open timeout · 100ms write debounce + immediate flush on pagehide/visibilitychange(hidden) · dirty merge for changes made before hydration · all 8 progress actions write IDB + mirror · UseProgressResult API unchanged · src/utils/progressCache.ts new +438 · src/hooks/useProgress.ts +229/−3 · 0 i18n changes · typecheck 0 · build PASS · 390×844 25/25 PASS · Deploy 51526536795 success",
+          "↩️ IndexedDB resume session (PR #39) — last card (itemId), flipped state and order mode per deck saved in de_session_state_v1 (store session · last:en·last:ja·meta) · restored on the first frame via useLayoutEffect on load, track switch and catalog arrival (no flash of card 1) · pendingJumpRef and explicit ?deck= take priority · missing or corrupt itemId falls back to pos 0 · restore never calls handleFlip (no markSeen, flip sound, auto flip or fanfare) · pointer mirror de_last_card_ptr_v1 immediate + 150ms IDB debounce · flush on pagehide, visibilitychange, unmount · de_session_fallback_v1 fallback when IDB blocked · 1500ms open timeout · src/utils/sessionCache.ts new +391 · src/App.tsx +184/−15 · 0 i18n changes · typecheck 0 · build PASS · 390×844 49/49 PASS · Deploy 51522423937 success",
           "📜 Back-face example auto smooth scroll (PR #38) — 460ms after flip, minimal smooth scroll of #backScroll when #exampleBox is clipped (16px bottom gap · keeps example header on top if taller) · clipping check clientHeight+4 · short cards keep scrollTop 0 · cancels immediately on touchstart, wheel, pointerdown, manual scroll >1px, flip to front, card/lang change, unmount · prefers-reduced-motion scrolls at once with auto · src/components/FlashCard.tsx +51/−0 · 0 i18n changes · typecheck 0 · build PASS · local 390×844 61/61 PASS · live 13/13 PASS · SW daily-express-sw-20261224-031702-fea5239",
           "⚡ Front listen complete → toast → 450ms auto flip (PR #37) — handlePlayComplete toast & fanfare logic untouched · 4 latest refs (flippedRef, currentItemIdRef, keyboardActiveRef, handleFlipRef) · 4 guards (front face, kind 'e', same card, no modal/sheet) re-checked at schedule and callback · clearAutoFlip on flipped, currentItemId, keyboardActive, unmount · reuses manual handleFlip path · src/App.tsx +49/−3 · 0 i18n changes · typecheck 0 · build PASS · 390×844 103/103 PASS · SW daily-express-sw-20261224-030353-eb49792",
           "🃏 3D card mirror ghosting & black GPU tile removed (PR #36) — dropped backdrop-filter on opaque .face (keeps WebKit backface-visibility & preserve-3d) · removed duplicate overflow-y & -webkit-overflow-scrolling · ::before/::after band radius 27px · front rotateY(0deg) / back rotateY(180deg) translateZ(±1px) Z separation · inactive face visibility hidden (90° at 0.21s · reduced-motion 0.05s) · dark bg #171c24 · FlashCard endDrag rotateY(0deg) keyframe · 0 i18n changes · typecheck 0 · build PASS · 390×844 local 90/90 · live 35/35 PASS · SW daily-express-sw-20261224-012146-1f40f09",
@@ -304,7 +310,7 @@
         },
         {
           "date": "12-24",
-          "count": 7
+          "count": 13
         }
       ],
       "goalProgress": {
@@ -483,7 +489,7 @@
       "visibility": "private",
       "createdAt": "2025-11-01",
       "updatedAt": "2026-12-24",
-      "commitsCount": 929,
+      "commitsCount": 932,
       "title": {
         "ko": "Daily Bible Touch 60",
         "en": "Daily Bible Touch 60"
@@ -494,6 +500,7 @@
       },
       "highlights": {
         "ko": [
+          "🛡️ GlobalErrorMonitor iOS Safari AbortError 필터링(089a313) — IGNORED_ERROR_PATTERNS에 /\\bAbortError\\b/i · /The operation was aborted/i · /Fetch is aborted/i 추가(화면 이탈·백그라운드 전환·공유/오디오 취소로 인한 정상 요청 중단) · isAbortErrorReason(reason)로 error.name === 'AbortError' 확인 후 error·unhandledrejection 양쪽 전달 · 다른 오류 보고 경로 무변경 · src/components/common/GlobalErrorMonitor.tsx +17/−3 · doc_fr_llm 2문서 · main 직접 푸시 15:07 KST · Deploy 51523675302 success 15:14:51 KST",
           "🎚️ ListenVerse 속도 메뉴 즉시 닫힘 수정(000bcd3) — idle 속도 메뉴 열 때 handleButtonClick blurOnPointerClick 제거(트리거 버튼 포커스 → document.body · 모달 Dialog FocusScope 자극 방지) · 메뉴 닫기·재생 토글은 blurOnPointerClick 유지(모바일 스티키 포커스 링 잔류 방지) · PopoverContent onFocusOutside에서 triggerRef 포함·portalContainer 대상 시 preventDefault(FocusScope 복귀 닫힘 차단) · 다른 버튼·바깥 클릭 정상 닫힘 · src/components/common/ListenVerse.tsx +15/−2 · doc_fr_llm 2문서 · tsc --noEmit 통과 · graft build 2676 nodes·8696 edges·360 cards · Deploy 51516416214 success",
           "📱 암송 카드 모바일 상단 2줄 → 1줄 통합(PR #19) — MemorizeVerseViewer 선택적 leadingSlot prop · 난이도 드롭다운 [초급 ⌄] + 아이콘 그룹 한 줄 · 기존 2-A 래퍼·구분선 제거 · PC 1280px 2줄 레이아웃 픽셀 동일 · 카드 높이 564.5 → 511.5px(−53.0px) · 난이도↔아이콘 Y축 중앙 오차 0.0px · /memorize 390×844 50/50 PASS · 하네스 94/94 PASS · typecheck 0 · build PASS 27/27",
           "📅 시즌 특별 연출·엠비언트 BGM 월별 하단 Caption + 관리자 전용 메뉴 가드(PR #18) — ProfilePreferencesCard m01~m11 월별 문구·m12 기존 유지 · i18n home.m01~m11AmbientBgmDesc 55키(11개월 × 5언어) · isAdmin일 때만 seasonal·ambient 행 렌더(비관리자·미로그인 0건, 동작·기본값 ON 유지) · 하네스 13/13 PASS · 게스트 실화면 6/6 PASS · typecheck 0 · build PASS 27/27 · 라이브 12/12 PASS",
@@ -505,6 +512,7 @@
           "GitHub Actions CI/CD · 텔레그램 배포 알림 연동"
         ],
         "en": [
+          "🛡️ GlobalErrorMonitor iOS Safari AbortError filtering (089a313) — added /\\bAbortError\\b/i, /The operation was aborted/i, /Fetch is aborted/i to IGNORED_ERROR_PATTERNS (normal request aborts from navigation, backgrounding, share/audio cancel) · isAbortErrorReason(reason) checks error.name === 'AbortError' and is passed from both error and unhandledrejection · other reporting paths unchanged · src/components/common/GlobalErrorMonitor.tsx +17/−3 · 2 doc_fr_llm docs · direct push to main 15:07 KST · Deploy 51523675302 success 15:14:51 KST",
           "🎚️ ListenVerse speed menu premature close fix (000bcd3) — opening the speed menu in idle no longer calls blurOnPointerClick (trigger focus → document.body · avoids modal Dialog FocusScope activation) · blurOnPointerClick kept on close and play toggle (avoids mobile sticky focus ring) · PopoverContent onFocusOutside preventDefault when target is inside triggerRef or equals portalContainer (blocks FocusScope return close) · other buttons and outside clicks close normally · src/components/common/ListenVerse.tsx +15/−2 · 2 doc_fr_llm docs · tsc --noEmit pass · graft build 2676 nodes, 8696 edges, 360 cards · Deploy 51516416214 success",
           "📱 Memorize card mobile top 2 rows → 1 row (PR #19) — MemorizeVerseViewer optional leadingSlot prop · difficulty dropdown [초급 ⌄] + icon group on one row · old 2-A wrapper & divider removed · PC 1280px 2-row layout pixel-identical · card height 564.5 → 511.5px (−53.0px) · 0.0px Y-centre offset between dropdown & icons · /memorize 390×844 50/50 PASS · harness 94/94 PASS · typecheck 0 · build PASS 27/27",
           "📅 Seasonal & ambient BGM monthly bottom captions + admin-only menu guard (PR #18) — ProfilePreferencesCard m01~m11 month copy, m12 kept · i18n home.m01~m11AmbientBgmDesc 55 keys (11 months × 5 languages) · seasonal·ambient rows rendered only when isAdmin (0 rows for non-admin/guest, behaviour & default ON kept) · harness 13/13 PASS · guest live 6/6 PASS · typecheck 0 · build PASS 27/27 · live 12/12 PASS",
@@ -578,7 +586,7 @@
         },
         {
           "date": "12-24",
-          "count": 1
+          "count": 4
         }
       ],
       "goalProgress": {
@@ -1143,6 +1151,66 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1224-dee-pr41-header-progress-bars",
+      "date": "2026-12-24",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "카드 헤더 우측 정렬 · 본/암기 2행 진도 막대",
+        "en": "Card header right-aligned · seen/known 2-row progress bars"
+      },
+      "detail": {
+        "ko": "Daily Express PR #41(+163/−13 · 3파일 · 16:29 KST 머지 · 0570fe1) — 카드 헤더(36px 밴드) 액션 아이콘 ♡·✓·⤢ 앞·뒷면 모두 우측 14px 동일 정렬 · 앞면 SEEN 배지를 클러스터 안 ♡ 왼쪽에 인라인 배치(겹침 방지) · 헤더 좌측에 본(분홍 #f472b6→#ec4899)·암기(파랑 #60a5fa→#3b82f6) 2행 진도 막대 StudyProgressBars 공용 컴포넌트(앞·뒤 공유 · role=progressbar · aria-valuenow/min/max · 0%·초과값 클램프) · 필 transition width 240ms ease · prefers-reduced-motion 즉시 · data-fs-lock으로 글자 크기 스케일 고정 · .no-flip 헤더 · src/components/FlashCard.tsx +73/−5 · src/App.tsx +2 · src/styles/daily-express.css +88/−8 · i18n·expressions·audio 변경 0 · typecheck 0 · build PASS · 로컬 390×844 35/35 PASS · 다크 대비 15.1:1 · PR CI 51531727971 success · Deploy 51536378990 success · dev CI 51536625198 success · SW daily-express-sw-20261224-073019-0570fe1 · main 커밋 290",
+        "en": "Daily Express PR #41 (+163/−13 · 3 files · merged 16:29 KST · 0570fe1) — card header (36px band) action icons ♡·✓·⤢ aligned right at 14px on both faces · front SEEN badge moved inline left of ♡ (no overlap) · left side gets seen (pink #f472b6→#ec4899) and known (blue #60a5fa→#3b82f6) 2-row progress bars via shared StudyProgressBars component (shared by both faces · role=progressbar · aria-valuenow/min/max · 0%/overflow clamps) · fill transition width 240ms ease · instant under prefers-reduced-motion · counts locked with data-fs-lock · .no-flip header · src/components/FlashCard.tsx +73/−5 · src/App.tsx +2 · src/styles/daily-express.css +88/−8 · 0 changes to i18n, expressions, audio · typecheck 0 · build PASS · local 390×844 35/35 PASS · dark contrast 15.1:1 · PR CI 51531727971 success · Deploy 51536378990 success · dev CI 51536625198 success · SW daily-express-sw-20261224-073019-0570fe1 · main commit 290"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1224-dee-pr40-progress-idb",
+      "date": "2026-12-24",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "학습 진도 전체 IndexedDB 이관 · 1회 자동 이전",
+        "en": "Learning progress moved to IndexedDB · one-time migration"
+      },
+      "detail": {
+        "ko": "Daily Express PR #40(+667/−3 · 2파일 · 15:26 KST 머지 · 8ae7cef) — 학습 진도 전체(seen·known·likes·leitner·quiz-history·listen-counts·de_daily_log_v1)를 전용 IndexedDB de_progress_v1(store progress · deck:en·deck:ja·dailyLog)로 이관 · IDB가 비어 있으면 기존 localStorage 기록을 1회 자동 이전(손실 0) · localStorage 키는 미러·폴백으로 유지(첫 프레임 동기 렌더·IDB 차단 대비·롤백 호환) · open 타임아웃 1500ms · 쓰기 100ms 디바운스 + pagehide·visibilitychange(hidden) 즉시 flush · 읽기 전 로컬 변경은 더티 병합(합집합·최댓값·최신순) · 모든 진도 변경 8개 액션이 IDB 권위 + localStorage 미러 동시 기록 · UseProgressResult API 변경 0 · src/utils/progressCache.ts 신규 +438 · src/hooks/useProgress.ts +229/−3 · i18n·expressions·audio·CSS 변경 0 · typecheck 0 · build PASS · 로컬 390×844 25/25 PASS · PR CI 51523909914 success · Deploy 51526536795 success · dev CI 51526691512 success · main 커밋 290",
+        "en": "Daily Express PR #40 (+667/−3 · 2 files · merged 15:26 KST · 8ae7cef) — all learning progress (seen, known, likes, leitner, quiz-history, listen-counts, de_daily_log_v1) moved to dedicated IndexedDB de_progress_v1 (store progress · deck:en·deck:ja·dailyLog) · one-time automatic migration from localStorage when IDB is empty (zero loss) · localStorage keys kept as mirror and fallback (sync first render · blocked IDB · rollback) · 1500ms open timeout · 100ms write debounce + immediate flush on pagehide and visibilitychange(hidden) · dirty merge for local changes made before hydration (union, max, latest) · all 8 progress actions write authoritative IDB + localStorage mirror · UseProgressResult API unchanged · src/utils/progressCache.ts new +438 · src/hooks/useProgress.ts +229/−3 · 0 changes to i18n, expressions, audio, CSS · typecheck 0 · build PASS · local 390×844 25/25 PASS · PR CI 51523909914 success · Deploy 51526536795 success · dev CI 51526691512 success · main commit 290"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1224-dbt60-global-error-abort-filter",
+      "date": "2026-12-24",
+      "category": "project",
+      "projectId": "daily-bible-touch-60",
+      "title": {
+        "ko": "GlobalErrorMonitor iOS Safari AbortError 필터링",
+        "en": "GlobalErrorMonitor filters iOS Safari AbortError"
+      },
+      "detail": {
+        "ko": "DailyBibleTouch60 089a313 (main 직접 푸시 · 15:07 KST · 3파일 +68/−3 · src/components/common/GlobalErrorMonitor.tsx +17/−3 · doc_fr_llm 문서 2개) — IGNORED_ERROR_PATTERNS에 /\\bAbortError\\b/i · /The operation was aborted/i · /Fetch is aborted/i 추가(iOS Safari 화면 이탈·백그라운드 전환·공유/오디오 취소로 인한 정상 요청 중단 노이즈) · isAbortErrorReason(reason)로 error.name === 'AbortError' 확인 후 error·unhandledrejection 양쪽에 reason 전달 · 다른 오류 보고 경로 무변경 · Deploy 51523675302 completed/success 15:14:51 KST · doc-only 531e4dc(15:14 KST · doc_fr_llm 2문서 +133)와 e792bbf(14:24 KST · doc +9)도 main 포함 · main 커밋 932",
+        "en": "DailyBibleTouch60 089a313 (direct push to main · 15:07 KST · 3 files +68/−3 · src/components/common/GlobalErrorMonitor.tsx +17/−3 · 2 doc_fr_llm docs) — added /\\bAbortError\\b/i, /The operation was aborted/i, /Fetch is aborted/i to IGNORED_ERROR_PATTERNS (normal request aborts from iOS Safari navigation, backgrounding, share/audio cancel) · isAbortErrorReason(reason) checks error.name === 'AbortError' and reason is passed from both error and unhandledrejection handlers · other reporting paths unchanged · Deploy 51523675302 completed/success 15:14:51 KST · doc-only 531e4dc (15:14 KST · 2 doc_fr_llm docs +133) and e792bbf (14:24 KST · doc +9) also on main · main commits 932"
+      },
+      "url": "https://dailybibletouch60.web.app/"
+    },
+    {
+      "id": "tl-1224-dee-pr39-session-resume",
+      "date": "2026-12-24",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "IndexedDB 이어보기 세션 복원 · 덱별 마지막 카드·뒤집힘",
+        "en": "IndexedDB resume session · last card & flip per deck"
+      },
+      "detail": {
+        "ko": "Daily Express PR #39(+575/−15 · 2파일 · 14:59 KST 머지 · 2e9b92c) — 덱별 마지막 카드(itemId)·뒤집힘·순서 모드를 전용 IndexedDB de_session_state_v1(store session · last:en·last:ja·meta)에 저장하고 첫 로드·트랙 전환·카탈로그 도착 시 useLayoutEffect로 첫 프레임부터 복원 · pendingJumpRef(찾아보기·지식맵·이전 카드)·?deck= 명시 덱 우선 · 삭제·손상 itemId는 pos 0 폴백 · 복원 시 handleFlip 미호출(markSeen·플립 소리·PR #37 자동 플립·PR #25 팡파레 0) · 포인터 미러 localStorage de_last_card_ptr_v1 즉시 + IDB 150ms 디바운스 · pagehide·visibilitychange(hidden)·언마운트 즉시 flush · IDB 차단 시 de_session_fallback_v1 폴백 · open 타임아웃 1500ms · src/utils/sessionCache.ts 신규 +391 · src/App.tsx +184/−15 · i18n·expressions·audio·CSS 변경 0 · typecheck 0 · build PASS · 로컬 390×844 49/49 PASS · PR CI 51522171685 success · Deploy 51522423937 success · dev CI 51522511784 success · main 커밋 290",
+        "en": "Daily Express PR #39 (+575/−15 · 2 files · merged 14:59 KST · 2e9b92c) — last card (itemId), flipped state and order mode per deck saved in dedicated IndexedDB de_session_state_v1 (store session · last:en·last:ja·meta) and restored from the first frame via useLayoutEffect on load, track switch and catalog arrival · pendingJumpRef (browse, knowledge map, previous card) and explicit ?deck= take priority · missing or corrupt itemId falls back to pos 0 · restore never calls handleFlip (no markSeen, flip sound, PR #37 auto flip or PR #25 fanfare) · pointer mirror localStorage de_last_card_ptr_v1 immediate + 150ms IDB debounce · immediate flush on pagehide, visibilitychange(hidden), unmount · de_session_fallback_v1 fallback when IDB blocked · 1500ms open timeout · src/utils/sessionCache.ts new +391 · src/App.tsx +184/−15 · 0 changes to i18n, expressions, audio, CSS · typecheck 0 · build PASS · local 390×844 49/49 PASS · PR CI 51522171685 success · Deploy 51522423937 success · dev CI 51522511784 success · main commit 290"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1224-dbt60-listenverse-dropdown",
       "date": "2026-12-24",
