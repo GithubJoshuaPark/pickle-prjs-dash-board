@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-24",
-      "commitsCount": 358,
+      "commitsCount": 360,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -121,7 +121,7 @@
         },
         {
           "date": "12-24",
-          "count": 5
+          "count": 7
         }
       ],
       "goalProgress": {
@@ -145,7 +145,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-24",
-      "commitsCount": 280,
+      "commitsCount": 282,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -156,6 +156,7 @@
       },
       "highlights": {
         "ko": [
+          "⚡ 앞면 듣기 완료 → 토스트 → 450ms 자동 플립(PR #37) — handlePlayComplete 토스트·팡파레 로직 무변경 · 최신 ref 4종(flippedRef·currentItemIdRef·keyboardActiveRef·handleFlipRef) · 가드 4종(앞면·kind 'e'·같은 카드·모달/시트 없음)을 예약·콜백 양쪽 재확인 · flipped·currentItemId·keyboardActive·언마운트 시 clearAutoFlip · 수동 handleFlip 경로 재사용 · src/App.tsx +49/−3 · i18n 변경 0 · typecheck 0 · build PASS · 390×844 103/103 PASS · SW daily-express-sw-20261224-030353-eb49792",
           "🃏 3D 카드 거울상 비침·검은 GPU 영역 제거(PR #36) — .face 불투명 면 backdrop-filter 제거(WebKit backface-visibility·preserve-3d 보존) · 중복 overflow-y·-webkit-overflow-scrolling 제거 · ::before/::after 밴드 모서리 27px · 앞 rotateY(0deg)·뒤 rotateY(180deg) translateZ(±1px) Z 분리 · 비활성 면 visibility hidden(90° 0.21s · reduced-motion 0.05s) · 다크 배경 #171c24 · FlashCard endDrag rotateY(0deg) 키프레임 · i18n 변경 0 · typecheck 0 · build PASS · 390×844 로컬 90/90 · 라이브 35/35 PASS · SW daily-express-sw-20261224-012146-1f40f09",
           "요 1:12 말씀 표현 4개 확장 — Have the right to · Believe in someone(EN 160~161) · 受け入れる · 力を与える(JA 309~310) · 총 471표현(EN 161·JA 310) · 신경망 MP3 942개 · Firestore·Storage 동기화 · 자동 스탬프 SW",
           "✕ 찾아보기 검색창 지우기 버튼(PR #35) — BrowseSheet #sheetBrowseClear · 검색어 있을 때만 표시(36×36px · aria-label 검색 지우기 · 기존 i18n 키 재사용 · i18n 변경 0) · 탭 시 setQuery('')+setDebouncedQuery('') 디바운스 대기 없이 즉시 전체 467개 복원(22.7ms) · 입력창 포커스 유지 · 입력 padding-right 52px(긴 검색어 겹침 0px) · 대비 라이트 4.85:1 · 다크 6.12:1 · typecheck 0 · build PASS · 390×844 68/68 PASS · 라이브 20/20 PASS",
@@ -198,6 +199,7 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "⚡ Front listen complete → toast → 450ms auto flip (PR #37) — handlePlayComplete toast & fanfare logic untouched · 4 latest refs (flippedRef, currentItemIdRef, keyboardActiveRef, handleFlipRef) · 4 guards (front face, kind 'e', same card, no modal/sheet) re-checked at schedule and callback · clearAutoFlip on flipped, currentItemId, keyboardActive, unmount · reuses manual handleFlip path · src/App.tsx +49/−3 · 0 i18n changes · typecheck 0 · build PASS · 390×844 103/103 PASS · SW daily-express-sw-20261224-030353-eb49792",
           "🃏 3D card mirror ghosting & black GPU tile removed (PR #36) — dropped backdrop-filter on opaque .face (keeps WebKit backface-visibility & preserve-3d) · removed duplicate overflow-y & -webkit-overflow-scrolling · ::before/::after band radius 27px · front rotateY(0deg) / back rotateY(180deg) translateZ(±1px) Z separation · inactive face visibility hidden (90° at 0.21s · reduced-motion 0.05s) · dark bg #171c24 · FlashCard endDrag rotateY(0deg) keyframe · 0 i18n changes · typecheck 0 · build PASS · 390×844 local 90/90 · live 35/35 PASS · SW daily-express-sw-20261224-012146-1f40f09",
           "John 1:12 expressions +4 — Have the right to · Believe in someone (EN 160–161) · 受け入れる · 力を与える (JA 309–310) · 471 total (EN 161·JA 310) · 942 neural MP3s · Firestore & Storage sync · auto-stamped SW",
           "✕ Browse search clear button (PR #35) — BrowseSheet #sheetBrowseClear · shown only when query is non-empty (36×36px · aria-label reuses existing i18n key · 0 i18n changes) · tap runs setQuery('') + setDebouncedQuery('') and restores all 467 expressions instantly (22.7ms) keeping input focus · input padding-right 52px (0px overlap with long queries) · contrast light 4.85:1 · dark 6.12:1 · typecheck 0 · build PASS · 390×844 68/68 PASS · live 20/20 PASS",
@@ -300,7 +302,7 @@
         },
         {
           "date": "12-24",
-          "count": 3
+          "count": 5
         }
       ],
       "goalProgress": {
@@ -1137,6 +1139,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1224-dee-pr37-autoplay-autoflip",
+      "date": "2026-12-24",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "앞면 듣기 완료 → 토스트 → 450ms 자동 플립",
+        "en": "Front listen done → toast → 450ms auto flip"
+      },
+      "detail": {
+        "ko": "Daily Express PR #37(+49/−3 · 1파일 src/App.tsx · 12:03 KST 머지 · eb49792) — 앞면 표현 듣기(kind 'e') 완료 → 기존 토스트 먼저 표시 → 450ms 뒤 뒷면 자동 플립 · 최신 ref 4종(flippedRef·currentItemIdRef·keyboardActiveRef·handleFlipRef) · 가드 4종(앞면·kind 'e'·같은 카드·모달/시트 없음)을 예약·콜백 양쪽 재확인 · flipped·currentItemId·keyboardActive·언마운트 시 clearAutoFlip · 수동 handleFlip 경로 재사용(넘김 소리·markSeen 일관) · 토스트 조건·문구·팡파레 무변경 · i18n·expressions·audio·CSS 변경 0 · typecheck 0 · build PASS · 로컬 390×844 103/103 PASS · SW daily-express-sw-20261224-030353-eb49792 · main 커밋 282",
+        "en": "Daily Express PR #37 (+49/−3 · 1 file src/App.tsx · merged 12:03 KST · eb49792) — front expression listen (kind 'e') complete → existing toast first → auto flip to back after 450ms · 4 latest refs (flippedRef, currentItemIdRef, keyboardActiveRef, handleFlipRef) · 4 guards (front face, kind 'e', same card, no modal/sheet) re-checked at schedule and callback · clearAutoFlip on flipped, currentItemId, keyboardActive, unmount · reuses manual handleFlip path (flip sound, markSeen consistent) · toast conditions, copy, fanfare untouched · 0 changes to i18n, expressions, audio, CSS · typecheck 0 · build PASS · local 390×844 103/103 PASS · SW daily-express-sw-20261224-030353-eb49792 · main commit 282"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1224-dee-pr36-flashcard-3d-fix",
       "date": "2026-12-24",
