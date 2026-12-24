@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-24",
-      "commitsCount": 355,
+      "commitsCount": 356,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -121,7 +121,7 @@
         },
         {
           "date": "12-24",
-          "count": 2
+          "count": 3
         }
       ],
       "goalProgress": {
@@ -594,7 +594,7 @@
       "visibility": "public",
       "createdAt": "2026-12-18",
       "updatedAt": "2026-12-24",
-      "commitsCount": 278,
+      "commitsCount": 284,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
@@ -605,6 +605,9 @@
       },
       "highlights": {
         "ko": [
+          "😊 세 줄 페이지 FireflyCursor 이모지 삽입(PR #59 · i18n 변경 0 · 231키) — FireflyCursor contextMenuItems 😊 이모지 삽입 1항목 · EmojiPalette 스타일 write.css → firefly-cursor.css 공용 이관(중복 0) · 세 줄 커서 스냅샷 삽입·즉시 flush 저장·포커스 복구 · tld_recent_emojis_v1 WriteView 공유 · PastView 가드 · typecheck 0 · build PASS · 390×844 95/95 PASS",
+          "✍️ 더보기 메뉴 「긴 글 (여백의 기록)」 i18n v35 + 상세 상단 배경 이미지(PR #58 · 231키) — moreBlog ko/en/ja 3언어 · #postView .post-hero-bg 390×210 · opacity 라이트 .24/다크 .22 · 목록 카드 blob URL 재사용(추가 요청 0) · 이미지 없는 글 0건 · RTDB version 35 HTTP 200 · typecheck 0 · build PASS · 390×844 44/44 PASS",
+          "🎨 오늘의 우선순위 메뉴 UX 개선 · 완료 시 3번째 줄 보존(PR #57 · i18n 변경 0) — 현재 상태 메뉴 제외(초기 4 · 선택 후 3항목) · 24px 상태색 원형 링 › · data-status별 틴트 배경·테두리(대비 ≥4.5) · 키보드 ↑↓ Home End Esc · carry→done 3번째 줄·등급 보존 + 팡파레 · typecheck 0 · build PASS · 390×844 80/80 PASS",
           "🧭 신규 사용자 기본 사명 문구 교체(PR #56 · i18n v34 231키) — 개인 신앙 고백 비노출 · missionDefault ko「나의 사명 선언문 작성하기…」· en「Write my mission statement…」· ja「私の使命宣言を書く…」 · 기기 저장 tld_mission_v1 유지 · MissionModal·DiaryView 폴백 통일 · RTDB version 34 HTTP 200 · typecheck 0 · build PASS · 390×844 41/41 PASS",
           "🎯 오늘의 우선순위 × 취소 → 새 오늘의 목표 입력 모달(PR #55 · i18n v33 231키) — NewGoalModal 신규(MissionModal 유리 모달 통일 · #goalInput 최대 120자 · 공백만 입력 시 인라인 안내) · × 취소 선택 시 자동 오픈 · 어제 원본 j|어제|3 보존 · 오늘 전용 goalOverride 오버라이드 · 배너 새 목표(data-source=override) · 오버라이드 4상태·carry 회수 · typecheck 0 · build PASS · 390×844 75/75 PASS",
           "📏 《여백의 기록》 상세 제목 1줄 동적 폰트 피팅(PR #54) — 신규 src/lib/postTitleFit.ts · 28×font-scale 기본에서 넘치면 18px 하한까지 0.5px 이진 탐색 · 초장문 18px+.is-fit-wrap 균형 줄바꿈 · fonts.ready·ResizeObserver·MutationObserver 재계산 · data-title-fit single|wrap · typecheck 0 · build PASS · 390×844 23/23 + 최종 6/6 PASS",
@@ -653,6 +656,9 @@
           "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle"
         ],
         "en": [
+          "😊 Diary page FireflyCursor emoji insert (PR #59 · 0 i18n changes, 231 keys) — FireflyCursor contextMenuItems single 😊 Insert emoji · EmojiPalette CSS moved write.css → shared firefly-cursor.css (0 duplicates) · cursor snapshot insert + immediate flush save + focus restore · tld_recent_emojis_v1 shared with WriteView · PastView guard · typecheck 0 · build PASS · 390×844 95/95 PASS",
+          "✍️ More menu “Long writing (Notes in the Margin)” i18n v35 + detail hero background (PR #58 · 231 keys) — moreBlog ko/en/ja · #postView .post-hero-bg 390×210 · opacity light .24 / dark .22 · reuses list card blob URL (0 extra requests) · 0 hero on posts without images · RTDB version 35 HTTP 200 · typecheck 0 · build PASS · 390×844 44/44 PASS",
+          "🎨 Today's priority menu UX upgrade · line 3 kept on done (PR #57 · 0 i18n changes) — current status excluded (4 initial · 3 after select) · 24px status-color ring › · per-status tint & border (contrast ≥4.5) · keyboard ↑↓ Home End Esc · carry→done keeps line 3 & rank + fanfare · typecheck 0 · build PASS · 390×844 80/80 PASS",
           "🧭 New-user default mission text replaced (PR #56 · i18n v34, 231 keys) — personal faith statement no longer shown to new users · missionDefault ko/en/ja · device-saved tld_mission_v1 preserved · MissionModal & DiaryView fallbacks unified · RTDB version 34 HTTP 200 · typecheck 0 · build PASS · 390×844 41/41 PASS",
           "🎯 Today's priority cancel → new goal modal (PR #55 · i18n v33, 231 keys) — new NewGoalModal reusing MissionModal glass modal · #goalInput max 120 chars · whitespace guard inline alert · auto-opens on × cancel · yesterday's j|yesterday|3 kept · today-only goalOverride · banner shows new goal (data-source=override) · all 4 statuses + carry cleanup · typecheck 0 · build PASS · 390×844 75/75 PASS",
           "📏 Blog post title single-line dynamic font fit (PR #54) — new src/lib/postTitleFit.ts · from 28×font-scale down to 18px floor via 0.5px binary search · very long titles 18px + .is-fit-wrap balanced wrap · recompute on fonts.ready, ResizeObserver, MutationObserver · data-title-fit single|wrap · typecheck 0 · build PASS · 390×844 23/23 + final 6/6 PASS",
@@ -766,7 +772,7 @@
         },
         {
           "date": "12-24",
-          "count": 12
+          "count": 18
         }
       ]
     }
@@ -1129,6 +1135,51 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1224-tld-pr59-diary-firefly-emoji",
+      "date": "2026-12-24",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "세 줄 페이지 FireflyCursor 이모지 삽입 · 공용 EmojiPalette",
+        "en": "Diary page FireflyCursor emoji insert · shared EmojiPalette"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #59(+273/−115 · 5파일 · 09:32 KST 머지) — DiaryView FireflyCursor contextMenuItems 😊 이모지 삽입 1항목(contextMenuEnabled · 게스트·로그인 모두) · EmojiPalette 스타일 write.css 112줄 → firefly-cursor.css 공용 이관(뷰 무관 유리 팔레트 · 중복 0) · FireflyContextSnapshot(줄별 selectionStart/End) 문장 중간 삽입 · setLine + flush 즉시 저장 · 커서 start+emoji.length 포커스 복구 · tld_recent_emojis_v1 최근 6개 WriteView 공유 · editableDiaryLine 가드·날짜 넘김 중 무시 · i18n 변경 0(v35 231키) · typecheck 0 · build PASS · 390×844 Playwright 95/95 PASS · main 커밋 284",
+        "en": "Three Lines Diary PR #59 (+273/−115 · 5 files · merged 09:32 KST) — DiaryView FireflyCursor contextMenuItems single 😊 Insert emoji (contextMenuEnabled · guest & signed-in) · EmojiPalette CSS 112 lines moved write.css → shared firefly-cursor.css (view-agnostic glass palette · 0 duplicates) · FireflyContextSnapshot per-line selectionStart/End inserts mid-sentence · setLine + immediate flush save · focus/caret restore to start+emoji.length · tld_recent_emojis_v1 recent 6 shared with WriteView · editableDiaryLine guard & date-flip ignore · 0 i18n changes (v35, 231 keys) · typecheck 0 · build PASS · 390×844 Playwright 95/95 PASS · main commit 284"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1224-tld-pr58-blog-menu-hero-bg",
+      "date": "2026-12-24",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "더보기 메뉴 「긴 글 (여백의 기록)」 · 상세 상단 배경 이미지",
+        "en": "More menu “Long writing” · detail hero background image"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #58(+79/−14 · 6파일 · 08:43 KST 머지) — 더보기 moreBlog ko ✍️ 긴 글 (여백의 기록) · en ✍️ Long writing (Notes in the Margin) · ja ✍️ 長い文章（余白の記録） · i18n v35 231키 RTDB 동기화 HTTP 200 · #postView 상단 .post-hero-bg 390×210 · opacity 라이트 .24·다크 .22 · 그라데이션 페이드 마스크 · cardBgSrcs/shotSrcs blob URL 재사용(추가 Storage 요청 0) · 이미지 없는 글 배경 0건 · 제목 대비 라이트 13.4·다크 16.03 · typecheck 0 · build PASS · 390×844 Playwright 44/44 PASS · main 커밋 284",
+        "en": "Three Lines Diary PR #58 (+79/−14 · 6 files · merged 08:43 KST) — moreBlog label ko ✍️ 긴 글 (여백의 기록) · en ✍️ Long writing (Notes in the Margin) · ja ✍️ 長い文章（余白の記録） · i18n v35 231 keys synced to RTDB HTTP 200 · #postView top .post-hero-bg 390×210 · opacity light .24 / dark .22 · gradient fade mask · reuses cardBgSrcs/shotSrcs blob URL (0 extra Storage requests) · 0 background on posts without images · title contrast light 13.4 / dark 16.03 · typecheck 0 · build PASS · 390×844 Playwright 44/44 PASS · main commit 284"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1224-tld-pr57-priority-menu-ux",
+      "date": "2026-12-24",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "오늘의 우선순위 메뉴 UX 개선 · 완료 시 3번째 줄 보존",
+        "en": "Priority menu UX upgrade · line 3 kept on done"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #57(+124/−47 · 2파일 · 07:28 KST 머지) — PriorityMenu 현재 상태 yStatus 제외(초기 4항목 · 선택 후 3항목) · role=menuitem + 24px 상태색 원형 링 › · data-status별 틴트 배경·1px 테두리(대비 라이트 4.77~6.4·다크 7.05~9.21) · 긴 carry 라벨 2줄 자연 줄바꿈 · ↑↓ Home End Esc 키보드 탐색 · carry→done 양쪽 분기 next !== 'done'으로 3번째 줄·등급 보존 + 팡파레/토스트 · carry→doing/cancel 안전 회수 유지 · i18n 변경 0 · typecheck 0 · build PASS · 390×844 Playwright 80/80 PASS · main 커밋 284",
+        "en": "Three Lines Diary PR #57 (+124/−47 · 2 files · merged 07:28 KST) — PriorityMenu excludes current yStatus (4 items initially · 3 after select) · role=menuitem + 24px status-color ring › · per data-status tint & 1px border (contrast light 4.77–6.4 / dark 7.05–9.21) · long carry label wraps to 2 lines · ↑↓ Home End Esc keyboard navigation · carry→done keeps line 3 & rank via next !== 'done' in both branches + fanfare/toast · carry→doing/cancel still cleans up · 0 i18n changes · typecheck 0 · build PASS · 390×844 80/80 PASS · main commit 284"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
     {
       "id": "tl-1224-bible-john-1-12",
       "date": "2026-12-24",
