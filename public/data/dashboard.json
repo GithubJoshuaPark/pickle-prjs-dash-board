@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-24",
-      "commitsCount": 362,
+      "commitsCount": 364,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -121,7 +121,7 @@
         },
         {
           "date": "12-24",
-          "count": 9
+          "count": 11
         }
       ],
       "goalProgress": {
@@ -483,7 +483,7 @@
       "visibility": "private",
       "createdAt": "2025-11-01",
       "updatedAt": "2026-12-24",
-      "commitsCount": 928,
+      "commitsCount": 929,
       "title": {
         "ko": "Daily Bible Touch 60",
         "en": "Daily Bible Touch 60"
@@ -494,6 +494,7 @@
       },
       "highlights": {
         "ko": [
+          "🎚️ ListenVerse 속도 메뉴 즉시 닫힘 수정(000bcd3) — idle 속도 메뉴 열 때 handleButtonClick blurOnPointerClick 제거(트리거 버튼 포커스 → document.body · 모달 Dialog FocusScope 자극 방지) · 메뉴 닫기·재생 토글은 blurOnPointerClick 유지(모바일 스티키 포커스 링 잔류 방지) · PopoverContent onFocusOutside에서 triggerRef 포함·portalContainer 대상 시 preventDefault(FocusScope 복귀 닫힘 차단) · 다른 버튼·바깥 클릭 정상 닫힘 · src/components/common/ListenVerse.tsx +15/−2 · doc_fr_llm 2문서 · tsc --noEmit 통과 · graft build 2676 nodes·8696 edges·360 cards · Deploy 51516416214 success",
           "📱 암송 카드 모바일 상단 2줄 → 1줄 통합(PR #19) — MemorizeVerseViewer 선택적 leadingSlot prop · 난이도 드롭다운 [초급 ⌄] + 아이콘 그룹 한 줄 · 기존 2-A 래퍼·구분선 제거 · PC 1280px 2줄 레이아웃 픽셀 동일 · 카드 높이 564.5 → 511.5px(−53.0px) · 난이도↔아이콘 Y축 중앙 오차 0.0px · /memorize 390×844 50/50 PASS · 하네스 94/94 PASS · typecheck 0 · build PASS 27/27",
           "📅 시즌 특별 연출·엠비언트 BGM 월별 하단 Caption + 관리자 전용 메뉴 가드(PR #18) — ProfilePreferencesCard m01~m11 월별 문구·m12 기존 유지 · i18n home.m01~m11AmbientBgmDesc 55키(11개월 × 5언어) · isAdmin일 때만 seasonal·ambient 행 렌더(비관리자·미로그인 0건, 동작·기본값 ON 유지) · 하네스 13/13 PASS · 게스트 실화면 6/6 PASS · typecheck 0 · build PASS 27/27 · 라이브 12/12 PASS",
           "🔤 하드코딩 폰트 스택 정리 + 일본어 system 보호(PR #17) — font-sans·font-serif → font-body·font-headline 25곳 8파일(잔존 0) · fontFamily.mono·code 를 var(--dbt-app-font) 추종(168곳) · html[lang=ja] system 에서 Noto Sans JP 보호 · 관리자 축복 카드 캔버스 미리보기 fontFamily 연결 · 35/35 PASS",
@@ -504,6 +505,7 @@
           "GitHub Actions CI/CD · 텔레그램 배포 알림 연동"
         ],
         "en": [
+          "🎚️ ListenVerse speed menu premature close fix (000bcd3) — opening the speed menu in idle no longer calls blurOnPointerClick (trigger focus → document.body · avoids modal Dialog FocusScope activation) · blurOnPointerClick kept on close and play toggle (avoids mobile sticky focus ring) · PopoverContent onFocusOutside preventDefault when target is inside triggerRef or equals portalContainer (blocks FocusScope return close) · other buttons and outside clicks close normally · src/components/common/ListenVerse.tsx +15/−2 · 2 doc_fr_llm docs · tsc --noEmit pass · graft build 2676 nodes, 8696 edges, 360 cards · Deploy 51516416214 success",
           "📱 Memorize card mobile top 2 rows → 1 row (PR #19) — MemorizeVerseViewer optional leadingSlot prop · difficulty dropdown [초급 ⌄] + icon group on one row · old 2-A wrapper & divider removed · PC 1280px 2-row layout pixel-identical · card height 564.5 → 511.5px (−53.0px) · 0.0px Y-centre offset between dropdown & icons · /memorize 390×844 50/50 PASS · harness 94/94 PASS · typecheck 0 · build PASS 27/27",
           "📅 Seasonal & ambient BGM monthly bottom captions + admin-only menu guard (PR #18) — ProfilePreferencesCard m01~m11 month copy, m12 kept · i18n home.m01~m11AmbientBgmDesc 55 keys (11 months × 5 languages) · seasonal·ambient rows rendered only when isAdmin (0 rows for non-admin/guest, behaviour & default ON kept) · harness 13/13 PASS · guest live 6/6 PASS · typecheck 0 · build PASS 27/27 · live 12/12 PASS",
           "🔤 Hard-coded font stacks cleaned + Japanese system protected (PR #17) — font-sans · font-serif → font-body · font-headline in 25 places across 8 files (0 left) · fontFamily.mono & code follow var(--dbt-app-font) (168 places) · Noto Sans JP protected for html[lang=ja] system · admin blessing-card canvas preview gets fontFamily · 35/35 PASS",
@@ -576,7 +578,7 @@
         },
         {
           "date": "12-24",
-          "count": 0
+          "count": 1
         }
       ],
       "goalProgress": {
@@ -1141,6 +1143,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1224-dbt60-listenverse-dropdown",
+      "date": "2026-12-24",
+      "category": "project",
+      "projectId": "daily-bible-touch-60",
+      "title": {
+        "ko": "ListenVerse 속도 메뉴 즉시 닫힘 수정 · 모달 포커스 복귀 예외",
+        "en": "ListenVerse speed menu close fix · modal focus exception"
+      },
+      "detail": {
+        "ko": "DailyBibleTouch60 000bcd3 (main 직접 푸시 · 13:55 KST · 3파일 +66/−2 · src/components/common/ListenVerse.tsx +15/−2 · doc_fr_llm 문서 2개) — idle 상태에서 속도 메뉴 열 때 handleButtonClick의 blurOnPointerClick 제거(트리거 버튼 포커스가 document.body로 빠져 모달 Dialog FocusScope 자극 방지) · 메뉴 닫기·재생 토글 시 blurOnPointerClick 유지(모바일 스티키 포커스 링 잔류 방지) · PopoverContent onFocusOutside에서 triggerRef 포함·portalContainer 대상이면 e.preventDefault()로 FocusScope 복귀 이벤트 차단 · 모달 내 다른 버튼·바깥 클릭 시 정상 닫힘 · npx tsc --noEmit 통과 · graft build 2676 nodes·8696 edges·360 cards · Deploy 51516416214 completed/success 14:25:37 KST · dev e792bbf(doc-only)는 main 미반영 · main 커밋 929",
+        "en": "DailyBibleTouch60 000bcd3 (direct push to main · 13:55 KST · 3 files +66/−2 · src/components/common/ListenVerse.tsx +15/−2 · 2 doc_fr_llm docs) — removed blurOnPointerClick when opening the speed menu in idle (prevents trigger focus dropping to document.body and activating modal Dialog FocusScope) · blurOnPointerClick kept on menu close and play toggle (prevents mobile sticky focus ring) · PopoverContent onFocusOutside calls e.preventDefault() when target is inside triggerRef or equals portalContainer to block FocusScope return events · other modal buttons and outside clicks still close normally · npx tsc --noEmit pass · graft build 2676 nodes, 8696 edges, 360 cards · Deploy 51516416214 completed/success 14:25:37 KST · dev e792bbf (doc-only) not on main · main commits 929"
+      },
+      "url": "https://dailybibletouch60.web.app/"
+    },
     {
       "id": "tl-1224-dee-pr38-back-autoscroll",
       "date": "2026-12-24",
