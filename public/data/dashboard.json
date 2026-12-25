@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-25",
+    "updatedAt": "2026-12-26",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-25",
-      "commitsCount": 377,
+      "commitsCount": 379,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -148,21 +148,21 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-25",
-      "commitsCount": 303,
+      "updatedAt": "2026-12-26",
+      "commitsCount": 304,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "React 19 + Vite 6 + TS 5.7 · 영어 163 · 일본어 312 · MP3 950",
-        "en": "React 19 + Vite 6 + TS 5.7 · EN 163 · JA 312 · MP3 950"
+        "ko": "React 19 + Vite 6 + TS 5.7 · 영어 165 · 일본어 314 · MP3 958",
+        "en": "React 19 + Vite 6 + TS 5.7 · EN 165 · JA 314 · MP3 958"
       },
       "highlights": {
         "ko": [
+          "요일 5:13 말씀 표현 4개 확장 — Have peace of mind · Just so you know(EN 164~165) · 安心する · 実感する(JA 313~314) · 총 479표현(EN 165·JA 314) · 신경망 MP3 958개 · Firestore·Storage 동기화 · 자동 스탬프 SW",
           "⚡ 비슷한 표현 cosSimilarity 역색인 3.5× 고속화 · N ≥ 2,000 자동 압축 포맷(PR #47 · +270/−44 · 8파일) — 역색인(inverted index) 포스팅 리스트로 dot > 0 후보만 내적(점수·순위 기존과 100% 동일 · 475건 0.289→0.081s 3.58× · 2,050건 10.16→2.93s 3.46×) · COMPACT_THRESHOLD 2000 자동 압축 배열 [\"en:02\", 0.1913] + --compact/--no-compact override · 프론트 양방향 파서 normalizeCosSimilarity(객체·압축·혼합·깨진 입력 무예외) · FlashCard·KnowledgeMap3D·KnowledgeMapNN 3곳 연결 · validate_deck.py 압축 포맷 허용 · expressions.json 변경 0(475표현) · i18n 변경 0 · Python 14/14 + TS 9/9 PASS · Playwright 34/34 PASS · PR CI 51726877556 · Deploy 51727130727 · dev CI 51727276727 success · SW daily-express-sw-20261225-044916-613e445 · main 커밋 303",
           "🔀 3그룹 Shuffle + 비슷한 표현 최대 10개(PR #46 · +11854/−303 · 10파일) — buildGroupedShuffleOrder(items, order, isSeen, isKnown): new(!seen && !known) → seen(seen && !known) → known(isKnown · !seen && known 포함) 그룹별 Fisher-Yates 셔플 후 이어 붙이기(입력 배열 불변) · App.tsx handleShuffle 교체(flipped=false · pos=0 유지) · cosSimilarity Top-5→Top-10 재계산(top_k 기본값 10 · min_score 0.01 유지 · 475표현 eq10 355 · ge6 415 · avg 8.81 · 엣지 합계 2,264→4,184) · FlashCard 휠 10행 노출(지식맵 Top-5 아크 유지) · Firestore expressions/meta·track_en·track_ja 동기화(475/475 · contentHash 일치) · MP3 변경 0 · i18n 변경 0 · 단위 19/19 PASS · Playwright 63/63 PASS · PR CI 51724324891 · Deploy 51725084517 · dev CI 51725179253 success · main 커밋 301",
-          "계 3:20 말씀 표현 4개 확장 — Answer the door · Have someone over (for a meal)(EN 162~163) · 声をかける · 食卓を囲む(JA 311~312) · 총 475표현(EN 163·JA 312) · 신경망 MP3 950개 · Firestore·Storage 동기화 · 자동 스탬프 SW",
           "🎨 카드 학습 상태 색 연동 — 본 것(Red) / 암송(Blue)(PR #45) — #cardFlipper data-study-status(known > seen > new) · --status-seen-ink / --status-known-ink 단일 소스(라이트 #be123c / #1d4ed8 · 다크 #fda4af / #93c5fd) · 앞면 표현 제목(#frontExpr) · 뒷면 예문(#backExample) 2곳만 상태 색 · PR #44 헤더 진도 라벨도 같은 변수로 통합 · ✓ 토글 즉시 리로드 없이 전환 · AA 6.14~9.48:1 · i18n 변경 0 · typecheck 0 · build PASS · Playwright 98/98 PASS · Deploy 51563855114 success · SW daily-express-sw-20261224-101727-8ee5117",
           "🎨 진도 막대 인라인 색상 라벨(본 것 Red / 암송 Blue) + i18n v16(PR #44) — StudyProgressBars 각 행 [라벨][막대 트랙][카운트] 그리드 · .card-progress-label(data-fs-lock=1) 막대 왼쪽 인라인 · 새 전용 키 progressSeen(ko 본 것 · en Seen · ja 見た · 라이트 #be123c · 다크 #fda4af) · progressKnown(ko 암송 · en Known · ja 暗記 · 라이트 #1d4ed8 · 다크 #93c5fd) · 기존 seenUnit·knownUnit 값·참조 보존 · aria-label 본 것 72/161 · 암송 24/161 · 라벨 칸 34px 고정 두 막대 트랙 시작 X 69.91/69.91(deltaX 0.00px) · 헤더 밴드 rect·36px ::before·뒷면 #backScroll 37.02px 불변(PR #43 기준 0.00px) · AA 5.41~8.65:1 · i18n v16 240키 ko/en/ja(3언어 각 238→240 · RTDB PUT 200 25,995B · GET 200) · src/components/FlashCard.tsx +14/−6 · src/styles/daily-express.css +32/−3 · data/daily-english-express_i18n.json +8/−2 · typecheck 0 · build PASS · 122/122 PASS(라이브 33/33 PASS) · PR CI 51553339025 success · Deploy 51553710841 success · dev CI 51553901432 success · SW daily-express-sw-20261224-090904-1bf3b72",
           "🧹 하단 복사 버튼 제거·5열 그리드 1:2:1 확장 + 뒷면 헤더 비침 수정(PR #43) — #dockCopyBtn 제거(예문 상자 #btnCopyExample 유지) · .dock-row 5열 그리드 42px/1fr/2fr/1fr/42px(390px 61.5/123/61.5 · 360px 54/108/54 · gap 7px · ≤420px 6px) · .btn-dock-copy CSS 3블록 제거 · .face-back padding-top 12→36px(36px 헤더 밴드 아래 클립 · scrollTopFromCardTop 37.02px) · .back-scroll padding-top 4px · .expr-title margin-top 28→0 · ::before/::after 불투명 #e3f1ee/#1b3835 · 헤더 밴드 픽셀 diff 0px · PR #36 제약 유지(backdrop-filter none · overflow visible) · src/components/FlashCard.tsx +1/−51 · src/styles/daily-express.css +28/−42 · i18n 변경 0 · typecheck 0 · build PASS · 390×844 32/33 PASS · Deploy 51547666416 success · SW daily-express-sw-20261224-084056-1bf3b72",
@@ -213,9 +213,9 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "1 John 5:13 expressions +4 — Have peace of mind · Just so you know (EN 164–165) · 安心する · 実感する (JA 313–314) · 479 total (EN 165·JA 314) · 958 neural MP3s · Firestore & Storage sync · auto-stamped SW",
           "⚡ Similar-phrase cosSimilarity inverted index 3.5× speedup · N ≥ 2,000 auto compact format (PR #47 · +270/−44 · 8 files) — inverted-index posting lists accumulate dot products only for candidates with dot > 0 (scores and ranking 100% identical to before · 475 items 0.289→0.081s 3.58× · 2,050 items 10.16→2.93s 3.46×) · COMPACT_THRESHOLD 2000 switches to compact tuples [\"en:02\", 0.1913] automatically with --compact/--no-compact override · front-end bidirectional parser normalizeCosSimilarity (object · compact · mixed · malformed input skipped without throwing) · wired into FlashCard, KnowledgeMap3D and KnowledgeMapNN · validate_deck.py accepts compact tuples · expressions.json unchanged (475 items) · 0 i18n changes · Python 14/14 + TS 9/9 PASS · Playwright 34/34 PASS · PR CI 51726877556 · Deploy 51727130727 · dev CI 51727276727 success · SW daily-express-sw-20261225-044916-613e445 · main commit 303",
           "🔀 3-group Shuffle + up to 10 similar phrases (PR #46 · +11854/−303 · 10 files) — buildGroupedShuffleOrder(items, order, isSeen, isKnown): new (!seen && !known) → seen (seen && !known) → known (isKnown, including !seen && known), each group Fisher-Yates shuffled then concatenated (input array untouched) · App.tsx handleShuffle swapped in (flipped=false · pos=0 kept) · cosSimilarity Top-5→Top-10 recompute (top_k default 10 · min_score 0.01 kept · 475 items eq10 355 · ge6 415 · avg 8.81 · edge total 2,264→4,184) · FlashCard wheel shows 10 rows (knowledge map Top-5 arcs kept) · Firestore expressions/meta, track_en & track_ja synced (475/475 · contentHash matches) · 0 MP3 changes · 0 i18n changes · unit 19/19 PASS · Playwright 63/63 PASS · PR CI 51724324891 · Deploy 51725084517 · dev CI 51725179253 success · main commit 301",
-          "Revelation 3:20 expressions +4 — Answer the door · Have someone over (for a meal) (EN 162–163) · 声をかける · 食卓を囲む (JA 311–312) · 475 total (EN 163·JA 312) · 950 neural MP3s · Firestore & Storage sync · auto-stamped SW",
           "🎨 Card study-status text colours — Seen (Red) / Known (Blue) (PR #45) — #cardFlipper data-study-status (known > seen > new) · --status-seen-ink / --status-known-ink single source (light #be123c / #1d4ed8 · dark #fda4af / #93c5fd) · only front expression title (#frontExpr) and back example (#backExample) recoloured · PR #44 header progress labels share the same variables · ✓ toggle updates instantly without reload · AA 6.14–9.48:1 · 0 i18n changes · typecheck 0 · build PASS · Playwright 98/98 PASS · Deploy 51563855114 success · SW daily-express-sw-20261224-101727-8ee5117",
           "🎨 Progress bar inline colour labels (Seen Red / Known Blue) + i18n v16 (PR #44) — each StudyProgressBars row is a [label][track][count] grid with .card-progress-label (data-fs-lock=1) inline left of the bar · new dedicated keys progressSeen (ko 본 것 · en Seen · ja 見た · light #be123c · dark #fda4af) · progressKnown (ko 암송 · en Known · ja 暗記 · light #1d4ed8 · dark #93c5fd) · existing seenUnit/knownUnit values & references kept · aria-label Seen 72/161 · Known 24/161 · 34px fixed label column, both tracks start at X 69.91/69.91 (deltaX 0.00px) · header band rect, 36px ::before and back #backScroll 37.02px unchanged (0.00px vs PR #43) · AA 5.41–8.65:1 · i18n v16 240 keys ko/en/ja (238→240 each · RTDB PUT 200 25,995 B · GET 200) · src/components/FlashCard.tsx +14/−6 · src/styles/daily-express.css +32/−3 · data/daily-english-express_i18n.json +8/−2 · typecheck 0 · build PASS · 122/122 PASS (live 33/33 PASS) · PR CI 51553339025 success · Deploy 51553710841 success · dev CI 51553901432 success · SW daily-express-sw-20261224-090904-1bf3b72",
           "🧹 Dock copy button removed · 5-column 1:2:1 dock + back header bleed fix (PR #43) — #dockCopyBtn removed (#btnCopyExample kept) · .dock-row 5-col grid 42px/1fr/2fr/1fr/42px (390px 61.5/123/61.5 · 360px 54/108/54 · 7px gap · ≤420px 6px) · .btn-dock-copy CSS blocks removed · .face-back padding-top 12→36px (clipped under 36px header band · scrollTopFromCardTop 37.02px) · .back-scroll padding-top 4px · .expr-title margin-top 28→0 · opaque ::before/::after #e3f1ee/#1b3835 · header band pixel diff 0px · PR #36 constraints kept (backdrop-filter none · overflow visible) · src/components/FlashCard.tsx +1/−51 · src/styles/daily-express.css +28/−42 · 0 i18n changes · typecheck 0 · build PASS · 390×844 32/33 PASS · Deploy 51547666416 success · SW daily-express-sw-20261224-084056-1bf3b72",
@@ -274,7 +274,7 @@
           "Chinese (🇨🇳) deck & Pinyin expansion with ZH neural audio"
         ]
       },
-      "lastUpdated": "2026-12-25",
+      "lastUpdated": "2026-12-26",
       "tags": [
         "daily-english-express",
         "DailyEnglishExpress"
@@ -331,6 +331,10 @@
         {
           "date": "12-25",
           "count": 5
+        },
+        {
+          "date": "12-26",
+          "count": 1
         }
       ],
       "goalProgress": {
@@ -338,7 +342,7 @@
           "ko": "핵심 표현 1,000개 1차 목표",
           "en": "1,000 Expressions Goal (Phase 1)"
         },
-        "current": 475,
+        "current": 479,
         "target": 1000,
         "unit": {
           "ko": "개",
@@ -871,6 +875,29 @@
   ],
   "learning": [
     {
+      "id": "lrn-1226-bible-1john-5-13",
+      "date": "2026-12-26",
+      "categoryKey": "bible",
+      "category": {
+        "ko": "말씀 · 묵상",
+        "en": "Bible & Faith"
+      },
+      "title": {
+        "ko": "요일 5:13 · 구원의 확신 묵상",
+        "en": "1 John 5:13 · Assurance of Salvation"
+      },
+      "tags": [
+        "요일 5:13",
+        "가스펠 MP3",
+        "일상 어휘 4건",
+        "영어 묵상"
+      ],
+      "detail": {
+        "ko": "내가 하나님의 아들의 이름을 믿는 너희에게 이것을 쓴 것은 너희로 하여금 너희에게 영생이 있음을 알게 하려 함이라 · 구원의 확신 · 가스펠 MP3 · 일상 표현 4건",
+        "en": "I write these things to you who believe in the name of the Son of God so that you may know that you have eternal life. · Assurance of Salvation · Gospel MP3 · 4 daily phrases"
+      }
+    },
+    {
       "id": "lrn-1225-bible-rev-3-20",
       "date": "2026-12-25",
       "categoryKey": "bible",
@@ -1250,6 +1277,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1226-bible-1john-5-13",
+      "date": "2026-12-26",
+      "category": "learning",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "요일 5:13 아침 말씀 · 일상 표현 4건 추가",
+        "en": "1 John 5:13 Devotion & 4 Daily Phrases"
+      },
+      "detail": {
+        "ko": "Daily Express — 구원의 확신(요일 5:13) · 어쿠스틱 발라드 가스펠 MP3 〈알아가는 아침〉(2:00) · 새 자켓 · 1024×1024 리릭 비디오(2:00) · 영어 2건(Have peace of mind · Just so you know)·일본어 2건(安心する · 実感する) · 총 479표현(EN 165·JA 314) · 신규 신경망 MP3 8개 → 958개(EN 330·JA 628) · Firestore expressions/meta·track_en·track_ja(479·165·314) + Storage 동기화(신규 8개 HTTP 200 · 원격 객체 959) · main 직접 커밋 bffaad7(Deploy run 51854974135 success · SW daily-express-sw-20261225-220645-bffaad7) · dev 동기화 0/0 · main 커밋 304",
+        "en": "Daily Express — 1 John 5:13 (Assurance of Salvation) · acoustic ballad Gospel MP3 〈알아가는 아침〉 (2:00) · new jacket · 1024×1024 lyric video (2:00) · +2 EN (Have peace of mind · Just so you know) & +2 JA (安心する · 実感する) · 479 total (EN 165·JA 314) · +8 neural MP3s → 958 (EN 330·JA 628) · Firestore expressions/meta, track_en & track_ja synced (479·165·314) + Storage (8 new HTTP 200 · 959 remote objects) · direct main commit bffaad7 (Deploy run 51854974135 success · SW daily-express-sw-20261225-220645-bffaad7) · dev synced 0/0 · main commit 304"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1225-dbt-pr22-inapp-browser-banner-i18n",
       "date": "2026-12-25",
