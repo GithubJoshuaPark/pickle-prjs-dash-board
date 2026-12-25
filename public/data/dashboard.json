@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-24",
-      "commitsCount": 374,
+      "commitsCount": 375,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -122,6 +122,10 @@
         {
           "date": "12-24",
           "count": 19
+        },
+        {
+          "date": "12-25",
+          "count": 3
         }
       ],
       "goalProgress": {
@@ -621,18 +625,24 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-18",
-      "updatedAt": "2026-12-24",
-      "commitsCount": 300,
+      "updatedAt": "2026-12-25",
+      "commitsCount": 312,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
       },
       "summary": {
-        "ko": "React 19 + Vite 6 + TS 5.7 · 세 줄 일기 · 긴 글 · 3D 플립 · 사운드",
-        "en": "React 19 + Vite 6 + TS 5.7 · diary · blog · flip sound"
+        "ko": "React 19 + Vite 6 + TS 5.7 · 세 줄 일기 · 긴 글 · 프랭클린 타임시트",
+        "en": "React 19 + Vite 6 + TS 5.7 · diary · blog · timesheet"
       },
       "highlights": {
         "ko": [
+          "⏱️ 프랭클린 타임시트 4단계 — 타임시트 관리 뷰(/timesheet-manage.html) · 명사 토큰 검색 · 더보기 메뉴 · i18n v40(PR #73 · ko/en/ja 276키) — Top 명사 토큰 칩 16개 · 우선순위(A/B/C)·기표(○/•/✓/→/×) 필터 + 원탭 초기화 · 일자별 그룹 1탭 점프(timesheet.html?date=&h=) · 비로그인 잠금 + AuthModal(forced: true) · React.lazy 별도 청크(메인 @lexical 0) · Playwright 127/127 PASS · Deploy 51715711399 success · SW tld-20261225-031734-01c4ae3",
+          "⏱️ 프랭클린 타임시트 3단계 — 일자단위 타임시트 뷰(/timesheet.html) · 로그인 전용 가드 · 와이드 UI · i18n v39(PR #72 · ko/en/ja 264키) — 00–23 시간대 행 · 기표 1탭 순환(○→•→✓→→→×) · 우선순위 1탭 순환(A/B/C) · LexicalForThreeLines mode=compact · 500ms 디바운스 저장(tld_timesheet_v1) · 심야 00–05 접기 · 현재 시각 행 민트 글로우 + 자동 스크롤 · DiaryView ⏱️ 타임시트 진입 칩 · main padding 8px · Playwright 117/117 PASS · Deploy 51712655970 success",
+          "⏱️ 프랭클린 타임시트 2단계 — LexicalForThreeLines·LexicalToolbar mode=compact(PR #71 · i18n 변경 0) — 포커스 시 B·I·😊·✨·↶·↷ 6버튼 미니 툴바(34px) · 사진 미리보기 비활성 · compact maxLength 500자 · 한글 IME 안전 · typingPulse 유지 · 메인 번들 유입 0(lazy 청크) · Playwright 72/72 PASS · Deploy 51709770585 success",
+          "⏱️ 프랭클린 타임시트 1단계 — 기표 5종(○·→·•·✓·×) · A/B/C 우선순위 · nounTokenizer · IndexedDB tld_timesheet_v1(PR #70 · i18n 변경 0) — types/timesheet.ts · 순수 TS 명사 토크나이저(조사·어미 정리 · 불용어) · days·tokenIndex 역색인 원자 갱신 · localStorage 폴백 · 신규 3파일 미연결(메인 번들 변화 0) · Node 64/64 + 브라우저 42/42 PASS · Deploy 51706531580 success",
+          "🎯 날짜 점프 칩 가운데 정렬 — .date-jump-chips justify-content: center(PR #69 · 1파일 2줄) — << 처음으로 / >> 오늘로 칩 행 · 12상태 중앙 오차 0.00px · gap 8px · 넘침 0px · 동작·문구·i18n 변경 0 · Playwright 79/79 PASS · Deploy 51701104188 success",
+          "⏪ << 처음으로 역방향 좌르륵(Book Riffle) + 사운드 + i18n v38(PR #68 · ko/en/ja 246키) — #backFirstChip · dir: prev 오른쪽 경첩 · 하한 날짜까지 되감기(7일) · 합성 리플 사운드 3종 존중 · HUD 카운트다운 · >> 오늘로 기존 동작 유지 · Playwright 51/51 PASS · Deploy 51698428154 success",
           "✨ Lexical 편집기 ✨ 이모지 꾸미기 모달(선택 범위/현재 블록) + typingPulse 타자기 사운드·펄스(PR #67 · i18n 변경 0 · 245키) — 기존 EmojiPopup 시트 재사용 · LexicalForThreeLines 선택 범위/블록 제자리 치환(HISTORY_PUSH_TAG ↶/↷ · 사진 토큰 원문 보존) · 툴바 ✨ 버튼(toolbar-decorate) 9버튼 1줄 · blur()로 iOS 키보드 내림 · Playwright 51/51 PASS · Deploy 51609500633 success · SW tld-20261224-145710-c2f8ed2",
           "📸 인라인 사진 라이브 미리보기 + 크기·블러 40/70/100 · #w 25~100 · #b 0~12(PR #66 · i18n v37 245키) — 토큰 #w=70&b=6 선택 확장(blur 0이면 미출력 · 기존 토큰 호환) · 편집기 동기화 프리뷰 카드 · 크기 40/70/100 · 슬라이더 25–100 · 블러 선명/은은/흐림 · LexicalEssayReader·plain 렌더러 반영 · RTDB v37 배포 · Playwright 58/58 PASS · Deploy 51603959462 success",
           "✍️ LexicalForThreeLines 리네임 + XSS-safe LexicalEssayReader + 손글씨 Bold 700/900(PR #65) — bodyFormat lexical + 유효 bodyLexical일 때만 렌더 · Lexical 패키지 import 0 · dangerouslySetInnerHTML 0 · 깨진 JSON plain 폴백 · 손글씨체 6종 Bold 700 · B는 900+0.35px · DiaryView·i18n v36 240키 무변경 · Playwright 48/48 PASS · Deploy 51598218700 success",
@@ -692,6 +702,12 @@
           "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle"
         ],
         "en": [
+          "⏱️ Franklin timesheet stage 4 — Timesheet Manage view (/timesheet-manage.html) · noun-token search · More menu · i18n v40 (PR #73 · ko/en/ja 276 keys) — Top noun token chips ×16 · priority (A/B/C) & mark (○/•/✓/→/×) filters with one-tap reset · day groups with 1-tap jump (timesheet.html?date=&h=) · signed-out lock + AuthModal(forced: true) · React.lazy chunk (0 @lexical in main bundle) · Playwright 127/127 PASS · Deploy 51715711399 success · SW tld-20261225-031734-01c4ae3",
+          "⏱️ Franklin timesheet stage 3 — day timesheet view (/timesheet.html) · login-only guard · wide UI · i18n v39 (PR #72 · ko/en/ja 264 keys) — 00–23 hour rows · 1-tap mark cycle (○→•→✓→→→×) · 1-tap priority cycle (A/B/C) · LexicalForThreeLines mode=compact · 500ms debounce save (tld_timesheet_v1) · late-night 00–05 collapse · current-hour mint glow + auto scroll · DiaryView ⏱️ timesheet entry chip · main padding 8px · Playwright 117/117 PASS · Deploy 51712655970 success",
+          "⏱️ Franklin timesheet stage 2 — LexicalForThreeLines & LexicalToolbar mode=compact (PR #71 · 0 i18n changes) — 6-button mini toolbar on focus (B·I·😊·✨·↶·↷, 34px) · inline photo preview disabled · compact maxLength 500 chars · Korean IME safe · typingPulse kept · 0 main-bundle intake (lazy chunk) · Playwright 72/72 PASS · Deploy 51709770585 success",
+          "⏱️ Franklin timesheet stage 1 — 5 marks (○·→·•·✓·×) · A/B/C priority · nounTokenizer · IndexedDB tld_timesheet_v1 (PR #70 · 0 i18n changes) — types/timesheet.ts · pure-TS noun tokenizer (particles/endings, stopwords) · days & tokenIndex inverted index atomic update · localStorage fallback · 3 new files not yet imported (0 main-bundle change) · Node 64/64 + browser 42/42 PASS · Deploy 51706531580 success",
+          "🎯 Date jump chips centred — .date-jump-chips justify-content: center (PR #69 · 1 file, 2 lines) — << 처음으로 / >> 오늘로 chip row · 0.00px centre offset across 12 states · 8px gap · 0px overflow · no behaviour, copy or i18n changes · Playwright 79/79 PASS · Deploy 51701104188 success",
+          "⏪ << 처음으로 reverse Book Riffle + sound + i18n v38 (PR #68 · ko/en/ja 246 keys) — #backFirstChip · dir: prev right hinge · rewind to earliest date (7 days) · respects 3 riffle sounds · HUD countdown · >> 오늘로 behaviour kept · Playwright 51/51 PASS · Deploy 51698428154 success",
           "✨ Lexical emoji decorate modal (selection / current block) + typingPulse typing sound & pulse (PR #67 · 0 i18n changes · 245 keys) — reuses EmojiPopup sheet · LexicalForThreeLines in-place replace of selection or block (HISTORY_PUSH_TAG undo/redo · photo token text preserved) · toolbar ✨ button (toolbar-decorate) keeps 9 buttons in one row · blur() dismisses iOS keyboard · Playwright 51/51 PASS · Deploy 51609500633 success · SW tld-20261224-145710-c2f8ed2",
           "📸 Inline photo live preview + size/blur 40/70/100 · #w 25–100 · #b 0–12 (PR #66 · i18n v37 245 keys) — optional #w=70&b=6 token extension (omitted when blur 0 · existing tokens compatible) · synced preview card inside editor · size 40/70/100 · slider 25–100 · blur sharp/soft/strong · applied in LexicalEssayReader and plain renderer · RTDB v37 deployed · Playwright 58/58 PASS · Deploy 51603959462 success",
           "✍️ LexicalForThreeLines rename + XSS-safe LexicalEssayReader + handwriting Bold 700/900 (PR #65) — renders only when bodyFormat is lexical and bodyLexical is valid · 0 Lexical package imports · no dangerouslySetInnerHTML · broken JSON falls back to plain · 6 handwriting fonts Bold 700 · B is 900 + 0.35px · DiaryView and i18n v36 240 keys unchanged · Playwright 48/48 PASS · Deploy 51598218700 success",
@@ -755,7 +771,7 @@
         "ko": [],
         "en": []
       },
-      "lastUpdated": "2026-12-24",
+      "lastUpdated": "2026-12-25",
       "tags": [
         "HTML5",
         "Glassmorphism",
@@ -817,6 +833,10 @@
         {
           "date": "12-24",
           "count": 34
+        },
+        {
+          "date": "12-25",
+          "count": 12
         }
       ]
     }
@@ -1202,6 +1222,96 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1225-tld-pr73-timesheet-manage-tokens",
+      "date": "2026-12-25",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "프랭클린 타임시트 4단계 · 관리 뷰 · 명사 토큰 검색 · i18n v40",
+        "en": "Franklin timesheet 4 · manage view · noun tokens · i18n v40"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #73(+1402/−93 · 11파일 · 12:17 KST 머지 · 01c4ae3) — 프랭클린 타임시트 4단계 · TimesheetManageView(/timesheet-manage.html) 신규 · 비로그인 잠금 + AuthModal(forced: true) · 명사 토큰 검색(~200ms 디바운스) · 자주 쓴 명사 토큰 칩 16개(getTopTimesheetTokens) · 우선순위(전체/A/B/C)·기표(전체/○/•/✓/→/×) 필터 + 원탭 초기화 · 일자별 그룹 1탭 점프(timesheet.html?date=&h=) · 더보기 기록·이동 그룹 ⏱️ 타임시트 관리 · React.lazy 별도 청크(메인 @lexical 0) · i18n v40(ko/en/ja 276키 · RTDB PUT/GET 200) · typecheck 0 · build PASS · Playwright 127/127 PASS · PR CI 51715230985 success · Deploy 51715711399 success · dev CI 51715854279 success · SW tld-20261225-031734-01c4ae3 · main 커밋 312",
+        "en": "Three Lines Diary PR #73 (+1402/−93 · 11 files · merged 12:17 KST · 01c4ae3) — Franklin timesheet stage 4 · new TimesheetManageView (/timesheet-manage.html) · signed-out lock + AuthModal(forced: true) · noun-token search (~200ms debounce) · 16 top noun token chips (getTopTimesheetTokens) · priority (All/A/B/C) and mark (All/○/•/✓/→/×) filters with one-tap reset · day groups with 1-tap jump (timesheet.html?date=&h=) · ⏱️ 타임시트 관리 in the More menu Record & Go group · React.lazy chunk (0 @lexical in main bundle) · i18n v40 (ko/en/ja 276 keys · RTDB PUT/GET 200) · typecheck 0 · build PASS · Playwright 127/127 PASS · PR CI 51715230985 success · Deploy 51715711399 success · dev CI 51715854279 success · SW tld-20261225-031734-01c4ae3 · main commit 312"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1225-tld-pr72-timesheet-view-login-guard",
+      "date": "2026-12-25",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "프랭클린 타임시트 3단계 · 일자 타임시트 뷰 · 로그인 가드 · i18n v39",
+        "en": "Franklin timesheet 3 · day view · login guard · i18n v39"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #72(+1636/−29 · 13파일 · 11:53 KST 머지 · 2e69780) — 프랭클린 타임시트 3단계 · TimesheetView(/timesheet.html) 신규 · 00–23 시간대 행 · 좌측 hh24 + 기표 1탭 순환(○→•→✓→→→×) + 우선순위 1탭 순환(A/B/C) · LexicalForThreeLines mode=compact 입력 · 비로그인 잠금 + AuthModal(forced: true) · 500ms 디바운스 저장(tld_timesheet_v1) · 심야 00–05 접기 · 현재 시각 행 민트 글로우 + 자동 스크롤 · DiaryView ⏱️ 타임시트 진입 칩 · 와이드 UI(main padding 8px) · React.lazy 별도 청크(메인 @lexical 0) · i18n v39(ko/en/ja 264키 · RTDB PUT/GET 200) · typecheck 0 · build PASS · Playwright 117/117 PASS · PR CI 51712408192 success · Deploy 51712655970 success · dev CI 51712890340 success · main 커밋 312",
+        "en": "Three Lines Diary PR #72 (+1636/−29 · 13 files · merged 11:53 KST · 2e69780) — Franklin timesheet stage 3 · new TimesheetView (/timesheet.html) · 00–23 hour rows · hh24 + 1-tap mark cycle (○→•→✓→→→×) + 1-tap priority cycle (A/B/C) · LexicalForThreeLines mode=compact input · signed-out lock + AuthModal(forced: true) · 500ms debounce save (tld_timesheet_v1) · late-night 00–05 collapse · current-hour mint glow + auto scroll · DiaryView ⏱️ timesheet entry chip · wide UI (main padding 8px) · React.lazy chunk (0 @lexical in main bundle) · i18n v39 (ko/en/ja 264 keys · RTDB PUT/GET 200) · typecheck 0 · build PASS · Playwright 117/117 PASS · PR CI 51712408192 success · Deploy 51712655970 success · dev CI 51712890340 success · main commit 312"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1225-tld-pr71-lexical-compact-mode",
+      "date": "2026-12-25",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "프랭클린 타임시트 2단계 · LexicalForThreeLines compact 모드",
+        "en": "Franklin timesheet 2 · LexicalForThreeLines compact"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #71(+244/−71 · 3파일 · 11:30 KST 머지 · 78bf348) — 프랭클린 타임시트 2단계 · LexicalForThreeLines·LexicalToolbar mode=compact(기본 full · 기존 9버튼 40px 유지) · 포커스 시 B·I·😊·✨·↶·↷ 6버튼 미니 툴바(34px) · 사진 미리보기 비활성 · compact maxLength 500자 · 한글 IME 안전 · typingPulse 유지 · 메인 번들 유입 0(lazy 청크 유지) · i18n 변경 0(246키) · typecheck 0 · build PASS · Playwright 72/72 PASS · PR CI 51709354412 success · Deploy 51709770585 success · dev CI 51709951425 success · main 커밋 312",
+        "en": "Three Lines Diary PR #71 (+244/−71 · 3 files · merged 11:30 KST · 78bf348) — Franklin timesheet stage 2 · LexicalForThreeLines & LexicalToolbar mode=compact (default full · existing 9-button 40px kept) · 6-button mini toolbar on focus (B·I·😊·✨·↶·↷, 34px) · inline photo preview disabled · compact maxLength 500 chars · Korean IME safe · typingPulse kept · 0 main-bundle intake (lazy chunk kept) · i18n unchanged (246 keys) · typecheck 0 · build PASS · Playwright 72/72 PASS · PR CI 51709354412 success · Deploy 51709770585 success · dev CI 51709951425 success · main commit 312"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1225-tld-pr70-timesheet-foundation-idb-tokenizer",
+      "date": "2026-12-25",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "프랭클린 타임시트 1단계 · 기표 5종 · IndexedDB · 명사 토크나이저",
+        "en": "Franklin timesheet 1 · 5 marks · IDB · noun tokenizer"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #70(+1195/−0 · 3파일 · 11:05 KST 머지 · 92be33c) — 프랭클린 타임시트 1단계 · types/timesheet.ts 기표 5종(○·→·•·✓·×) + A/B/C 우선순위 1탭 순환 · lib/nounTokenizer.ts(외부 의존성 0 · 한국어 조사·어미 정리 · 불용어 필터) · lib/timesheetStore.ts IndexedDB tld_timesheet_v1(days·tokenIndex 역색인 · 원자 갱신 · localStorage 폴백) · 신규 3파일 미연결(메인 번들 변화 0) · i18n 변경 0 · typecheck 0 · build PASS · Node 64/64 + 폴백 6/6 + 브라우저 42/42 PASS · PR CI 51706129664 success · Deploy 51706531580 success · dev CI 51706954556 success · main 커밋 312",
+        "en": "Three Lines Diary PR #70 (+1195/−0 · 3 files · merged 11:05 KST · 92be33c) — Franklin timesheet stage 1 · types/timesheet.ts with 5 marks (○·→·•·✓·×) + A/B/C priority 1-tap cycles · lib/nounTokenizer.ts (zero deps · Korean particle/ending cleanup · stopwords) · lib/timesheetStore.ts IndexedDB tld_timesheet_v1 (days · tokenIndex inverted index · atomic update · localStorage fallback) · 3 new files not yet imported (0 main-bundle change) · 0 i18n changes · typecheck 0 · build PASS · Node 64/64 + fallback 6/6 + browser 42/42 PASS · PR CI 51706129664 success · Deploy 51706531580 success · dev CI 51706954556 success · main commit 312"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1225-tld-pr69-date-jump-chips-center",
+      "date": "2026-12-25",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "날짜 점프 칩 가운데 정렬 · justify-content: center",
+        "en": "Date jump chips centred · justify-content: center"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #69(+2/−2 · 1파일 · 10:22 KST 머지 · 27ab408) — .date-jump-chips 가운데 정렬(justify-content: center) · << 처음으로 / >> 오늘로 칩 행(오늘·중간·처음 × 390/360 라이트/다크 12상태 중앙 오차 0.00px · gap 8px · 넘침 0px) · 동작·문구·애니메이션·i18n 변경 0 · typecheck 0 · build PASS · Playwright 79/79 PASS · PR CI 51699445539 success · Deploy 51701104188 success · dev CI 51701206743 success · main 커밋 312",
+        "en": "Three Lines Diary PR #69 (+2/−2 · 1 file · merged 10:22 KST · 27ab408) — .date-jump-chips centred (justify-content: center) · << 처음으로 / >> 오늘로 chip row (today, middle, first × 390/360 light/dark = 12 states, 0.00px centre offset · 8px gap · 0px overflow) · no behaviour, copy, animation or i18n changes · typecheck 0 · build PASS · Playwright 79/79 PASS · PR CI 51699445539 success · Deploy 51701104188 success · dev CI 51701206743 success · main commit 312"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1225-tld-pr68-back-first-book-riffle-i18n-v38",
+      "date": "2026-12-25",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "<< 처음으로 역방향 좌르륵 · 사운드 · i18n v38",
+        "en": "<< 처음으로 reverse Book Riffle · sound · i18n v38"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #68(+219/−106 · 6파일 · 10:01 KST 머지 · 9e94a14) — << 처음으로 칩(#backFirstChip) · 역방향 좌르륵 Book Riffle(dir: prev · 오른쪽 경첩 · 하한 날짜까지 7일 되감기) · 합성 리플 사운드 3종 존중 · HUD 카운트다운 · >> 오늘로 기존 동작 유지 · i18n v38(ko/en/ja 246키 · backFirst · RTDB PUT/GET 200) · typecheck 0 · build PASS · Playwright 51/51 PASS · PR CI 51694587613 success · Deploy 51698428154 success · dev CI 51698589006 success · main 커밋 312",
+        "en": "Three Lines Diary PR #68 (+219/−106 · 6 files · merged 10:01 KST · 9e94a14) — << 처음으로 chip (#backFirstChip) · reverse Book Riffle (dir: prev · right hinge · 7-day rewind to earliest date) · respects 3 riffle sounds · HUD countdown · >> 오늘로 behaviour kept · i18n v38 (ko/en/ja 246 keys · backFirst · RTDB PUT/GET 200) · typecheck 0 · build PASS · Playwright 51/51 PASS · PR CI 51694587613 success · Deploy 51698428154 success · dev CI 51698589006 success · main commit 312"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
     {
       "id": "tl-1225-bible-rev-3-20",
       "date": "2026-12-25",
