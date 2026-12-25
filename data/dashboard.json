@@ -19,8 +19,8 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-24",
-      "commitsCount": 375,
+      "updatedAt": "2026-12-25",
+      "commitsCount": 377,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -69,7 +69,7 @@
           "Add per-project commit sparklines & goal progress"
         ]
       },
-      "lastUpdated": "2026-12-24",
+      "lastUpdated": "2026-12-25",
       "tags": [
         "pickle-prjs-dash-board",
         "pickle-prjs-dash-board"
@@ -125,7 +125,7 @@
         },
         {
           "date": "12-25",
-          "count": 3
+          "count": 5
         }
       ],
       "goalProgress": {
@@ -149,7 +149,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-25",
-      "commitsCount": 299,
+      "commitsCount": 303,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -160,6 +160,8 @@
       },
       "highlights": {
         "ko": [
+          "⚡ 비슷한 표현 cosSimilarity 역색인 3.5× 고속화 · N ≥ 2,000 자동 압축 포맷(PR #47 · +270/−44 · 8파일) — 역색인(inverted index) 포스팅 리스트로 dot > 0 후보만 내적(점수·순위 기존과 100% 동일 · 475건 0.289→0.081s 3.58× · 2,050건 10.16→2.93s 3.46×) · COMPACT_THRESHOLD 2000 자동 압축 배열 [\"en:02\", 0.1913] + --compact/--no-compact override · 프론트 양방향 파서 normalizeCosSimilarity(객체·압축·혼합·깨진 입력 무예외) · FlashCard·KnowledgeMap3D·KnowledgeMapNN 3곳 연결 · validate_deck.py 압축 포맷 허용 · expressions.json 변경 0(475표현) · i18n 변경 0 · Python 14/14 + TS 9/9 PASS · Playwright 34/34 PASS · PR CI 51726877556 · Deploy 51727130727 · dev CI 51727276727 success · SW daily-express-sw-20261225-044916-613e445 · main 커밋 303",
+          "🔀 3그룹 Shuffle + 비슷한 표현 최대 10개(PR #46 · +11854/−303 · 10파일) — buildGroupedShuffleOrder(items, order, isSeen, isKnown): new(!seen && !known) → seen(seen && !known) → known(isKnown · !seen && known 포함) 그룹별 Fisher-Yates 셔플 후 이어 붙이기(입력 배열 불변) · App.tsx handleShuffle 교체(flipped=false · pos=0 유지) · cosSimilarity Top-5→Top-10 재계산(top_k 기본값 10 · min_score 0.01 유지 · 475표현 eq10 355 · ge6 415 · avg 8.81 · 엣지 합계 2,264→4,184) · FlashCard 휠 10행 노출(지식맵 Top-5 아크 유지) · Firestore expressions/meta·track_en·track_ja 동기화(475/475 · contentHash 일치) · MP3 변경 0 · i18n 변경 0 · 단위 19/19 PASS · Playwright 63/63 PASS · PR CI 51724324891 · Deploy 51725084517 · dev CI 51725179253 success · main 커밋 301",
           "계 3:20 말씀 표현 4개 확장 — Answer the door · Have someone over (for a meal)(EN 162~163) · 声をかける · 食卓を囲む(JA 311~312) · 총 475표현(EN 163·JA 312) · 신경망 MP3 950개 · Firestore·Storage 동기화 · 자동 스탬프 SW",
           "🎨 카드 학습 상태 색 연동 — 본 것(Red) / 암송(Blue)(PR #45) — #cardFlipper data-study-status(known > seen > new) · --status-seen-ink / --status-known-ink 단일 소스(라이트 #be123c / #1d4ed8 · 다크 #fda4af / #93c5fd) · 앞면 표현 제목(#frontExpr) · 뒷면 예문(#backExample) 2곳만 상태 색 · PR #44 헤더 진도 라벨도 같은 변수로 통합 · ✓ 토글 즉시 리로드 없이 전환 · AA 6.14~9.48:1 · i18n 변경 0 · typecheck 0 · build PASS · Playwright 98/98 PASS · Deploy 51563855114 success · SW daily-express-sw-20261224-101727-8ee5117",
           "🎨 진도 막대 인라인 색상 라벨(본 것 Red / 암송 Blue) + i18n v16(PR #44) — StudyProgressBars 각 행 [라벨][막대 트랙][카운트] 그리드 · .card-progress-label(data-fs-lock=1) 막대 왼쪽 인라인 · 새 전용 키 progressSeen(ko 본 것 · en Seen · ja 見た · 라이트 #be123c · 다크 #fda4af) · progressKnown(ko 암송 · en Known · ja 暗記 · 라이트 #1d4ed8 · 다크 #93c5fd) · 기존 seenUnit·knownUnit 값·참조 보존 · aria-label 본 것 72/161 · 암송 24/161 · 라벨 칸 34px 고정 두 막대 트랙 시작 X 69.91/69.91(deltaX 0.00px) · 헤더 밴드 rect·36px ::before·뒷면 #backScroll 37.02px 불변(PR #43 기준 0.00px) · AA 5.41~8.65:1 · i18n v16 240키 ko/en/ja(3언어 각 238→240 · RTDB PUT 200 25,995B · GET 200) · src/components/FlashCard.tsx +14/−6 · src/styles/daily-express.css +32/−3 · data/daily-english-express_i18n.json +8/−2 · typecheck 0 · build PASS · 122/122 PASS(라이브 33/33 PASS) · PR CI 51553339025 success · Deploy 51553710841 success · dev CI 51553901432 success · SW daily-express-sw-20261224-090904-1bf3b72",
@@ -211,6 +213,8 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "⚡ Similar-phrase cosSimilarity inverted index 3.5× speedup · N ≥ 2,000 auto compact format (PR #47 · +270/−44 · 8 files) — inverted-index posting lists accumulate dot products only for candidates with dot > 0 (scores and ranking 100% identical to before · 475 items 0.289→0.081s 3.58× · 2,050 items 10.16→2.93s 3.46×) · COMPACT_THRESHOLD 2000 switches to compact tuples [\"en:02\", 0.1913] automatically with --compact/--no-compact override · front-end bidirectional parser normalizeCosSimilarity (object · compact · mixed · malformed input skipped without throwing) · wired into FlashCard, KnowledgeMap3D and KnowledgeMapNN · validate_deck.py accepts compact tuples · expressions.json unchanged (475 items) · 0 i18n changes · Python 14/14 + TS 9/9 PASS · Playwright 34/34 PASS · PR CI 51726877556 · Deploy 51727130727 · dev CI 51727276727 success · SW daily-express-sw-20261225-044916-613e445 · main commit 303",
+          "🔀 3-group Shuffle + up to 10 similar phrases (PR #46 · +11854/−303 · 10 files) — buildGroupedShuffleOrder(items, order, isSeen, isKnown): new (!seen && !known) → seen (seen && !known) → known (isKnown, including !seen && known), each group Fisher-Yates shuffled then concatenated (input array untouched) · App.tsx handleShuffle swapped in (flipped=false · pos=0 kept) · cosSimilarity Top-5→Top-10 recompute (top_k default 10 · min_score 0.01 kept · 475 items eq10 355 · ge6 415 · avg 8.81 · edge total 2,264→4,184) · FlashCard wheel shows 10 rows (knowledge map Top-5 arcs kept) · Firestore expressions/meta, track_en & track_ja synced (475/475 · contentHash matches) · 0 MP3 changes · 0 i18n changes · unit 19/19 PASS · Playwright 63/63 PASS · PR CI 51724324891 · Deploy 51725084517 · dev CI 51725179253 success · main commit 301",
           "Revelation 3:20 expressions +4 — Answer the door · Have someone over (for a meal) (EN 162–163) · 声をかける · 食卓を囲む (JA 311–312) · 475 total (EN 163·JA 312) · 950 neural MP3s · Firestore & Storage sync · auto-stamped SW",
           "🎨 Card study-status text colours — Seen (Red) / Known (Blue) (PR #45) — #cardFlipper data-study-status (known > seen > new) · --status-seen-ink / --status-known-ink single source (light #be123c / #1d4ed8 · dark #fda4af / #93c5fd) · only front expression title (#frontExpr) and back example (#backExample) recoloured · PR #44 header progress labels share the same variables · ✓ toggle updates instantly without reload · AA 6.14–9.48:1 · 0 i18n changes · typecheck 0 · build PASS · Playwright 98/98 PASS · Deploy 51563855114 success · SW daily-express-sw-20261224-101727-8ee5117",
           "🎨 Progress bar inline colour labels (Seen Red / Known Blue) + i18n v16 (PR #44) — each StudyProgressBars row is a [label][track][count] grid with .card-progress-label (data-fs-lock=1) inline left of the bar · new dedicated keys progressSeen (ko 본 것 · en Seen · ja 見た · light #be123c · dark #fda4af) · progressKnown (ko 암송 · en Known · ja 暗記 · light #1d4ed8 · dark #93c5fd) · existing seenUnit/knownUnit values & references kept · aria-label Seen 72/161 · Known 24/161 · 34px fixed label column, both tracks start at X 69.91/69.91 (deltaX 0.00px) · header band rect, 36px ::before and back #backScroll 37.02px unchanged (0.00px vs PR #43) · AA 5.41–8.65:1 · i18n v16 240 keys ko/en/ja (238→240 each · RTDB PUT 200 25,995 B · GET 200) · src/components/FlashCard.tsx +14/−6 · src/styles/daily-express.css +32/−3 · data/daily-english-express_i18n.json +8/−2 · typecheck 0 · build PASS · 122/122 PASS (live 33/33 PASS) · PR CI 51553339025 success · Deploy 51553710841 success · dev CI 51553901432 success · SW daily-express-sw-20261224-090904-1bf3b72",
@@ -326,7 +330,7 @@
         },
         {
           "date": "12-25",
-          "count": 1
+          "count": 5
         }
       ],
       "goalProgress": {
@@ -504,8 +508,8 @@
       "status": "active",
       "visibility": "private",
       "createdAt": "2025-11-01",
-      "updatedAt": "2026-12-24",
-      "commitsCount": 932,
+      "updatedAt": "2026-12-25",
+      "commitsCount": 940,
       "title": {
         "ko": "Daily Bible Touch 60",
         "en": "Daily Bible Touch 60"
@@ -516,6 +520,9 @@
       },
       "highlights": {
         "ko": [
+          "🌐 인앱 브라우저 안내 배너 5개국어 i18n(PR #22 · +183/−9 · 3파일) — InAppBrowserHandler.tsx 하드코딩 한국어 9키를 useI18n + src/data/i18n.json inAppBrowser 섹션(9키 × kor·eng·id·zh·ja = 45문자열)으로 이전 · LangsToggle 클릭 즉시 전환(새로고침 없음 · non-kor 한글 잔존 0) · 복사/복사됨 2.5초 원복 · 클립보드 실패 prompt 번역 · amber 배너·다크모드·h-8 버튼·truncate 유지 · iPhone Safari(비인앱) 배너 미표시 회귀 확인 · Playwright 390×844 635/635 PASS · tsc 0 · build PASS 27/27 · Deploy 51764485448 success · RTDB /i18n 동기화 스텝 · main 커밋 940",
+          "📱 암송 카드 모바일 ⋯ 더보기 상단 툴바 통합 + 아낀 44px 본문 높이 환원(PR #21 · +248/−96 · 3파일) — 모바일 로그인에서 입력 영역 아래 ⋯ 원형 버튼을 상단 툴바 [초급 ⌄][✏️][🔊🎵][👁️][📖][⋯] 한 줄 끝으로 이동 · MemorizeVerseViewer trailingSlot prop 추가 · 본문 border-l-2 래퍼 min-h-[148px] 수직 중앙 정렬(103.8→148.0px +44.2px) · 카드 높이 614.6→614.9px(+0.3px) · 360px 관리자 6버튼 한 줄 겹침 0 · PC·모바일 비로그인 스크린샷 MD5 동일 · 하네스 276/276 PASS · tsc 0 · build PASS 27/27 · Deploy 51749003448 success · main 커밋 938",
+          "📱 암송 카드 모바일 조립·직접 입력 → ⋯ 더보기 시트 최상단 이동(PR #20 · +185/−52 · 2파일) — 모바일 로그인에서 바깥 조립·직접 입력 알약 숨기고 [⋯] 원형 버튼만 · ⋯ 바텀 시트 최상단 조립/직접 입력 2단 세그먼트(175×40px · gap 8px) · 선택 시 시트 자동 닫힘 + 모드 즉시 전환 · renderInputModeButtons(inSheet) 공용 블록 · 새 i18n 키 0 · PC·모바일 비로그인 100% 현행(스크린샷 MD5 동일) · 하네스 176/176 + 실앱 34/34 PASS · tsc 0 · build PASS 27/27 · Deploy 51745687292 success · main 커밋 935",
           "🛡️ GlobalErrorMonitor iOS Safari AbortError 필터링(089a313) — IGNORED_ERROR_PATTERNS에 /\\bAbortError\\b/i · /The operation was aborted/i · /Fetch is aborted/i 추가(화면 이탈·백그라운드 전환·공유/오디오 취소로 인한 정상 요청 중단) · isAbortErrorReason(reason)로 error.name === 'AbortError' 확인 후 error·unhandledrejection 양쪽 전달 · 다른 오류 보고 경로 무변경 · src/components/common/GlobalErrorMonitor.tsx +17/−3 · doc_fr_llm 2문서 · main 직접 푸시 15:07 KST · Deploy 51523675302 success 15:14:51 KST",
           "🎚️ ListenVerse 속도 메뉴 즉시 닫힘 수정(000bcd3) — idle 속도 메뉴 열 때 handleButtonClick blurOnPointerClick 제거(트리거 버튼 포커스 → document.body · 모달 Dialog FocusScope 자극 방지) · 메뉴 닫기·재생 토글은 blurOnPointerClick 유지(모바일 스티키 포커스 링 잔류 방지) · PopoverContent onFocusOutside에서 triggerRef 포함·portalContainer 대상 시 preventDefault(FocusScope 복귀 닫힘 차단) · 다른 버튼·바깥 클릭 정상 닫힘 · src/components/common/ListenVerse.tsx +15/−2 · doc_fr_llm 2문서 · tsc --noEmit 통과 · graft build 2676 nodes·8696 edges·360 cards · Deploy 51516416214 success",
           "📱 암송 카드 모바일 상단 2줄 → 1줄 통합(PR #19) — MemorizeVerseViewer 선택적 leadingSlot prop · 난이도 드롭다운 [초급 ⌄] + 아이콘 그룹 한 줄 · 기존 2-A 래퍼·구분선 제거 · PC 1280px 2줄 레이아웃 픽셀 동일 · 카드 높이 564.5 → 511.5px(−53.0px) · 난이도↔아이콘 Y축 중앙 오차 0.0px · /memorize 390×844 50/50 PASS · 하네스 94/94 PASS · typecheck 0 · build PASS 27/27",
@@ -528,6 +535,9 @@
           "GitHub Actions CI/CD · 텔레그램 배포 알림 연동"
         ],
         "en": [
+          "🌐 In-app browser notice banner in 5 languages i18n (PR #22 · +183/−9 · 3 files) — 9 hardcoded Korean strings in InAppBrowserHandler.tsx moved to useI18n + src/data/i18n.json inAppBrowser section (9 keys × kor·eng·id·zh·ja = 45 strings) · LangsToggle switches instantly with no reload (0 Korean left in non-kor) · Copied resets after 2.5s · clipboard-failure prompt translated · amber banner, dark mode, h-8 buttons, truncate kept · iPhone Safari (non-in-app) banner not shown regression checked · Playwright 390×844 635/635 PASS · tsc 0 · build PASS 27/27 · Deploy 51764485448 success · RTDB /i18n sync step · main commit 940",
+          "📱 Memorize card mobile ⋯ More merged into top toolbar + 44px returned to verse height (PR #21 · +248/−96 · 3 files) — signed-in mobile moves the ⋯ round button below the input area to the end of the top toolbar row [초급 ⌄][✏️][🔊🎵][👁️][📖][⋯] · MemorizeVerseViewer gains trailingSlot prop · verse border-l-2 wrapper min-h-[148px] vertically centred (103.8→148.0px +44.2px) · card height 614.6→614.9px (+0.3px) · 360px admin 6 buttons one row no overlap · PC and mobile signed-out screenshots MD5-identical · harness 276/276 PASS · tsc 0 · build PASS 27/27 · Deploy 51749003448 success · main commit 938",
+          "📱 Memorize card mobile 조립·직접 입력 moved to top of ⋯ More sheet (PR #20 · +185/−52 · 2 files) — signed-in mobile hides the outer 조립·직접 입력 pills and keeps only the [⋯] round button · two-part 조립/직접 입력 segment at the top of the ⋯ bottom sheet (175×40px · 8px gap) · picking one closes the sheet and switches mode instantly · shared renderInputModeButtons(inSheet) block · 0 new i18n keys · PC and mobile signed-out 100% unchanged (screenshots MD5-identical) · harness 176/176 + real app 34/34 PASS · tsc 0 · build PASS 27/27 · Deploy 51745687292 success · main commit 935",
           "🛡️ GlobalErrorMonitor iOS Safari AbortError filtering (089a313) — added /\\bAbortError\\b/i, /The operation was aborted/i, /Fetch is aborted/i to IGNORED_ERROR_PATTERNS (normal request aborts from navigation, backgrounding, share/audio cancel) · isAbortErrorReason(reason) checks error.name === 'AbortError' and is passed from both error and unhandledrejection · other reporting paths unchanged · src/components/common/GlobalErrorMonitor.tsx +17/−3 · 2 doc_fr_llm docs · direct push to main 15:07 KST · Deploy 51523675302 success 15:14:51 KST",
           "🎚️ ListenVerse speed menu premature close fix (000bcd3) — opening the speed menu in idle no longer calls blurOnPointerClick (trigger focus → document.body · avoids modal Dialog FocusScope activation) · blurOnPointerClick kept on close and play toggle (avoids mobile sticky focus ring) · PopoverContent onFocusOutside preventDefault when target is inside triggerRef or equals portalContainer (blocks FocusScope return close) · other buttons and outside clicks close normally · src/components/common/ListenVerse.tsx +15/−2 · 2 doc_fr_llm docs · tsc --noEmit pass · graft build 2676 nodes, 8696 edges, 360 cards · Deploy 51516416214 success",
           "📱 Memorize card mobile top 2 rows → 1 row (PR #19) — MemorizeVerseViewer optional leadingSlot prop · difficulty dropdown [초급 ⌄] + icon group on one row · old 2-A wrapper & divider removed · PC 1280px 2-row layout pixel-identical · card height 564.5 → 511.5px (−53.0px) · 0.0px Y-centre offset between dropdown & icons · /memorize 390×844 50/50 PASS · harness 94/94 PASS · typecheck 0 · build PASS 27/27",
@@ -548,7 +558,7 @@
           "dev branch feature upgrades and multilingual audio polish"
         ]
       },
-      "lastUpdated": "2026-12-24",
+      "lastUpdated": "2026-12-25",
       "tags": [
         "Next.js 15",
         "Firebase",
@@ -603,6 +613,10 @@
         {
           "date": "12-24",
           "count": 4
+        },
+        {
+          "date": "12-25",
+          "count": 8
         }
       ],
       "goalProgress": {
@@ -626,7 +640,7 @@
       "visibility": "public",
       "createdAt": "2026-12-18",
       "updatedAt": "2026-12-25",
-      "commitsCount": 312,
+      "commitsCount": 327,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
@@ -637,6 +651,13 @@
       },
       "highlights": {
         "ko": [
+          "🪣 버킷리스트 T · Time 숫자 패드 유지 + 자동 하이픈(PR #80 · +62/−8 · 4파일) — formatTargetTimeInput(raw): 숫자만 최대 8자리 추출 YYYY→YYYY-MM→YYYY-MM-DD 자동 하이픈(20301→2030-1 · 203012→2030-12 · 20301225→2030-12-25 · 붙여넣기 구분자 정규화) · inputMode=\"numeric\" · maxLength 10 유지 · 백스페이스 자연 삭제 · normalizeTargetTime 저장 정규화(bucketStore · targetYear 2030 자동 연동) · 잘못된 월·5/7자리·없는 날짜는 기존 warning 토스트 유지 · i18n 변경 0(v43 352키) · Node 34/34 + Playwright 41/41 PASS · typecheck 0 · build PASS · PR CI 51762359508 · Deploy 51762672891 · dev CI 51762895459 success · SW tld-20261225-092548-8e5a0bd · main 커밋 327",
+          "🪣 버킷리스트 본문 + S·M·A·R 4칸 Lexical compact + ✨ 이모지 꾸미기(PR #79 · +244/−22 · 5파일) — S·M·A·R 4칸을 LexicalForThreeLines(mode=compact · maxLength 240)로 교체(포커스 시 B·I·😊·✨·↶·↷ 6버튼 미니 툴바) · 공용 EmojiPopup 1개로 본문·4칸 선택 범위/현재 블록 제자리 치환(HISTORY_PUSH_TAG Undo/Redo) · BucketSmartLexical·smartLexical 선택 필드(평문 smart 4필드 1급 유지 · 100% 하위 호환) · saveBucketItem 필드 단위 병합 · T · Time 구조화 input 유지 · i18n 변경 0(v43 352키) · Node 11/11 + Playwright 110/110 PASS · typecheck 0 · build PASS · PR CI 51756996072 · Deploy 51759422176 · dev CI 51759585934 success · main 커밋 325",
+          "🪣 버킷리스트 편집 독립 페이지 분리 + iOS 키보드 가림 100% 방지(PR #78 · +1250/−786 · 11파일) — 작성/수정 바텀 시트 → 독립 페이지 ?view=bucket-edit(&id=) · /bucket-edit.html · BucketEditView React.lazy 청크 · sticky 슬림 헤더(← 목록 | 제목 | 저장) · visualViewport resize/scroll → --kb-inset + 하단 여백 max(45vh, env(safe-area-inset-bottom)+180px) · 포커스 시 scrollIntoView(center) · 입력 글자 max(16px) · BucketView 시트·Lexical 제거(목록 진입 Lexical 요청 0) · 390×460 키보드 가시 높이 가림 0 · i18n v43(ko/en/ja 352키 · RTDB PUT/GET 200) · Playwright 95/95 PASS · typecheck 0 · build PASS · PR CI 51753439104 · Deploy 51753718049 · dev CI 51753822244 success · main 커밋 323",
+          "🪣 버킷리스트 2단계 — 화면·CRUD·겸손한 미니 대시보드·i18n v42(PR #77 · +3407/−23 · 13파일) — MoreSheet 기록·이동 그룹에 🪣 버킷리스트(?view=bucket · /bucket.html · 월간·연간 회고 바로 아래) · 비로그인 AuthModal(forced: true) 잠금 · BucketMiniDashboard 순수 SVG/CSS(달성 링 52px · 상태 5종 스택 바 6px 탭 필터 · 연도별 미니 바 countBucketByYear 탭 필터 · 현황 접기) · 한 줄 행 [기표 5종 1탭][A/B/C 1탭] + S·M·A·R·T 5점 도트 · 200ms 디바운스 명사 토큰 검색 + Top 12 토큰 칩 · 작성/수정 시트 Lexical compact + S.M.A.R.T. 5칸 · i18n v42(ko/en/ja 350키 · RTDB PUT/GET 200) · Playwright 111/111 PASS · typecheck 0 · build PASS · PR CI 51750024329 · Deploy 51750237180 · dev CI 51750350436 success · main 커밋 321",
+          "🪣 버킷리스트 1단계 — 유연한 연 단위 targetYear · S.M.A.R.T. · IndexedDB tld_bucket_v1(PR #76 · +981/−2 · 3파일) — src/types/bucket.ts(신규): targetYear 1900..2200 또는 null · BucketSmart 5필드(targetTime YYYY/YYYY-MM/YYYY-MM-DD) · BucketItem · createBucketId · 타임시트 타입 재사용 · src/lib/bucketStore.ts(신규): IndexedDB tld_bucket_v1(items·tokenIndex) 단일 트랜잭션 원자 갱신 · 명사 토큰 자동 계산 · status done 시 completedAt · countBucketByYear 동적 집계 · localStorage 폴백 · 신규 2파일 미연결(메인 번들 0B) · i18n 변경 0(v41 278키) · Node 134/134 + 폴백 12/12 + 브라우저 92/92 PASS · typecheck 0 · build PASS · PR CI 51747212729 · Deploy 51747746414 · dev CI 51747847934 success · main 커밋 319",
+          "⏱️ 타임시트 폴리시 4종 — {사용자명}님 타임시트 · << 처음으로 · 날짜 유지 · 좌우 스와이프(PR #75 · +380/−29 · 10파일) — 상단 타이틀 {displayName}님 타임시트(빈 값 폴백 타임시트 · 말줄임) · 최초 기록 날짜까지 << 처음으로 글래스 필 + playPageFlipSound · ← 세 줄이 현재 dateKey를 DiaryView로 전달(?date=) · .ts-list 수평 스와이프(|dx|>60px && |dx|>|dy|*1.5) 좌=다음날/우=전날 + 슬라이드 220ms + flipSound · i18n v41(ko/en/ja 278키 · RTDB PUT/GET 200) · Playwright 79/79 PASS · typecheck 0 · build PASS · PR CI 51724995169 · Deploy 51727172205 · dev CI 51727291826 success · main 커밋 316",
+          "🏁 프랭클린 타임시트 5단계(마감) — 90일 900슬롯 성능 실측 · 3뷰 통합 E2E · content-visibility: auto(PR #74 · +43/−10 · 2파일) — .tm-hit에 content-visibility: auto·contain-intrinsic-size: auto 64px(화면 밖 행 렌더 스킵 · 필터 첫 클릭 219→135ms / 351~480→82~253ms · 시각 변화 0) · 90일×10h 900슬롯 실측: getTopTimesheetTokens 2.7ms · search 20.6ms · 렌더 816ms · DOM 12,521 · 넘침 0px · 3뷰 통합 E2E 56/56 PASS(라이트/다크) · AGENTS.md §3.7 신설 · typecheck 0 · build PASS · PR CI 51722438372 · Deploy 51723064960 · dev CI 51723197380 success · main 커밋 314",
           "⏱️ 프랭클린 타임시트 4단계 — 타임시트 관리 뷰(/timesheet-manage.html) · 명사 토큰 검색 · 더보기 메뉴 · i18n v40(PR #73 · ko/en/ja 276키) — Top 명사 토큰 칩 16개 · 우선순위(A/B/C)·기표(○/•/✓/→/×) 필터 + 원탭 초기화 · 일자별 그룹 1탭 점프(timesheet.html?date=&h=) · 비로그인 잠금 + AuthModal(forced: true) · React.lazy 별도 청크(메인 @lexical 0) · Playwright 127/127 PASS · Deploy 51715711399 success · SW tld-20261225-031734-01c4ae3",
           "⏱️ 프랭클린 타임시트 3단계 — 일자단위 타임시트 뷰(/timesheet.html) · 로그인 전용 가드 · 와이드 UI · i18n v39(PR #72 · ko/en/ja 264키) — 00–23 시간대 행 · 기표 1탭 순환(○→•→✓→→→×) · 우선순위 1탭 순환(A/B/C) · LexicalForThreeLines mode=compact · 500ms 디바운스 저장(tld_timesheet_v1) · 심야 00–05 접기 · 현재 시각 행 민트 글로우 + 자동 스크롤 · DiaryView ⏱️ 타임시트 진입 칩 · main padding 8px · Playwright 117/117 PASS · Deploy 51712655970 success",
           "⏱️ 프랭클린 타임시트 2단계 — LexicalForThreeLines·LexicalToolbar mode=compact(PR #71 · i18n 변경 0) — 포커스 시 B·I·😊·✨·↶·↷ 6버튼 미니 툴바(34px) · 사진 미리보기 비활성 · compact maxLength 500자 · 한글 IME 안전 · typingPulse 유지 · 메인 번들 유입 0(lazy 청크) · Playwright 72/72 PASS · Deploy 51709770585 success",
@@ -702,6 +723,13 @@
           "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle"
         ],
         "en": [
+          "🪣 Bucket list T · Time keeps numeric keypad + auto hyphen (PR #80 · +62/−8 · 4 files) — formatTargetTimeInput(raw): digits only up to 8, auto hyphen YYYY→YYYY-MM→YYYY-MM-DD (20301→2030-1 · 203012→2030-12 · 20301225→2030-12-25 · pasted separators normalised) · inputMode=\"numeric\" · maxLength 10 kept · natural backspace through hyphens · normalizeTargetTime on save (bucketStore · targetYear 2030 auto-linked) · invalid month / 5 or 7 digits / impossible dates keep the existing warning toast · 0 i18n changes (v43 352 keys) · Node 34/34 + Playwright 41/41 PASS · typecheck 0 · build PASS · PR CI 51762359508 · Deploy 51762672891 · dev CI 51762895459 success · SW tld-20261225-092548-8e5a0bd · main commit 327",
+          "🪣 Bucket list body + S·M·A·R 4 fields Lexical compact + ✨ emoji decorate (PR #79 · +244/−22 · 5 files) — S·M·A·R 4 fields switched to LexicalForThreeLines (mode=compact · maxLength 240 · 6-button mini toolbar on focus B·I·😊·✨·↶·↷) · single shared EmojiPopup decorates selection or current block in body and 4 fields in place (HISTORY_PUSH_TAG undo/redo) · optional BucketSmartLexical · smartLexical fields (plain smart 4 fields stay first-class · 100% compatible) · saveBucketItem per-field merge · T · Time keeps structured input · 0 i18n changes (v43 352 keys) · Node 11/11 + Playwright 110/110 PASS · typecheck 0 · build PASS · PR CI 51756996072 · Deploy 51759422176 · dev CI 51759585934 success · main commit 325",
+          "🪣 Bucket list edit page split out + iOS keyboard occlusion 100% prevented (PR #78 · +1250/−786 · 11 files) — create/edit bottom sheet → standalone page ?view=bucket-edit (&id=) · /bucket-edit.html · BucketEditView React.lazy chunk · sticky slim header (← 목록 | title | 저장) · visualViewport resize/scroll → --kb-inset + bottom padding max(45vh, env(safe-area-inset-bottom)+180px) · scrollIntoView(center) on focus · input text max(16px) · sheet and Lexical removed from BucketView (0 Lexical requests on list entry) · 0 occlusion at 390×460 keyboard-visible height · i18n v43 (ko/en/ja 352 keys · RTDB PUT/GET 200) · Playwright 95/95 PASS · typecheck 0 · build PASS · PR CI 51753439104 · Deploy 51753718049 · dev CI 51753822244 success · main commit 323",
+          "🪣 Bucket list stage 2 — screen · CRUD · humble mini dashboard · i18n v42 (PR #77 · +3407/−23 · 13 files) — 🪣 버킷리스트 in the MoreSheet Record & Go group (?view=bucket · /bucket.html · right below monthly/annual review) · signed-out AuthModal(forced: true) lock · BucketMiniDashboard pure SVG/CSS (52px achievement ring · 6px 5-status stacked bar with tap filter · per-year mini bars from countBucketByYear with tap filter · collapsible) · one-line rows [5 marks 1 tap][A/B/C 1 tap] + S·M·A·R·T 5-dot meter · 200ms debounce noun-token search + Top 12 token chips · create/edit sheet Lexical compact + S.M.A.R.T. 5 fields · i18n v42 (ko/en/ja 350 keys · RTDB PUT/GET 200) · Playwright 111/111 PASS · typecheck 0 · build PASS · PR CI 51750024329 · Deploy 51750237180 · dev CI 51750350436 success · main commit 321",
+          "🪣 Bucket list stage 1 — flexible yearly targetYear · S.M.A.R.T. · IndexedDB tld_bucket_v1 (PR #76 · +981/−2 · 3 files) — src/types/bucket.ts (new): targetYear 1900..2200 or null · BucketSmart 5 fields (targetTime YYYY/YYYY-MM/YYYY-MM-DD) · BucketItem · createBucketId · reuses timesheet types · src/lib/bucketStore.ts (new): IndexedDB tld_bucket_v1 (items · tokenIndex) atomic single-transaction updates · automatic noun tokens · completedAt when status becomes done · dynamic countBucketByYear · localStorage fallback · 2 new files not imported yet (0B main bundle) · 0 i18n changes (v41 278 keys) · Node 134/134 + fallback 12/12 + browser 92/92 PASS · typecheck 0 · build PASS · PR CI 51747212729 · Deploy 51747746414 · dev CI 51747847934 success · main commit 319",
+          "⏱️ Timesheet polish ×4 — {name}님 타임시트 · << 처음으로 · keep date · swipe (PR #75 · +380/−29 · 10 files) — header title {displayName}님 타임시트 (fallback 타임시트 · ellipsis) · << 처음으로 glass pill to the earliest recorded date + playPageFlipSound · ← 세 줄 passes the current dateKey to DiaryView (?date=) · .ts-list horizontal swipe (|dx|>60px && |dx|>|dy|*1.5) left = next day / right = previous day + 220ms slide + flipSound · i18n v41 (ko/en/ja 278 keys · RTDB PUT/GET 200) · Playwright 79/79 PASS · typecheck 0 · build PASS · PR CI 51724995169 · Deploy 51727172205 · dev CI 51727291826 success · main commit 316",
+          "🏁 Franklin timesheet stage 5 (wrap-up) — 90-day 900-slot perf measurement · 3-view E2E · content-visibility: auto (PR #74 · +43/−10 · 2 files) — content-visibility: auto and contain-intrinsic-size: auto 64px on .tm-hit (off-screen rows skipped · first filter click 219→135ms / 351–480→82–253ms · no visual change) · 90 days × 10h 900 slots measured: getTopTimesheetTokens 2.7ms · search 20.6ms · render 816ms · DOM 12,521 · 0px overflow · 3-view E2E 56/56 PASS (light/dark) · AGENTS.md §3.7 added · typecheck 0 · build PASS · PR CI 51722438372 · Deploy 51723064960 · dev CI 51723197380 success · main commit 314",
           "⏱️ Franklin timesheet stage 4 — Timesheet Manage view (/timesheet-manage.html) · noun-token search · More menu · i18n v40 (PR #73 · ko/en/ja 276 keys) — Top noun token chips ×16 · priority (A/B/C) & mark (○/•/✓/→/×) filters with one-tap reset · day groups with 1-tap jump (timesheet.html?date=&h=) · signed-out lock + AuthModal(forced: true) · React.lazy chunk (0 @lexical in main bundle) · Playwright 127/127 PASS · Deploy 51715711399 success · SW tld-20261225-031734-01c4ae3",
           "⏱️ Franklin timesheet stage 3 — day timesheet view (/timesheet.html) · login-only guard · wide UI · i18n v39 (PR #72 · ko/en/ja 264 keys) — 00–23 hour rows · 1-tap mark cycle (○→•→✓→→→×) · 1-tap priority cycle (A/B/C) · LexicalForThreeLines mode=compact · 500ms debounce save (tld_timesheet_v1) · late-night 00–05 collapse · current-hour mint glow + auto scroll · DiaryView ⏱️ timesheet entry chip · main padding 8px · Playwright 117/117 PASS · Deploy 51712655970 success",
           "⏱️ Franklin timesheet stage 2 — LexicalForThreeLines & LexicalToolbar mode=compact (PR #71 · 0 i18n changes) — 6-button mini toolbar on focus (B·I·😊·✨·↶·↷, 34px) · inline photo preview disabled · compact maxLength 500 chars · Korean IME safe · typingPulse kept · 0 main-bundle intake (lazy chunk) · Playwright 72/72 PASS · Deploy 51709770585 success",
@@ -836,7 +864,7 @@
         },
         {
           "date": "12-25",
-          "count": 12
+          "count": 27
         }
       ]
     }
@@ -1222,6 +1250,186 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1225-dbt-pr22-inapp-browser-banner-i18n",
+      "date": "2026-12-25",
+      "category": "project",
+      "projectId": "daily-bible-touch-60",
+      "title": {
+        "ko": "인앱 브라우저 안내 배너 5개국어 i18n · RTDB /i18n 동기화",
+        "en": "In-app browser banner i18n in 5 languages · RTDB /i18n sync"
+      },
+      "detail": {
+        "ko": "Daily Bible Touch 60 PR #22(+183/−9 · 3파일 · 18:39 KST 머지 · de6621f) — InAppBrowserHandler.tsx 하드코딩 한국어 9키(ariaLabel·iosMessage·androidMessage·openBrowser·copyUrlTitle·copied·copyUrl·copyPrompt·dismissAria)를 useI18n + src/data/i18n.json 신규 최상위 inAppBrowser 섹션(9키 × kor·eng·id·zh·ja = 45문자열)으로 이전 · I18nProvider 안쪽 마운트 확인(레이아웃 수정 0) · 감지·탈출·복사·닫기 로직·amber 배너·다크모드·h-8 버튼·truncate 유지 · iOS/Android 인앱 UA(Instagram·KakaoTalk) × 라이트/다크 × 5개 언어 즉시 전환(non-kor 한글 잔존 0 · 복사됨 2.5초 원복 · 클립보드 실패 prompt 번역) · iPhone Safari 비인앱 배너 미표시 · Playwright 390×844 635/635 PASS · tsc --noEmit 0 · build PASS 27/27 · Deploy 51764485448 success(18:47 KST · RTDB /i18n 동기화 스텝 포함) · main 커밋 940",
+        "en": "Daily Bible Touch 60 PR #22 (+183/−9 · 3 files · merged 18:39 KST · de6621f) — 9 hardcoded Korean strings in InAppBrowserHandler.tsx (ariaLabel, iosMessage, androidMessage, openBrowser, copyUrlTitle, copied, copyUrl, copyPrompt, dismissAria) moved to useI18n + new top-level inAppBrowser section in src/data/i18n.json (9 keys × kor·eng·id·zh·ja = 45 strings) · confirmed inside I18nProvider (0 layout changes) · detection, escape, copy and close logic, amber banner, dark mode, h-8 buttons and truncate kept · iOS/Android in-app UA (Instagram, KakaoTalk) × light/dark × 5 languages switch instantly (0 Korean left in non-kor · Copied resets after 2.5s · clipboard-failure prompt translated) · iPhone Safari non-in-app banner not shown · Playwright 390×844 635/635 PASS · tsc --noEmit 0 · build PASS 27/27 · Deploy 51764485448 success (18:47 KST · includes RTDB /i18n sync step) · main commit 940"
+      },
+      "url": "https://dailybibletouch60.web.app/"
+    },
+    {
+      "id": "tl-1225-tld-pr80-bucket-targettime-auto-hyphen",
+      "date": "2026-12-25",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "버킷리스트 T · Time 숫자 패드 유지 · 자동 하이픈",
+        "en": "Bucket list T · Time numeric pad + auto hyphen"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #80(+62/−8 · 4파일 · 18:25 KST 머지 · 8e5a0bd) — formatTargetTimeInput(raw): 숫자만 최대 8자리 추출 YYYY→YYYY-MM→YYYY-MM-DD 자동 하이픈(20301→2030-1 · 203012→2030-12 · 20301225→2030-12-25 · 점/슬래시/공백 붙여넣기 정규화) · inputMode=\"numeric\"·maxLength 10 유지 · 백스페이스 자연 삭제(2030-12→2030-1→2030) · normalizeTargetTime 저장 정규화 + isBucketTargetTime 검증 유지 · saveBucketItem 자동 정규화(targetYear 2030 자동 연동) · targetYear 입력란 숫자 4자리 가드 · 잘못된 입력 4종 warning 토스트 유지 · i18n 변경 0(v43 ko/en/ja 352키) · Node 34/34 + PR #79 회귀 11/11 + Playwright 41/41 PASS · typecheck 0 · build PASS · PR CI 51762359508 success · Deploy 51762672891 success · dev CI 51762895459 success · SW tld-20261225-092548-8e5a0bd · main 커밋 327",
+        "en": "Three Lines Diary PR #80 (+62/−8 · 4 files · merged 18:25 KST · 8e5a0bd) — formatTargetTimeInput(raw): digits only up to 8, auto hyphen YYYY→YYYY-MM→YYYY-MM-DD (20301→2030-1 · 203012→2030-12 · 20301225→2030-12-25 · dot/slash/space paste normalised) · inputMode=\"numeric\" and maxLength 10 kept · natural backspace (2030-12→2030-1→2030) · normalizeTargetTime on save + isBucketTargetTime validation kept · saveBucketItem auto-normalises (targetYear 2030 auto-linked) · targetYear input keeps 4 digits · 4 invalid inputs keep warning toast · 0 i18n changes (v43 ko/en/ja 352 keys) · Node 34/34 + PR #79 regression 11/11 + Playwright 41/41 PASS · typecheck 0 · build PASS · PR CI 51762359508 success · Deploy 51762672891 success · dev CI 51762895459 success · SW tld-20261225-092548-8e5a0bd · main commit 327"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1225-tld-pr79-bucket-body-smar-lexical-emoji",
+      "date": "2026-12-25",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "버킷리스트 본문 + S·M·A·R 4칸 Lexical compact · ✨ 꾸미기",
+        "en": "Bucket body + S·M·A·R 4 fields compact Lexical · ✨"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #79(+244/−22 · 5파일 · 18:00 KST 머지 · d959d04) — S·M·A·R 4칸을 LexicalForThreeLines(mode=compact · maxLength 240)로 교체(포커스 시 B·I·😊·✨·↶·↷ 6버튼 미니 툴바) · 공용 EmojiPopup 1개로 본문·4칸 선택 범위/현재 블록 제자리 치환(HISTORY_PUSH_TAG Undo/Redo) · decorateTargetRef·decorateFieldRef 추적 · BucketSmartLexical·smartLexical 선택 필드(평문 smart 4필드 1급 유지 · 구버전 평문-only 100% 호환) · saveBucketItem 필드 단위 병합·정규화 · T · Time 구조화 input 유지 · 메인 번들 Lexical 유입 0(index-*.js 774.22kB 동일 · BucketEditView 12.89→14.45kB) · i18n 변경 0(v43 352키) · Node 11/11 + Playwright 110/110 PASS · typecheck 0 · build PASS · PR CI 51756996072 success · Deploy 51759422176 success · dev CI 51759585934 success · main 커밋 325",
+        "en": "Three Lines Diary PR #79 (+244/−22 · 5 files · merged 18:00 KST · d959d04) — S·M·A·R 4 fields switched to LexicalForThreeLines (mode=compact · maxLength 240 · 6-button mini toolbar on focus B·I·😊·✨·↶·↷) · single shared EmojiPopup decorates the selection or current block in body and 4 fields in place (HISTORY_PUSH_TAG undo/redo) · decorateTargetRef and decorateFieldRef tracking · optional BucketSmartLexical · smartLexical fields (plain smart 4 fields stay first-class · old plain-only records 100% compatible) · saveBucketItem per-field merge & normalise · T · Time keeps structured input · 0 Lexical in main bundle (index-*.js 774.22kB unchanged · BucketEditView 12.89→14.45kB) · 0 i18n changes (v43 352 keys) · Node 11/11 + Playwright 110/110 PASS · typecheck 0 · build PASS · PR CI 51756996072 success · Deploy 51759422176 success · dev CI 51759585934 success · main commit 325"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1225-tld-pr78-bucket-edit-page-ios-keyboard",
+      "date": "2026-12-25",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "버킷리스트 편집 독립 페이지 분리 · iOS 키보드 가림 방지",
+        "en": "Bucket list edit page split out · iOS keyboard occlusion fix"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #78(+1250/−786 · 11파일 · 17:15 KST 머지 · c7828a6) — 작성/수정 바텀 시트를 독립 페이지 ?view=bucket-edit(&id=) · /bucket-edit.html · BucketEditView React.lazy(12.89kB)로 분리 · sticky 슬림 헤더(← 목록 | 새 버킷리스트/수정 | 저장) · visualViewport resize/scroll → --kb-inset + 하단 여백 max(45vh, env(safe-area-inset-bottom)+180px) · 입력·Lexical 포커스 시 약 220ms 뒤 scrollIntoView(center) · 입력 글자 max(16px) · BucketView에서 시트 상태·DOM·Lexical import 제거(목록 진입 Lexical 요청 0 · 16.06kB) · 기능 100% 보존(제목·targetYear·기표·우선순위·Lexical compact·S.M.A.R.T. 5칸·2탭 삭제) · i18n v43(ko/en/ja 352키 · RTDB PUT/GET 200) · Playwright 95/95 PASS(390×460 키보드 가시 높이 가림 0) · typecheck 0 · build PASS · PR CI 51753439104 success · Deploy 51753718049 success · dev CI 51753822244 success · main 커밋 323",
+        "en": "Three Lines Diary PR #78 (+1250/−786 · 11 files · merged 17:15 KST · c7828a6) — create/edit bottom sheet split into standalone page ?view=bucket-edit (&id=) · /bucket-edit.html · BucketEditView React.lazy (12.89kB) · sticky slim header (← 목록 | title | 저장) · visualViewport resize/scroll → --kb-inset + bottom padding max(45vh, env(safe-area-inset-bottom)+180px) · scrollIntoView(center) about 220ms after focusing an input or Lexical · input text max(16px) · sheet state, DOM and Lexical import removed from BucketView (0 Lexical requests on list entry · 16.06kB) · features 100% kept (title, targetYear, mark, priority, Lexical compact, S.M.A.R.T. 5 fields, 2-tap delete) · i18n v43 (ko/en/ja 352 keys · RTDB PUT/GET 200) · Playwright 95/95 PASS (0 occlusion at 390×460 keyboard-visible height) · typecheck 0 · build PASS · PR CI 51753439104 success · Deploy 51753718049 success · dev CI 51753822244 success · main commit 323"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1225-tld-pr77-bucket-view-dashboard-i18n-v42",
+      "date": "2026-12-25",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "버킷리스트 2단계 · BucketView · 미니 대시보드 · i18n v42",
+        "en": "Bucket list stage 2 · BucketView · mini dashboard · i18n v42"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #77(+3407/−23 · 13파일 · 16:49 KST 머지 · 0d6ceb1) — MoreSheet 기록·이동 그룹에 🪣 버킷리스트(?view=bucket · /bucket.html · 월간·연간 회고 바로 아래) · 비로그인 AuthModal(forced: true) 잠금 · BucketMiniDashboard 순수 SVG/CSS(달성 링 52px · 상태 5종 스택 바 6px 탭 필터 · 연도별 미니 바 countBucketByYear 탭 필터 · 📊 현황 보기 접기) · 한 줄 행 [기표 5종 1탭][A/B/C 1탭] + S·M·A·R·T 5점 도트 + 목표 시점 · 200ms 디바운스 명사 토큰 검색 + Top 12 토큰 칩 · 연도 필터 칩 동적 · 작성/수정 시트 LexicalForThreeLines(compact · 324.07kB lazy) + S.M.A.R.T. 5칸 · i18n v42(ko/en/ja 350키 · RTDB PUT/GET 200) · Playwright 111/111 PASS · typecheck 0 · build PASS · PR CI 51750024329 success · Deploy 51750237180 success · dev CI 51750350436 success · main 커밋 321",
+        "en": "Three Lines Diary PR #77 (+3407/−23 · 13 files · merged 16:49 KST · 0d6ceb1) — 🪣 버킷리스트 in the MoreSheet Record & Go group (?view=bucket · /bucket.html · right below monthly/annual review) · signed-out AuthModal(forced: true) lock · BucketMiniDashboard pure SVG/CSS (52px achievement ring · 6px 5-status stacked bar with tap filter · per-year mini bars from countBucketByYear with tap filter · collapsible 📊 status panel) · one-line rows [5 marks 1 tap][A/B/C 1 tap] + S·M·A·R·T 5-dot meter + target date · 200ms debounce noun-token search + Top 12 token chips · dynamic year filter chips · create/edit sheet LexicalForThreeLines (compact · 324.07kB lazy) + S.M.A.R.T. 5 fields · i18n v42 (ko/en/ja 350 keys · RTDB PUT/GET 200) · Playwright 111/111 PASS · typecheck 0 · build PASS · PR CI 51750024329 success · Deploy 51750237180 success · dev CI 51750350436 success · main commit 321"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1225-dbt-pr21-memorize-more-toolbar-merge-44px",
+      "date": "2026-12-25",
+      "category": "project",
+      "projectId": "daily-bible-touch-60",
+      "title": {
+        "ko": "암송 카드 모바일 ⋯ 더보기 상단 툴바 통합 · 44px 본문 환원",
+        "en": "Memorize card mobile ⋯ More merged into toolbar · 44px back"
+      },
+      "detail": {
+        "ko": "Daily Bible Touch 60 PR #21(+248/−96 · 3파일 · 16:39 KST 머지 · 711e3c3) — 모바일 로그인에서 입력 영역 아래 따로 떠 있던 [⋯] 원형 버튼(32×32)을 상단 툴바 형제 아이콘 그룹 맨 끝으로 이동해 [초급 ⌄][✏️][🔊🎵][👁️][📖][⋯] 한 줄 통합 · MemorizeVerseViewer trailingSlot prop 추가 · 사라진 ⋯ 단독 줄(32px + gap 12px = 44px)을 암송 본문 최소 높이 min-h-[148px] 수직 중앙 정렬로 환원(390px 본문 103.8→148.0px +44.2px · 카드 높이 614.6→614.9px +0.3px · 360px 일반·관리자 겹침 0) · 긴 구절은 줄 수대로 증가 · PC·모바일 비로그인 스크린샷 MD5 동일 · 하네스 276/276 PASS · tsc 0 · build PASS 27/27 · Deploy 51749003448 success · main 커밋 938",
+        "en": "Daily Bible Touch 60 PR #21 (+248/−96 · 3 files · merged 16:39 KST · 711e3c3) — signed-in mobile moves the separate [⋯] round button (32×32) below the input area to the end of the top toolbar icon group, forming one row [초급 ⌄][✏️][🔊🎵][👁️][📖][⋯] · MemorizeVerseViewer gains trailingSlot prop · the removed ⋯ row (32px + 12px gap = 44px) returns to the verse as min-h-[148px] vertically centred (390px verse 103.8→148.0px +44.2px · card height 614.6→614.9px +0.3px · 360px normal/admin no overlap) · long verses still grow · PC and mobile signed-out screenshots MD5-identical · harness 276/276 PASS · tsc 0 · build PASS 27/27 · Deploy 51749003448 success · main commit 938"
+      },
+      "url": "https://dailybibletouch60.web.app/"
+    },
+    {
+      "id": "tl-1225-tld-pr76-bucket-foundation-smart-targetyear-idb",
+      "date": "2026-12-25",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "버킷리스트 1단계 · S.M.A.R.T. · 유연한 targetYear · tld_bucket_v1",
+        "en": "Bucket list stage 1 · S.M.A.R.T. · targetYear · IndexedDB"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #76(+981/−2 · 3파일 · 16:30 KST 머지 · ecb93b0) — src/types/bucket.ts(신규): 유연한 연 단위 targetYear(1900..2200 또는 null · isBucketTargetYear·parseBucketTargetYear) · BucketSmart 5필드(specific·measurable·actionable·reasonable(동기)·targetTime YYYY/YYYY-MM/YYYY-MM-DD) · BucketItem·createBucketId · 타임시트 타입·기표 재사용 · src/lib/bucketStore.ts(신규): IndexedDB tld_bucket_v1(items·tokenIndex) 단일 트랜잭션 원자 갱신 · 명사 토큰 자동 계산·역색인 diff · status done 시 completedAt · countBucketByYear 동적 집계 · localStorage 폴백 · 신규 2파일 미연결(메인 번들 0B) · i18n 변경 0(v41 278키) · Node 134/134 + 폴백 12/12 + Playwright 92/92 PASS · typecheck 0 · build PASS · PR CI 51747212729 success · Deploy 51747746414 success · dev CI 51747847934 success · main 커밋 319",
+        "en": "Three Lines Diary PR #76 (+981/−2 · 3 files · merged 16:30 KST · ecb93b0) — src/types/bucket.ts (new): flexible yearly targetYear (1900..2200 or null · isBucketTargetYear, parseBucketTargetYear) · BucketSmart 5 fields (specific, measurable, actionable, reasonable (motive), targetTime YYYY/YYYY-MM/YYYY-MM-DD) · BucketItem and createBucketId · reuses timesheet types and marks · src/lib/bucketStore.ts (new): IndexedDB tld_bucket_v1 (items · tokenIndex) atomic single-transaction updates · automatic noun tokens and inverted-index diff · completedAt when status becomes done · dynamic countBucketByYear · localStorage fallback · 2 new files not imported yet (0B main bundle) · 0 i18n changes (v41 278 keys) · Node 134/134 + fallback 12/12 + Playwright 92/92 PASS · typecheck 0 · build PASS · PR CI 51747212729 success · Deploy 51747746414 success · dev CI 51747847934 success · main commit 319"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1225-dbt-pr20-memorize-input-mode-more-sheet",
+      "date": "2026-12-25",
+      "category": "project",
+      "projectId": "daily-bible-touch-60",
+      "title": {
+        "ko": "암송 카드 모바일 조립·직접 입력 → ⋯ 더보기 시트 최상단",
+        "en": "Memorize card mobile 조립·직접 입력 → top of ⋯ More sheet"
+      },
+      "detail": {
+        "ko": "Daily Bible Touch 60 PR #20(+185/−52 · 2파일 · 16:14 KST 머지 · 49f42b6) — /memorize 모바일(390×844) 로그인에서 바깥 조립·직접 입력 알약을 숨기고 [⋯] 원형 버튼만 · ⋯ 바텀 시트 최상단에 조립/직접 입력 2단 세그먼트(175×40px · gap 8px · border-bottom) · 선택 시 시트 자동 닫힘 + 모드 즉시 전환 · renderInputModeButtons(inSheet) 공용 블록(기존 5개국어 키·aria-pressed·blurOnPointerClick 보존) · 새 i18n 키 0 · PC 1280×800·모바일 비로그인 100% 현행(스크린샷 MD5 동일) · 하네스 176/176 + 실앱 34/34 PASS · tsc 0 · build PASS 27/27 · Deploy 51745687292 success · main 커밋 935",
+        "en": "Daily Bible Touch 60 PR #20 (+185/−52 · 2 files · merged 16:14 KST · 49f42b6) — signed-in /memorize mobile (390×844) hides the outer 조립·직접 입력 pills and keeps only the [⋯] round button · two-part 조립/직접 입력 segment at the top of the ⋯ bottom sheet (175×40px · 8px gap · border-bottom) · picking one closes the sheet and switches mode instantly · shared renderInputModeButtons(inSheet) block (existing 5-language keys, aria-pressed, blurOnPointerClick kept) · 0 new i18n keys · PC 1280×800 and mobile signed-out 100% unchanged (screenshots MD5-identical) · harness 176/176 + real app 34/34 PASS · tsc 0 · build PASS 27/27 · Deploy 51745687292 success · main commit 935"
+      },
+      "url": "https://dailybibletouch60.web.app/"
+    },
+    {
+      "id": "tl-1225-tld-pr75-timesheet-polish-4",
+      "date": "2026-12-25",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "타임시트 폴리시 4종 · {이름}님 타임시트 · << 처음으로 · 스와이프",
+        "en": "Timesheet polish ×4 · {name}님 타임시트 · << 처음으로 · swipe"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #75(+380/−29 · 10파일 · 13:49 KST 머지 · f3536d9) — ① 상단 타이틀 {displayName}님 타임시트(빈 값 폴백 타임시트 · 말줄임 · data-testid timesheet-title) · ② 최초 기록 날짜의 날짜 왼쪽 << 처음으로 글래스 필(탭 시 최초 날짜 이동 + playPageFlipSound) · ③ ← 세 줄이 현재 dateKey를 DiaryView로 전달(?date= · parseRoute·buildRouteUrl) · ④ .ts-list 수평 스와이프(|dx|>60px && |dx|>|dy|*1.5) 좌=다음날/우=전날 + 슬라이드 220ms + flipSound(버튼·편집기 드래그·세로 스크롤 취소) · i18n v41(ko/en/ja 278키 · RTDB PUT/GET 200) · Playwright 79/79 PASS · typecheck 0 · build PASS · PR CI 51724995169 success · Deploy 51727172205 success · dev CI 51727291826 success · main 커밋 316",
+        "en": "Three Lines Diary PR #75 (+380/−29 · 10 files · merged 13:49 KST · f3536d9) — (1) header title {displayName}님 타임시트 (empty → 타임시트 · ellipsis · data-testid timesheet-title) · (2) << 처음으로 glass pill left of the date only when earlier dates exist (jumps to earliest date + playPageFlipSound) · (3) ← 세 줄 passes the current dateKey to DiaryView (?date= · parseRoute, buildRouteUrl) · (4) .ts-list horizontal swipe (|dx|>60px && |dx|>|dy|*1.5) left = next day / right = previous day + 220ms slide + flipSound (cancelled on buttons, editor drag, vertical scroll) · i18n v41 (ko/en/ja 278 keys · RTDB PUT/GET 200) · Playwright 79/79 PASS · typecheck 0 · build PASS · PR CI 51724995169 success · Deploy 51727172205 success · dev CI 51727291826 success · main commit 316"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1225-dee-pr47-cossim-inverted-index-compact",
+      "date": "2026-12-25",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "cosSimilarity 역색인 3.5× 고속화 · N ≥ 2,000 자동 압축 포맷",
+        "en": "cosSimilarity inverted index 3.5× · N ≥ 2,000 auto compact"
+      },
+      "detail": {
+        "ko": "Daily Express PR #47(+270/−44 · 8파일 · 13:48 KST 머지 · 613e445) — scripts/cosSimilarityCalcAndApply.py 역색인(term → [(doc_idx, tfidf)]) 포스팅 리스트로 dot > 0 후보만 내적(점수·순위 기존과 100% 동일 · 475건 0.289→0.081s 3.58× · 2,050건 10.16→2.93s 3.46×) · COMPACT_THRESHOLD 2000: N ≥ 2,000이면 자동 압축 배열 [\"en:02\", 0.1913] + [auto-compact] 로그 · --compact/--no-compact override · src/utils/similarityHelpers.ts normalizeCosSimilarity(객체·압축·혼합·깨진 입력 무예외) · types CosSimilarityTuple · FlashCard·KnowledgeMap3D·KnowledgeMapNN 3곳 연결 · validate_deck.py 압축 포맷 허용 · expressions.json 변경 0(475표현 < 2000 · 바이트 동일) · i18n 변경 0 · Python 14/14 + TS 9/9 PASS · Playwright 34/34 PASS · typecheck 0 · build PASS · PR CI 51726877556 success · Deploy 51727130727 success · dev CI 51727276727 success · SW daily-express-sw-20261225-044916-613e445 · main 커밋 303",
+        "en": "Daily Express PR #47 (+270/−44 · 8 files · merged 13:48 KST · 613e445) — inverted index (term → [(doc_idx, tfidf)]) in scripts/cosSimilarityCalcAndApply.py accumulates dot products only for dot > 0 candidates (scores and ranking 100% identical to before · 475 items 0.289→0.081s 3.58× · 2,050 items 10.16→2.93s 3.46×) · COMPACT_THRESHOLD 2000: N ≥ 2,000 automatically writes compact tuples [\"en:02\", 0.1913] with an [auto-compact] log · --compact/--no-compact override · src/utils/similarityHelpers.ts normalizeCosSimilarity (object, compact, mixed, malformed input skipped without throwing) · CosSimilarityTuple type · wired into FlashCard, KnowledgeMap3D and KnowledgeMapNN · validate_deck.py accepts compact tuples · expressions.json unchanged (475 items < 2000 · byte identical) · 0 i18n changes · Python 14/14 + TS 9/9 PASS · Playwright 34/34 PASS · typecheck 0 · build PASS · PR CI 51726877556 success · Deploy 51727130727 success · dev CI 51727276727 success · SW daily-express-sw-20261225-044916-613e445 · main commit 303"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1225-dee-pr46-grouped-shuffle-similar-10",
+      "date": "2026-12-25",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "3그룹 Shuffle · 비슷한 표현 최대 10개 · Firestore 동기화",
+        "en": "3-group Shuffle · up to 10 similar phrases · Firestore sync"
+      },
+      "detail": {
+        "ko": "Daily Express PR #46(+11854/−303 · 10파일 · 13:32 KST 머지 · 5099cb4) — buildGroupedShuffleOrder(items, order, isSeen, isKnown): new(!seen && !known) → seen(seen && !known) → known(isKnown · !seen && known 포함) 그룹별 Fisher-Yates 셔플 후 이어 붙이기(입력 배열 불변) · App.tsx handleShuffle 교체(flipped=false · pos=0 유지) · cosSimilarity top_k 5→10 재계산(min_score 0.01 유지 · 475표현 eq10 355 · ge6 415 · avg 8.81 · 엣지 합계 2,264→4,184) · FlashCard 휠 10행 노출(지식맵 Top-5 아크 유지) · Firestore expressions/meta·track_en·track_ja 동기화(475/475 · contentHash 일치) · MP3 변경 0 · i18n 변경 0 · 단위 19/19 PASS · Playwright 63/63 PASS · typecheck 0 · build PASS · PR CI 51724324891 success · Deploy 51725084517 success · dev CI 51725179253 success · main 커밋 301",
+        "en": "Daily Express PR #46 (+11854/−303 · 10 files · merged 13:32 KST · 5099cb4) — buildGroupedShuffleOrder(items, order, isSeen, isKnown): new (!seen && !known) → seen (seen && !known) → known (isKnown, including !seen && known), each group Fisher-Yates shuffled then concatenated (input array untouched) · App.tsx handleShuffle swapped in (flipped=false · pos=0 kept) · cosSimilarity top_k 5→10 recompute (min_score 0.01 kept · 475 items eq10 355 · ge6 415 · avg 8.81 · edge total 2,264→4,184) · FlashCard wheel shows 10 rows (knowledge map Top-5 arcs kept) · Firestore expressions/meta, track_en & track_ja synced (475/475 · contentHash matches) · 0 MP3 changes · 0 i18n changes · unit 19/19 PASS · Playwright 63/63 PASS · typecheck 0 · build PASS · PR CI 51724324891 success · Deploy 51725084517 success · dev CI 51725179253 success · main commit 301"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1225-tld-pr74-timesheet-stage5-perf-e2e",
+      "date": "2026-12-25",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "프랭클린 타임시트 5단계 마감 · 90일 성능 실측 · 3뷰 E2E",
+        "en": "Franklin timesheet stage 5 · 90-day perf · 3-view E2E"
+      },
+      "detail": {
+        "ko": "세 줄 일기 PR #74(+43/−10 · 2파일 · 13:16 KST 머지 · 0977cf7) — 프랭클린 타임시트 5단계(마감): .tm-hit에 content-visibility: auto·contain-intrinsic-size: auto 64px(화면 밖 행 렌더 스킵 · 필터 첫 클릭 219→135ms / 351~480→82~253ms · 시각 변화 0) · 90일×10h 900슬롯 실측: getTopTimesheetTokens 2.7ms · search 20.6ms · 렌더 816ms · DOM 12,521 · 넘침 0px · 3뷰 통합 E2E 56/56 PASS(라이트/다크 · 901건 추적 점프) · AGENTS.md PR #60~#74·§3.7 신설 · i18n 변경 0 · typecheck 0 · build PASS · PR CI 51722438372 success · Deploy 51723064960 success · dev CI 51723197380 success · main 커밋 314",
+        "en": "Three Lines Diary PR #74 (+43/−10 · 2 files · merged 13:16 KST · 0977cf7) — Franklin timesheet stage 5 (wrap-up): content-visibility: auto and contain-intrinsic-size: auto 64px on .tm-hit (off-screen rows skipped · first filter click 219→135ms / 351–480→82–253ms · no visual change) · 90 days × 10h 900 slots measured: getTopTimesheetTokens 2.7ms · search 20.6ms · render 816ms · DOM 12,521 · 0px overflow · 3-view E2E 56/56 PASS (light/dark · jump to hit 901) · AGENTS.md PR #60–#74 and new §3.7 · 0 i18n changes · typecheck 0 · build PASS · PR CI 51722438372 success · Deploy 51723064960 success · dev CI 51723197380 success · main commit 314"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
     {
       "id": "tl-1225-tld-pr73-timesheet-manage-tokens",
       "date": "2026-12-25",
