@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-26",
+    "updatedAt": "2026-12-27",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-25",
-      "commitsCount": 382,
+      "commitsCount": 385,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -152,22 +152,22 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-26",
-      "commitsCount": 310,
+      "updatedAt": "2026-12-27",
+      "commitsCount": 319,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "React 19 + Vite 6 · 3트랙 531표현(165·314·52) · MP3 1,062",
-        "en": "React 19 + Vite 6 · 3-track 531 · EN·JA·ZH · MP3 1,062"
+        "ko": "React 19 + Vite 6 · 3트랙 537표현(167·316·54) · MP3 1,074",
+        "en": "React 19 + Vite 6 · 3-track 537 · EN·JA·ZH · MP3 1,074"
       },
       "highlights": {
         "ko": [
+          "요 5:24 말씀 표현 6개 확장 — Cross over · Hear someone out(EN 166~167) · 生まれ変わる · 耳を傾ける(JA 315~316) · 听你的 · 相信你(ZH 53~54) · 총 537표현(EN 167·JA 316·ZH 54) · 신경망 MP3 1,074개 · Firestore·Storage 동기화 · 자동 스탬프 SW",
           "🇨🇳 중국어 52표현(핵심 12·생 기초 30·생 초보 10) · 총 531표현 · MP3 1,062개(PR #50 · +10322/−6136 · 6파일 · 12-26 17:59 KST 머지) — 아주 쉬운 생활 중국어 52개(HSK 1 수준 · 성조 병음 r · 0중복) → 총 531표현(EN 165·JA 314·ZH 52) · edge-tts 신경망 MP3 104개 추가(Xiaoxiao 표현 · Yunxi 예문) → 학습 MP3 1,062개(EN 330·JA 628·ZH 104) · Storage 원격 1,063객체(audio/zh/** 104 업로드 · 공개 GET 200 · audio/mpeg · MD5 일치 104/104) · Firestore expressions/meta 531 · track_zh 52(contentHash 2cd1b4a3…) · cosSimilarity 재계산(475 교차 엣지 · NN EN 151·HUB 28·JA 306·ZH 46) · i18n 변경 0(v17 248키) · .gitignore audio/zh/ · Playwright 153/153 PASS · Deploy 51925061716 · dev CI 51925184886 · 라이브 181/181 PASS · SW daily-express-sw-20261226-085925-0335d5c · main 커밋 310",
           "🗺 3트랙 지식맵·회고·PDF + Noto Sans SC(PR #49 · +391/−147 · 13파일 · 12-26 16:51 KST 머지) — KnowledgeMap Sphere 범위 순환 🌐 ALL → 🇺🇸 EN → 🇯🇵 JP → 🇨🇳 ZH · 범례 순환 · zh 글리프 미학습 🌺·본 것 🍑 · NN diagram 4열 EN|HUB|JA|ZH(xZh 345.1 · laneStep 8) · zh 필터 색 WCAG(unseen #0891B2/#22D3EE · seen #DB2777/#F472B6) · Review zhSeen 합산·ZH 칩(3-chip PNG 1080×1350) · PDF 3트랙(daily-express-zh-{n}-{lang}.pdf) · Noto Sans SC 웹폰트 + --cjk-fallback · i18n v16 → v17 248키×3(ko/en/ja · RTDB HTTP 200) · Playwright 155/155 PASS · Deploy 51917951419 · dev CI 51918047468 · 라이브 119/119 PASS · SW daily-express-sw-20261226-075146-fe8495b",
           "🇨🇳 코어 3트랙(en·ja·zh) 구조 확장(PR #48 · +243/−102 · 18파일 · 12-26 16:18 KST 머지) — TrackId 'en'|'ja'|'zh' · isTrackId/normalizeTrackId · DECK_META.zh(🇨🇳 Chn · badge ZH · audioPrefix audio/zh/ · ttsLang zh-CN) · DECK_ORDER en→ja→zh→en · DailyLogBucket.zhSeen? · 덱 순환·?deck=zh 딥링크·selected-deck 저장 · 빈 상태 Chn (0) · 찾아보기 범위 🌐 ALL → EN → JP → ZH · IDB de_progress_v1 deck:zh · zh-CN TTS 0.93 · i18n 변경 0(v16 240키) · data 무변경(479) · Playwright 107/107 PASS · Deploy 51914494801 · dev CI 51914591568 · 라이브 112/112 PASS · SW daily-express-sw-20261226-071827-d120e41",
-          "요일 5:13 말씀 표현 4개 확장 — Have peace of mind · Just so you know(EN 164~165) · 安心する · 実感する(JA 313~314) · 총 479표현(EN 165·JA 314) · 신경망 MP3 958개 · Firestore·Storage 동기화 · 자동 스탬프 SW",
           "⚡ 비슷한 표현 cosSimilarity 역색인 3.5× 고속화 · N ≥ 2,000 자동 압축 포맷(PR #47 · +270/−44 · 8파일) — 역색인(inverted index) 포스팅 리스트로 dot > 0 후보만 내적(점수·순위 기존과 100% 동일 · 475건 0.289→0.081s 3.58× · 2,050건 10.16→2.93s 3.46×) · COMPACT_THRESHOLD 2000 자동 압축 배열 [\"en:02\", 0.1913] + --compact/--no-compact override · 프론트 양방향 파서 normalizeCosSimilarity(객체·압축·혼합·깨진 입력 무예외) · FlashCard·KnowledgeMap3D·KnowledgeMapNN 3곳 연결 · validate_deck.py 압축 포맷 허용 · expressions.json 변경 0(475표현) · i18n 변경 0 · Python 14/14 + TS 9/9 PASS · Playwright 34/34 PASS · PR CI 51726877556 · Deploy 51727130727 · dev CI 51727276727 success · SW daily-express-sw-20261225-044916-613e445 · main 커밋 303",
           "🔀 3그룹 Shuffle + 비슷한 표현 최대 10개(PR #46 · +11854/−303 · 10파일) — buildGroupedShuffleOrder(items, order, isSeen, isKnown): new(!seen && !known) → seen(seen && !known) → known(isKnown · !seen && known 포함) 그룹별 Fisher-Yates 셔플 후 이어 붙이기(입력 배열 불변) · App.tsx handleShuffle 교체(flipped=false · pos=0 유지) · cosSimilarity Top-5→Top-10 재계산(top_k 기본값 10 · min_score 0.01 유지 · 475표현 eq10 355 · ge6 415 · avg 8.81 · 엣지 합계 2,264→4,184) · FlashCard 휠 10행 노출(지식맵 Top-5 아크 유지) · Firestore expressions/meta·track_en·track_ja 동기화(475/475 · contentHash 일치) · MP3 변경 0 · i18n 변경 0 · 단위 19/19 PASS · Playwright 63/63 PASS · PR CI 51724324891 · Deploy 51725084517 · dev CI 51725179253 success · main 커밋 301",
           "🎨 카드 학습 상태 색 연동 — 본 것(Red) / 암송(Blue)(PR #45) — #cardFlipper data-study-status(known > seen > new) · --status-seen-ink / --status-known-ink 단일 소스(라이트 #be123c / #1d4ed8 · 다크 #fda4af / #93c5fd) · 앞면 표현 제목(#frontExpr) · 뒷면 예문(#backExample) 2곳만 상태 색 · PR #44 헤더 진도 라벨도 같은 변수로 통합 · ✓ 토글 즉시 리로드 없이 전환 · AA 6.14~9.48:1 · i18n 변경 0 · typecheck 0 · build PASS · Playwright 98/98 PASS · Deploy 51563855114 success · SW daily-express-sw-20261224-101727-8ee5117",
@@ -220,10 +220,10 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "John 5:24 expressions +6 — Cross over · Hear someone out (EN 166–167) · 生まれ変わる · 耳を傾ける (JA 315–316) · 听你的 · 相信你 (ZH 53–54) · 537 total (EN 167·JA 316·ZH 54) · 1,074 neural MP3s · Firestore & Storage sync · auto-stamped SW",
           "🇨🇳 Chinese 52 expressions (core 12 · survival 30 · beginner 10) · 531 total · 1,062 MP3s (PR #50 · +10322/−6136 · 6 files · 17:59 KST 12-26 merge) — 52 ultra-easy everyday Chinese items (HSK 1 · tone-marked pinyin r · 0 duplicates) → 531 total (EN 165·JA 314·ZH 52) · +104 edge-tts neural MP3s (Xiaoxiao phrases · Yunxi examples) → 1,062 learning MP3s (EN 330·JA 628·ZH 104) · 1,063 Storage objects (audio/zh/** 104 uploaded · public GET 200 · audio/mpeg · MD5 match 104/104) · Firestore expressions/meta 531 · track_zh 52 (contentHash 2cd1b4a3…) · cosSimilarity recomputed (475 cross-track edges · NN EN 151·HUB 28·JA 306·ZH 46) · 0 i18n changes (v17 248 keys) · .gitignore audio/zh/ · Playwright 153/153 PASS · Deploy 51925061716 · dev CI 51925184886 · live 181/181 PASS · SW daily-express-sw-20261226-085925-0335d5c · main commit 310",
           "🗺 3-track knowledge map·review·PDF + Noto Sans SC (PR #49 · +391/−147 · 13 files · 16:51 KST 12-26 merge) — KnowledgeMap Sphere scope cycle 🌐 ALL → 🇺🇸 EN → 🇯🇵 JP → 🇨🇳 ZH · legend cycle · zh glyphs unseen 🌺 · seen 🍑 · NN diagram 4 columns EN|HUB|JA|ZH (xZh 345.1 · laneStep 8) · zh WCAG filter colors (unseen #0891B2/#22D3EE · seen #DB2777/#F472B6) · Review zhSeen sum and ZH chip (3-chip PNG 1080×1350) · PDF 3 tracks (daily-express-zh-{n}-{lang}.pdf) · Noto Sans SC webfont + --cjk-fallback · i18n v16 → v17 248 keys × 3 (ko/en/ja · RTDB HTTP 200) · Playwright 155/155 PASS · Deploy 51917951419 · dev CI 51918047468 · live 119/119 PASS · SW daily-express-sw-20261226-075146-fe8495b",
           "🇨🇳 Core 3-track (en·ja·zh) expansion (PR #48 · +243/−102 · 18 files · 16:18 KST 12-26 merge) — TrackId 'en'|'ja'|'zh' · isTrackId/normalizeTrackId · DECK_META.zh (🇨🇳 Chn · badge ZH · audioPrefix audio/zh/ · ttsLang zh-CN) · DECK_ORDER en→ja→zh→en · DailyLogBucket.zhSeen? · deck cycle, ?deck=zh deeplink and selected-deck persistence · Chn (0) empty state · browse scope 🌐 ALL → EN → JP → ZH · IDB de_progress_v1 deck:zh · zh-CN TTS 0.93 · 0 i18n changes (v16 240 keys) · data unchanged (479) · Playwright 107/107 PASS · Deploy 51914494801 · dev CI 51914591568 · live 112/112 PASS · SW daily-express-sw-20261226-071827-d120e41",
-          "1 John 5:13 expressions +4 — Have peace of mind · Just so you know (EN 164–165) · 安心する · 実感する (JA 313–314) · 479 total (EN 165·JA 314) · 958 neural MP3s · Firestore & Storage sync · auto-stamped SW",
           "⚡ Similar-phrase cosSimilarity inverted index 3.5× speedup · N ≥ 2,000 auto compact format (PR #47 · +270/−44 · 8 files) — inverted-index posting lists accumulate dot products only for candidates with dot > 0 (scores and ranking 100% identical to before · 475 items 0.289→0.081s 3.58× · 2,050 items 10.16→2.93s 3.46×) · COMPACT_THRESHOLD 2000 switches to compact tuples [\"en:02\", 0.1913] automatically with --compact/--no-compact override · front-end bidirectional parser normalizeCosSimilarity (object · compact · mixed · malformed input skipped without throwing) · wired into FlashCard, KnowledgeMap3D and KnowledgeMapNN · validate_deck.py accepts compact tuples · expressions.json unchanged (475 items) · 0 i18n changes · Python 14/14 + TS 9/9 PASS · Playwright 34/34 PASS · PR CI 51726877556 · Deploy 51727130727 · dev CI 51727276727 success · SW daily-express-sw-20261225-044916-613e445 · main commit 303",
           "🔀 3-group Shuffle + up to 10 similar phrases (PR #46 · +11854/−303 · 10 files) — buildGroupedShuffleOrder(items, order, isSeen, isKnown): new (!seen && !known) → seen (seen && !known) → known (isKnown, including !seen && known), each group Fisher-Yates shuffled then concatenated (input array untouched) · App.tsx handleShuffle swapped in (flipped=false · pos=0 kept) · cosSimilarity Top-5→Top-10 recompute (top_k default 10 · min_score 0.01 kept · 475 items eq10 355 · ge6 415 · avg 8.81 · edge total 2,264→4,184) · FlashCard wheel shows 10 rows (knowledge map Top-5 arcs kept) · Firestore expressions/meta, track_en & track_ja synced (475/475 · contentHash matches) · 0 MP3 changes · 0 i18n changes · unit 19/19 PASS · Playwright 63/63 PASS · PR CI 51724324891 · Deploy 51725084517 · dev CI 51725179253 success · main commit 301",
           "🎨 Card study-status text colours — Seen (Red) / Known (Blue) (PR #45) — #cardFlipper data-study-status (known > seen > new) · --status-seen-ink / --status-known-ink single source (light #be123c / #1d4ed8 · dark #fda4af / #93c5fd) · only front expression title (#frontExpr) and back example (#backExample) recoloured · PR #44 header progress labels share the same variables · ✓ toggle updates instantly without reload · AA 6.14–9.48:1 · 0 i18n changes · typecheck 0 · build PASS · Playwright 98/98 PASS · Deploy 51563855114 success · SW daily-express-sw-20261224-101727-8ee5117",
@@ -284,7 +284,7 @@
           "Chinese (🇨🇳) deck & Pinyin expansion with ZH neural audio"
         ]
       },
-      "lastUpdated": "2026-12-26",
+      "lastUpdated": "2026-12-27",
       "tags": [
         "daily-english-express",
         "DailyEnglishExpress"
@@ -345,6 +345,10 @@
         {
           "date": "12-26",
           "count": 7
+        },
+        {
+          "date": "12-27",
+          "count": 1
         }
       ],
       "goalProgress": {
@@ -352,7 +356,7 @@
           "ko": "핵심 표현 1,000개 1차 목표",
           "en": "1,000 Expressions Goal (Phase 1)"
         },
-        "current": 531,
+        "current": 537,
         "target": 1000,
         "unit": {
           "ko": "개",
@@ -903,6 +907,29 @@
   ],
   "learning": [
     {
+      "id": "lrn-1227-bible-john-5-24",
+      "date": "2026-12-27",
+      "categoryKey": "bible",
+      "category": {
+        "ko": "말씀 · 묵상",
+        "en": "Bible & Faith"
+      },
+      "title": {
+        "ko": "요 5:24 · 구원의 확신 묵상",
+        "en": "John 5:24 · Assurance of Salvation"
+      },
+      "tags": [
+        "요 5:24",
+        "가스펠 MP3",
+        "일상 어휘 6건",
+        "영어 묵상"
+      ],
+      "detail": {
+        "ko": "내가 진실로 진실로 너희에게 이르노니 내 말을 듣고 또 나 보내신 이를 믿는 자는 영생을 얻었고 심판에 이르지 아니하나니 사망에서 생명으로 옮겼느니라 · 구원의 확신 · 가스펠 MP3 · 일상 표현 6건(EN 2·JA 2·ZH 2)",
+        "en": "Very truly I tell you, whoever hears my word and believes him who sent me has eternal life and will not be judged but has crossed over from death to life. · Assurance of Salvation · Gospel MP3 · 6 daily phrases (EN 2·JA 2·ZH 2)"
+      }
+    },
+    {
       "id": "lrn-1226-bible-1john-5-13",
       "date": "2026-12-26",
       "categoryKey": "bible",
@@ -1305,6 +1332,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1227-bible-john-5-24",
+      "date": "2026-12-27",
+      "category": "learning",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "요 5:24 아침 말씀 · 일상 표현 6건 추가",
+        "en": "John 5:24 Devotion & 6 Daily Phrases"
+      },
+      "detail": {
+        "ko": "Daily Express — 구원의 확신(요 5:24) · 어쿠스틱 발라드 가스펠 MP3 〈건너온 아침〉(2:01) · 새 자켓 · 1024×1024 리릭 비디오(2:01) · 영어 2건(Cross over · Hear someone out)·일본어 2건(生まれ変わる · 耳を傾ける)·중국어 2건(听你的 · 相信你) · 총 537표현(EN 167·JA 316·ZH 54) · 신규 신경망 MP3 12개 → 1,074개(EN 334·JA 632·ZH 108) · Firestore expressions/meta·track_en·track_ja·track_zh(537·167·316·54, PR #55 g 165개 보존) + Storage 동기화(신규 12개 HTTP 200 · 원격 객체 1,075) · main 직접 커밋 e4e81ff(Deploy run 52015920025 success · SW daily-express-sw-20261226-220917-e4e81ff) · PR #55 열림 상태라 dev는 의도적 보존 · main 커밋 319",
+        "en": "Daily Express — John 5:24 (Assurance of Salvation) · acoustic ballad Gospel MP3 〈건너온 아침〉 (2:01) · new jacket · 1024×1024 lyric video (2:01) · +2 EN (Cross over · Hear someone out), +2 JA (生まれ変わる · 耳を傾ける) & +2 ZH (听你的 · 相信你) · 537 total (EN 167·JA 316·ZH 54) · +12 neural MP3s → 1,074 (EN 334·JA 632·ZH 108) · Firestore expressions/meta, track_en, track_ja & track_zh synced (537·167·316·54, PR #55 g 165 preserved) + Storage (12 new HTTP 200 · 1,075 remote objects) · direct main commit e4e81ff (Deploy run 52015920025 success · SW daily-express-sw-20261226-220917-e4e81ff) · dev intentionally kept for open PR #55 · main commit 319"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1226-bible-1john-5-13",
       "date": "2026-12-26",
