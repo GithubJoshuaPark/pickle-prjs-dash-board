@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-25",
-      "commitsCount": 380,
+      "commitsCount": 382,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -129,7 +129,7 @@
         },
         {
           "date": "12-26",
-          "count": 1
+          "count": 3
         }
       ],
       "goalProgress": {
@@ -153,17 +153,20 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-26",
-      "commitsCount": 304,
+      "commitsCount": 310,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "React 19 + Vite 6 + TS 5.7 · 영어 165 · 일본어 314 · MP3 958",
-        "en": "React 19 + Vite 6 + TS 5.7 · EN 165 · JA 314 · MP3 958"
+        "ko": "React 19 + Vite 6 · 3트랙 531표현(165·314·52) · MP3 1,062",
+        "en": "React 19 + Vite 6 · 3-track 531 · EN·JA·ZH · MP3 1,062"
       },
       "highlights": {
         "ko": [
+          "🇨🇳 중국어 52표현(핵심 12·생 기초 30·생 초보 10) · 총 531표현 · MP3 1,062개(PR #50 · +10322/−6136 · 6파일 · 12-26 17:59 KST 머지) — 아주 쉬운 생활 중국어 52개(HSK 1 수준 · 성조 병음 r · 0중복) → 총 531표현(EN 165·JA 314·ZH 52) · edge-tts 신경망 MP3 104개 추가(Xiaoxiao 표현 · Yunxi 예문) → 학습 MP3 1,062개(EN 330·JA 628·ZH 104) · Storage 원격 1,063객체(audio/zh/** 104 업로드 · 공개 GET 200 · audio/mpeg · MD5 일치 104/104) · Firestore expressions/meta 531 · track_zh 52(contentHash 2cd1b4a3…) · cosSimilarity 재계산(475 교차 엣지 · NN EN 151·HUB 28·JA 306·ZH 46) · i18n 변경 0(v17 248키) · .gitignore audio/zh/ · Playwright 153/153 PASS · Deploy 51925061716 · dev CI 51925184886 · 라이브 181/181 PASS · SW daily-express-sw-20261226-085925-0335d5c · main 커밋 310",
+          "🗺 3트랙 지식맵·회고·PDF + Noto Sans SC(PR #49 · +391/−147 · 13파일 · 12-26 16:51 KST 머지) — KnowledgeMap Sphere 범위 순환 🌐 ALL → 🇺🇸 EN → 🇯🇵 JP → 🇨🇳 ZH · 범례 순환 · zh 글리프 미학습 🌺·본 것 🍑 · NN diagram 4열 EN|HUB|JA|ZH(xZh 345.1 · laneStep 8) · zh 필터 색 WCAG(unseen #0891B2/#22D3EE · seen #DB2777/#F472B6) · Review zhSeen 합산·ZH 칩(3-chip PNG 1080×1350) · PDF 3트랙(daily-express-zh-{n}-{lang}.pdf) · Noto Sans SC 웹폰트 + --cjk-fallback · i18n v16 → v17 248키×3(ko/en/ja · RTDB HTTP 200) · Playwright 155/155 PASS · Deploy 51917951419 · dev CI 51918047468 · 라이브 119/119 PASS · SW daily-express-sw-20261226-075146-fe8495b",
+          "🇨🇳 코어 3트랙(en·ja·zh) 구조 확장(PR #48 · +243/−102 · 18파일 · 12-26 16:18 KST 머지) — TrackId 'en'|'ja'|'zh' · isTrackId/normalizeTrackId · DECK_META.zh(🇨🇳 Chn · badge ZH · audioPrefix audio/zh/ · ttsLang zh-CN) · DECK_ORDER en→ja→zh→en · DailyLogBucket.zhSeen? · 덱 순환·?deck=zh 딥링크·selected-deck 저장 · 빈 상태 Chn (0) · 찾아보기 범위 🌐 ALL → EN → JP → ZH · IDB de_progress_v1 deck:zh · zh-CN TTS 0.93 · i18n 변경 0(v16 240키) · data 무변경(479) · Playwright 107/107 PASS · Deploy 51914494801 · dev CI 51914591568 · 라이브 112/112 PASS · SW daily-express-sw-20261226-071827-d120e41",
           "요일 5:13 말씀 표현 4개 확장 — Have peace of mind · Just so you know(EN 164~165) · 安心する · 実感する(JA 313~314) · 총 479표현(EN 165·JA 314) · 신경망 MP3 958개 · Firestore·Storage 동기화 · 자동 스탬프 SW",
           "⚡ 비슷한 표현 cosSimilarity 역색인 3.5× 고속화 · N ≥ 2,000 자동 압축 포맷(PR #47 · +270/−44 · 8파일) — 역색인(inverted index) 포스팅 리스트로 dot > 0 후보만 내적(점수·순위 기존과 100% 동일 · 475건 0.289→0.081s 3.58× · 2,050건 10.16→2.93s 3.46×) · COMPACT_THRESHOLD 2000 자동 압축 배열 [\"en:02\", 0.1913] + --compact/--no-compact override · 프론트 양방향 파서 normalizeCosSimilarity(객체·압축·혼합·깨진 입력 무예외) · FlashCard·KnowledgeMap3D·KnowledgeMapNN 3곳 연결 · validate_deck.py 압축 포맷 허용 · expressions.json 변경 0(475표현) · i18n 변경 0 · Python 14/14 + TS 9/9 PASS · Playwright 34/34 PASS · PR CI 51726877556 · Deploy 51727130727 · dev CI 51727276727 success · SW daily-express-sw-20261225-044916-613e445 · main 커밋 303",
           "🔀 3그룹 Shuffle + 비슷한 표현 최대 10개(PR #46 · +11854/−303 · 10파일) — buildGroupedShuffleOrder(items, order, isSeen, isKnown): new(!seen && !known) → seen(seen && !known) → known(isKnown · !seen && known 포함) 그룹별 Fisher-Yates 셔플 후 이어 붙이기(입력 배열 불변) · App.tsx handleShuffle 교체(flipped=false · pos=0 유지) · cosSimilarity Top-5→Top-10 재계산(top_k 기본값 10 · min_score 0.01 유지 · 475표현 eq10 355 · ge6 415 · avg 8.81 · 엣지 합계 2,264→4,184) · FlashCard 휠 10행 노출(지식맵 Top-5 아크 유지) · Firestore expressions/meta·track_en·track_ja 동기화(475/475 · contentHash 일치) · MP3 변경 0 · i18n 변경 0 · 단위 19/19 PASS · Playwright 63/63 PASS · PR CI 51724324891 · Deploy 51725084517 · dev CI 51725179253 success · main 커밋 301",
@@ -217,6 +220,9 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "🇨🇳 Chinese 52 expressions (core 12 · survival 30 · beginner 10) · 531 total · 1,062 MP3s (PR #50 · +10322/−6136 · 6 files · 17:59 KST 12-26 merge) — 52 ultra-easy everyday Chinese items (HSK 1 · tone-marked pinyin r · 0 duplicates) → 531 total (EN 165·JA 314·ZH 52) · +104 edge-tts neural MP3s (Xiaoxiao phrases · Yunxi examples) → 1,062 learning MP3s (EN 330·JA 628·ZH 104) · 1,063 Storage objects (audio/zh/** 104 uploaded · public GET 200 · audio/mpeg · MD5 match 104/104) · Firestore expressions/meta 531 · track_zh 52 (contentHash 2cd1b4a3…) · cosSimilarity recomputed (475 cross-track edges · NN EN 151·HUB 28·JA 306·ZH 46) · 0 i18n changes (v17 248 keys) · .gitignore audio/zh/ · Playwright 153/153 PASS · Deploy 51925061716 · dev CI 51925184886 · live 181/181 PASS · SW daily-express-sw-20261226-085925-0335d5c · main commit 310",
+          "🗺 3-track knowledge map·review·PDF + Noto Sans SC (PR #49 · +391/−147 · 13 files · 16:51 KST 12-26 merge) — KnowledgeMap Sphere scope cycle 🌐 ALL → 🇺🇸 EN → 🇯🇵 JP → 🇨🇳 ZH · legend cycle · zh glyphs unseen 🌺 · seen 🍑 · NN diagram 4 columns EN|HUB|JA|ZH (xZh 345.1 · laneStep 8) · zh WCAG filter colors (unseen #0891B2/#22D3EE · seen #DB2777/#F472B6) · Review zhSeen sum and ZH chip (3-chip PNG 1080×1350) · PDF 3 tracks (daily-express-zh-{n}-{lang}.pdf) · Noto Sans SC webfont + --cjk-fallback · i18n v16 → v17 248 keys × 3 (ko/en/ja · RTDB HTTP 200) · Playwright 155/155 PASS · Deploy 51917951419 · dev CI 51918047468 · live 119/119 PASS · SW daily-express-sw-20261226-075146-fe8495b",
+          "🇨🇳 Core 3-track (en·ja·zh) expansion (PR #48 · +243/−102 · 18 files · 16:18 KST 12-26 merge) — TrackId 'en'|'ja'|'zh' · isTrackId/normalizeTrackId · DECK_META.zh (🇨🇳 Chn · badge ZH · audioPrefix audio/zh/ · ttsLang zh-CN) · DECK_ORDER en→ja→zh→en · DailyLogBucket.zhSeen? · deck cycle, ?deck=zh deeplink and selected-deck persistence · Chn (0) empty state · browse scope 🌐 ALL → EN → JP → ZH · IDB de_progress_v1 deck:zh · zh-CN TTS 0.93 · 0 i18n changes (v16 240 keys) · data unchanged (479) · Playwright 107/107 PASS · Deploy 51914494801 · dev CI 51914591568 · live 112/112 PASS · SW daily-express-sw-20261226-071827-d120e41",
           "1 John 5:13 expressions +4 — Have peace of mind · Just so you know (EN 164–165) · 安心する · 実感する (JA 313–314) · 479 total (EN 165·JA 314) · 958 neural MP3s · Firestore & Storage sync · auto-stamped SW",
           "⚡ Similar-phrase cosSimilarity inverted index 3.5× speedup · N ≥ 2,000 auto compact format (PR #47 · +270/−44 · 8 files) — inverted-index posting lists accumulate dot products only for candidates with dot > 0 (scores and ranking 100% identical to before · 475 items 0.289→0.081s 3.58× · 2,050 items 10.16→2.93s 3.46×) · COMPACT_THRESHOLD 2000 switches to compact tuples [\"en:02\", 0.1913] automatically with --compact/--no-compact override · front-end bidirectional parser normalizeCosSimilarity (object · compact · mixed · malformed input skipped without throwing) · wired into FlashCard, KnowledgeMap3D and KnowledgeMapNN · validate_deck.py accepts compact tuples · expressions.json unchanged (475 items) · 0 i18n changes · Python 14/14 + TS 9/9 PASS · Playwright 34/34 PASS · PR CI 51726877556 · Deploy 51727130727 · dev CI 51727276727 success · SW daily-express-sw-20261225-044916-613e445 · main commit 303",
           "🔀 3-group Shuffle + up to 10 similar phrases (PR #46 · +11854/−303 · 10 files) — buildGroupedShuffleOrder(items, order, isSeen, isKnown): new (!seen && !known) → seen (seen && !known) → known (isKnown, including !seen && known), each group Fisher-Yates shuffled then concatenated (input array untouched) · App.tsx handleShuffle swapped in (flipped=false · pos=0 kept) · cosSimilarity Top-5→Top-10 recompute (top_k default 10 · min_score 0.01 kept · 475 items eq10 355 · ge6 415 · avg 8.81 · edge total 2,264→4,184) · FlashCard wheel shows 10 rows (knowledge map Top-5 arcs kept) · Firestore expressions/meta, track_en & track_ja synced (475/475 · contentHash matches) · 0 MP3 changes · 0 i18n changes · unit 19/19 PASS · Playwright 63/63 PASS · PR CI 51724324891 · Deploy 51725084517 · dev CI 51725179253 success · main commit 301",
@@ -338,7 +344,7 @@
         },
         {
           "date": "12-26",
-          "count": 1
+          "count": 7
         }
       ],
       "goalProgress": {
@@ -346,7 +352,7 @@
           "ko": "핵심 표현 1,000개 1차 목표",
           "en": "1,000 Expressions Goal (Phase 1)"
         },
-        "current": 479,
+        "current": 531,
         "target": 1000,
         "unit": {
           "ko": "개",
@@ -1311,6 +1317,51 @@
       "detail": {
         "ko": "Daily Express — 구원의 확신(요일 5:13) · 어쿠스틱 발라드 가스펠 MP3 〈알아가는 아침〉(2:00) · 새 자켓 · 1024×1024 리릭 비디오(2:00) · 영어 2건(Have peace of mind · Just so you know)·일본어 2건(安心する · 実感する) · 총 479표현(EN 165·JA 314) · 신규 신경망 MP3 8개 → 958개(EN 330·JA 628) · Firestore expressions/meta·track_en·track_ja(479·165·314) + Storage 동기화(신규 8개 HTTP 200 · 원격 객체 959) · main 직접 커밋 bffaad7(Deploy run 51854974135 success · SW daily-express-sw-20261225-220645-bffaad7) · dev 동기화 0/0 · main 커밋 304",
         "en": "Daily Express — 1 John 5:13 (Assurance of Salvation) · acoustic ballad Gospel MP3 〈알아가는 아침〉 (2:00) · new jacket · 1024×1024 lyric video (2:00) · +2 EN (Have peace of mind · Just so you know) & +2 JA (安心する · 実感する) · 479 total (EN 165·JA 314) · +8 neural MP3s → 958 (EN 330·JA 628) · Firestore expressions/meta, track_en & track_ja synced (479·165·314) + Storage (8 new HTTP 200 · 959 remote objects) · direct main commit bffaad7 (Deploy run 51854974135 success · SW daily-express-sw-20261225-220645-bffaad7) · dev synced 0/0 · main commit 304"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1226-dee-pr50-zh-52-expressions-audio",
+      "date": "2026-12-26",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "중국어 52표현 · 531표현 · MP3 1,062개 · Storage·Firestore 동기화",
+        "en": "Chinese 52 expressions · 531 total · 1,062 MP3s · sync"
+      },
+      "detail": {
+        "ko": "Daily Express PR #50(+10322/−6136 · 6파일 · 12-26 17:59:04 KST 머지 · 0335d5c · feat 1d2e1d0) — 비어 있던 중국어 덱에 아주 쉬운 생활 중국어 52표현(핵심 12 + 생 기초 30 + 생 초보 10 · id 01~52 · HSK 1 수준 · 성조 병음 r · 짧은 예문 · 중복 0) 추가 → 총 531표현(EN 165·JA 314·ZH 52 · 기존 EN·JA 무변경) · edge-tts 신경망 MP3 104개 생성(audio/zh/{id}-e.mp3·{id}-ex.mp3 · zh-CN-XiaoxiaoNeural 표현 −6% / zh-CN-YunxiNeural 예문 −5% · 평균 2.24s · 1,395,504 B · ffprobe 104/104) → 학습 MP3 1,062개(EN 330·JA 628·ZH 104) · Storage daily-express/audio/zh/** 104개 업로드(건너뜀 959 · 실패 0 · 원격 객체 1,063개 · 공개 GET 200 audio/mpeg · MD5 일치 104/104) · Firestore expressions/meta itemCount 531 · track_zh 52 적재(공개 REST 200 · contentHash 2cd1b4a35f3cd9dffc3cce8aebf3880d3a8154c7ac762959070d0106ab887db1) · cosSimilarity 재실행(475 교차 트랙 엣지 · 엣지 4,755 · zh 52 중 51개 교차 링크 · NN EN 151·HUB 28·JA 306·ZH 46 + zh 허브 6) · .gitignore audio/zh/ 추가(학습 MP3 Git 추적 0) · i18n 변경 0(v17 248키 유지) · Playwright 153/153 PASS(실데이터 531 · ZH 카드 在哪里？/zài nǎ lǐ · audio/zh/52-e.mp3·52-ex.mp3 Storage 200 · 지식맵 Sphere 531 → 범위 165·314·52 · NN 531 4열 겹침 0 · 회고 zhSeen 합산) · typecheck 0 · build PASS · PR CI 51921425044 · Deploy 51925061716 success · dev CI 51925184886 success · 라이브 181/181 PASS · SW daily-express-sw-20261226-085925-0335d5c · main 커밋 310",
+        "en": "Daily Express PR #50 (+10322/−6136 · 6 files · merged 17:59:04 KST 12-26 · 0335d5c · feat 1d2e1d0) — filled the empty Chinese deck with 52 ultra-easy everyday Chinese items (core 12 + survival 30 + beginner 10 · id 01–52 · HSK 1 · tone-marked pinyin r · short examples · 0 duplicates) → 531 total expressions (EN 165·JA 314·ZH 52 · EN and JA untouched) · +104 edge-tts neural MP3s (audio/zh/{id}-e.mp3, {id}-ex.mp3 · zh-CN-XiaoxiaoNeural phrases −6% / zh-CN-YunxiNeural examples −5% · avg 2.24s · 1,395,504 B · ffprobe 104/104) → 1,062 learning MP3s (EN 330·JA 628·ZH 104) · Storage daily-express/audio/zh/** 104 uploaded (959 skipped · 0 failed · 1,063 remote objects · public GET 200 audio/mpeg · MD5 match 104/104) · Firestore expressions/meta itemCount 531, track_zh 52 (public REST 200 · contentHash 2cd1b4a35f3cd9dffc3cce8aebf3880d3a8154c7ac762959070d0106ab887db1) · cosSimilarity rerun (475 cross-track edges · 4,755 edges · 51 of 52 zh linked cross-track · NN EN 151·HUB 28·JA 306·ZH 46 + 6 zh hubs) · .gitignore audio/zh/ added (0 learning MP3s tracked in Git) · 0 i18n changes (v17 248 keys) · Playwright 153/153 PASS (live data 531 · ZH card 在哪里？/zài nǎ lǐ · audio/zh/52-e.mp3 and 52-ex.mp3 Storage 200 · knowledge map Sphere 531 → scopes 165·314·52 · NN 531 4 columns, 0 overlap · review zhSeen sum) · typecheck 0 · build PASS · PR CI 51921425044 · Deploy 51925061716 success · dev CI 51925184886 success · live 181/181 PASS · SW daily-express-sw-20261226-085925-0335d5c · main commit 310"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1226-dee-pr49-kmap-review-pdf-zh",
+      "date": "2026-12-26",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "3트랙 지식맵·회고·PDF · Noto Sans SC · i18n v17 248키",
+        "en": "3-track map·review·PDF · Noto Sans SC · i18n v17 248 keys"
+      },
+      "detail": {
+        "ko": "Daily Express PR #49(+391/−147 · 13파일 · 12-26 16:51:22 KST 머지 · fe8495b · feat 98a9101) — 지식맵(Sphere+NN)·학습 회고/연간 카드·PDF 내보내기를 en·ja·zh 3트랙으로 연결 · KnowledgeMap3D 범위 순환 🌐 ALL → 🇺🇸 EN → 🇯🇵 JP → 🇨🇳 ZH → ALL · 범례 순환(전체→일어→영어→중국어) · wcStatus unseen:zh·seen:zh · zh 라벨/배지/wcScopeAriaZh · zhSeenSet 연결 · knowledgeMapDraw zh 글리프 미학습 🌺 히비스커스 / 본 것 🍑 복숭아(EN 🌹/🍎 · JA 🌸/🍊) · KnowledgeMapNN PR #48 임시 zh 제외 제거 → zh 있으면 4열 EN|HUB|JA|ZH(390px xEn 44.9 · xHub 150.2 · xJa 251.6 · xZh 345.1 · laneStep 8) · zh 필터 색 WCAG(unseen:zh #0891B2/#22D3EE · seen:zh #DB2777/#F472B6) · ReviewSheet·review.ts·reviewCard.ts de_daily_log_v1 zhSeen(없으면 0 하위 호환) 합산 → 월간 비교·12개월 차트·연간 요약·연간 PNG 카드 1080×1350 ZH 칩(reviewSeenSubZh · zhSeen > 0일 때만) · getMasteredStats zh 포함 · exportPdf.ts 3트랙(DECK_META[deck] 기준 · pdfTitleZh·pdfCoverDescZh · 파일명 daily-express-zh-{n}-{lang}.pdf) · FONT_STACK Noto Sans SC + index.html Google Fonts Noto+Sans+SC:wght@400;500;700 + --cjk-fallback CSS 변수(손글씨 6종·시스템 글씨체 뒤 폴백 · html[data-deck=ja]는 Noto Sans JP 우선) · i18n v16 → v17 248키×3(ko/en/ja · 8키 추가 wcLegendUnseenZh·wcLegendSeenZh·wcScopeAriaZh·wcBadgeUnseenZh·wcBadgeSeenZh·pdfTitleZh·pdfCoverDescZh·reviewSeenSubZh · RTDB PUT/GET HTTP 200 version 17 일치) · data/expressions.json 무변경(479) · Playwright 155/155 PASS(실데이터 479 + 합성 zh 5 fixture · Sphere 범위 479→165→314→0 · NN 484 4열 겹침 0 · 필터 색 4종 픽셀 확인 · Review zhSeen 합산 · PDF daily-express-zh-5-ko.pdf %PDF-1.4) · typecheck 0 · build PASS · PR CI 51917686171 · Deploy 51917951419 success · dev CI 51918047468 success · 라이브 119/119 PASS · SW daily-express-sw-20261226-075146-fe8495b · main 커밋 310",
+        "en": "Daily Express PR #49 (+391/−147 · 13 files · merged 16:51:22 KST 12-26 · fe8495b · feat 98a9101) — wired the knowledge map (Sphere + NN), learning review / annual card and PDF export to the en·ja·zh 3 tracks · KnowledgeMap3D scope cycle 🌐 ALL → 🇺🇸 EN → 🇯🇵 JP → 🇨🇳 ZH → ALL · legend cycle (all → JA → EN → ZH) · wcStatus unseen:zh, seen:zh · zh labels/badges/wcScopeAriaZh · zhSeenSet wired · knowledgeMapDraw zh glyphs unseen 🌺 hibiscus / seen 🍑 peach (EN 🌹/🍎 · JA 🌸/🍊) · KnowledgeMapNN temporary zh exclusion removed → 4 columns EN|HUB|JA|ZH when zh exists (390px xEn 44.9 · xHub 150.2 · xJa 251.6 · xZh 345.1 · laneStep 8) · zh WCAG filter colors (unseen:zh #0891B2/#22D3EE · seen:zh #DB2777/#F472B6) · ReviewSheet / review.ts / reviewCard.ts sum de_daily_log_v1 zhSeen (0 when absent, backward compatible) → monthly compare, 12-month chart, annual summary, annual PNG card 1080×1350 ZH chip (reviewSeenSubZh · only when zhSeen > 0) · getMasteredStats includes zh · exportPdf.ts 3 tracks (by DECK_META[deck] · pdfTitleZh, pdfCoverDescZh · filename daily-express-zh-{n}-{lang}.pdf) · FONT_STACK Noto Sans SC + index.html Google Fonts Noto+Sans+SC:wght@400;500;700 + --cjk-fallback CSS var (after 6 handwriting and system fonts · html[data-deck=ja] prefers Noto Sans JP) · i18n v16 → v17 248 keys × 3 (ko/en/ja · +8 keys wcLegendUnseenZh, wcLegendSeenZh, wcScopeAriaZh, wcBadgeUnseenZh, wcBadgeSeenZh, pdfTitleZh, pdfCoverDescZh, reviewSeenSubZh · RTDB PUT/GET HTTP 200 version 17 match) · data/expressions.json unchanged (479) · Playwright 155/155 PASS (live 479 + synthetic zh 5 fixture · Sphere scopes 479→165→314→0 · NN 484 4 columns, 0 overlap · 4 filter colors pixel-checked · Review zhSeen sum · PDF daily-express-zh-5-ko.pdf %PDF-1.4) · typecheck 0 · build PASS · PR CI 51917686171 · Deploy 51917951419 success · dev CI 51918047468 success · live 119/119 PASS · SW daily-express-sw-20261226-075146-fe8495b · main commit 310"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1226-dee-pr48-3track-core",
+      "date": "2026-12-26",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "코어 3트랙(en·ja·zh) 구조 확장 · 덱 순환·빈 상태·오디오 경로",
+        "en": "Core 3-track expansion · deck cycle·empty state·audio paths"
+      },
+      "detail": {
+        "ko": "Daily Express PR #48(+243/−102 · 18파일 · 12-26 16:18:08 KST 머지 · d120e41 · feat c8fa4b8) — 영어/일본어 2트랙 코어를 en·ja·zh 3트랙으로 확장하는 1단계(UI 언어 ko/en/ja 유지 · i18n 변경 0 v16 240키) · src/config/decks.ts TrackId = en|ja|zh · DailyLogBucket.zhSeen? 선택 필드(값이 있을 때만 기록) · isTrackId()/normalizeTrackId()(미지 값 → en) · DECK_META.zh(🇨🇳 Chn · badge ZH · audioPrefix audio/zh/ · idbKeyPrefix zh: · ttsLang zh-CN · 빈 상태 문구 ko/en/ja) · DECK_ORDER [en,ja,zh] · 덱 순환 EN → JA → ZH → EN(TrackBar compact·fill 토글) · MoreSheet #deckActiveBadge = DECK_META[deck].badge · ?deck=zh(zh-cn·cn·chinese) 딥링크 · selected-deck 저장 · TRACK_SEEN_FIELD 일반화 · IDB de_progress_v1 deck:zh · de_session_state_v1 last:zh · zh:* localStorage 키 7종 · 찾아보기 범위 순환 🌐 ALL → 🇺🇸 EN → 🇯🇵 JP → 🇨🇳 ZH · FlashCard CJK 클래스 .is-ja 공유(ja·zh + CJK 정규식) · 오디오·TTS DECK_META.audioPrefix·ttsLang 사용(audio/zh/{id}-e.mp3 · zh-CN voice 우선 · base rate 0.93) · html[data-deck=zh] CJK 줄바꿈 CSS · data/expressions.json 무변경(479 = EN 165·JA 314·ZH 0) · Firebase Storage/Firestore 무변경 · Playwright 107/107 PASS(EN·JA 회귀 0 · 덱 순환 165 → 314 → Chn (0) 빈 상태 → 165 · ?deck=zh 딥링크 · selected-deck=zh 복원) · typecheck 0 · build PASS · PR CI 51914043092 · Deploy 51914494801 success · dev CI 51914591568 success · 라이브 112/112 PASS · SW daily-express-sw-20261226-071827-d120e41 · main 커밋 310",
+        "en": "Daily Express PR #48 (+243/−102 · 18 files · merged 16:18:08 KST 12-26 · d120e41 · feat c8fa4b8) — stage 1 of expanding the EN/JA 2-track core to en·ja·zh 3 tracks (UI language stays ko/en/ja · 0 i18n changes, v16 240 keys) · src/config/decks.ts TrackId = en|ja|zh · DailyLogBucket.zhSeen? optional field (written only when present) · isTrackId() / normalizeTrackId() (unknown → en) · DECK_META.zh (🇨🇳 Chn · badge ZH · audioPrefix audio/zh/ · idbKeyPrefix zh: · ttsLang zh-CN · empty state copy ko/en/ja) · DECK_ORDER [en,ja,zh] · deck cycle EN → JA → ZH → EN (TrackBar compact/fill toggle) · MoreSheet #deckActiveBadge = DECK_META[deck].badge · ?deck=zh (zh-cn·cn·chinese) deeplink · selected-deck persistence · TRACK_SEEN_FIELD generalized · IDB de_progress_v1 deck:zh · de_session_state_v1 last:zh · 7 zh:* localStorage keys · browse scope cycle 🌐 ALL → 🇺🇸 EN → 🇯🇵 JP → 🇨🇳 ZH · FlashCard shares CJK class .is-ja (ja, zh + CJK regex) · audio and TTS use DECK_META.audioPrefix and ttsLang (audio/zh/{id}-e.mp3 · zh-CN voice first · base rate 0.93) · html[data-deck=zh] CJK line-break CSS · data/expressions.json unchanged (479 = EN 165·JA 314·ZH 0) · Firebase Storage/Firestore unchanged · Playwright 107/107 PASS (0 EN·JA regressions · deck cycle 165 → 314 → Chn (0) empty state → 165 · ?deck=zh deeplink · selected-deck=zh restored) · typecheck 0 · build PASS · PR CI 51914043092 · Deploy 51914494801 success · dev CI 51914591568 success · live 112/112 PASS · SW daily-express-sw-20261226-071827-d120e41 · main commit 310"
       },
       "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
     },
