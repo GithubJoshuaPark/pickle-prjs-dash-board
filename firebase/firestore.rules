@@ -67,6 +67,72 @@ service cloud.firestore {
       }
     }
 
+    // 《DailyMusicPlayer》 트랙(tracks) — 2026-12-27 PR #52 · essays 패턴 그대로
+    //  · 🌐 모두 듣기(visibility != 'private') : 누구나 읽기
+    //  · 🔒 나만 듣기(visibility == 'private') : 로그인한 작성자 본인만 읽기
+    //  · 쓰기(create/update/delete) : 로그인한 작성자 본인(authorUid == auth.uid)만 — authorUid 변조 금지
+    //  · 필수 검증만 하고 나머지 필드(경로·자켓·가사·createdAt 등)는 과도하게 막지 않는다(essays 와 같은 유연함)
+    match /tracks/{trackId} {
+      function isValidTrack(d) {
+        return d.authorUid is string && d.authorUid == request.auth.uid
+          && d.title is string && d.title.size() >= 1 && d.title.size() <= 120
+          && d.visibility in ['public', 'private']
+          && d.mediaType in ['audio', 'video']
+          && (!d.keys().hasAny(['memo']) || (d.memo is string && d.memo.size() <= 2000))
+          && (!d.keys().hasAny(['durationSec']) || (d.durationSec is number && d.durationSec >= 0 && d.durationSec <= 86400));
+      }
+      allow read: if (resource.data.visibility != 'private')
+        || (request.auth != null && request.auth.uid == resource.data.authorUid);
+      allow create: if request.auth != null
+        && isValidTrack(request.resource.data);
+      allow update: if request.auth != null
+        && resource.data.authorUid == request.auth.uid
+        && request.resource.data.authorUid == request.auth.uid
+        && isValidTrack(request.resource.data);
+      allow delete: if request.auth != null
+        && resource.data.authorUid == request.auth.uid;
+
+      // 트랙 댓글(YouTube 형식) — tracks/{trackId}/comments/{commentId}
+      //  · 읽기 : 공개 트랙(visibility != 'private')의 댓글만 누구나
+      //  · 작성 : 로그인한 댓글 작성자 본인(authorUid == auth.uid) + 공개 트랙만
+      //  · 수정 : 댓글 작성자 본인만 — 공개 트랙 · authorUid/createdAt 불변 · updatedAt 은 줄어들 수 없다
+      //  · 삭제 : 댓글 작성자 본인 또는 원곡(트랙) 작성자
+      //  · 문서 필드는 정확히 5개만 허용: authorUid · author · body · createdAt · updatedAt
+      //    (createdAt · updatedAt 은 Timestamp 타입 — 앱은 serverTimestamp() 사용)
+      match /comments/{commentId} {
+        function parentTrack() {
+          return get(/databases/$(database)/documents/tracks/$(trackId));
+        }
+        function isPublicTrack() {
+          return parentTrack().data.visibility != 'private';
+        }
+        function isValidTrackComment(d) {
+          return d.keys().hasAll(['authorUid', 'author', 'body', 'createdAt', 'updatedAt'])
+            && d.keys().hasOnly(['authorUid', 'author', 'body', 'createdAt', 'updatedAt'])
+            && d.authorUid is string && d.authorUid == request.auth.uid
+            && d.author is string && d.author.size() >= 1 && d.author.size() <= 30
+            && d.body is string && d.body.size() >= 1 && d.body.size() <= 1000
+            && d.createdAt is timestamp
+            && d.updatedAt is timestamp
+            && d.updatedAt >= d.createdAt;
+        }
+        allow read: if isPublicTrack();
+        allow create: if request.auth != null
+          && isPublicTrack()
+          && isValidTrackComment(request.resource.data);
+        allow update: if request.auth != null
+          && isPublicTrack()
+          && resource.data.authorUid == request.auth.uid
+          && request.resource.data.authorUid == resource.data.authorUid
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt >= resource.data.updatedAt
+          && isValidTrackComment(request.resource.data);
+        allow delete: if request.auth != null
+          && (resource.data.authorUid == request.auth.uid
+              || parentTrack().data.authorUid == request.auth.uid);
+      }
+    }
+
     // 사용자 프로필 = Firebase Auth 계정 문서(user_profile/{uid}) — 단일 통합 규칙
     //  · 본인만 읽고 쓴다(이메일·역할 같은 계정 정보 공개 읽기 금지)
     //  · 예전 ThreeLinesDiary PIN 프로필(nickname·pinHash·salt) 중복 블록은 제거됐다

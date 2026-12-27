@@ -6,9 +6,14 @@ Firebase 프로젝트 `joshua-24f46` 의 Storage 버킷(`joshua-24f46.firebasest
 조회·설정·검증한다.
 
     --get     현재 버킷 CORS 를 JSON 으로 출력
-    --set     기본 CORS(허용 origin · GET/HEAD/OPTIONS · 응답 헤더 · maxAge 3600) 보장
+    --set     기본 CORS(허용 origin · GET/HEAD/OPTIONS/PUT · 응답 헤더 · maxAge 3600) 보장
               이미 같으면 아무것도 바꾸지 않는다. `--dry-run` 이면 변경 예정만 출력.
-    --verify  필수 origin 이 GET/HEAD/OPTIONS 로 허용되는지 확인 (exit 0 / 1)
+    --verify  필수 origin 이 GET/HEAD/OPTIONS/PUT 로 허용되는지 확인 (exit 0 / 1)
+
+PUT 은 《DailyMusicPlayer》 업로드 세션(createTrackUploadUrl 이 반환한 resumable session URI)으로
+브라우저가 파일 바이트를 직접 1회 PUT 하기 위해 필요하다(2026-12-27 PR #52).
+쓰기 자체는 Storage Rules `allow write: if false` 와 서버가 발급한 세션 URI 로만 가능하므로
+CORS 에 PUT 을 열어도 임의 업로드가 허용되지는 않는다.
 
 기본 허용 origin:
     https://githubjoshuapark.github.io   (GitHub Pages 라이브)
@@ -58,11 +63,11 @@ REQUIRED_ORIGINS = [
     "http://localhost:*",
     "http://127.0.0.1:*",
 ]
-REQUIRED_METHODS = ["GET", "HEAD", "OPTIONS"]
+REQUIRED_METHODS = ["GET", "HEAD", "OPTIONS", "PUT"]
 DEFAULT_CORS = [
     {
         "origin": list(REQUIRED_ORIGINS),
-        "method": ["GET", "HEAD", "OPTIONS"],
+        "method": ["GET", "HEAD", "OPTIONS", "PUT"],
         "responseHeader": [
             "Content-Type",
             "Content-Length",
@@ -154,7 +159,7 @@ def patch_cors(token: str, cors: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def check_cors(cors: list[dict[str, Any]] | None) -> tuple[bool, list[str]]:
-    """필수 origin 이 모두 GET/HEAD/OPTIONS 로 허용되는지 확인한다."""
+    """필수 origin 이 모두 GET/HEAD/OPTIONS/PUT 로 허용되는지 확인한다."""
     problems: list[str] = []
     rules = [r for r in (cors or []) if isinstance(r, dict)]
     for origin in REQUIRED_ORIGINS:
@@ -226,7 +231,7 @@ def main() -> int:
         result["problems"] = problems
         print(f"[verify] bucket={result['bucket']} origins={REQUIRED_ORIGINS}")
         if ok:
-            print("[verify] PASS — 필수 origin 모두 GET/HEAD/OPTIONS 허용")
+            print("[verify] PASS — 필수 origin 모두 GET/HEAD/OPTIONS/PUT 허용")
         else:
             print("[verify] FAIL — " + "; ".join(problems))
         emit(result, args.json_out)
