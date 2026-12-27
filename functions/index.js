@@ -86,6 +86,29 @@ const CORS_ORIGINS = [
   /^http:\/\/127\.0\.0\.1(:\d+)?$/,
 ];
 
+// Origin 헤더 값 길이 상한(정상 브라우저 origin 은 수십~수백 자). 초과 시 즉시 거부한다.
+const CORS_ORIGIN_MAX_LENGTH = 2048;
+
+/**
+ * 요청 Origin 값을 CORS_ORIGINS(문자열 완전 일치 · RegExp 일치)와 대조해
+ * 허용된 origin 이면 그 값을 그대로, 아니면 null 을 반환한다.
+ * 허용 목록에 없는 외부 origin 은 절대 반사하지 않는다(Origin 없음 포함).
+ */
+function resolveAllowedCorsOrigin(origin) {
+  if (typeof origin !== 'string') return null;
+  const value = origin.trim();
+  if (!value || value.length > CORS_ORIGIN_MAX_LENGTH) return null;
+  for (const allowed of CORS_ORIGINS) {
+    if (typeof allowed === 'string') {
+      if (value === allowed) return value;
+    } else if (allowed instanceof RegExp) {
+      allowed.lastIndex = 0;
+      if (allowed.test(value)) return value;
+    }
+  }
+  return null;
+}
+
 setGlobalOptions({ region: REGION, maxInstances: 10 });
 
 /** 환경변수 ADMIN_EMAIL(선택) — 최초 부트스트랩 대상 이메일. 소스에 하드코딩하지 않는다. */
@@ -596,6 +619,9 @@ const onEssayDeleted = onDocumentDeleted(
  *    세션 URI(uploadUrl · 발급 후 약 1주 유효 · 추가 인증 불필요)만 반환한다.
  *  · 런타임 서비스 계정(compute)에 iam.serviceAccounts.signBlob 이 없어 v4 signedUrl 은 쓸 수 없다(2026-12-27 확인).
  *  · 서버가 요청 본문에 담긴 파일 바이트를 받지 않으므로 sizeBytes 는 선언값이며, 세션 헤더 X-Upload-Content-Length 로 전달된다.
+ *  · 브라우저 Origin(CORS_ORIGINS 허용 목록 일치)이 있으면 createResumableUpload({ origin }) 로 GCS 세션에 넘긴다.
+ *    origin 을 넘기지 않으면 GCS 가 후속 브라우저 PUT 응답에 Access-Control-Allow-Origin 을 싣지 않아 CORS 로 실패한다(2026-12-27 PR #54).
+ *    허용 목록에 없는 origin(또는 Origin 없음)은 절대 반사하지 않고 origin 옵션을 생략한다.
  * 반환: { ok: true, path, uploadUrl, method: 'PUT', headers: { 'Content-Type' }, contentType, visibility, maxBytes, sizeBytes }
  */
 async function handleCreateTrackUploadUrl(request) {
@@ -609,17 +635,27 @@ async function handleCreateTrackUploadUrl(request) {
   const sizeBytes = validateTrackSizeBytes(data.sizeBytes, maxBytes);
   const path = buildTrackMediaPath(user.uid, trackId, fileName);
 
+  // Express(rawRequest) 는 헤더 키를 소문자로 정규화한다 — 대소문자 키 모두 방어적으로 읽는다.
+  const rawHeaders = request && request.rawRequest && request.rawRequest.headers;
+  const rawOrigin = rawHeaders ? rawHeaders.origin || rawHeaders.Origin : undefined;
+  const allowedOrigin = resolveAllowedCorsOrigin(rawOrigin);
+
+  const resumableOptions = {
+    metadata: {
+      contentType,
+      contentLength: sizeBytes,
+      cacheControl: 'public, max-age=31536000',
+      metadata: { visibility, uid: user.uid, trackId },
+    },
+  };
+  if (allowedOrigin) {
+    resumableOptions.origin = allowedOrigin;
+  }
+
   const [uploadUrl] = await getStorage()
     .bucket()
     .file(path)
-    .createResumableUpload({
-      metadata: {
-        contentType,
-        contentLength: sizeBytes,
-        cacheControl: 'public, max-age=31536000',
-        metadata: { visibility, uid: user.uid, trackId },
-      },
-    });
+    .createResumableUpload(resumableOptions);
 
   return {
     ok: true,
@@ -785,6 +821,7 @@ Object.defineProperty(exports, '__test', {
     validateTrackVisibilityValue,
     buildTrackMediaPath,
     getTrackDocIfAny,
+    resolveAllowedCorsOrigin,
     handleCreateTrackUploadUrl,
     handleDeleteTrackMedia,
     handleUpdateTrackVisibility,
