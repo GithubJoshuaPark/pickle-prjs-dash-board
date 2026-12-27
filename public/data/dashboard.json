@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-25",
-      "commitsCount": 385,
+      "commitsCount": 389,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -133,7 +133,7 @@
         },
         {
           "date": "12-27",
-          "count": 1
+          "count": 5
         }
       ],
       "goalProgress": {
@@ -157,7 +157,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-27",
-      "commitsCount": 325,
+      "commitsCount": 333,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -168,6 +168,10 @@
       },
       "highlights": {
         "ko": [
+          "💗 카드 ♥ 좌하단 · ✓ 우하단 통일 + 진행 막대 전체 폭(PR #61 · +137/−106 · 6파일 · 12-27 17:57 KST 머지) — 우상단 .card-top-actions 제거 → 앞·뒷면 .card-bottom-actions(#cardBottomActionsFront/#cardBottomActionsBack · left/right 14px · bottom 36px · 26×26)로 이동 · ♥(좋아요)는 ← 뒤로 바로 위 · ✓(암송)는 SEEN·출처 바로 위 · 같은 줄 top 549.61px · no-flip + stopPropagation 유지(버튼 탭 플립 0 · 빈 띠는 카드 뒤집기) · .card-progress 전체 폭 328.23px == .card-top-header · 트랙 240.17px · .face-front padding 40px 22px 68px · .face-back padding-bottom 68px(#backScroll bottom 543.61px · 액션 줄 위 6px) · 라이트 활성 ♥ #dc2626(비텍스트 대비 3.63~6.85:1) · 데이터·MP3·i18n v19 251키 무변경 · 로컬 Playwright 198/198 PASS · typecheck 0 · build PASS · PR CI 52081834013 · PR check 52081910756 · Deploy 52084639050 success · 라이브 100/100 PASS · SW daily-express-sw-20261227-085751-dfa0533 · main 커밋 333",
+          "🎨 EN·JP·CH 3단 캡슐 탭 · 하단 독 4버튼 · 언어별 동적 컬러 테마(PR #60 · +676/−254 · 11파일 · 12-27 15:03 KST 머지) — 상단 #brandLabel을 [ EN 167 | JP 316 | CH 54 ] 세그먼트 탭(#deckTab-en/ja/zh · role=tablist · aria-selected · 80ms 즉시 전환)으로 · 하단 독 trackToggle 제거 → [ < ] [ 뜻 보기/다음 ] [ 🔊 ] [ > ] 4버튼(42px 1fr 50px 42px · 주 버튼 200px) · html[data-deck]별 동적 테마 EN 에메랄드 틸(#0F766E · 다크 #2DD4BF) · JP 사쿠라 로즈(#BE123C · 다크 #FB7185) · CH 앰버/테라코타(#B45309 · 다크 #FBBF24) 라이트/다크 토큰 · 미학습/본 것/암송 상태 폰트 컬러 자동 연동(최소 AA 4.76:1) · index.html 첫 페인트 data-deck 선반영 · 데이터·MP3·i18n v19 무변경 · 로컬 481/481 PASS · 라이브 481/481 PASS · PR CI 52065533265 · PR check 52065617454 · Deploy 52066371451 failure(Pages 타임아웃) → 재실행 52078776122 success",
+          "✨ 상단 HUD 좋아요 필터 칩 제거 · 우측 🔍···· 2버튼 정리(PR #59 · +14/−75 · 7파일 · 12-27 14:24 KST 머지) — Header.tsx #hudFilterLiked(❤️ n) 제거 · 미사용 props(likedCount·filterLikedActive·onToggleLikedFilter) 삭제 · App.tsx handleToggleLikedFilter 삭제(찾아보기 BrowseSheet 좋아요 필터 #sheetFilterLikedBtn 100% 보존 · 카드 ♥ 보존) · .hud-filter-chip CSS −44줄 · 상단 우측 #hudSearchBtn·#moreBtn 2개 · MoreSheet·i18n v19 251키·data·MP3 무변경 · 로컬 Playwright 13/13 PASS · typecheck 0 · build PASS · PR CI 52061118978 · PR check 52061163154 · Deploy 52062496234 success · 라이브 58/58 PASS · SW daily-express-sw-20261227-052459-4af669b",
+          "🔀 Shuffle 더보기 이동 · SimilarExpressions 독립 컴포넌트 분리 · i18n v19(PR #58 · +229/−152 · 11파일 · 12-27 13:48 KST 머지) — 앞·뒷면 우상단 🔀(#btnShuffleFront/#btnShuffleBack) 제거 → MoreSheet 학습·이동 그룹 #menuShuffleBtn(🔀 셔플 · en Shuffle · ja シャッフル) · src/components/SimilarExpressions.tsx 신규(78줄 · #similarExpressions · #backSimilarLabel · #backSimilarChips · WheelPicker · cosSimilarity 최대 10 · onJump(trackId,itemId) · 매칭 0 미렌더) · FlashCard belowCard 슬롯(#flashcardView 직계 · #cardFlipper 바깥 · 카드↔패널 8px) · .similar-panel 독립 유리 패널 · 라이트 near 0.82/far 0.72/--sim-accent #05463c 보강(가운데 15.66:1 · 제목 6.24:1) · i18n v18 → v19 251키×3(+menuShuffle · RTDB PUT 200 27,217B · GET version 19) · 로컬 Playwright 67/67 PASS · typecheck 0 · build PASS · PR CI 52058630590 · PR check 52058683067 · Deploy 52058862722 success · 라이브 90/90 PASS · main 커밋 333",
           "🎧 156-ex.mp3 잘림 교체(1.32s→4.94s) · IndexedDB 오디오 캐시 v2 · &v=2 캐시 버스팅 · 3트랙 MP3 잘림 가드(PR #57 · +829/−51 · 19파일 · 12-27 11:47 KST 머지) — EN 156 Suit yourself. 예문 audio/156-ex.mp3 7,920B 1.320s → 29,664B 4.944s(MD5 8df44cbb…3973 · edge-tts AndrewMultilingualNeural −5%) · Storage 원격 1,075객체(업로드 1 · 건너뜀 1,074 · 실패 0 · 1074/1074 deep PASS) · IDB de_audio_cache_v1 → de_audio_cache_v2(구버전 deleteDatabase) · storageUrlFor &v=2(AUDIO_URL_VERSION 2) · data audioVersion 2 + build.py 일치 검사 · check_audio.py 신규(ffprobe 길이/글자당 길이 · ffmpeg 디코딩 0오류 · EN 0.035/JA 0.08/ZH 0.12 하한) · generate_audio.py 신규(최대 3회 재합성 · 미달 시 exit 1) · validate_deck 깊은 가드 · sync_firebase_media 업로드 차단 가드 · Playwright 24/24 PASS · Deploy 52046508985 · main CI 52046597294 · 라이브 28/28 PASS · SW daily-express-sw-20261227-024818-9fd2c67 · main 커밋 325",
           "🇯🇵 일본어 316개 문법(g)·한자 뜻(hj) 300개 · validate_deck g/hj 필수 검사(PR #56 · +2686/−9 · 2파일 · 12-27 09:41 KST 머지) — ja 316개 전부 문법 설명 g(해요체 1~2문장 · 평균 63.9자) · 표현 e에 한자가 있는 300개에 hj(고유 한자 334자 · 칩 420개 · 순수 가나 16개는 생략) · EXTRA_REQUIRED_BY_TRACK en (xk,g) · ja (xk,g) · zh (xr,xk,g,hj) + hj 한자 누락·중복 검사 · 음성 테스트 8/8 FAIL(exit 1) · Firestore track_ja 396,337B(contentHash 1cd4ee26… · 공개 REST 22/22 PASS) · EN 167·ZH 54·i18n v18 250키 무변경 · Playwright 3,680/3,680 PASS · Deploy 52032990650 · main CI 52033102779 · 라이브 236/236 PASS · SW daily-express-sw-20261227-004207-7b6e149 · main 커밋 325",
           "🇺🇸 영어 165개 문법 설명(g) 100% · track_en 동기화(PR #55 · +165/−0 · 1파일 · 12-27 08:16 KST 머지) — en 165개 전부 #backGrammar용 g(문법 구조·어순·시제·관용구 틀 · 해요체 1~2문장 · 평균 72자) · hj 없음(영어) · UI/CSS/TS/i18n/오디오 무변경 · Firestore track_en 245,190B(contentHash 60c5ca2a… · 공개 REST 22/22 PASS) · JA 316·ZH 54 무변경 · Playwright 1,778/1,778 PASS(EN 165개 전수 순회) · Deploy 52023667899 · main CI 52023813896 · 라이브 257/257 PASS · SW daily-express-sw-20261226-231722-4602caf · main 커밋 325",
@@ -231,6 +235,10 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "💗 Card ♥ bottom-left · ✓ bottom-right + full-width progress bars (PR #61 · +137/−106 · 6 files · 17:57 KST 12-27 merge) — removed top-right .card-top-actions → moved into .card-bottom-actions on both faces (#cardBottomActionsFront/#cardBottomActionsBack · left/right 14px · bottom 36px · 26×26) · ♥ (like) right above ← 뒤로 · ✓ (memorized) right above SEEN/source · same row top 549.61px · keeps no-flip + stopPropagation (button tap never flips · strip between buttons flips) · .card-progress full width 328.23px == .card-top-header · track 240.17px · .face-front padding 40px 22px 68px · .face-back padding-bottom 68px (#backScroll bottom 543.61px, 6px above actions row) · light active ♥ #dc2626 (non-text contrast 3.63–6.85:1) · data/MP3/i18n v19 251 keys unchanged · local Playwright 198/198 PASS · typecheck 0 · build PASS · PR CI 52081834013 · PR check 52081910756 · Deploy 52084639050 success · live 100/100 PASS · SW daily-express-sw-20261227-085751-dfa0533 · main commit 333",
+          "🎨 EN·JP·CH 3-way capsule tabs · 4-button dock · per-language dynamic theme (PR #60 · +676/−254 · 11 files · 15:03 KST 12-27 merge) — top #brandLabel becomes [ EN 167 | JP 316 | CH 54 ] segment tabs (#deckTab-en/ja/zh · role=tablist · aria-selected · 80ms switch) · dock trackToggle removed → [ < ] [ meaning/next ] [ 🔊 ] [ > ] 4 buttons (42px 1fr 50px 42px · primary 200px) · html[data-deck] dynamic theme: EN emerald teal (#0F766E · dark #2DD4BF), JP sakura rose (#BE123C · dark #FB7185), CH amber/terracotta (#B45309 · dark #FBBF24) light/dark tokens · unseen/seen/known status font colours linked (min AA 4.76:1) · index.html pre-paint data-deck · data/MP3/i18n v19 unchanged · local 481/481 PASS · live 481/481 PASS · PR CI 52065533265 · PR check 52065617454 · Deploy 52066371451 failure (Pages timeout) → rerun 52078776122 success",
+          "✨ Removed the HUD liked filter chip · 2 buttons on the right (PR #59 · +14/−75 · 7 files · 14:24 KST 12-27 merge) — removed Header.tsx #hudFilterLiked (❤️ n) · dropped unused props (likedCount, filterLikedActive, onToggleLikedFilter) · removed App.tsx handleToggleLikedFilter (browse sheet liked filter #sheetFilterLikedBtn 100% kept · card ♥ kept) · .hud-filter-chip CSS −44 lines · top-right #hudSearchBtn · #moreBtn only · MoreSheet/i18n v19 251 keys/data/MP3 unchanged · local Playwright 13/13 PASS · typecheck 0 · build PASS · PR CI 52061118978 · PR check 52061163154 · Deploy 52062496234 success · live 58/58 PASS · SW daily-express-sw-20261227-052459-4af669b",
+          "🔀 Shuffle moves to More · SimilarExpressions split into its own component · i18n v19 (PR #58 · +229/−152 · 11 files · 13:48 KST 12-27 merge) — removed top-right 🔀 (#btnShuffleFront/#btnShuffleBack) on both faces → MoreSheet learn/move group #menuShuffleBtn (en Shuffle · ja シャッフル) · new src/components/SimilarExpressions.tsx (78 lines · #similarExpressions · #backSimilarLabel · #backSimilarChips · WheelPicker · cosSimilarity top 10 · onJump(trackId,itemId) · not rendered when 0 matches) · FlashCard belowCard slot (direct child of #flashcardView, outside #cardFlipper · 8px card↔panel) · .similar-panel standalone glass panel · light near 0.82/far 0.72/--sim-accent #05463c boost (center 15.66:1 · heading 6.24:1) · i18n v18 → v19 251 keys × 3 (+menuShuffle · RTDB PUT 200 27,217B · GET version 19) · local Playwright 67/67 PASS · typecheck 0 · build PASS · PR CI 52058630590 · PR check 52058683067 · Deploy 52058862722 success · live 90/90 PASS · main commit 333",
           "🎧 156-ex.mp3 truncation fix (1.32s→4.94s) · IndexedDB audio cache v2 · &v=2 cache busting · 3-track MP3 guard (PR #57 · +829/−51 · 19 files · 11:47 KST 12-27 merge) — EN 156 Suit yourself. example audio/156-ex.mp3 7,920B 1.320s → 29,664B 4.944s (MD5 8df44cbb…3973 · edge-tts AndrewMultilingualNeural −5%) · 1,075 Storage objects (1 uploaded · 1,074 skipped · 0 failed · 1074/1074 deep PASS) · IDB de_audio_cache_v1 → de_audio_cache_v2 (old DB deleteDatabase) · storageUrlFor &v=2 (AUDIO_URL_VERSION 2) · data audioVersion 2 + build.py match check · new check_audio.py (ffprobe duration, duration/char · ffmpeg decode 0 errors · EN 0.035/JA 0.08/ZH 0.12 floor) · new generate_audio.py (up to 3 retries · exit 1 on shortfall) · validate_deck deep guard · sync_firebase_media upload guard · Playwright 24/24 PASS · Deploy 52046508985 · main CI 52046597294 · live 28/28 PASS · SW daily-express-sw-20261227-024818-9fd2c67 · main commit 325",
           "🇯🇵 JA 316 grammar (g) · 300 hanja meanings (hj) · validate_deck g/hj required checks (PR #56 · +2686/−9 · 2 files · 09:41 KST 12-27 merge) — g on all 316 JA items (polite 1–2 sentences · avg 63.9 chars) · hj on 300 items with kanji (334 unique kanji · 420 chips · 16 pure-kana items omitted) · EXTRA_REQUIRED_BY_TRACK en (xk,g) · ja (xk,g) · zh (xr,xk,g,hj) + hj missing/duplicate checks · negative tests 8/8 FAIL (exit 1) · Firestore track_ja 396,337B (contentHash 1cd4ee26… · public REST 22/22 PASS) · EN 167 · ZH 54 · i18n v18 250 keys unchanged · Playwright 3,680/3,680 PASS · Deploy 52032990650 · main CI 52033102779 · live 236/236 PASS · SW daily-express-sw-20261227-004207-7b6e149 · main commit 325",
           "🇺🇸 EN 165 grammar notes (g) 100% · track_en sync (PR #55 · +165/−0 · 1 file · 08:16 KST 12-27 merge) — g for #backGrammar on all 165 EN items (grammar structure, word order, tense, idiom frames · polite 1–2 sentences · avg 72 chars) · no hj (English) · UI/CSS/TS/i18n/audio unchanged · Firestore track_en 245,190B (contentHash 60c5ca2a… · public REST 22/22 PASS) · JA 316 · ZH 54 unchanged · Playwright 1,778/1,778 PASS (all 165 EN cards walked) · Deploy 52023667899 · main CI 52023813896 · live 257/257 PASS · SW daily-express-sw-20261226-231722-4602caf · main commit 325",
@@ -366,7 +374,7 @@
         },
         {
           "date": "12-27",
-          "count": 6
+          "count": 14
         }
       ],
       "goalProgress": {
@@ -921,6 +929,63 @@
           "count": 2
         }
       ]
+    },
+    {
+      "id": "daily-music-player",
+      "repo": "DailyMusicPlayer",
+      "liveUrl": "https://githubjoshuapark.github.io/DailyMusicPlayer/",
+      "status": "active",
+      "visibility": "public",
+      "createdAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "commitsCount": 5,
+      "title": {
+        "ko": "Daily Music Player",
+        "en": "Daily Music Player"
+      },
+      "summary": {
+        "ko": "React 19 + Vite 6 · 자켓·싱크 가사 플레이어 · 업로드·댓글",
+        "en": "React 19 + Vite 6 · jacket & synced lyrics · upload"
+      },
+      "highlights": {
+        "ko": [
+          "💬 업로드·조회·메모·YouTube형 댓글(PR #2 · +3746/−206 · 19파일 · 12-27 17:57 KST 머지) — 공용 Firebase(joshua-24f46 · HQ PR #52) 완전 연동 · ＋ 올리기 업로드 시트(Google·이메일 로그인 전용 · 제목 1~120자 · 아티스트 · 메모 ≤2,000자 · 공개 범위 기본 🔒 private · MP3/M4A/MP4/WebM ≤20MB · 자켓 WebP/JPG/PNG ≤2MB · .lrc ≤64KB · 단계별 진행 미디어→자켓→가사→곡 정보 → createTrackUploadUrl → 세션 URI 1회 PUT → tracks/{trackId} setDoc → 자동 선택) · 플레이리스트 검색(제목·아티스트·앨범·메모) + 필터 칩 전체/공개/내 곡/오디오/비디오 · 내 곡 🌐 공개 ↔ 🔒 비공개(updateTrackVisibility) · 삭제(ConfirmDialog → deleteDoc → deleteTrackMedia · onTrackDeleted) · 메모 원곡 작성자 저장(≤2,000자) · YouTube형 댓글(공개 트랙 · createdAt desc 20건 + 더 보기 startAfter · 정확히 5필드 authorUid·author·body·createdAt·updatedAt · 본인 수정/삭제 · 원곡 작성자 타인 댓글 삭제) · 비공개 트랙 Storage SDK getBlob 인증 재생 · i18n v1 → v2 241키×3(ko/en/ja) · 앱 버전 1.1.0 · 로컬 Playwright 139/139 PASS · typecheck 0 · build PASS · PR CI 52080245206 · PR check 52080291160 · Deploy 52084674759 success · 라이브 33/33 PASS · SW dmp-20261227-085826-afccb0f · main 커밋 5",
+          "🎵 초기 오픈 · React 19 + Vite 6 + TS 5.7 뮤직 플레이어(PR #1 · 9f0db70 → d1924fb → 06f87dd · 12-27 16:30~16:46 KST) — 1024×1024 정사각 자켓(WebP 36KB) · MP4 videoSrc 영상 전환 구조 · 재생/일시정지 · 이전/다음 · 시크바 · 반복 off→one→all · 속도 0.8×→1×→1.25× · .lrc 실시간 싱크 가사(하이라이트·자동 스크롤·줄 탭 점프) · 플레이리스트 시트 · 샘플 트랙 《건너온 아침》 v4(John 5:24) public/samples/ 첫 실행 즉시 재생 · Firebase joshua-24f46 Auth(Google·이메일)·tracks 조회 준비 · i18n v1 126키×3 · 자동 스탬프 SW dmp-YYYYMMDD-HHmmss-shortSha · PWA manifest · GitHub Pages 라이브 오픈(https://githubjoshuapark.github.io/DailyMusicPlayer/) · 로컬 Playwright 73/73 PASS · Deploy 52076103546·52077012444 success · CI 52076136953·52077014279 success · 라이브 20/20 PASS",
+          "🛡️ HQ PR #52 — DailyMusicPlayer Firebase 규칙·인덱스·Storage·Functions 4종(+424/−19 · 7파일 · 12-27 16:30 KST 머지 · 5eac0c6 · feat 9b28ff5) — firestore.rules tracks/{trackId}(읽기 visibility != 'private' 또는 작성자 · 쓰기 authorUid 본인 · isValidTrack title 1~120자·visibility·mediaType) + tracks/{trackId}/comments/{commentId}(공개 트랙만 · 정확히 5필드 · 수정 본인 · 삭제 댓글 작성자 또는 원곡 작성자) · firestore.indexes.json tracks 복합 인덱스 2종 READY(visibility ASC·createdAt DESC · authorUid ASC·createdAt DESC) · storage.rules music/{uid}/{trackId}/{fileName} 읽기 규칙(클라이언트 write 금지 유지) · functions/index.js 2세대 asia-northeast3 4종: createTrackUploadUrl(GCS resumable 업로드 세션 URI · contentType↔확장자 · 20MB/2MB/64KB 상한 · 경로 서버 강제) · deleteTrackMedia · updateTrackVisibility · onTrackDeleted · scripts/firebase_storage_cors.py CORS에 PUT 추가 · Deploy Firestore Rules 52075403780 · Storage Rules 52075403770 · Functions 52075403769 · Pages 52075403819 success · CI 52075514679"
+        ],
+        "en": [
+          "💬 Upload, browse, memo, YouTube-style comments (PR #2 · +3746/−206 · 19 files · 17:57 KST 12-27 merge) — fully wired to the shared Firebase (joshua-24f46 · HQ PR #52) · ＋ 올리기 upload sheet (Google/email sign-in only · title 1–120 chars · artist · memo ≤2,000 chars · visibility default 🔒 private · MP3/M4A/MP4/WebM ≤20MB · jacket WebP/JPG/PNG ≤2MB · .lrc ≤64KB · step progress media→jacket→lyrics→track info → createTrackUploadUrl → one PUT to the session URI → tracks/{trackId} setDoc → auto select) · playlist search (title·artist·album·memo) + filter chips all/public/mine/audio/video · my tracks 🌐 public ↔ 🔒 private (updateTrackVisibility) · delete (ConfirmDialog → deleteDoc → deleteTrackMedia · onTrackDeleted) · memo saved by the track owner (≤2,000 chars) · YouTube-style comments (public tracks · createdAt desc 20 per page + load more via startAfter · exactly 5 fields authorUid·author·body·createdAt·updatedAt · own edit/delete · track owner can delete others' comments) · private tracks played via Storage SDK getBlob with auth · i18n v1 → v2 241 keys × 3 (ko/en/ja) · app version 1.1.0 · local Playwright 139/139 PASS · typecheck 0 · build PASS · PR CI 52080245206 · PR check 52080291160 · Deploy 52084674759 success · live 33/33 PASS · SW dmp-20261227-085826-afccb0f · main commit 5",
+          "🎵 Initial launch · React 19 + Vite 6 + TS 5.7 music player (PR #1 · 9f0db70 → d1924fb → 06f87dd · 16:30–16:46 KST 12-27) — 1024×1024 square jacket (WebP 36KB) · MP4 videoSrc video switch · play/pause · prev/next · seek bar · repeat off→one→all · speed 0.8×→1×→1.25× · .lrc live synced lyrics (highlight · auto scroll · tap a line to jump) · playlist sheet · sample track 《건너온 아침》 v4 (John 5:24) in public/samples/ plays on first open · Firebase joshua-24f46 Auth (Google·email) and tracks read prepared · i18n v1 126 keys × 3 · auto-stamped SW dmp-YYYYMMDD-HHmmss-shortSha · PWA manifest · GitHub Pages live launch (https://githubjoshuapark.github.io/DailyMusicPlayer/) · local Playwright 73/73 PASS · Deploy 52076103546·52077012444 success · CI 52076136953·52077014279 success · live 20/20 PASS",
+          "🛡️ HQ PR #52 — DailyMusicPlayer Firebase rules, indexes, Storage, 4 Functions (+424/−19 · 7 files · 16:30 KST 12-27 merge · 5eac0c6 · feat 9b28ff5) — firestore.rules tracks/{trackId} (read when visibility != 'private' or owner · write only by authorUid · isValidTrack title 1–120 chars, visibility, mediaType) + tracks/{trackId}/comments/{commentId} (public tracks only · exactly 5 fields · own edit · comment author or track owner can delete) · firestore.indexes.json two tracks composite indexes READY (visibility ASC·createdAt DESC · authorUid ASC·createdAt DESC) · storage.rules music/{uid}/{trackId}/{fileName} read rule (client write stays false) · functions/index.js 2nd gen asia-northeast3, 4 functions: createTrackUploadUrl (GCS resumable upload session URI · contentType↔extension · 20MB/2MB/64KB caps · server-forced path) · deleteTrackMedia · updateTrackVisibility · onTrackDeleted · scripts/firebase_storage_cors.py adds PUT to CORS · Deploy Firestore Rules 52075403780 · Storage Rules 52075403770 · Functions 52075403769 · Pages 52075403819 success · CI 52075514679"
+        ]
+      },
+      "nextUpgrades": {
+        "ko": [
+          "Step 3 후보 — 댓글 답글·알림·좋아요 컬렉션과 규칙 추가",
+          "Firestore tracks 실시간 구독 · 댓글 서브컬렉션 정리 트리거",
+          "영상 썸네일 자동 추출 · 20MB 초과 분할 업로드"
+        ],
+        "en": [
+          "Step 3 — comment replies, notifications, track likes (new collection and rules)",
+          "Firestore tracks live subscription · comment subcollection cleanup trigger",
+          "Automatic video thumbnails · resumable chunked upload over 20MB"
+        ]
+      },
+      "lastUpdated": "2026-12-27",
+      "tags": [
+        "daily-music-player",
+        "DailyMusicPlayer",
+        "React 19",
+        "Vite 6",
+        "Firebase",
+        "PWA"
+      ],
+      "commitSeries": [
+        {
+          "date": "12-27",
+          "count": 5
+        }
+      ]
     }
   ],
   "learning": [
@@ -1362,6 +1427,111 @@
       "detail": {
         "ko": "Daily Express — 구원의 확신(요 5:24) · 어쿠스틱 발라드 가스펠 MP3 〈건너온 아침〉(2:01) · 새 자켓 · 1024×1024 리릭 비디오(2:01) · 영어 2건(Cross over · Hear someone out)·일본어 2건(生まれ変わる · 耳を傾ける)·중국어 2건(听你的 · 相信你) · 총 537표현(EN 167·JA 316·ZH 54) · 신규 신경망 MP3 12개 → 1,074개(EN 334·JA 632·ZH 108) · Firestore expressions/meta·track_en·track_ja·track_zh(537·167·316·54, PR #55 g 165개 보존) + Storage 동기화(신규 12개 HTTP 200 · 원격 객체 1,075) · main 직접 커밋 e4e81ff(Deploy run 52015920025 success · SW daily-express-sw-20261226-220917-e4e81ff) · PR #55 열림 상태라 dev는 의도적 보존 · main 커밋 319",
         "en": "Daily Express — John 5:24 (Assurance of Salvation) · acoustic ballad Gospel MP3 〈건너온 아침〉 (2:01) · new jacket · 1024×1024 lyric video (2:01) · +2 EN (Cross over · Hear someone out), +2 JA (生まれ変わる · 耳を傾ける) & +2 ZH (听你的 · 相信你) · 537 total (EN 167·JA 316·ZH 54) · +12 neural MP3s → 1,074 (EN 334·JA 632·ZH 108) · Firestore expressions/meta, track_en, track_ja & track_zh synced (537·167·316·54, PR #55 g 165 preserved) + Storage (12 new HTTP 200 · 1,075 remote objects) · direct main commit e4e81ff (Deploy run 52015920025 success · SW daily-express-sw-20261226-220917-e4e81ff) · dev intentionally kept for open PR #55 · main commit 319"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1227-dmp-pr1-upload-browse-memo-comments",
+      "date": "2026-12-27",
+      "category": "project",
+      "projectId": "daily-music-player",
+      "title": {
+        "ko": "DailyMusicPlayer PR #1 — 업로드·조회·메모·YouTube형 댓글 · i18n v2",
+        "en": "DMP PR #1 — upload · browse · memo · comments · i18n v2"
+      },
+      "detail": {
+        "ko": "DailyMusicPlayer PR #1(제목 PR #2 · Step 2 · +3746/−206 · 19파일 · 12-27 17:57:46 KST 머지 · afccb0f · feat 51fb365) — 라이브 공용 Firebase(joshua-24f46 · HQ PR #52) 완전 연동 · ＋ 올리기 업로드 시트(Google·이메일 로그인 전용 · 비로그인 클릭 시 AuthModal + 토스트 · 제목 1~120자 · 아티스트/출처 · 메모 ≤2,000자 · 공개 범위 기본 🔒 private/🌐 public · MP3/M4A/MP4/WebM ≤20MB 필수 · 자켓 WebP/JPG/PNG ≤2MB · .lrc ≤64KB · 파일별 즉시 검증 · 단계별 진행 미디어→자켓→가사→곡 정보 → createTrackUploadUrl → 세션 URI 1회 PUT → tracks/{trackId} setDoc → 목록 즉시 반영 + 자동 선택) · 플레이리스트 조회(검색 제목·아티스트·앨범·메모 + 필터 칩 전체/공개/내 곡/오디오/비디오 + 🌐/🔒·🎬 칩) · 내 곡 관리(🌐 공개 ↔ 🔒 비공개 updateTrackVisibility → updateDoc · 문서 갱신 실패 시 Storage 메타데이터 롤백 시도 · 삭제 ConfirmDialog → deleteDoc 먼저 → deleteTrackMedia · onTrackDeleted 안전망) · 메모(원곡 작성자만 tracks/{id}.memo 저장·수정 ≤2,000자 · 샘플 트랙은 localStorage 미리보기 유지) · YouTube형 댓글(공개 트랙만 · createdAt desc 20건 페이지네이션 + 더 보기 startAfter · 로그인 작성 1~1,000자 · 본인 수정/삭제 두 번 눌러 확인 · 원곡 작성자 타인 댓글 삭제 · 정확히 5필드 authorUid·author·body·createdAt·updatedAt = serverTimestamp · 비공개/샘플 안내 카드) · Firestore 스키마 정렬(fetchTracksFromFirestore(uid) — visibility·authorUid·mediaType·createdAt · 공개 visibility == public + 내 곡 authorUid == uid → 복합 인덱스 2종 사용 · 실패 시에만 샘플 트랙 폴백) · 비공개 트랙 Storage SDK getBlob 인증 → object URL 재생(토큰 없는 ?alt=media 주소만 저장) · 새 파일 trackStore.ts·useTrackComments.ts·UploadSheet.tsx·TrackComments.tsx·ConfirmDialog.tsx · i18n v1 → v2 241키 × ko/en/ja · 앱 버전 1.1.0 · 로컬 Playwright 139/139 PASS(게스트 + 로그인 스텁) · typecheck 0 · build PASS · PR CI 52080245206 · PR check 52080291160 · Deploy 52084674759 success · merge CI 52084784602 success · 라이브 33/33 PASS · SW dmp-20261227-085826-afccb0f · main 커밋 5",
+        "en": "DailyMusicPlayer PR #1 (titled PR #2 · Step 2 · +3746/−206 · 19 files · merged 17:57:46 KST 12-27 · afccb0f · feat 51fb365) — fully wired to the live shared Firebase (joshua-24f46 · HQ PR #52) · ＋ 올리기 upload sheet (Google/email sign-in only · guests get AuthModal + toast · title 1–120 chars · artist/source · memo ≤2,000 chars · visibility default 🔒 private / 🌐 public · MP3/M4A/MP4/WebM ≤20MB required · jacket WebP/JPG/PNG ≤2MB · .lrc ≤64KB · instant per-file validation · step progress media→jacket→lyrics→track info → createTrackUploadUrl → one PUT to the session URI → tracks/{trackId} setDoc → list refresh + auto select) · playlist browse (search title·artist·album·memo + filter chips all/public/mine/audio/video + 🌐/🔒·🎬 chips) · my tracks (🌐 public ↔ 🔒 private via updateTrackVisibility → updateDoc · Storage metadata rollback attempt on document failure · delete ConfirmDialog → deleteDoc first → deleteTrackMedia · onTrackDeleted safety net) · memo (track owner saves tracks/{id}.memo ≤2,000 chars · sample track keeps localStorage preview) · YouTube-style comments (public tracks only · createdAt desc 20 per page + load more with startAfter · signed-in post 1–1,000 chars · own edit/delete with double-press confirm · track owner can delete others’ comments · exactly 5 fields authorUid·author·body·createdAt·updatedAt = serverTimestamp · private/sample notice card) · Firestore schema alignment (fetchTracksFromFirestore(uid) — visibility·authorUid·mediaType·createdAt · public visibility == public + mine authorUid == uid → both composite indexes · sample track fallback only on failure) · private tracks played via Storage SDK getBlob with auth → object URL (stores only a token-less ?alt=media URL) · new files trackStore.ts, useTrackComments.ts, UploadSheet.tsx, TrackComments.tsx, ConfirmDialog.tsx · i18n v1 → v2 241 keys × ko/en/ja · app version 1.1.0 · local Playwright 139/139 PASS (guest + signed-in stub) · typecheck 0 · build PASS · PR CI 52080245206 · PR check 52080291160 · Deploy 52084674759 success · merge CI 52084784602 success · live 33/33 PASS · SW dmp-20261227-085826-afccb0f · main commit 5"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyMusicPlayer/"
+    },
+    {
+      "id": "tl-1227-dee-pr61-card-actions-progress-width",
+      "date": "2026-12-27",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "DEE PR #61 — 카드 ♥ 좌하단·✓ 우하단 통일 · 진행 막대 전체 폭",
+        "en": "DEE PR #61 — card ♥ · ✓ moved to bottom corners · wide bars"
+      },
+      "detail": {
+        "ko": "Daily Express PR #61(+137/−106 · 6파일 · 12-27 17:57:24 KST 머지 · dfa0533 · feat bf332a4) — 카드 우상단 ♥(좋아요)·✓(암송) 버튼을 카드 하단 좌(← 뒤로 바로 위)·우(SEEN·출처 바로 위)로 옮겨 앞·뒷면 동일 배치로 통일(.card-bottom-actions · #cardBottomActionsFront/#cardBottomActionsBack · left/right 14px · bottom 36px · 26×26 · 같은 줄 top 549.61px · 하단 밴드 위 10px) · no-flip + e.stopPropagation() 유지(버튼 탭 시 플립 0 · 버튼 사이 빈 띠는 카드 뒤집기) · .card-top-actions 제거로 비어진 상단 폭만큼 .card-progress 전체 폭 확장(328.23px == .card-top-header · 트랙 240.17px) · .face-front padding 40px 22px 68px · .face-back padding-bottom 68px(#backScroll bottom 543.61px · 액션 줄 위 6px) · 라이트 활성 ♥ #ef4444 → #dc2626(비텍스트 대비 3.63~6.85:1) · 데이터·MP3·i18n v19 251키 무변경 · 로컬 Playwright 198/198 PASS · typecheck 0 · build PASS · PR CI 52081834013 · PR check 52081910756 · Deploy 52084639050 success · merge CI 52084788425 success · 라이브 100/100 PASS · SW daily-express-sw-20261227-085751-dfa0533 · main 커밋 333",
+        "en": "Daily Express PR #61 (+137/−106 · 6 files · merged 17:57:24 KST 12-27 · dfa0533 · feat bf332a4) — moved the top-right ♥ (like) and ✓ (memorized) buttons to the card bottom-left (right above ← 뒤로) and bottom-right (right above SEEN/source) on both faces (.card-bottom-actions · #cardBottomActionsFront/#cardBottomActionsBack · left/right 14px · bottom 36px · 26×26 · same row top 549.61px · 10px above the bottom band) · keeps no-flip + e.stopPropagation() (button tap never flips · strip between buttons flips) · removing .card-top-actions widened .card-progress across the full header (328.23px == .card-top-header · track 240.17px) · .face-front padding 40px 22px 68px · .face-back padding-bottom 68px (#backScroll bottom 543.61px, 6px above the actions row) · light active ♥ #ef4444 → #dc2626 (non-text contrast 3.63–6.85:1) · data/MP3/i18n v19 251 keys unchanged · local Playwright 198/198 PASS · typecheck 0 · build PASS · PR CI 52081834013 · PR check 52081910756 · Deploy 52084639050 success · merge CI 52084788425 success · live 100/100 PASS · SW daily-express-sw-20261227-085751-dfa0533 · main commit 333"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1227-dmp-initial-open",
+      "date": "2026-12-27",
+      "category": "project",
+      "projectId": "daily-music-player",
+      "title": {
+        "ko": "DailyMusicPlayer 초기 오픈 — React 19 + Vite 6 뮤직 플레이어 라이브",
+        "en": "DailyMusicPlayer live — React 19 + Vite 6 music player"
+      },
+      "detail": {
+        "ko": "DailyMusicPlayer 초기 오픈(12-27 16:30~16:46 KST · 9f0db70 feat(init) → d1924fb ci → 06f87dd docs · main 커밋 5) — 새 형제 프로젝트 GithubJoshuaPark/DailyMusicPlayer(2026-12-27 생성 · MIT) · React 19 + Vite 6 + TypeScript 5.7 · base /DailyMusicPlayer/ · GitHub Pages 2-job deploy-pages.yml · ci-vite.yml · 자동 스탬프 SW dmp-YYYYMMDD-HHmmss-shortSha · PWA manifest·아이콘 · 뮤직 플레이어(1024×1024 정사각 자켓 WebP 36KB · MP4 videoSrc 전환 구조 · 재생/일시정지 · 이전/다음 · 시크바 · 반복 off→one→all · 속도 0.8×→1×→1.25× · .lrc 실시간 싱크 가사 하이라이트·자동 스크롤·줄 탭 점프) · 샘플 트랙 《건너온 아침》 v4(John 5:24) public/samples/ 첫 실행 즉시 재생 · Firestore 실패 시 폴백 · 플레이리스트/메모·댓글 바텀 시트 · 더보기(테마 · 글자 크기 +2px 기본 · 손글씨 Bold 700 · 언어 ko/en/ja) · Firebase joshua-24f46 Auth(Google·이메일) · tracks 조회 준비 · i18n v1 126키 × 3 · 로컬 Playwright 73/73 PASS · Deploy 52076103546 success(d1924fb) · 52077012444 success(06f87dd) · CI 52076136953 · 52077014279 success · 라이브 20/20 PASS · 라이브 오픈 https://githubjoshuapark.github.io/DailyMusicPlayer/ HTTP 200",
+        "en": "DailyMusicPlayer initial launch (16:30–16:46 KST 12-27 · 9f0db70 feat(init) → d1924fb ci → 06f87dd docs · main 5 commits) — new sibling project GithubJoshuaPark/DailyMusicPlayer (created 2026-12-27 · MIT) · React 19 + Vite 6 + TypeScript 5.7 · base /DailyMusicPlayer/ · GitHub Pages 2-job deploy-pages.yml · ci-vite.yml · auto-stamped SW dmp-YYYYMMDD-HHmmss-shortSha · PWA manifest/icons · music player (1024×1024 square jacket WebP 36KB · MP4 videoSrc switch structure · play/pause · prev/next · seek bar · repeat off→one→all · speed 0.8×→1×→1.25× · .lrc live synced lyrics highlight, auto scroll, tap-to-jump) · sample track 《건너온 아침》 v4 (John 5:24) in public/samples/ plays on first open · fallback when Firestore fails · playlist and memo/comments bottom sheet · More sheet (theme · +2px default font size · handwriting Bold 700 · ko/en/ja) · Firebase joshua-24f46 Auth (Google·email) and tracks read prepared · i18n v1 126 keys × 3 · local Playwright 73/73 PASS · Deploy 52076103546 success (d1924fb) · 52077012444 success (06f87dd) · CI 52076136953 · 52077014279 success · live 20/20 PASS · live https://githubjoshuapark.github.io/DailyMusicPlayer/ HTTP 200"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyMusicPlayer/"
+    },
+    {
+      "id": "tl-1227-hq-pr52-dmp-firebase",
+      "date": "2026-12-27",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "HQ PR #52 — DailyMusicPlayer 규칙·인덱스·Functions 4종",
+        "en": "HQ PR #52 — DailyMusicPlayer rules · indexes · 4 Functions"
+      },
+      "detail": {
+        "ko": "HQ PR #52(+424/−19 · 7파일 · 12-27 16:30:49 KST 머지 · 5eac0c6 · feat 9b28ff5) — DailyMusicPlayer를 공용 백엔드 joshua-24f46에 연결 · firestore.rules tracks/{trackId}(읽기 visibility != private 또는 작성자 · 생성·수정·삭제 authorUid 본인 강제 · isValidTrack title 1~120자 · visibility public|private · mediaType audio|video · memo ≤2,000자 · durationSec 0~86400) + tracks/{trackId}/comments/{commentId}(공개 트랙만 · 정확히 5필드 authorUid·author 1~30자·body 1~1,000자·createdAt·updatedAt · 수정 댓글 작성자 · 삭제 댓글 작성자 또는 원곡 작성자) · firestore.indexes.json tracks 복합 인덱스 2종 READY(visibility ASC·createdAt DESC = CICAgJiUpoMK · authorUid ASC·createdAt DESC = CICAgJim14AK) · storage.rules music/{uid}/{trackId}/{fileName} 읽기 규칙(작성자 또는 customMetadata.visibility != private · 클라이언트 write if false 유지) · functions/index.js 2세대 asia-northeast3 4종: createTrackUploadUrl(GCS resumable 업로드 세션 URI — v4 signedUrl 대신 · signBlob 403 회피 · 경로 music/{uid}/{trackId}/{fileName}·contentType 서버 고정 · media 20MB/자켓 2MB/.lrc 64KB · contentType↔확장자 · visibility 기본 private) · updateTrackVisibility · deleteTrackMedia · onTrackDeleted · scripts/firebase_storage_cors.py CORS에 PUT 추가 · Deploy Firestore Rules 52075403780 · Storage Rules 52075403770 · Functions 52075403769 · Pages 52075403819 success · CI 52073794264 · PR check 52073860767 · merge CI 52075514679 success",
+        "en": "HQ PR #52 (+424/−19 · 7 files · merged 16:30:49 KST 12-27 · 5eac0c6 · feat 9b28ff5) — connected DailyMusicPlayer to the shared joshua-24f46 backend · firestore.rules tracks/{trackId} (read when visibility != private or owner · create/update/delete forced to own authorUid · isValidTrack title 1–120 chars · visibility public|private · mediaType audio|video · memo ≤2,000 chars · durationSec 0–86400) + tracks/{trackId}/comments/{commentId} (public tracks only · exactly 5 fields authorUid·author 1–30 chars·body 1–1,000 chars·createdAt·updatedAt · comment author edits · comment author or track owner deletes) · firestore.indexes.json two tracks composite indexes READY (visibility ASC·createdAt DESC = CICAgJiUpoMK · authorUid ASC·createdAt DESC = CICAgJim14AK) · storage.rules music/{uid}/{trackId}/{fileName} read rule (owner or customMetadata.visibility != private · client write stays false) · functions/index.js 2nd gen asia-northeast3, 4 functions: createTrackUploadUrl (GCS resumable upload session URI instead of v4 signedUrl to avoid signBlob 403 · path music/{uid}/{trackId}/{fileName} and contentType fixed on the server · media 20MB / jacket 2MB / .lrc 64KB · contentType↔extension · visibility default private) · updateTrackVisibility · deleteTrackMedia · onTrackDeleted · scripts/firebase_storage_cors.py adds PUT to CORS · Deploy Firestore Rules 52075403780 · Storage Rules 52075403770 · Functions 52075403769 · Pages 52075403819 success · CI 52073794264 · PR check 52073860767 · merge CI 52075514679 success"
+      },
+      "url": "https://github.com/GithubJoshuaPark/pickle-prjs-dash-board/pull/52"
+    },
+    {
+      "id": "tl-1227-dee-pr60-3deck-tabs-dynamic-theme",
+      "date": "2026-12-27",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "DEE PR #60 — EN·JP·CH 세그먼트 탭 · 독 4버튼 · 언어별 동적 테마",
+        "en": "DEE PR #60 — EN·JP·CH tabs · 4-button dock · deck themes"
+      },
+      "detail": {
+        "ko": "Daily Express PR #60(+676/−254 · 11파일 · 12-27 15:03:28 KST 머지 · 58dadc8 · feat 1f704c3) — 상단 167 Eng 텍스트 → [ EN 167 | JP 316 | CH 54 ] 3단 세그먼트 캡슐 탭(#brandLabel · #deckTab-en/ja/zh · role=tablist · aria-selected · data-deck-tab · data-count · 390px 한 줄 · 80ms 즉시 전환) · 하단 독 trackToggle(TrackBar compact)·#dockStudyLangSlot 제거 → [ < ] [ 뜻 보기/다음 ] [ 🔊 ] [ > ] 4버튼(.dock-row 42px 1fr 50px 42px · 주 버튼 200px · gap 8px) · html[data-deck]별 동적 컬러 테마(EN 에메랄드 틸 #0F766E/#0D9488 · 다크 #2DD4BF/#14B8A6 · JP 사쿠라 로즈 #BE123C/#E11D48 · 다크 #FB7185/#F43F5E · CH 앰버/테라코타 #B45309/#C2410C · 다크 #FBBF24/#F59E0B) · 미학습/본 것(seen)/암송(known) 상태 폰트 컬러·진행 막대 자동 연동(실측 AA 최소 4.76:1) · index.html 첫 페인트 data-deck 선반영 · 데이터·MP3·i18n v19 251키 무변경 · 로컬 481/481 PASS · typecheck 0 · build PASS · PR CI 52065533265 · PR check 52065617454 · Deploy 52066371451 failure(Pages 타임아웃 3회) → workflow_dispatch 52078776122 success · merge CI 52066454606 success · 라이브 481/481 PASS",
+        "en": "Daily Express PR #60 (+676/−254 · 11 files · merged 15:03:28 KST 12-27 · 58dadc8 · feat 1f704c3) — top 167 Eng text becomes [ EN 167 | JP 316 | CH 54 ] 3-way capsule segment tabs (#brandLabel · #deckTab-en/ja/zh · role=tablist · aria-selected · data-deck-tab · data-count · one row at 390px · 80ms switch) · dock trackToggle (TrackBar compact) and #dockStudyLangSlot removed → [ < ] [ meaning/next ] [ 🔊 ] [ > ] 4 buttons (.dock-row 42px 1fr 50px 42px · primary 200px · gap 8px) · per html[data-deck] dynamic colour theme (EN emerald teal #0F766E/#0D9488 · dark #2DD4BF/#14B8A6 · JP sakura rose #BE123C/#E11D48 · dark #FB7185/#F43F5E · CH amber/terracotta #B45309/#C2410C · dark #FBBF24/#F59E0B) · unseen/seen/known status font colours and progress bars linked (measured AA min 4.76:1) · index.html pre-paint data-deck · data/MP3/i18n v19 251 keys unchanged · local 481/481 PASS · typecheck 0 · build PASS · PR CI 52065533265 · PR check 52065617454 · Deploy 52066371451 failure (Pages timeout ×3) → workflow_dispatch 52078776122 success · merge CI 52066454606 success · live 481/481 PASS"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1227-dee-pr59-hud-liked-chip-remove",
+      "date": "2026-12-27",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "DEE PR #59 — 상단 HUD 좋아요 필터 칩 제거 · 우측 🔍···· 2버튼",
+        "en": "DEE PR #59 — HUD liked chip removed · 🔍 · ··· 2 buttons"
+      },
+      "detail": {
+        "ko": "Daily Express PR #59(+14/−75 · 7파일 · 12-27 14:24:38 KST 머지 · 4af669b · feat 7207ee8) — 상단 바 우측 #hudFilterLiked(❤️ n) 좋아요 필터 칩 제거 → 상단 HUD 좌측 브랜드 + 우측 #hudSearchBtn(🔍)·#moreBtn(···) 2버튼 · Header.tsx 미사용 props(likedCount·filterLikedActive·onToggleLikedFilter) 삭제 · App.tsx handleToggleLikedFilter 삭제(찾아보기 #sheetFilterLikedBtn 좋아요 필터 · BrowseSheet · 카드 ♥ · 좋아요 데이터 100% 보존) · .hud-filter-chip CSS −44줄 · MoreSheet·i18n v19 251키·data·MP3 무변경 · 로컬 Playwright 13/13 PASS · typecheck 0 · build PASS · PR CI 52061118978 · PR check 52061163154 · Deploy 52062496234 success · merge CI 52062584044 success · 라이브 58/58 PASS · SW daily-express-sw-20261227-052459-4af669b",
+        "en": "Daily Express PR #59 (+14/−75 · 7 files · merged 14:24:38 KST 12-27 · 4af669b · feat 7207ee8) — removed the top-bar right #hudFilterLiked (❤️ n) liked filter chip → HUD is brand on the left plus #hudSearchBtn (🔍) and #moreBtn (···) on the right · deleted unused Header.tsx props (likedCount, filterLikedActive, onToggleLikedFilter) · removed App.tsx handleToggleLikedFilter (browse #sheetFilterLikedBtn liked filter, BrowseSheet, card ♥ and like data 100% kept) · .hud-filter-chip CSS −44 lines · MoreSheet/i18n v19 251 keys/data/MP3 unchanged · local Playwright 13/13 PASS · typecheck 0 · build PASS · PR CI 52061118978 · PR check 52061163154 · Deploy 52062496234 success · merge CI 52062584044 success · live 58/58 PASS · SW daily-express-sw-20261227-052459-4af669b"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1227-dee-pr58-shuffle-more-similar-component",
+      "date": "2026-12-27",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "DEE PR #58 — Shuffle 더보기 이동 · SimilarExpressions 독립 컴포넌트",
+        "en": "DEE PR #58 — Shuffle to More · SimilarExpressions component"
+      },
+      "detail": {
+        "ko": "Daily Express PR #58(+229/−152 · 11파일 · 12-27 13:48:39 KST 머지 · 50f78b0 · feat 3a75e07) — 카드 우상단 🔀(#btnShuffleFront/#btnShuffleBack) 제거 → MoreSheet 학습·이동 그룹 마지막 #menuShuffleBtn(🔀 셔플 · en Shuffle · ja シャッフル · closeThen(onShuffle) → 3그룹 셔플 + shuffledToast) · src/components/SimilarExpressions.tsx 신규(78줄 · #similarExpressions · #backSimilarLabel · #backSimilarChips · WheelPicker · cosSimilarity 최대 10 · onJump(trackId,itemId) · 매칭 0 미렌더) · FlashCard belowCard 슬롯(#flashcardView 직계 · #cardFlipper 바깥 · 카드↔패널 8px · 패널↔독 8px · 옛 #backSimilarBox DOM 0건) · .similar-panel 독립 유리 패널(물방울 도트 계승) · 라이트 near 0.82/far 0.72/--sim-accent #05463c 보강(가운데 15.66:1 · 제목 6.24:1 · far 점수 4.58:1) · i18n v18 → v19 251키×3(+menuShuffle · RTDB PUT 200 27,217B · GET version 19) · 로컬 Playwright 67/67 PASS · typecheck 0 · build PASS · PR CI 52058630590 · PR check 52058683067 · Deploy 52058862722 success · merge CI 52058934113 success · 라이브 90/90 PASS · main 커밋 333",
+        "en": "Daily Express PR #58 (+229/−152 · 11 files · merged 13:48:39 KST 12-27 · 50f78b0 · feat 3a75e07) — removed the top-right 🔀 (#btnShuffleFront/#btnShuffleBack) → MoreSheet learn/move group last row #menuShuffleBtn (en Shuffle · ja シャッフル · closeThen(onShuffle) → 3-group shuffle + shuffledToast) · new src/components/SimilarExpressions.tsx (78 lines · #similarExpressions · #backSimilarLabel · #backSimilarChips · WheelPicker · cosSimilarity top 10 · onJump(trackId,itemId) · not rendered when 0 matches) · FlashCard belowCard slot (direct child of #flashcardView · outside #cardFlipper · 8px card↔panel · 8px panel↔dock · 0 old #backSimilarBox in DOM) · .similar-panel standalone glass panel (keeps the dot pattern) · light near 0.82/far 0.72/--sim-accent #05463c boost (center 15.66:1 · heading 6.24:1 · far score 4.58:1) · i18n v18 → v19 251 keys × 3 (+menuShuffle · RTDB PUT 200 27,217B · GET version 19) · local Playwright 67/67 PASS · typecheck 0 · build PASS · PR CI 52058630590 · PR check 52058683067 · Deploy 52058862722 success · merge CI 52058934113 success · live 90/90 PASS · main commit 333"
       },
       "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
     },
