@@ -129,7 +129,11 @@
         },
         {
           "date": "12-26",
-          "count": 3
+          "count": 5
+        },
+        {
+          "date": "12-27",
+          "count": 1
         }
       ],
       "goalProgress": {
@@ -153,7 +157,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-27",
-      "commitsCount": 319,
+      "commitsCount": 325,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -164,6 +168,13 @@
       },
       "highlights": {
         "ko": [
+          "🎧 156-ex.mp3 잘림 교체(1.32s→4.94s) · IndexedDB 오디오 캐시 v2 · &v=2 캐시 버스팅 · 3트랙 MP3 잘림 가드(PR #57 · +829/−51 · 19파일 · 12-27 11:47 KST 머지) — EN 156 Suit yourself. 예문 audio/156-ex.mp3 7,920B 1.320s → 29,664B 4.944s(MD5 8df44cbb…3973 · edge-tts AndrewMultilingualNeural −5%) · Storage 원격 1,075객체(업로드 1 · 건너뜀 1,074 · 실패 0 · 1074/1074 deep PASS) · IDB de_audio_cache_v1 → de_audio_cache_v2(구버전 deleteDatabase) · storageUrlFor &v=2(AUDIO_URL_VERSION 2) · data audioVersion 2 + build.py 일치 검사 · check_audio.py 신규(ffprobe 길이/글자당 길이 · ffmpeg 디코딩 0오류 · EN 0.035/JA 0.08/ZH 0.12 하한) · generate_audio.py 신규(최대 3회 재합성 · 미달 시 exit 1) · validate_deck 깊은 가드 · sync_firebase_media 업로드 차단 가드 · Playwright 24/24 PASS · Deploy 52046508985 · main CI 52046597294 · 라이브 28/28 PASS · SW daily-express-sw-20261227-024818-9fd2c67 · main 커밋 325",
+          "🇯🇵 일본어 316개 문법(g)·한자 뜻(hj) 300개 · validate_deck g/hj 필수 검사(PR #56 · +2686/−9 · 2파일 · 12-27 09:41 KST 머지) — ja 316개 전부 문법 설명 g(해요체 1~2문장 · 평균 63.9자) · 표현 e에 한자가 있는 300개에 hj(고유 한자 334자 · 칩 420개 · 순수 가나 16개는 생략) · EXTRA_REQUIRED_BY_TRACK en (xk,g) · ja (xk,g) · zh (xr,xk,g,hj) + hj 한자 누락·중복 검사 · 음성 테스트 8/8 FAIL(exit 1) · Firestore track_ja 396,337B(contentHash 1cd4ee26… · 공개 REST 22/22 PASS) · EN 167·ZH 54·i18n v18 250키 무변경 · Playwright 3,680/3,680 PASS · Deploy 52032990650 · main CI 52033102779 · 라이브 236/236 PASS · SW daily-express-sw-20261227-004207-7b6e149 · main 커밋 325",
+          "🇺🇸 영어 165개 문법 설명(g) 100% · track_en 동기화(PR #55 · +165/−0 · 1파일 · 12-27 08:16 KST 머지) — en 165개 전부 #backGrammar용 g(문법 구조·어순·시제·관용구 틀 · 해요체 1~2문장 · 평균 72자) · hj 없음(영어) · UI/CSS/TS/i18n/오디오 무변경 · Firestore track_en 245,190B(contentHash 60c5ca2a… · 공개 REST 22/22 PASS) · JA 316·ZH 54 무변경 · Playwright 1,778/1,778 PASS(EN 165개 전수 순회) · Deploy 52023667899 · main CI 52023813896 · 라이브 257/257 PASS · SW daily-express-sw-20261226-231722-4602caf · main 커밋 325",
+          "🇨🇳 문법(g)·한자 뜻(hj) 뒷면 UI · i18n v18 250키 · 중국어 52개 100%(PR #54 · +983/−5 · 5파일 · 12-26 23:08 KST 머지) — #backWhy와 #exampleBox 사이 #backGrammar(t('grammarLabel') + #backGrammarText) → #backHanja(li.hanja-chip · 173칩 · 고유 한자 107자) · 타입 g?·hj? Array<{c,m}> · zh 52개 g+hj(+848줄) · CSS .grammar-box/.hanja-box/.hanja-chip(라이트·다크 WCAG AA) · i18n v17 → v18 250키×3(+grammarLabel·hanjaLabel · RTDB PUT 200 27,152B · GET version 18) · Firestore track_zh 79,328B(contentHash 77e2f50e… · 공개 REST 20/20 PASS) · EN 165·JA 314 무변경 · Playwright 759/759 PASS · Deploy 51958950495 · main CI 51959097020 · 라이브 768/768 PASS · SW daily-express-sw-20261226-140858-195bc93",
+          "🇯🇵 일본어 314개 예문 한국어 해석(xk) 100% · validate_deck 필수 검사(PR #53 · +362/−6 · 2파일 · 12-26 21:51 KST 머지) — ja 314개 전부 예문 x 바로 아래 xk(+314줄) · validate_deck EXTRA_REQUIRED_BY_TRACK(en xk · ja xk · zh xr+xk) + 음성 테스트 FAIL(exit 1) 확인 · UI·CSS·i18n·오디오 무변경(v17 248키) · Firestore track_ja 374,963B(contentHash 5d6b0681… · 무손실) · EN 165·ZH 52 무변경 · Playwright 313/313 PASS · Deploy 51950297500 · main CI 51950433440 · 라이브 164/164 PASS · SW daily-express-sw-20261226-125151-3444198",
+          "🇺🇸 영어 165개 예문 한국어 해석(xk) 100% · track_en 동기화(PR #52 · +165/−0 · 1파일 · 12-26 20:02 KST 머지) — en 165개 전부 예문 x 바로 아래 xk(+165줄 · en에 xr 없음) · PR #51 #backExampleKo 렌더 경로 재사용 · UI·CSS·i18n·타입 무변경(v17 248키) · Firestore track_en(contentHash bb546a47… · 공개 REST 17/17 PASS) · JA 314·ZH 52 무변경 · Playwright 282/282 PASS · Deploy 51938377607 · main CI 51938469259 · 라이브 139/139 PASS · SW daily-express-sw-20261226-110254-f3a52aa",
+          "🇨🇳 예문 병음(xr)·한국어 해석(xk) 스키마·뒷면 UI · 중국어 52개 100% · 앞·뒷면 물방울 패턴(PR #51 · +175/−10 · 5파일 · 12-26 18:48 KST 머지) — ExpressionItem xr?·xk? 선택 필드 · zh 52개 전부 xr(성조 병음)+xk(+104줄) · #backExampleReading(xr · lang zh-Latn-pinyin) → #backExampleKo(xk · lang ko) 값 있을 때만 · 복사는 x만 · .face-front/.face-back radial-gradient 22px 22px 물방울 패턴(--card-dot 라이트 rgba(11,143,122,0.14) · 다크 rgba(62,201,174,0.11)) · 노안 +2px 연동 · Firestore track_zh(contentHash 97c082ac…) · EN 165·JA 314·i18n v17 248키 무변경 · Playwright 124/124 PASS · Deploy 51930381051 · main CI 51930507594 · 라이브 119/119 PASS · SW daily-express-sw-20261226-094838-61eb853",
           "요 5:24 말씀 표현 6개 확장 — Cross over · Hear someone out(EN 166~167) · 生まれ変わる · 耳を傾ける(JA 315~316) · 听你的 · 相信你(ZH 53~54) · 총 537표현(EN 167·JA 316·ZH 54) · 신경망 MP3 1,074개 · Firestore·Storage 동기화 · 자동 스탬프 SW",
           "🇨🇳 중국어 52표현(핵심 12·생 기초 30·생 초보 10) · 총 531표현 · MP3 1,062개(PR #50 · +10322/−6136 · 6파일 · 12-26 17:59 KST 머지) — 아주 쉬운 생활 중국어 52개(HSK 1 수준 · 성조 병음 r · 0중복) → 총 531표현(EN 165·JA 314·ZH 52) · edge-tts 신경망 MP3 104개 추가(Xiaoxiao 표현 · Yunxi 예문) → 학습 MP3 1,062개(EN 330·JA 628·ZH 104) · Storage 원격 1,063객체(audio/zh/** 104 업로드 · 공개 GET 200 · audio/mpeg · MD5 일치 104/104) · Firestore expressions/meta 531 · track_zh 52(contentHash 2cd1b4a3…) · cosSimilarity 재계산(475 교차 엣지 · NN EN 151·HUB 28·JA 306·ZH 46) · i18n 변경 0(v17 248키) · .gitignore audio/zh/ · Playwright 153/153 PASS · Deploy 51925061716 · dev CI 51925184886 · 라이브 181/181 PASS · SW daily-express-sw-20261226-085925-0335d5c · main 커밋 310",
           "🗺 3트랙 지식맵·회고·PDF + Noto Sans SC(PR #49 · +391/−147 · 13파일 · 12-26 16:51 KST 머지) — KnowledgeMap Sphere 범위 순환 🌐 ALL → 🇺🇸 EN → 🇯🇵 JP → 🇨🇳 ZH · 범례 순환 · zh 글리프 미학습 🌺·본 것 🍑 · NN diagram 4열 EN|HUB|JA|ZH(xZh 345.1 · laneStep 8) · zh 필터 색 WCAG(unseen #0891B2/#22D3EE · seen #DB2777/#F472B6) · Review zhSeen 합산·ZH 칩(3-chip PNG 1080×1350) · PDF 3트랙(daily-express-zh-{n}-{lang}.pdf) · Noto Sans SC 웹폰트 + --cjk-fallback · i18n v16 → v17 248키×3(ko/en/ja · RTDB HTTP 200) · Playwright 155/155 PASS · Deploy 51917951419 · dev CI 51918047468 · 라이브 119/119 PASS · SW daily-express-sw-20261226-075146-fe8495b",
@@ -220,6 +231,13 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "🎧 156-ex.mp3 truncation fix (1.32s→4.94s) · IndexedDB audio cache v2 · &v=2 cache busting · 3-track MP3 guard (PR #57 · +829/−51 · 19 files · 11:47 KST 12-27 merge) — EN 156 Suit yourself. example audio/156-ex.mp3 7,920B 1.320s → 29,664B 4.944s (MD5 8df44cbb…3973 · edge-tts AndrewMultilingualNeural −5%) · 1,075 Storage objects (1 uploaded · 1,074 skipped · 0 failed · 1074/1074 deep PASS) · IDB de_audio_cache_v1 → de_audio_cache_v2 (old DB deleteDatabase) · storageUrlFor &v=2 (AUDIO_URL_VERSION 2) · data audioVersion 2 + build.py match check · new check_audio.py (ffprobe duration, duration/char · ffmpeg decode 0 errors · EN 0.035/JA 0.08/ZH 0.12 floor) · new generate_audio.py (up to 3 retries · exit 1 on shortfall) · validate_deck deep guard · sync_firebase_media upload guard · Playwright 24/24 PASS · Deploy 52046508985 · main CI 52046597294 · live 28/28 PASS · SW daily-express-sw-20261227-024818-9fd2c67 · main commit 325",
+          "🇯🇵 JA 316 grammar (g) · 300 hanja meanings (hj) · validate_deck g/hj required checks (PR #56 · +2686/−9 · 2 files · 09:41 KST 12-27 merge) — g on all 316 JA items (polite 1–2 sentences · avg 63.9 chars) · hj on 300 items with kanji (334 unique kanji · 420 chips · 16 pure-kana items omitted) · EXTRA_REQUIRED_BY_TRACK en (xk,g) · ja (xk,g) · zh (xr,xk,g,hj) + hj missing/duplicate checks · negative tests 8/8 FAIL (exit 1) · Firestore track_ja 396,337B (contentHash 1cd4ee26… · public REST 22/22 PASS) · EN 167 · ZH 54 · i18n v18 250 keys unchanged · Playwright 3,680/3,680 PASS · Deploy 52032990650 · main CI 52033102779 · live 236/236 PASS · SW daily-express-sw-20261227-004207-7b6e149 · main commit 325",
+          "🇺🇸 EN 165 grammar notes (g) 100% · track_en sync (PR #55 · +165/−0 · 1 file · 08:16 KST 12-27 merge) — g for #backGrammar on all 165 EN items (grammar structure, word order, tense, idiom frames · polite 1–2 sentences · avg 72 chars) · no hj (English) · UI/CSS/TS/i18n/audio unchanged · Firestore track_en 245,190B (contentHash 60c5ca2a… · public REST 22/22 PASS) · JA 316 · ZH 54 unchanged · Playwright 1,778/1,778 PASS (all 165 EN cards walked) · Deploy 52023667899 · main CI 52023813896 · live 257/257 PASS · SW daily-express-sw-20261226-231722-4602caf · main commit 325",
+          "🇨🇳 Grammar (g) · hanja meanings (hj) back UI · i18n v18 250 keys · ZH 52 100% (PR #54 · +983/−5 · 5 files · 23:08 KST 12-26 merge) — #backGrammar (t('grammarLabel') + #backGrammarText) → #backHanja (li.hanja-chip · 173 chips · 107 unique characters) between #backWhy and #exampleBox · types g?, hj? Array<{c,m}> · zh 52 items g+hj (+848 lines) · CSS .grammar-box/.hanja-box/.hanja-chip (light/dark WCAG AA) · i18n v17 → v18 250 keys × 3 (+grammarLabel, hanjaLabel · RTDB PUT 200 27,152B · GET version 18) · Firestore track_zh 79,328B (contentHash 77e2f50e… · public REST 20/20 PASS) · EN 165 · JA 314 unchanged · Playwright 759/759 PASS · Deploy 51958950495 · main CI 51959097020 · live 768/768 PASS · SW daily-express-sw-20261226-140858-195bc93",
+          "🇯🇵 JA 314 example Korean glosses (xk) 100% · validate_deck required checks (PR #53 · +362/−6 · 2 files · 21:51 KST 12-26 merge) — xk right after example x on all 314 JA items (+314 lines) · validate_deck EXTRA_REQUIRED_BY_TRACK (en xk · ja xk · zh xr+xk) + negative tests FAIL (exit 1) verified · UI/CSS/i18n/audio unchanged (v17 248 keys) · Firestore track_ja 374,963B (contentHash 5d6b0681… · lossless) · EN 165 · ZH 52 unchanged · Playwright 313/313 PASS · Deploy 51950297500 · main CI 51950433440 · live 164/164 PASS · SW daily-express-sw-20261226-125151-3444198",
+          "🇺🇸 EN 165 example Korean glosses (xk) 100% · track_en sync (PR #52 · +165/−0 · 1 file · 20:02 KST 12-26 merge) — xk right after example x on all 165 EN items (+165 lines · no xr in en) · reuses PR #51 #backExampleKo render path · UI/CSS/i18n/types unchanged (v17 248 keys) · Firestore track_en (contentHash bb546a47… · public REST 17/17 PASS) · JA 314 · ZH 52 unchanged · Playwright 282/282 PASS · Deploy 51938377607 · main CI 51938469259 · live 139/139 PASS · SW daily-express-sw-20261226-110254-f3a52aa",
+          "🇨🇳 Example pinyin (xr) & Korean gloss (xk) schema · back UI · ZH 52 100% · front/back water-drop pattern (PR #51 · +175/−10 · 5 files · 18:48 KST 12-26 merge) — ExpressionItem optional xr?·xk? · all 52 zh items with xr (toned pinyin) + xk (+104 lines) · #backExampleReading (xr · lang zh-Latn-pinyin) → #backExampleKo (xk · lang ko) only when present · copy keeps x only · .face-front/.face-back radial-gradient 22px 22px dot pattern (--card-dot light rgba(11,143,122,0.14) · dark rgba(62,201,174,0.11)) · +2px senior font size linked · Firestore track_zh (contentHash 97c082ac…) · EN 165 · JA 314 · i18n v17 248 keys unchanged · Playwright 124/124 PASS · Deploy 51930381051 · main CI 51930507594 · live 119/119 PASS · SW daily-express-sw-20261226-094838-61eb853",
           "John 5:24 expressions +6 — Cross over · Hear someone out (EN 166–167) · 生まれ変わる · 耳を傾ける (JA 315–316) · 听你的 · 相信你 (ZH 53–54) · 537 total (EN 167·JA 316·ZH 54) · 1,074 neural MP3s · Firestore & Storage sync · auto-stamped SW",
           "🇨🇳 Chinese 52 expressions (core 12 · survival 30 · beginner 10) · 531 total · 1,062 MP3s (PR #50 · +10322/−6136 · 6 files · 17:59 KST 12-26 merge) — 52 ultra-easy everyday Chinese items (HSK 1 · tone-marked pinyin r · 0 duplicates) → 531 total (EN 165·JA 314·ZH 52) · +104 edge-tts neural MP3s (Xiaoxiao phrases · Yunxi examples) → 1,062 learning MP3s (EN 330·JA 628·ZH 104) · 1,063 Storage objects (audio/zh/** 104 uploaded · public GET 200 · audio/mpeg · MD5 match 104/104) · Firestore expressions/meta 531 · track_zh 52 (contentHash 2cd1b4a3…) · cosSimilarity recomputed (475 cross-track edges · NN EN 151·HUB 28·JA 306·ZH 46) · 0 i18n changes (v17 248 keys) · .gitignore audio/zh/ · Playwright 153/153 PASS · Deploy 51925061716 · dev CI 51925184886 · live 181/181 PASS · SW daily-express-sw-20261226-085925-0335d5c · main commit 310",
           "🗺 3-track knowledge map·review·PDF + Noto Sans SC (PR #49 · +391/−147 · 13 files · 16:51 KST 12-26 merge) — KnowledgeMap Sphere scope cycle 🌐 ALL → 🇺🇸 EN → 🇯🇵 JP → 🇨🇳 ZH · legend cycle · zh glyphs unseen 🌺 · seen 🍑 · NN diagram 4 columns EN|HUB|JA|ZH (xZh 345.1 · laneStep 8) · zh WCAG filter colors (unseen #0891B2/#22D3EE · seen #DB2777/#F472B6) · Review zhSeen sum and ZH chip (3-chip PNG 1080×1350) · PDF 3 tracks (daily-express-zh-{n}-{lang}.pdf) · Noto Sans SC webfont + --cjk-fallback · i18n v16 → v17 248 keys × 3 (ko/en/ja · RTDB HTTP 200) · Playwright 155/155 PASS · Deploy 51917951419 · dev CI 51918047468 · live 119/119 PASS · SW daily-express-sw-20261226-075146-fe8495b",
@@ -344,11 +362,11 @@
         },
         {
           "date": "12-26",
-          "count": 7
+          "count": 16
         },
         {
           "date": "12-27",
-          "count": 1
+          "count": 6
         }
       ],
       "goalProgress": {
@@ -1344,6 +1362,111 @@
       "detail": {
         "ko": "Daily Express — 구원의 확신(요 5:24) · 어쿠스틱 발라드 가스펠 MP3 〈건너온 아침〉(2:01) · 새 자켓 · 1024×1024 리릭 비디오(2:01) · 영어 2건(Cross over · Hear someone out)·일본어 2건(生まれ変わる · 耳を傾ける)·중국어 2건(听你的 · 相信你) · 총 537표현(EN 167·JA 316·ZH 54) · 신규 신경망 MP3 12개 → 1,074개(EN 334·JA 632·ZH 108) · Firestore expressions/meta·track_en·track_ja·track_zh(537·167·316·54, PR #55 g 165개 보존) + Storage 동기화(신규 12개 HTTP 200 · 원격 객체 1,075) · main 직접 커밋 e4e81ff(Deploy run 52015920025 success · SW daily-express-sw-20261226-220917-e4e81ff) · PR #55 열림 상태라 dev는 의도적 보존 · main 커밋 319",
         "en": "Daily Express — John 5:24 (Assurance of Salvation) · acoustic ballad Gospel MP3 〈건너온 아침〉 (2:01) · new jacket · 1024×1024 lyric video (2:01) · +2 EN (Cross over · Hear someone out), +2 JA (生まれ変わる · 耳を傾ける) & +2 ZH (听你的 · 相信你) · 537 total (EN 167·JA 316·ZH 54) · +12 neural MP3s → 1,074 (EN 334·JA 632·ZH 108) · Firestore expressions/meta, track_en, track_ja & track_zh synced (537·167·316·54, PR #55 g 165 preserved) + Storage (12 new HTTP 200 · 1,075 remote objects) · direct main commit e4e81ff (Deploy run 52015920025 success · SW daily-express-sw-20261226-220917-e4e81ff) · dev intentionally kept for open PR #55 · main commit 319"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1227-dee-pr57-audio-truncation-cache-v2",
+      "date": "2026-12-27",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "156-ex.mp3 잘림 교체(1.32s→4.94s) · 오디오 캐시 v2 · &v=2 가드",
+        "en": "156-ex.mp3 truncation fix · audio cache v2 · &v=2 guard"
+      },
+      "detail": {
+        "ko": "Daily Express PR #57(+829/−51 · 19파일 · 12-27 11:47:58 KST 머지 · 9fd2c67 · feat a21a194) — EN 156 Suit yourself. 예문 audio/156-ex.mp3가 1.320초로 잘려 배포되고 있었고 IndexedDB de_audio_cache_v1과 Storage Cache-Control immutable 때문에 파일만 교체해도 기존 기기가 계속 잘린 음성을 재생하던 문제 해결 · ① 잘린 MP3 교체: 7,920B 1.320s(MD5 33567016…) → 29,664B 4.944s(MD5 8df44cbbdcc9eba44ad8d61d4cfc3973 · edge-tts en-US-AndrewMultilingualNeural rate −5% · ffmpeg 디코딩 0오류 · Storage 업로드 1 · 건너뜀 1,074 · 실패 0 · 원격 1,075객체 · 공개 GET 200 29,664B · Storage 1074/1074 deep PASS) · ② 캐시 무효화: IDB de_audio_cache_v1 → de_audio_cache_v2(처음 열 때 구버전 deleteDatabase) · storageUrlFor() ?alt=media&v=2(AUDIO_URL_VERSION 2) · data/expressions.json audioVersion 2 + build.py 일치 검사 · ③ 3트랙 잘림 재발 방지 가드: check_audio.py 신규(ffprobe 길이·duration/글자수·ffmpeg -v error 디코딩 0오류·1,000B 초과 · EN 0.035/JA 0.08/ZH 0.12 하한 · --source local|storage) · generate_audio.py 신규(생성 직후 검사 → 미달 최대 3회 재합성 → 미달 시 파일 남기지 않고 exit 1) · validate_deck.py --audio-mode local 깊은 가드 · sync_firebase_media.py 업로드 전 차단 · sync_after_add.py 갱신 · Playwright 24/24 PASS · typecheck 0 · build PASS · PR CI 52035674277 · PR check 52035729569 · Deploy 52046508985 success · main CI 52046597294 success · 라이브 28/28 PASS(156-ex &v=2 200 · 4.94s) · SW daily-express-sw-20261227-024818-9fd2c67 · main 커밋 325",
+        "en": "Daily Express PR #57 (+829/−51 · 19 files · merged 11:47:58 KST 12-27 · 9fd2c67 · feat a21a194) — EN 156 Suit yourself. example audio/156-ex.mp3 was shipped truncated at 1.320s, and IndexedDB de_audio_cache_v1 plus Storage Cache-Control immutable kept serving the truncated clip on existing devices even after replacing the file · (1) replaced the truncated MP3: 7,920B 1.320s (MD5 33567016…) → 29,664B 4.944s (MD5 8df44cbbdcc9eba44ad8d61d4cfc3973 · edge-tts en-US-AndrewMultilingualNeural rate −5% · ffmpeg decode 0 errors · Storage upload 1 · skipped 1,074 · failed 0 · 1,075 remote objects · public GET 200 29,664B · Storage 1074/1074 deep PASS) · (2) cache invalidation: IDB de_audio_cache_v1 → de_audio_cache_v2 (old DB deleteDatabase on first open) · storageUrlFor() ?alt=media&v=2 (AUDIO_URL_VERSION 2) · data/expressions.json audioVersion 2 + build.py match check · (3) 3-track truncation recurrence guards: new check_audio.py (ffprobe duration, duration/char count, ffmpeg -v error decode 0 errors, >1,000B · EN 0.035/JA 0.08/ZH 0.12 floor · --source local|storage) · new generate_audio.py (check right after synth → up to 3 retries → exit 1 without keeping the file) · validate_deck.py --audio-mode local deep guard · sync_firebase_media.py pre-upload block · sync_after_add.py updated · Playwright 24/24 PASS · typecheck 0 · build PASS · PR CI 52035674277 · PR check 52035729569 · Deploy 52046508985 success · main CI 52046597294 success · live 28/28 PASS (156-ex &v=2 200 · 4.94s) · SW daily-express-sw-20261227-024818-9fd2c67 · main commit 325"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1227-dee-pr56-ja-grammar-hanja",
+      "date": "2026-12-27",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "일본어 316개 문법(g)·한자 뜻(hj) 300개 · validate_deck 검사",
+        "en": "JA 316 grammar (g) · 300 hanja (hj) · validate_deck checks"
+      },
+      "detail": {
+        "ko": "Daily Express PR #56(+2686/−9 · 2파일 · 12-27 09:41:21 KST 머지 · 7b6e149 · feat cf33ab6) — ja 316개(id 01~316) 전부 xk 바로 뒤에 문법 설명 g(한국어 해요체 1~2문장 · 44~89자 · 평균 63.9자) · 표현 e에 한자가 있는 300개에 hj([{c,m}] · 고유 한자 334자 · 칩 420개 · 순수 가나 16개 생략: 06·13·17·18·19·20·21·29·291~298) · scripts/validate_deck.py EXTRA_REQUIRED_BY_TRACK en (xk,g) · ja (xk,g) · zh (xr,xk,g,hj) + hj_errors()(리스트·각 원소 c/m 비어 있지 않음·백틱 금지·e의 한자 누락/중복 검사 · ja는 한자 있으면 필수, 순수 가나는 통과) · 음성 테스트 8/8 FAIL(exit 1) + 양성 대조 exit 0 · validation PASS 537개 표현 · xk 537/537 · g 537/537 · zh xr 54/54 · hj 354/354 · Firestore meta + track_ja만 안전 갱신(378,453B → 396,337B · contentHash 1cd4ee26c97bedaa40147a706dd92a8bebc814a5555c119bcc0a6639ec93b2ee · 공개 REST 22/22 PASS · track_en 167/167 · track_zh 54/54 보존) · EN 167·ZH 54·UI/CSS/TS·i18n v18 250키·오디오 무변경 · Playwright 3,680/3,680 PASS · typecheck 0 · build PASS · PR CI 52028410126 · PR check 52028422098 · Deploy 52032990650 success · main CI 52033102779 success · 라이브 236/236 PASS · SW daily-express-sw-20261227-004207-7b6e149 · main 커밋 325",
+        "en": "Daily Express PR #56 (+2686/−9 · 2 files · merged 09:41:21 KST 12-27 · 7b6e149 · feat cf33ab6) — grammar note g right after xk on all 316 ja items (id 01–316 · Korean polite 1–2 sentences · 44–89 chars · avg 63.9) · hj ([{c,m}]) on the 300 items whose e has kanji (334 unique kanji · 420 chips · 16 pure-kana items omitted: 06, 13, 17, 18, 19, 20, 21, 29, 291–298) · scripts/validate_deck.py EXTRA_REQUIRED_BY_TRACK en (xk,g) · ja (xk,g) · zh (xr,xk,g,hj) + hj_errors() (list, each {c,m} non-empty, no backticks, kanji missing/duplicate against e · required in ja when e has kanji, pure kana passes) · negative tests 8/8 FAIL (exit 1) + positive control exit 0 · validation PASS 537 expressions · xk 537/537 · g 537/537 · zh xr 54/54 · hj 354/354 · Firestore meta + track_ja only safely updated (378,453B → 396,337B · contentHash 1cd4ee26c97bedaa40147a706dd92a8bebc814a5555c119bcc0a6639ec93b2ee · public REST 22/22 PASS · track_en 167/167 · track_zh 54/54 preserved) · EN 167 · ZH 54 · UI/CSS/TS · i18n v18 250 keys · audio unchanged · Playwright 3,680/3,680 PASS · typecheck 0 · build PASS · PR CI 52028410126 · PR check 52028422098 · Deploy 52032990650 success · main CI 52033102779 success · live 236/236 PASS · SW daily-express-sw-20261227-004207-7b6e149 · main commit 325"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1227-dee-pr55-en-grammar",
+      "date": "2026-12-27",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "영어 165개 문법 설명(g) 100% · track_en 동기화",
+        "en": "EN 165 grammar notes (g) 100% · track_en sync"
+      },
+      "detail": {
+        "ko": "Daily Express PR #55(+165/−0 · 1파일 · 12-27 08:16:56 KST 머지 · 4602caf · feat dc685f1) — PR #54에서 추가한 #backGrammar 블록에 en 165개(id 01~165) 전부 xk 바로 뒤로 문법 설명 g(문법 구조·어순·시제·관용구 틀·전치사·정중도 뉘앙스 · 한국어 해요체 1~2문장 · 53~91자 · 평균 72자) · hj 없음(영어) · data/expressions.json 1파일만 변경 · UI/CSS/TS/i18n v18 250키/오디오 무변경 · JA 316·ZH 54 해시 무변경 · Firestore expressions/meta + track_en 재적재(219,510B → 245,190B · contentHash 60c5ca2abab2dad92d1a5385d3180b933afb446e67ec3b4376cc1033abe4e1cd · 공개 REST 22/22 PASS) · Playwright 1,778/1,778 PASS(EN 165개 전수 · #backWhy → #backGrammar → #exampleBox 순서 · 문법 본문 대비 17.01:1 · JA regressions 0) · typecheck 0 · build PASS · PR CI 51961713366 · PR check 51961725440 · Deploy 52023667899 success · main CI 52023813896 success · 라이브 257/257 PASS · SW daily-express-sw-20261226-231722-4602caf · main 커밋 325",
+        "en": "Daily Express PR #55 (+165/−0 · 1 file · merged 08:16:56 KST 12-27 · 4602caf · feat dc685f1) — grammar note g right after xk on all 165 en items (id 01–165) in the #backGrammar block added by PR #54 (grammar structure, word order, tense, idiom frames, prepositions, politeness nuance · Korean polite 1–2 sentences · 53–91 chars · avg 72) · no hj (English) · only data/expressions.json changed · UI/CSS/TS/i18n v18 250 keys/audio unchanged · JA 316 · ZH 54 hash-unchanged · Firestore expressions/meta + track_en reloaded (219,510B → 245,190B · contentHash 60c5ca2abab2dad92d1a5385d3180b933afb446e67ec3b4376cc1033abe4e1cd · public REST 22/22 PASS) · Playwright 1,778/1,778 PASS (all 165 EN cards · #backWhy → #backGrammar → #exampleBox order · grammar text contrast 17.01:1 · 0 JA regressions) · typecheck 0 · build PASS · PR CI 51961713366 · PR check 51961725440 · Deploy 52023667899 success · main CI 52023813896 success · live 257/257 PASS · SW daily-express-sw-20261226-231722-4602caf · main commit 325"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1226-dee-pr54-grammar-hanja-ui-i18n-v18",
+      "date": "2026-12-26",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "문법(g)·한자 뜻(hj) 뒷면 UI · 중국어 52개 · i18n v18 250키",
+        "en": "Grammar (g) · hanja (hj) back UI · ZH 52 · i18n v18 250 keys"
+      },
+      "detail": {
+        "ko": "Daily Express PR #54(+983/−5 · 5파일 · 12-26 23:08:34 KST 머지 · 195bc93 · feat 6553916) — 카드 뒷면 #backWhy 바로 아래·#exampleBox 바로 위에 문법 핵심 설명 g(#backGrammar · 라벨 t(grammarLabel) · #backGrammarText)과 한자 뜻 hj(#backHanja · ul#backHanjaList · li.hanja-chip = span.hanja-char + span.hanja-meaning)를 값이 있을 때만 렌더(EN/JA는 미렌더 · 빈 간격 0) · ExpressionItem g?: string · hj?: Array<{c,m}> · zh 52개 전부 g(1~2문장 · 최대 82자)+hj(+848줄 · 173칩 · 고유 한자 107자 · 표현 e의 모든 한자 커버) · CSS .grammar-box/.hanja-box(유리 판) · .hanja-chip(알약) · 노안 +2px 자동 연동 · 라이트/다크 WCAG AA · i18n v17 → v18 250키×3(+grammarLabel · hanjaLabel · RTDB /i18n/daily-english-express PUT 200 27,152B · 공개 GET 200 version 18 일치) · Firestore expressions/meta + track_zh 79,328B(contentHash 77e2f50e1158bbfceac69a0b9c83611750182ad0bdb13686ef844be379316c12 · 공개 REST 20/20 PASS) · EN 165·JA 314 무변경 · Playwright 759/759 PASS · typecheck 0 · build PASS · PR CI 51953145331 · PR check 51953244840 · Deploy 51958950495 success · main CI 51959097020 success · 라이브 768/768 PASS · SW daily-express-sw-20261226-140858-195bc93",
+        "en": "Daily Express PR #54 (+983/−5 · 5 files · merged 23:08:34 KST 12-26 · 195bc93 · feat 6553916) — on the card back, right under #backWhy and above #exampleBox, grammar note g (#backGrammar · label t(grammarLabel) · #backGrammarText) and hanja meanings hj (#backHanja · ul#backHanjaList · li.hanja-chip = span.hanja-char + span.hanja-meaning) render only when present (not in EN/JA · 0 empty gap) · ExpressionItem g?: string · hj?: Array<{c,m}> · all 52 zh items with g (1–2 sentences · max 82 chars) + hj (+848 lines · 173 chips · 107 unique characters · covers every hanja in e) · CSS .grammar-box/.hanja-box (glass panel) · .hanja-chip (pill) · +2px senior font size linked · light/dark WCAG AA · i18n v17 → v18 250 keys × 3 (+grammarLabel · hanjaLabel · RTDB /i18n/daily-english-express PUT 200 27,152B · public GET 200 version 18 match) · Firestore expressions/meta + track_zh 79,328B (contentHash 77e2f50e1158bbfceac69a0b9c83611750182ad0bdb13686ef844be379316c12 · public REST 20/20 PASS) · EN 165 · JA 314 unchanged · Playwright 759/759 PASS · typecheck 0 · build PASS · PR CI 51953145331 · PR check 51953244840 · Deploy 51958950495 success · main CI 51959097020 success · live 768/768 PASS · SW daily-express-sw-20261226-140858-195bc93"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1226-dee-pr53-ja-xk-validate",
+      "date": "2026-12-26",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "일본어 314개 예문 한국어 해석(xk) 100% · validate_deck 검사",
+        "en": "JA 314 example Korean glosses (xk) 100% · validate_deck"
+      },
+      "detail": {
+        "ko": "Daily Express PR #53(+362/−6 · 2파일 · 12-26 21:51:27 KST 머지 · 3444198 · feat 1a65ee6) — ja 314개(id 01~314) 전부 예문 x 바로 아래에 자연스러운 한국어 해석 xk 추가(+314줄 · 삭제 0 · ja에 xr 없음) · scripts/validate_deck.py EXTRA_REQUIRED_BY_TRACK = en (xk) · ja (xk) · zh (xr,xk): xk 비어 있지 않은 문자열·백틱 금지 전 트랙 필수, xr zh 필수 · 카운트 출력(xk 531/531 · zh xr 52/52) · 음성 테스트 FAIL(exit 1) 확인 · UI·CSS·i18n v17 248키·오디오 무변경 · EN 165·ZH 52 무변경 · Firestore expressions/meta + track_ja 374,963B(contentHash 5d6b0681bc16b540d0ba6e09289947d63303c5f7cf4ec3fbdd42b3c56d57c65b · EN/ZH 문서 로컬과 동일) · Playwright 313/313 PASS(JA 6개 샘플 라이트·다크 · 대비 5.57:1/4.81:1) · typecheck 0 · build PASS · PR CI 51946043748 · PR check 51946110811 · Deploy 51950297500 success · main CI 51950433440 success · 라이브 164/164 PASS · SW daily-express-sw-20261226-125151-3444198",
+        "en": "Daily Express PR #53 (+362/−6 · 2 files · merged 21:51:27 KST 12-26 · 3444198 · feat 1a65ee6) — natural Korean gloss xk right after example x on all 314 ja items (id 01–314 · +314 lines · 0 deletions · no xr in ja) · scripts/validate_deck.py EXTRA_REQUIRED_BY_TRACK = en (xk) · ja (xk) · zh (xr,xk): non-empty xk without backticks in every track, xr required in zh · count summary (xk 531/531 · zh xr 52/52) · negative tests confirmed FAIL (exit 1) · UI/CSS/i18n v17 248 keys/audio unchanged · EN 165 · ZH 52 unchanged · Firestore expressions/meta + track_ja 374,963B (contentHash 5d6b0681bc16b540d0ba6e09289947d63303c5f7cf4ec3fbdd42b3c56d57c65b · EN/ZH docs match local) · Playwright 313/313 PASS (JA 6 samples light/dark · contrast 5.57:1/4.81:1) · typecheck 0 · build PASS · PR CI 51946043748 · PR check 51946110811 · Deploy 51950297500 success · main CI 51950433440 success · live 164/164 PASS · SW daily-express-sw-20261226-125151-3444198"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1226-dee-pr52-en-xk",
+      "date": "2026-12-26",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "영어 165개 예문 한국어 해석(xk) 100% · track_en 동기화",
+        "en": "EN 165 example Korean glosses (xk) 100% · track_en sync"
+      },
+      "detail": {
+        "ko": "Daily Express PR #52(+165/−0 · 1파일 · 12-26 20:02:31 KST 머지 · f3a52aa · feat 201d42a) — en 165개(id 01~165) 전부 예문 x 바로 아래에 자연스러운 한국어 해석 xk 추가(+165줄 · 삭제 0 · en에 xr 없음) · PR #51의 #backExampleKo 렌더 경로 그대로 사용 → UI·CSS·i18n·타입 변경 0(v17 248키) · JA 314·ZH 52 100% 무변경 · Firestore expressions/meta + track_en 재적재(contentHash bb546a472f098b8a450836fa85bcd4f53491a9a7828d6a09d50a492fa15cdcd2 · 공개 REST 17/17 PASS) · Playwright 282/282 PASS(EN 6개 샘플 라이트·다크 · 대비 5.57:1/4.81:1 · JA/ZH 회귀 0 · 물방울 패턴 66px 간격 유지) · typecheck 0 · build PASS · PR CI 51937010356 · PR check 51937076683 · Deploy 51938377607 success · main CI 51938469259 success · 라이브 139/139 PASS · SW daily-express-sw-20261226-110254-f3a52aa",
+        "en": "Daily Express PR #52 (+165/−0 · 1 file · merged 20:02:31 KST 12-26 · f3a52aa · feat 201d42a) — natural Korean gloss xk right after example x on all 165 en items (id 01–165 · +165 lines · 0 deletions · no xr in en) · reuses PR #51 #backExampleKo render path → 0 UI/CSS/i18n/type changes (v17 248 keys) · JA 314 · ZH 52 fully unchanged · Firestore expressions/meta + track_en reloaded (contentHash bb546a472f098b8a450836fa85bcd4f53491a9a7828d6a09d50a492fa15cdcd2 · public REST 17/17 PASS) · Playwright 282/282 PASS (EN 6 samples light/dark · contrast 5.57:1/4.81:1 · 0 JA/ZH regressions · dot pattern 66px spacing kept) · typecheck 0 · build PASS · PR CI 51937010356 · PR check 51937076683 · Deploy 51938377607 success · main CI 51938469259 success · live 139/139 PASS · SW daily-express-sw-20261226-110254-f3a52aa"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1226-dee-pr51-xr-xk-schema-zh-pattern",
+      "date": "2026-12-26",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "예문 병음(xr)·한국어 해석(xk) 스키마·UI · 중국어 52개 · 물방울 패턴",
+        "en": "Pinyin (xr) & Korean gloss (xk) schema · ZH 52 · dot pattern"
+      },
+      "detail": {
+        "ko": "Daily Express PR #51(+175/−10 · 5파일 · 12-26 18:48:14 KST 머지 · 61eb853 · feat 2b74fc1) — 카드 뒷면 예문 x 바로 아래에 중국어 병음 xr과 한국어 해석 xk를 차례로 보여 주는 선택 스키마·UI 추가 · ExpressionItem xr?: string · xk?: string · zh 52개(id 01~52) 전부 x 바로 뒤로 xr(성조 병음)+xk(자연스러운 해석 · +104줄) · FlashCard #exampleBox 안 #backExampleReading(xr · .example-reading · lang zh-Latn-pinyin) → #backExampleKo(xk · .example-ko · lang ko) 값이 있을 때만 렌더 · 복사 버튼은 기존대로 x만 · CSS .example-reading(14px/600 · --back-accent) · .example-ko(14px/500 · --back-muted · keep-all) · 카드 앞·뒷면 공통 물방울(폴카도트) 패턴 .face-front/.face-back radial-gradient(circle, var(--card-dot) 1.6px, transparent 1.9px) 22px 22px repeat(--card-dot 라이트 rgba(11,143,122,0.14) · 다크 rgba(62,201,174,0.11) · 다크 .face background-color 유지) · AGENTS.md 스키마·DOM 문서화 · 노안 +2px 기본 연동 · 라이트/다크 WCAG AA · Firestore expressions/meta + track_zh(contentHash 97c082acca875e28bf72d6fd887008fabb3061118765b8492f4a040eee05c681) · EN 165·JA 314·i18n v17 248키 무변경 · validate_deck PASS(531 · 0건) · Playwright 124/124 PASS · typecheck 0 · build PASS · PR CI 51929425291 · PR check 51929478773 · Deploy 51930381051 success · main CI 51930507594 success · 라이브 119/119 PASS · SW daily-express-sw-20261226-094838-61eb853",
+        "en": "Daily Express PR #51 (+175/−10 · 5 files · merged 18:48:14 KST 12-26 · 61eb853 · feat 2b74fc1) — optional schema and UI showing Chinese pinyin xr then Korean gloss xk right below example x on the card back · ExpressionItem xr?: string · xk?: string · all 52 zh items (id 01–52) with xr (toned pinyin) + xk (natural gloss · +104 lines) right after x · FlashCard #backExampleReading (xr · .example-reading · lang zh-Latn-pinyin) → #backExampleKo (xk · .example-ko · lang ko) inside #exampleBox, rendered only when present · copy button still copies x only · CSS .example-reading (14px/600 · --back-accent) · .example-ko (14px/500 · --back-muted · keep-all) · shared front/back water-drop (polka-dot) pattern .face-front/.face-back radial-gradient(circle, var(--card-dot) 1.6px, transparent 1.9px) 22px 22px repeat (--card-dot light rgba(11,143,122,0.14) · dark rgba(62,201,174,0.11) · dark .face keeps background-color) · AGENTS.md schema/DOM docs · +2px senior font size linked · light/dark WCAG AA · Firestore expressions/meta + track_zh (contentHash 97c082acca875e28bf72d6fd887008fabb3061118765b8492f4a040eee05c681) · EN 165 · JA 314 · i18n v17 248 keys unchanged · validate_deck PASS (531 · 0 issues) · Playwright 124/124 PASS · typecheck 0 · build PASS · PR CI 51929425291 · PR check 51929478773 · Deploy 51930381051 success · main CI 51930507594 success · live 119/119 PASS · SW daily-express-sw-20261226-094838-61eb853"
       },
       "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
     },
