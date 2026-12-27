@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-27",
+    "updatedAt": "2026-12-28",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-25",
-      "commitsCount": 389,
+      "commitsCount": 394,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -156,18 +156,19 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-27",
-      "commitsCount": 333,
+      "updatedAt": "2026-12-28",
+      "commitsCount": 334,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "React 19 + Vite 6 · 3트랙 537표현(167·316·54) · MP3 1,074",
-        "en": "React 19 + Vite 6 · 3-track 537 · EN·JA·ZH · MP3 1,074"
+        "ko": "React 19 + Vite 6 · 3트랙 543표현(169·318·56) · MP3 1,086",
+        "en": "React 19 + Vite 6 · 3-track 543 · EN·JA·ZH · MP3 1,086"
       },
       "highlights": {
         "ko": [
+          "고전 3:16 말씀 표현 6개 확장 — In our midst · Make yourself at home(EN 168~169) · 宿る · 居心地がいい(JA 317~318) · 住在 · 里面(ZH 55~56) · 총 543표현(EN 169·JA 318·ZH 56) · 신경망 MP3 1,086개 · Firestore·Storage 동기화 · 자동 스탬프 SW",
           "💗 카드 ♥ 좌하단 · ✓ 우하단 통일 + 진행 막대 전체 폭(PR #61 · +137/−106 · 6파일 · 12-27 17:57 KST 머지) — 우상단 .card-top-actions 제거 → 앞·뒷면 .card-bottom-actions(#cardBottomActionsFront/#cardBottomActionsBack · left/right 14px · bottom 36px · 26×26)로 이동 · ♥(좋아요)는 ← 뒤로 바로 위 · ✓(암송)는 SEEN·출처 바로 위 · 같은 줄 top 549.61px · no-flip + stopPropagation 유지(버튼 탭 플립 0 · 빈 띠는 카드 뒤집기) · .card-progress 전체 폭 328.23px == .card-top-header · 트랙 240.17px · .face-front padding 40px 22px 68px · .face-back padding-bottom 68px(#backScroll bottom 543.61px · 액션 줄 위 6px) · 라이트 활성 ♥ #dc2626(비텍스트 대비 3.63~6.85:1) · 데이터·MP3·i18n v19 251키 무변경 · 로컬 Playwright 198/198 PASS · typecheck 0 · build PASS · PR CI 52081834013 · PR check 52081910756 · Deploy 52084639050 success · 라이브 100/100 PASS · SW daily-express-sw-20261227-085751-dfa0533 · main 커밋 333",
           "🎨 EN·JP·CH 3단 캡슐 탭 · 하단 독 4버튼 · 언어별 동적 컬러 테마(PR #60 · +676/−254 · 11파일 · 12-27 15:03 KST 머지) — 상단 #brandLabel을 [ EN 167 | JP 316 | CH 54 ] 세그먼트 탭(#deckTab-en/ja/zh · role=tablist · aria-selected · 80ms 즉시 전환)으로 · 하단 독 trackToggle 제거 → [ < ] [ 뜻 보기/다음 ] [ 🔊 ] [ > ] 4버튼(42px 1fr 50px 42px · 주 버튼 200px) · html[data-deck]별 동적 테마 EN 에메랄드 틸(#0F766E · 다크 #2DD4BF) · JP 사쿠라 로즈(#BE123C · 다크 #FB7185) · CH 앰버/테라코타(#B45309 · 다크 #FBBF24) 라이트/다크 토큰 · 미학습/본 것/암송 상태 폰트 컬러 자동 연동(최소 AA 4.76:1) · index.html 첫 페인트 data-deck 선반영 · 데이터·MP3·i18n v19 무변경 · 로컬 481/481 PASS · 라이브 481/481 PASS · PR CI 52065533265 · PR check 52065617454 · Deploy 52066371451 failure(Pages 타임아웃) → 재실행 52078776122 success",
           "✨ 상단 HUD 좋아요 필터 칩 제거 · 우측 🔍···· 2버튼 정리(PR #59 · +14/−75 · 7파일 · 12-27 14:24 KST 머지) — Header.tsx #hudFilterLiked(❤️ n) 제거 · 미사용 props(likedCount·filterLikedActive·onToggleLikedFilter) 삭제 · App.tsx handleToggleLikedFilter 삭제(찾아보기 BrowseSheet 좋아요 필터 #sheetFilterLikedBtn 100% 보존 · 카드 ♥ 보존) · .hud-filter-chip CSS −44줄 · 상단 우측 #hudSearchBtn·#moreBtn 2개 · MoreSheet·i18n v19 251키·data·MP3 무변경 · 로컬 Playwright 13/13 PASS · typecheck 0 · build PASS · PR CI 52061118978 · PR check 52061163154 · Deploy 52062496234 success · 라이브 58/58 PASS · SW daily-express-sw-20261227-052459-4af669b",
@@ -179,7 +180,6 @@
           "🇯🇵 일본어 314개 예문 한국어 해석(xk) 100% · validate_deck 필수 검사(PR #53 · +362/−6 · 2파일 · 12-26 21:51 KST 머지) — ja 314개 전부 예문 x 바로 아래 xk(+314줄) · validate_deck EXTRA_REQUIRED_BY_TRACK(en xk · ja xk · zh xr+xk) + 음성 테스트 FAIL(exit 1) 확인 · UI·CSS·i18n·오디오 무변경(v17 248키) · Firestore track_ja 374,963B(contentHash 5d6b0681… · 무손실) · EN 165·ZH 52 무변경 · Playwright 313/313 PASS · Deploy 51950297500 · main CI 51950433440 · 라이브 164/164 PASS · SW daily-express-sw-20261226-125151-3444198",
           "🇺🇸 영어 165개 예문 한국어 해석(xk) 100% · track_en 동기화(PR #52 · +165/−0 · 1파일 · 12-26 20:02 KST 머지) — en 165개 전부 예문 x 바로 아래 xk(+165줄 · en에 xr 없음) · PR #51 #backExampleKo 렌더 경로 재사용 · UI·CSS·i18n·타입 무변경(v17 248키) · Firestore track_en(contentHash bb546a47… · 공개 REST 17/17 PASS) · JA 314·ZH 52 무변경 · Playwright 282/282 PASS · Deploy 51938377607 · main CI 51938469259 · 라이브 139/139 PASS · SW daily-express-sw-20261226-110254-f3a52aa",
           "🇨🇳 예문 병음(xr)·한국어 해석(xk) 스키마·뒷면 UI · 중국어 52개 100% · 앞·뒷면 물방울 패턴(PR #51 · +175/−10 · 5파일 · 12-26 18:48 KST 머지) — ExpressionItem xr?·xk? 선택 필드 · zh 52개 전부 xr(성조 병음)+xk(+104줄) · #backExampleReading(xr · lang zh-Latn-pinyin) → #backExampleKo(xk · lang ko) 값 있을 때만 · 복사는 x만 · .face-front/.face-back radial-gradient 22px 22px 물방울 패턴(--card-dot 라이트 rgba(11,143,122,0.14) · 다크 rgba(62,201,174,0.11)) · 노안 +2px 연동 · Firestore track_zh(contentHash 97c082ac…) · EN 165·JA 314·i18n v17 248키 무변경 · Playwright 124/124 PASS · Deploy 51930381051 · main CI 51930507594 · 라이브 119/119 PASS · SW daily-express-sw-20261226-094838-61eb853",
-          "요 5:24 말씀 표현 6개 확장 — Cross over · Hear someone out(EN 166~167) · 生まれ変わる · 耳を傾ける(JA 315~316) · 听你的 · 相信你(ZH 53~54) · 총 537표현(EN 167·JA 316·ZH 54) · 신경망 MP3 1,074개 · Firestore·Storage 동기화 · 자동 스탬프 SW",
           "🇨🇳 중국어 52표현(핵심 12·생 기초 30·생 초보 10) · 총 531표현 · MP3 1,062개(PR #50 · +10322/−6136 · 6파일 · 12-26 17:59 KST 머지) — 아주 쉬운 생활 중국어 52개(HSK 1 수준 · 성조 병음 r · 0중복) → 총 531표현(EN 165·JA 314·ZH 52) · edge-tts 신경망 MP3 104개 추가(Xiaoxiao 표현 · Yunxi 예문) → 학습 MP3 1,062개(EN 330·JA 628·ZH 104) · Storage 원격 1,063객체(audio/zh/** 104 업로드 · 공개 GET 200 · audio/mpeg · MD5 일치 104/104) · Firestore expressions/meta 531 · track_zh 52(contentHash 2cd1b4a3…) · cosSimilarity 재계산(475 교차 엣지 · NN EN 151·HUB 28·JA 306·ZH 46) · i18n 변경 0(v17 248키) · .gitignore audio/zh/ · Playwright 153/153 PASS · Deploy 51925061716 · dev CI 51925184886 · 라이브 181/181 PASS · SW daily-express-sw-20261226-085925-0335d5c · main 커밋 310",
           "🗺 3트랙 지식맵·회고·PDF + Noto Sans SC(PR #49 · +391/−147 · 13파일 · 12-26 16:51 KST 머지) — KnowledgeMap Sphere 범위 순환 🌐 ALL → 🇺🇸 EN → 🇯🇵 JP → 🇨🇳 ZH · 범례 순환 · zh 글리프 미학습 🌺·본 것 🍑 · NN diagram 4열 EN|HUB|JA|ZH(xZh 345.1 · laneStep 8) · zh 필터 색 WCAG(unseen #0891B2/#22D3EE · seen #DB2777/#F472B6) · Review zhSeen 합산·ZH 칩(3-chip PNG 1080×1350) · PDF 3트랙(daily-express-zh-{n}-{lang}.pdf) · Noto Sans SC 웹폰트 + --cjk-fallback · i18n v16 → v17 248키×3(ko/en/ja · RTDB HTTP 200) · Playwright 155/155 PASS · Deploy 51917951419 · dev CI 51918047468 · 라이브 119/119 PASS · SW daily-express-sw-20261226-075146-fe8495b",
           "🇨🇳 코어 3트랙(en·ja·zh) 구조 확장(PR #48 · +243/−102 · 18파일 · 12-26 16:18 KST 머지) — TrackId 'en'|'ja'|'zh' · isTrackId/normalizeTrackId · DECK_META.zh(🇨🇳 Chn · badge ZH · audioPrefix audio/zh/ · ttsLang zh-CN) · DECK_ORDER en→ja→zh→en · DailyLogBucket.zhSeen? · 덱 순환·?deck=zh 딥링크·selected-deck 저장 · 빈 상태 Chn (0) · 찾아보기 범위 🌐 ALL → EN → JP → ZH · IDB de_progress_v1 deck:zh · zh-CN TTS 0.93 · i18n 변경 0(v16 240키) · data 무변경(479) · Playwright 107/107 PASS · Deploy 51914494801 · dev CI 51914591568 · 라이브 112/112 PASS · SW daily-express-sw-20261226-071827-d120e41",
@@ -235,6 +235,7 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "1 Corinthians 3:16 expressions +6 — In our midst · Make yourself at home (EN 168–169) · 宿る · 居心地がいい (JA 317–318) · 住在 · 里面 (ZH 55–56) · 543 total (EN 169·JA 318·ZH 56) · 1,086 neural MP3s · Firestore & Storage sync · auto-stamped SW",
           "💗 Card ♥ bottom-left · ✓ bottom-right + full-width progress bars (PR #61 · +137/−106 · 6 files · 17:57 KST 12-27 merge) — removed top-right .card-top-actions → moved into .card-bottom-actions on both faces (#cardBottomActionsFront/#cardBottomActionsBack · left/right 14px · bottom 36px · 26×26) · ♥ (like) right above ← 뒤로 · ✓ (memorized) right above SEEN/source · same row top 549.61px · keeps no-flip + stopPropagation (button tap never flips · strip between buttons flips) · .card-progress full width 328.23px == .card-top-header · track 240.17px · .face-front padding 40px 22px 68px · .face-back padding-bottom 68px (#backScroll bottom 543.61px, 6px above actions row) · light active ♥ #dc2626 (non-text contrast 3.63–6.85:1) · data/MP3/i18n v19 251 keys unchanged · local Playwright 198/198 PASS · typecheck 0 · build PASS · PR CI 52081834013 · PR check 52081910756 · Deploy 52084639050 success · live 100/100 PASS · SW daily-express-sw-20261227-085751-dfa0533 · main commit 333",
           "🎨 EN·JP·CH 3-way capsule tabs · 4-button dock · per-language dynamic theme (PR #60 · +676/−254 · 11 files · 15:03 KST 12-27 merge) — top #brandLabel becomes [ EN 167 | JP 316 | CH 54 ] segment tabs (#deckTab-en/ja/zh · role=tablist · aria-selected · 80ms switch) · dock trackToggle removed → [ < ] [ meaning/next ] [ 🔊 ] [ > ] 4 buttons (42px 1fr 50px 42px · primary 200px) · html[data-deck] dynamic theme: EN emerald teal (#0F766E · dark #2DD4BF), JP sakura rose (#BE123C · dark #FB7185), CH amber/terracotta (#B45309 · dark #FBBF24) light/dark tokens · unseen/seen/known status font colours linked (min AA 4.76:1) · index.html pre-paint data-deck · data/MP3/i18n v19 unchanged · local 481/481 PASS · live 481/481 PASS · PR CI 52065533265 · PR check 52065617454 · Deploy 52066371451 failure (Pages timeout) → rerun 52078776122 success",
           "✨ Removed the HUD liked filter chip · 2 buttons on the right (PR #59 · +14/−75 · 7 files · 14:24 KST 12-27 merge) — removed Header.tsx #hudFilterLiked (❤️ n) · dropped unused props (likedCount, filterLikedActive, onToggleLikedFilter) · removed App.tsx handleToggleLikedFilter (browse sheet liked filter #sheetFilterLikedBtn 100% kept · card ♥ kept) · .hud-filter-chip CSS −44 lines · top-right #hudSearchBtn · #moreBtn only · MoreSheet/i18n v19 251 keys/data/MP3 unchanged · local Playwright 13/13 PASS · typecheck 0 · build PASS · PR CI 52061118978 · PR check 52061163154 · Deploy 52062496234 success · live 58/58 PASS · SW daily-express-sw-20261227-052459-4af669b",
@@ -246,7 +247,6 @@
           "🇯🇵 JA 314 example Korean glosses (xk) 100% · validate_deck required checks (PR #53 · +362/−6 · 2 files · 21:51 KST 12-26 merge) — xk right after example x on all 314 JA items (+314 lines) · validate_deck EXTRA_REQUIRED_BY_TRACK (en xk · ja xk · zh xr+xk) + negative tests FAIL (exit 1) verified · UI/CSS/i18n/audio unchanged (v17 248 keys) · Firestore track_ja 374,963B (contentHash 5d6b0681… · lossless) · EN 165 · ZH 52 unchanged · Playwright 313/313 PASS · Deploy 51950297500 · main CI 51950433440 · live 164/164 PASS · SW daily-express-sw-20261226-125151-3444198",
           "🇺🇸 EN 165 example Korean glosses (xk) 100% · track_en sync (PR #52 · +165/−0 · 1 file · 20:02 KST 12-26 merge) — xk right after example x on all 165 EN items (+165 lines · no xr in en) · reuses PR #51 #backExampleKo render path · UI/CSS/i18n/types unchanged (v17 248 keys) · Firestore track_en (contentHash bb546a47… · public REST 17/17 PASS) · JA 314 · ZH 52 unchanged · Playwright 282/282 PASS · Deploy 51938377607 · main CI 51938469259 · live 139/139 PASS · SW daily-express-sw-20261226-110254-f3a52aa",
           "🇨🇳 Example pinyin (xr) & Korean gloss (xk) schema · back UI · ZH 52 100% · front/back water-drop pattern (PR #51 · +175/−10 · 5 files · 18:48 KST 12-26 merge) — ExpressionItem optional xr?·xk? · all 52 zh items with xr (toned pinyin) + xk (+104 lines) · #backExampleReading (xr · lang zh-Latn-pinyin) → #backExampleKo (xk · lang ko) only when present · copy keeps x only · .face-front/.face-back radial-gradient 22px 22px dot pattern (--card-dot light rgba(11,143,122,0.14) · dark rgba(62,201,174,0.11)) · +2px senior font size linked · Firestore track_zh (contentHash 97c082ac…) · EN 165 · JA 314 · i18n v17 248 keys unchanged · Playwright 124/124 PASS · Deploy 51930381051 · main CI 51930507594 · live 119/119 PASS · SW daily-express-sw-20261226-094838-61eb853",
-          "John 5:24 expressions +6 — Cross over · Hear someone out (EN 166–167) · 生まれ変わる · 耳を傾ける (JA 315–316) · 听你的 · 相信你 (ZH 53–54) · 537 total (EN 167·JA 316·ZH 54) · 1,074 neural MP3s · Firestore & Storage sync · auto-stamped SW",
           "🇨🇳 Chinese 52 expressions (core 12 · survival 30 · beginner 10) · 531 total · 1,062 MP3s (PR #50 · +10322/−6136 · 6 files · 17:59 KST 12-26 merge) — 52 ultra-easy everyday Chinese items (HSK 1 · tone-marked pinyin r · 0 duplicates) → 531 total (EN 165·JA 314·ZH 52) · +104 edge-tts neural MP3s (Xiaoxiao phrases · Yunxi examples) → 1,062 learning MP3s (EN 330·JA 628·ZH 104) · 1,063 Storage objects (audio/zh/** 104 uploaded · public GET 200 · audio/mpeg · MD5 match 104/104) · Firestore expressions/meta 531 · track_zh 52 (contentHash 2cd1b4a3…) · cosSimilarity recomputed (475 cross-track edges · NN EN 151·HUB 28·JA 306·ZH 46) · 0 i18n changes (v17 248 keys) · .gitignore audio/zh/ · Playwright 153/153 PASS · Deploy 51925061716 · dev CI 51925184886 · live 181/181 PASS · SW daily-express-sw-20261226-085925-0335d5c · main commit 310",
           "🗺 3-track knowledge map·review·PDF + Noto Sans SC (PR #49 · +391/−147 · 13 files · 16:51 KST 12-26 merge) — KnowledgeMap Sphere scope cycle 🌐 ALL → 🇺🇸 EN → 🇯🇵 JP → 🇨🇳 ZH · legend cycle · zh glyphs unseen 🌺 · seen 🍑 · NN diagram 4 columns EN|HUB|JA|ZH (xZh 345.1 · laneStep 8) · zh WCAG filter colors (unseen #0891B2/#22D3EE · seen #DB2777/#F472B6) · Review zhSeen sum and ZH chip (3-chip PNG 1080×1350) · PDF 3 tracks (daily-express-zh-{n}-{lang}.pdf) · Noto Sans SC webfont + --cjk-fallback · i18n v16 → v17 248 keys × 3 (ko/en/ja · RTDB HTTP 200) · Playwright 155/155 PASS · Deploy 51917951419 · dev CI 51918047468 · live 119/119 PASS · SW daily-express-sw-20261226-075146-fe8495b",
           "🇨🇳 Core 3-track (en·ja·zh) expansion (PR #48 · +243/−102 · 18 files · 16:18 KST 12-26 merge) — TrackId 'en'|'ja'|'zh' · isTrackId/normalizeTrackId · DECK_META.zh (🇨🇳 Chn · badge ZH · audioPrefix audio/zh/ · ttsLang zh-CN) · DECK_ORDER en→ja→zh→en · DailyLogBucket.zhSeen? · deck cycle, ?deck=zh deeplink and selected-deck persistence · Chn (0) empty state · browse scope 🌐 ALL → EN → JP → ZH · IDB de_progress_v1 deck:zh · zh-CN TTS 0.93 · 0 i18n changes (v16 240 keys) · data unchanged (479) · Playwright 107/107 PASS · Deploy 51914494801 · dev CI 51914591568 · live 112/112 PASS · SW daily-express-sw-20261226-071827-d120e41",
@@ -310,7 +310,7 @@
           "Chinese (🇨🇳) deck & Pinyin expansion with ZH neural audio"
         ]
       },
-      "lastUpdated": "2026-12-27",
+      "lastUpdated": "2026-12-28",
       "tags": [
         "daily-english-express",
         "DailyEnglishExpress"
@@ -375,6 +375,10 @@
         {
           "date": "12-27",
           "count": 14
+        },
+        {
+          "date": "12-28",
+          "count": 1
         }
       ],
       "goalProgress": {
@@ -382,7 +386,7 @@
           "ko": "핵심 표현 1,000개 1차 목표",
           "en": "1,000 Expressions Goal (Phase 1)"
         },
-        "current": 537,
+        "current": 543,
         "target": 1000,
         "unit": {
           "ko": "개",
@@ -990,6 +994,29 @@
   ],
   "learning": [
     {
+      "id": "lrn-1228-bible-1cor-3-16",
+      "date": "2026-12-28",
+      "categoryKey": "bible",
+      "category": {
+        "ko": "말씀 · 묵상",
+        "en": "Bible & Faith"
+      },
+      "title": {
+        "ko": "고전 3:16 · 성령 묵상",
+        "en": "1 Corinthians 3:16 · His Spirit"
+      },
+      "tags": [
+        "고전 3:16",
+        "가스펠 MP3",
+        "일상 어휘 6건",
+        "영어 묵상"
+      ],
+      "detail": {
+        "ko": "너희는 너희가 하나님의 성전인 것과 하나님의 성령이 너희 안에 거하시는 것을 알지 못하느뇨 · 성령 · 가스펠 MP3 · 일상 표현 6건(EN 2·JA 2·ZH 2)",
+        "en": "Don't you know that you yourselves are God's temple and that God's Spirit dwells in your midst? · His Spirit · Gospel MP3 · 6 daily phrases (EN 2·JA 2·ZH 2)"
+      }
+    },
+    {
       "id": "lrn-1227-bible-john-5-24",
       "date": "2026-12-27",
       "categoryKey": "bible",
@@ -1415,6 +1442,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1228-bible-1cor-3-16",
+      "date": "2026-12-28",
+      "category": "learning",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "고전 3:16 아침 말씀 · 일상 표현 6건 추가",
+        "en": "1 Corinthians 3:16 Devotion & 6 Daily Phrases"
+      },
+      "detail": {
+        "ko": "Daily Express — 성령(고전 3:16) · 영어 2건(In our midst · Make yourself at home)·일본어 2건(宿る · 居心地がいい)·중국어 2건(住在 · 里面) · 총 543표현(EN 169·JA 318·ZH 56) · 신규 신경망 MP3 12개 → 1,086개(EN 338·JA 636·ZH 112) · Firestore expressions/meta·track_en·track_ja·track_zh(543·169·318·56) + Storage 동기화(신규 12개 HTTP 200 · 원격 객체 1,087) · main 직접 커밋 84bc2c3(Deploy run 52179322595 success · SW daily-express-sw-20261227-221226-84bc2c3) · main 커밋 334",
+        "en": "Daily Express — His Spirit (1 Corinthians 3:16) · +2 EN (In our midst · Make yourself at home), +2 JA (宿る · 居心地がいい) & +2 ZH (住在 · 里面) · 543 total (EN 169·JA 318·ZH 56) · +12 neural MP3s → 1,086 (EN 338·JA 636·ZH 112) · Firestore expressions/meta, track_en, track_ja & track_zh synced (543·169·318·56) + Storage (12 new HTTP 200 · 1,087 remote objects) · direct main commit 84bc2c3 (Deploy run 52179322595 success · SW daily-express-sw-20261227-221226-84bc2c3) · main commit 334"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1227-bible-john-5-24",
       "date": "2026-12-27",
