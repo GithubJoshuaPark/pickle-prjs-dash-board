@@ -22,6 +22,20 @@ service firebase.storage {
         || (resource != null && resource.metadata.get('visibility', '') == 'public');
     }
 
+    // 《DailyMusicPlayer》 음악 — music/{uid}/{trackId}/{fileName} (오디오 · 자켓 · .lrc 가사)
+    //  · 쓰기·수정·삭제(2026-12-27 PR #52): 클라이언트 직접 접근 전면 차단(allow write: if false).
+    //    Admin SDK 기반 Cloud Functions 만 허용한다 — createTrackUploadUrl(업로드 세션 발급) · deleteTrackMedia(작성자 삭제)
+    //    · updateTrackVisibility(🌐↔🔒 공개 범위) · onTrackDeleted(트랙 문서 삭제 시 고아 파일 정리).
+    //    이메일 인증 · 소유권(uid) · 크기 · contentType/확장자 · 경로 형식은 각 Function 이 서버에서 검증한다.
+    //  · 읽기: 로그인한 작성자 본인 또는 customMetadata.visibility != 'private'
+    //    (Functions 가 업로드 세션 metadata 에 { visibility, uid, trackId } 를 심고, visibility 는 'public'|'private'.
+    //     메타데이터가 없는 객체는 공개로 간주한다 — 시드 스크립트가 만든 샘플 트랙도 그대로 들을 수 있게.)
+    match /music/{uid}/{trackId}/{fileName} {
+      allow write: if false;
+      allow read: if (request.auth != null && request.auth.uid == uid)
+        || (resource != null && resource.metadata.get('visibility', 'public') != 'private');
+    }
+
     match /{allPaths=**} {
       allow read, write: if false;
     }
