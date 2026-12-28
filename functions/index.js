@@ -61,7 +61,7 @@ const TRACK_MEDIA_ROOT = 'music';
 const TRACK_ID_RE = /^[A-Za-z0-9_-]{4,80}$/;
 const TRACK_FILE_NAME_RE = /^[A-Za-z0-9._-]{1,120}$/;
 const TRACK_PATH_SEGMENT_RE = /^[A-Za-z0-9_-]{1,128}$/;
-const TRACK_MEDIA_MAX_BYTES = 20 * 1024 * 1024; // MP3/MP4 — 20MB
+const TRACK_MEDIA_MAX_BYTES = 5 * 1024 * 1024; // MP3/MP4 — 5MB
 const TRACK_IMAGE_MAX_BYTES = 2 * 1024 * 1024; // 자켓 — 2MB
 const TRACK_TEXT_MAX_BYTES = 64 * 1024; // .lrc 가사 — 64KB
 const TRACK_VISIBILITY_VALUES = Object.freeze(['public', 'private']);
@@ -372,7 +372,7 @@ function validateTrackContentType(value, fileName) {
   return normalized;
 }
 
-/** contentType 별 최대 허용 바이트 — 미디어 20MB · 자켓 2MB · .lrc 64KB */
+/** contentType 별 최대 허용 바이트 — 미디어 5MB · 자켓 2MB · .lrc 64KB */
 function trackMaxBytesForContentType(contentType) {
   if (contentType.startsWith('image/')) return TRACK_IMAGE_MAX_BYTES;
   if (contentType === 'text/plain') return TRACK_TEXT_MAX_BYTES;
