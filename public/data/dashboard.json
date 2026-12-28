@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-28",
+    "updatedAt": "2026-12-29",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -19,8 +19,8 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-28",
-      "commitsCount": 396,
+      "updatedAt": "2026-12-29",
+      "commitsCount": 402,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -31,6 +31,8 @@
       },
       "highlights": {
         "ko": [
+          "🔐 firestore.rules pbsc/{uid} 본인 전용 규칙(HQ PR #58 · +100/−1 · 3파일 · 12-28 16:42 KST 머지 · e1f9039 · feat eaf30d3) — 《세 줄 일기》 Personal BSC 전용 Firestore 보안 규칙 추가(firebase/firestore.rules +98줄 · 기존 essays·tracks·user_profile·expressions·dashboard 무변경) · isOwner(uid)=request.auth.uid==uid로 타 사용자·비로그인 전면 차단 · 허용 5경로: pbsc/{uid} · templates/{templateId} · containers/{periodKey} · containers/{periodKey}/objectives/{objectiveId}(measureType signal|metric|milestone · linkedBucketIds ≤50) · reviews/{reviewKey}(quarter Q1..Q4|FY · reflection ≤2000) · 그 외 임의 서브컬렉션 기본 deny · 원격 Firebase Rules API projects.test 66/66 PASS · typecheck 0 · build PASS · PR CI 52248867692 · merge CI 52250219731 · Deploy Firestore Rules 52250109101 success · Deploy to GitHub Pages 52250109032 success · main 커밋 402",
+          "🛡 createTrackUploadUrl 미디어 용량 20MB → 5MB(HQ PR #57 · +7/−7 · 3파일 · 12-28 14:43 KST 머지 · 280d8f9 · feat 46a322a) — TRACK_MEDIA_MAX_BYTES 20*1024*1024 → 5*1024*1024(MP3/MP4/WebM/M4A) · 자켓 2MB · .lrc 64KB 유지 · 정확히 5MB 허용 · 5MB+1B invalid-argument · 단위 테스트 40/40 PASS · 글 사진 회귀 36/36 PASS · typecheck 0 · build PASS · PR CI 52233466336 · merge CI 52233885934 · Deploy Firebase Functions 52233736824 success · Deploy to GitHub Pages 52233736729 success · main 커밋 402",
           "🧹 onTrackDeleted comments 서브컬렉션 완전 정리(HQ PR #55 · +56/−13 · 3파일 · 12-28 09:47 KST 머지 · 4dbe7eb · feat 6360ce7) — DailyMusicPlayer 트랙 삭제 시 tracks/{trackId}/comments가 고아로 남던 문제 수정 · handleTrackDeleted가 comments를 recursiveDelete로 항상 삭제(authorUid 없어도) · Storage music/{authorUid}/{trackId}/ deleteFiles({ prefix, force: true })는 authorUid 경로 검증 통과 시에만 · Promise.allSettled 병렬 독립 실행 · 하나라도 실패하면 에러 내용 포함 throw · 반환 { ok, skipped, trackId, prefix, storageDeleted, commentsDeleted } · 단위 테스트 39/39 PASS(신규 6건) · 글 사진 회귀 36/36 PASS · typecheck 0 · build PASS · PR CI 52197039600 · PR check 52197062353 · Deploy Firebase Functions 52197505349 success · Deploy to GitHub Pages 52197505423 success · dev CI 52197638710 success · Functions 10/10 ACTIVE · GEN_2 · onTrackDeleted updateTime 09:49 KST",
           "🚀 createTrackUploadUrl origin 전달 수정(HQ PR #54 · +49/−12 · 3파일 · 12-27 22:04 KST 머지 · d4cac22 · feat 4400dcd) — DailyMusicPlayer iOS Safari 업로드 Failed의 원인은 createResumableUpload({ metadata })에 origin 옵션 누락 → PUT 응답 Access-Control-Allow-Origin null · resolveAllowedCorsOrigin()로 허용 origin(githubjoshuapark.github.io · localhost · 127.0.0.1)만 createResumableUpload({ origin, metadata }) 전달 · 미허용/Origin 없음은 옵션 생략(외부 origin 반사 0) · 실서버 GCS 프로브 전 null → 후 https://githubjoshuapark.github.io · 단위 테스트 33/33 PASS(신규 5건) · 글 사진 회귀 36/36 PASS · typecheck 0 · build PASS · PR CI 52111500918 · PR check 52111568917 · Deploy Firebase Functions 52112775264 success · Deploy to GitHub Pages 52112775164 success · dev CI 52113024467 success · createTrackUploadUrl ACTIVE · GEN_2",
           "🗂 Firestore essays 복합 인덱스 2종 정의 + 라이브 READY(PR #34) — firebase/firestore.indexes.json 신규 · firebase.json firestore.indexes 등록 · 공개 목록 visibility ASC→date DESC→createdAt DESC · 내 비공개 목록 authorUid ASC→visibility ASC→date DESC→createdAt DESC · joshua-24f46 essays 인덱스 2종 READY(CICAgOjXh4EK · CICAgOjXh4EJ) · typecheck 0 · build PASS",
@@ -47,6 +49,8 @@
           "더보기 메뉴 공유 복사 & 말랑한 PWA 아이콘 4종"
         ],
         "en": [
+          "🔐 firestore.rules pbsc/{uid} owner-only rules (HQ PR #58 · +100/−1 · 3 files · 16:42 KST 12-28 merge · e1f9039 · feat eaf30d3) — adds Personal BSC Firestore rules for ThreeLinesDiary (firebase/firestore.rules +98 lines · essays, tracks, user_profile, expressions, dashboard unchanged) · isOwner(uid)=request.auth.uid==uid blocks other users and guests on every path · 5 allowed paths: pbsc/{uid} · templates/{templateId} · containers/{periodKey} · containers/{periodKey}/objectives/{objectiveId} (measureType signal|metric|milestone · linkedBucketIds ≤50) · reviews/{reviewKey} (quarter Q1..Q4|FY · reflection ≤2000) · any other subcollection denied by default · remote Firebase Rules API projects.test 66/66 PASS · typecheck 0 · build PASS · PR CI 52248867692 · merge CI 52250219731 · Deploy Firestore Rules 52250109101 success · Deploy to GitHub Pages 52250109032 success · main commit 402",
+          "🛡 createTrackUploadUrl media size 20MB → 5MB (HQ PR #57 · +7/−7 · 3 files · 14:43 KST 12-28 merge · 280d8f9 · feat 46a322a) — TRACK_MEDIA_MAX_BYTES 20*1024*1024 → 5*1024*1024 (MP3/MP4/WebM/M4A) · jacket 2MB and .lrc 64KB kept · exactly 5MB allowed · 5MB+1B invalid-argument · unit tests 40/40 PASS · essay photo regression 36/36 PASS · typecheck 0 · build PASS · PR CI 52233466336 · merge CI 52233885934 · Deploy Firebase Functions 52233736824 success · Deploy to GitHub Pages 52233736729 success · main commit 402",
           "🧹 onTrackDeleted fully cleans up the comments subcollection (HQ PR #55 · +56/−13 · 3 files · 09:47 KST 12-28 merge · 4dbe7eb · feat 6360ce7) — fixes orphaned tracks/{trackId}/comments left after a DailyMusicPlayer track delete · handleTrackDeleted always runs recursiveDelete on comments (even without authorUid) · Storage music/{authorUid}/{trackId}/ deleteFiles({ prefix, force: true }) only when authorUid passes path validation · Promise.allSettled runs both independently · throws with error details if either fails · returns { ok, skipped, trackId, prefix, storageDeleted, commentsDeleted } · unit tests 39/39 PASS (+6 new) · essay photo regression 36/36 PASS · typecheck 0 · build PASS · PR CI 52197039600 · PR check 52197062353 · Deploy Firebase Functions 52197505349 success · Deploy to GitHub Pages 52197505423 success · dev CI 52197638710 success · Functions 10/10 ACTIVE · GEN_2 · onTrackDeleted updateTime 09:49 KST",
           "🚀 createTrackUploadUrl now passes origin (HQ PR #54 · +49/−12 · 3 files · 22:04 KST 12-27 merge · d4cac22 · feat 4400dcd) — DailyMusicPlayer iOS Safari upload Failed was caused by a missing origin option in createResumableUpload({ metadata }) → PUT response Access-Control-Allow-Origin null · resolveAllowedCorsOrigin() passes only allowed origins (githubjoshuapark.github.io · localhost · 127.0.0.1) via createResumableUpload({ origin, metadata }) · disallowed or missing Origin omits the option (0 reflection of foreign origins) · live GCS probe null before → https://githubjoshuapark.github.io after · unit tests 33/33 PASS (+5 new) · essay photo regression 36/36 PASS · typecheck 0 · build PASS · PR CI 52111500918 · PR check 52111568917 · Deploy Firebase Functions 52112775264 success · Deploy to GitHub Pages 52112775164 success · dev CI 52113024467 success · createTrackUploadUrl ACTIVE · GEN_2",
           "🗂 Firestore essays composite indexes defined + live READY (PR #34) — new firebase/firestore.indexes.json · firebase.json registers firestore.indexes · public list visibility ASC → date DESC → createdAt DESC · own private list authorUid ASC → visibility ASC → date DESC → createdAt DESC · joshua-24f46 essays indexes READY (CICAgOjXh4EK · CICAgOjXh4EJ) · typecheck 0 · build PASS",
@@ -141,7 +145,7 @@
         },
         {
           "date": "12-28",
-          "count": 3
+          "count": 9
         }
       ],
       "goalProgress": {
@@ -164,8 +168,8 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-28",
-      "commitsCount": 334,
+      "updatedAt": "2026-12-29",
+      "commitsCount": 340,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -176,6 +180,9 @@
       },
       "highlights": {
         "ko": [
+          "🚀 단어 검색 리디자인 · 4단 세그먼트 · 병음 성조 무시 검색(PR #64 · +319/−81 · 6파일 · 12-28 23:32 KST 머지 · eb37001 · feat 9ba749a) — 헤더 찾아보기 → 단어 검색(browseTitle · en Word search · ja 単語検索) · 알약 카드로 돌아가기 버튼 · 단일 1px 보더 검색창 + focus --accent 링 · 4단 알약 세그먼트 [전체|English|日本語|中文](role=tablist/tab · aria-selected · ←/→/Home/End · 활성 칩 --accent 대비 최소 5.02:1) · ❤️ 좋아요(N) 토글 우측 알약 · stripDiacritics(NFD → [\\u0300-\\u036f] 제거 → NFC) · xr·xk·성조 제거 병음 인덱스(li mian→里面 · jia you/jiayou→加油 · 컵 안에→里面) · 기존 한글 초성·영어 어간·일본어·중국어 2-gram·100건 페이지네이션 유지 · i18n v20 → v21 257키×3(+4) · RTDB v21 · Playwright 40/40 PASS · typecheck 0 · build PASS · PR CI 52315590083 · merge CI 52316450164 · Deploy 52316008790 success",
+          "🔊 하단 캡슐 문장→앞면 · 예문→뒷면 + 예문 자동 스크롤(PR #63 · +43/−17 · 2파일 · 12-28 20:43 KST 머지 · 525b976 · feat 2e13b89) — #dockSentenceBtn 재생 중 재탭은 정지 · 아니면 뒷면일 때 앞면 전환 후 -e.mp3 재생 · #dockExampleBtn 재생 중 재탭은 정지 · 아니면 앞면일 때 뒷면 전환(예문 자동 스크롤) 후 -ex.mp3 재생 · 이미 뒷면이면 잘린 #exampleBox만 scrollExampleIntoView · 카드 면 유지 · i18n v20 무변경 · Playwright 35/35 PASS · typecheck 0 · build PASS · PR CI 52287640237 · merge CI 52287984738 · Deploy 52287869053 success",
+          "🎛 하단 단일 유리 알약 캡슐 바 · 앞면 듣기 완료 자동 Flip 제거(PR #62 · +336/−296 · 9파일 · 12-28 20:15 KST 머지 · 70e0b17 · feat a0b0712) — 하단 독을 한 줄 유리 캡슐(.dock-capsule 54px · radius 999px: ← · 🔊 문장 · 🔊 예문 · 배속 ×0.7|×1|×1.2 · →)로 교체 · setPlaybackSpeed로 재생 중 playbackRate 즉시 반영 · 앞면 듣기 완료 450ms 자동 Flip 제거 · 5회 알아요 토스트·팡파레·축포 유지 · 6조합 EN/JP/CH×라이트/다크 AA 대비 최소 4.95:1 · i18n v19 → v20 253키×3(+2) · RTDB v20 · Playwright 92/92 PASS · typecheck 0 · build PASS · PR CI 52282812217 · merge CI 52283579381 · Deploy 52283443443 success",
           "고전 3:16 말씀 표현 6개 확장 — In our midst · Make yourself at home(EN 168~169) · 宿る · 居心地がいい(JA 317~318) · 住在 · 里面(ZH 55~56) · 총 543표현(EN 169·JA 318·ZH 56) · 신경망 MP3 1,086개 · Firestore·Storage 동기화 · 자동 스탬프 SW",
           "💗 카드 ♥ 좌하단 · ✓ 우하단 통일 + 진행 막대 전체 폭(PR #61 · +137/−106 · 6파일 · 12-27 17:57 KST 머지) — 우상단 .card-top-actions 제거 → 앞·뒷면 .card-bottom-actions(#cardBottomActionsFront/#cardBottomActionsBack · left/right 14px · bottom 36px · 26×26)로 이동 · ♥(좋아요)는 ← 뒤로 바로 위 · ✓(암송)는 SEEN·출처 바로 위 · 같은 줄 top 549.61px · no-flip + stopPropagation 유지(버튼 탭 플립 0 · 빈 띠는 카드 뒤집기) · .card-progress 전체 폭 328.23px == .card-top-header · 트랙 240.17px · .face-front padding 40px 22px 68px · .face-back padding-bottom 68px(#backScroll bottom 543.61px · 액션 줄 위 6px) · 라이트 활성 ♥ #dc2626(비텍스트 대비 3.63~6.85:1) · 데이터·MP3·i18n v19 251키 무변경 · 로컬 Playwright 198/198 PASS · typecheck 0 · build PASS · PR CI 52081834013 · PR check 52081910756 · Deploy 52084639050 success · 라이브 100/100 PASS · SW daily-express-sw-20261227-085751-dfa0533 · main 커밋 333",
           "🎨 EN·JP·CH 3단 캡슐 탭 · 하단 독 4버튼 · 언어별 동적 컬러 테마(PR #60 · +676/−254 · 11파일 · 12-27 15:03 KST 머지) — 상단 #brandLabel을 [ EN 167 | JP 316 | CH 54 ] 세그먼트 탭(#deckTab-en/ja/zh · role=tablist · aria-selected · 80ms 즉시 전환)으로 · 하단 독 trackToggle 제거 → [ < ] [ 뜻 보기/다음 ] [ 🔊 ] [ > ] 4버튼(42px 1fr 50px 42px · 주 버튼 200px) · html[data-deck]별 동적 테마 EN 에메랄드 틸(#0F766E · 다크 #2DD4BF) · JP 사쿠라 로즈(#BE123C · 다크 #FB7185) · CH 앰버/테라코타(#B45309 · 다크 #FBBF24) 라이트/다크 토큰 · 미학습/본 것/암송 상태 폰트 컬러 자동 연동(최소 AA 4.76:1) · index.html 첫 페인트 data-deck 선반영 · 데이터·MP3·i18n v19 무변경 · 로컬 481/481 PASS · 라이브 481/481 PASS · PR CI 52065533265 · PR check 52065617454 · Deploy 52066371451 failure(Pages 타임아웃) → 재실행 52078776122 success",
@@ -243,6 +250,9 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "🚀 Word search redesign · 4-tab segment · tone-free pinyin search (PR #64 · +319/−81 · 6 files · 23:32 KST 12-28 merge · eb37001 · feat 9ba749a) — header 찾아보기 → 단어 검색 (browseTitle · en Word search · ja 単語検索) · pill 카드로 돌아가기 button · single 1px border search field + focus --accent ring · 4-tab pill segment [전체|English|日本語|中文] (role=tablist/tab · aria-selected · ←/→/Home/End · active chip --accent contrast min 5.02:1) · ❤️ 좋아요(N) toggle as a compact pill on the right · stripDiacritics (NFD → strip [\\u0300-\\u036f] → NFC) · xr·xk·tone-free pinyin index (li mian→里面 · jia you/jiayou→加油 · 컵 안에→里面) · existing Korean initial, English stem, Japanese, Chinese 2-gram and 100-item paging kept · i18n v20 → v21 257 keys × 3 (+4) · RTDB v21 · Playwright 40/40 PASS · typecheck 0 · build PASS · PR CI 52315590083 · merge CI 52316450164 · Deploy 52316008790 success",
+          "🔊 Dock capsule sentence→front · example→back + example auto scroll (PR #63 · +43/−17 · 2 files · 20:43 KST 12-28 merge · 525b976 · feat 2e13b89) — #dockSentenceBtn tap while playing stops · otherwise flips a back card to front then plays -e.mp3 · #dockExampleBtn tap while playing stops · otherwise flips a front card to back (example auto scroll) then plays -ex.mp3 · when already on the back it only calls scrollExampleIntoView when #exampleBox is clipped · card face kept on stop · i18n v20 unchanged · Playwright 35/35 PASS · typecheck 0 · build PASS · PR CI 52287640237 · merge CI 52287984738 · Deploy 52287869053 success",
+          "🎛 Single glass pill capsule dock · front listen auto Flip removed (PR #62 · +336/−296 · 9 files · 20:15 KST 12-28 merge · 70e0b17 · feat a0b0712) — bottom dock replaced with a one-line glass capsule (.dock-capsule 54px · radius 999px: ← · 🔊 문장 · 🔊 예문 · speed ×0.7|×1|×1.2 · →) · setPlaybackSpeed applies playbackRate instantly while playing · removes the 450ms auto Flip after front listen complete · 5-time 알아요 toast, fanfare and confetti kept · 6 combos EN/JP/CH × light/dark AA contrast min 4.95:1 · i18n v19 → v20 253 keys × 3 (+2) · RTDB v20 · Playwright 92/92 PASS · typecheck 0 · build PASS · PR CI 52282812217 · merge CI 52283579381 · Deploy 52283443443 success",
           "1 Corinthians 3:16 expressions +6 — In our midst · Make yourself at home (EN 168–169) · 宿る · 居心地がいい (JA 317–318) · 住在 · 里面 (ZH 55–56) · 543 total (EN 169·JA 318·ZH 56) · 1,086 neural MP3s · Firestore & Storage sync · auto-stamped SW",
           "💗 Card ♥ bottom-left · ✓ bottom-right + full-width progress bars (PR #61 · +137/−106 · 6 files · 17:57 KST 12-27 merge) — removed top-right .card-top-actions → moved into .card-bottom-actions on both faces (#cardBottomActionsFront/#cardBottomActionsBack · left/right 14px · bottom 36px · 26×26) · ♥ (like) right above ← 뒤로 · ✓ (memorized) right above SEEN/source · same row top 549.61px · keeps no-flip + stopPropagation (button tap never flips · strip between buttons flips) · .card-progress full width 328.23px == .card-top-header · track 240.17px · .face-front padding 40px 22px 68px · .face-back padding-bottom 68px (#backScroll bottom 543.61px, 6px above actions row) · light active ♥ #dc2626 (non-text contrast 3.63–6.85:1) · data/MP3/i18n v19 251 keys unchanged · local Playwright 198/198 PASS · typecheck 0 · build PASS · PR CI 52081834013 · PR check 52081910756 · Deploy 52084639050 success · live 100/100 PASS · SW daily-express-sw-20261227-085751-dfa0533 · main commit 333",
           "🎨 EN·JP·CH 3-way capsule tabs · 4-button dock · per-language dynamic theme (PR #60 · +676/−254 · 11 files · 15:03 KST 12-27 merge) — top #brandLabel becomes [ EN 167 | JP 316 | CH 54 ] segment tabs (#deckTab-en/ja/zh · role=tablist · aria-selected · 80ms switch) · dock trackToggle removed → [ < ] [ meaning/next ] [ 🔊 ] [ > ] 4 buttons (42px 1fr 50px 42px · primary 200px) · html[data-deck] dynamic theme: EN emerald teal (#0F766E · dark #2DD4BF), JP sakura rose (#BE123C · dark #FB7185), CH amber/terracotta (#B45309 · dark #FBBF24) light/dark tokens · unseen/seen/known status font colours linked (min AA 4.76:1) · index.html pre-paint data-deck · data/MP3/i18n v19 unchanged · local 481/481 PASS · live 481/481 PASS · PR CI 52065533265 · PR check 52065617454 · Deploy 52066371451 failure (Pages timeout) → rerun 52078776122 success",
@@ -312,10 +322,12 @@
       },
       "nextUpgrades": {
         "ko": [
-          "중국어(🇨🇳) 덱 및 병음(Pinyin) 확장 · ZH 신경망 음성"
+          "핵심 표현 1,000개 목표 · ZH 표현·신경망 음성 확장",
+          "단어 검색 결과에서 좋아요·학습 연결 강화"
         ],
         "en": [
-          "Chinese (🇨🇳) deck & Pinyin expansion with ZH neural audio"
+          "1,000 expressions goal · ZH deck & neural audio expansion",
+          "Word search to likes/study link polish"
         ]
       },
       "lastUpdated": "2026-12-28",
@@ -386,7 +398,7 @@
         },
         {
           "date": "12-28",
-          "count": 1
+          "count": 7
         }
       ],
       "goalProgress": {
@@ -409,18 +421,22 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-10",
-      "updatedAt": "2026-12-24",
-      "commitsCount": 27,
+      "updatedAt": "2026-12-29",
+      "commitsCount": 35,
       "title": {
         "ko": "Joshua Run",
         "en": "Joshua Run"
       },
       "summary": {
-        "ko": "5레벨 주기 2D↔3D Z축 레이싱 · 낮·밤·사막·겨울 · 비·우박·눈 날씨",
-        "en": "5-Level 2D↔3D Z-Run · 4 Biomes · Rain/Hail/Snow"
+        "ko": "Three.js WebGL 3D 12/12 · 5레벨 Z런 · 4환경 · 2D 자동 폴백",
+        "en": "Three.js WebGL 3D 12/12 · 5-Level Z-Run · 4 Biomes · 2D"
       },
       "highlights": {
         "ko": [
+          "🏆 Phase 4 12/12 피날레 — 속도 연동 모션 블러 · 시네마틱 컬러 그레이드(PR #5 · +394/−23 · 3파일 · 12-29 00:56 KST 머지 · 7dd93c1 · feat a60e679) — JR_GL_VERSION phase4-1.0 · 오프스크린 WebGLRenderTarget(HalfFloat HDR · 최장변 ≤2560 · dpr 캡 2) + 풀스크린 쿼드 통합 후처리 · ⑪ 방사형 모션 블러 7-tap(중앙 안전 반경 0.185 얼굴 보호 · speed 240→470 px/s · boostTimer·터보·점프 연동 [0.002,0.028] · 부스트 스피드라인 림 비녜트) · ⑫ ACES Filmic + S-커브 + 채도 + 환경별 틴트(winter/desert/night/day 비녜트 0.20/0.24/0.30/0.16) · 실패 시 직접 렌더 폴백 · Phase 1~3·2D 폴백 100% 보존 · Playwright 94/94 PASS · pages build 52331114949 success · main 커밋 35",
+          "✨ Phase 3 — 도로 평면 반사 · 환경별 3D 파티클 · 볼류메트릭 라이트(PR #4 · +769/−16 · 3파일 · 12-28 23:54 KST 머지 · 2acafc9 · feat 8cdc3f9) — phase3-1.0 · ⑦ 도로 평면 반사(mirrorCamera + WebGLRenderTarget 256² · 2프레임마다 · Fresnel + roughness 얼음 마스크 · 환경별 0.48/0.36/0.12/0.055) · ⑨ 환경별 3D 파티클(THREE.Points 풀 320 · snow 300 · desert 280 · night 240 · day 220) + 발밑 스플래시 48풀(달리기 3 · 착지 12 버스트) · ⑩ 볼류메트릭 빛줄기 6 + 가로등 후광 콘 3 · Playwright 72/72 PASS · pages build 52319968171 success · main 커밋 35",
+          "🌟 Phase 2 — 큐트 비닐 토이 3D 리모델링 · AO · HDRI · 소프트 섀도우 · 눈 SSS(PR #3 · +1187/−382 · 3파일 · 12-28 22:46 KST 머지 · b2f486f · feat 14cdfe3) — phase2-1.0 · 러너 둥근 헤드·유리 돔·비니 방울·머플러·캡슐 팔·다리·스니커즈 · 코인·별·파워업 6종 익스트루드 토이 · 소나무·바위·가로등·선인장·장애물 9종 라운딩 · ④ AO 접지 원반(러너·풀 102·프롭 80) · ⑤ PMREM HDRI 512×256 절차 환경맵 4환경 · ⑥ PCFSoftShadowMap 1024² 소프트 섀도우 · ⑧ 눈 SSS onBeforeCompile · 플레이 중 createElement 0건 · Playwright 50/50 PASS · pages build 52307972851 success · main 커밋 35",
+          "🏗 Phase 1 — Three.js WebGL 코어 · PBR 절차 텍스처 · 자동 2D 폴백(PR #2 · +1973/−17 · 10파일 · 12-28 21:49 KST 머지 · 98d1888 · feat 85f119a) — Three.js r185.0 로컬 내장(js/vendor 3파일 752,023 B · CDN 0 · importmap) · js/jr-zrun-three.js window.JoshuaRunGL 어댑터 · ① Procedural noise(도로 256²·지형 128²·디테일 노멀 128² × 4환경) · ② Normal maps(fBM 높이 + 3레인 바퀴 자국 → 3×3 Sobel) · ③ Roughness map(얼음 0.08~0.20 · 눈 0.72~0.92 · 자국·도로 0.85~0.96) · WebGL 실패·contextlost 시 Canvas 2D 자동 폴백 · ?view=z3d 미리보기 · 클래식 6모듈·2D 회귀 0 · Playwright 33/33 PASS · pages build 52298397240 success · main 커밋 35",
           "HTML/CSS/JS 계층화 분리(PR #1) — index.html 8,315줄 → 마크업 360줄 + css/joshua-run.css(2,805줄) + js/jr-*.js 6모듈(config-i18n·audio·dom-ui·zrun-weather·engine·boot) · 로드 순서 고정 · 전역 스코프 공유 · 라이브 390×844 PASS · 풀 322노드·플레이 중 createElement 0건",
           "로컬 에이전트 표준화 — AGENTS.md·CLAUDE.md·.agents/rules(디자인·배포)·.agents/skills(390×844 검증·튜닝·풀링)",
           "레벨 5주기 2D↔3D 시점 전환 · Lv6/16/26 3D Z-RUN · Lv11/21 2D SIDE-RUN · 🌀 VIEW SHIFT 배너+0.6초 줌·페이드 · 1.5초 무적",
@@ -448,6 +464,10 @@
           "오른손 엄지 점프 버튼 & iOS Safari 모션·오디오 잠금 우회"
         ],
         "en": [
+          "🏆 Phase 4 12/12 finale — speed-linked motion blur · cinematic color grade (PR #5 · +394/−23 · 3 files · 00:56 KST 12-29 merge · 7dd93c1 · feat a60e679) — JR_GL_VERSION phase4-1.0 · offscreen WebGLRenderTarget (HalfFloat HDR · longest side ≤2560 · dpr cap 2) + fullscreen quad post-process · ⑪ 7-tap radial motion blur (safe radius 0.185 protects the face · speed 240→470 px/s · boostTimer, turbo and jump linked [0.002,0.028] · boost speedline rim vignette) · ⑫ ACES Filmic + S-curve + saturation + per-environment tint (winter/desert/night/day vignette 0.20/0.24/0.30/0.16) · direct render fallback on failure · Phase 1~3 and 2D fallback 100% kept · Playwright 94/94 PASS · pages build 52331114949 success · main commit 35",
+          "✨ Phase 3 — planar road reflection · per-environment 3D particles · volumetric light (PR #4 · +769/−16 · 3 files · 23:54 KST 12-28 merge · 2acafc9 · feat 8cdc3f9) — phase3-1.0 · ⑦ planar road reflection (mirrorCamera + WebGLRenderTarget 256² · every 2 frames · Fresnel + roughness ice mask · per-env 0.48/0.36/0.12/0.055) · ⑨ per-env 3D particles (THREE.Points pool 320 · snow 300 · desert 280 · night 240 · day 220) + foot splash pool 48 (3 while running · 12 on landing) · ⑩ 6 volumetric light shafts + 3 lamp halo cones · Playwright 72/72 PASS · pages build 52319968171 success · main commit 35",
+          "🌟 Phase 2 — cute vinyl-toy 3D remodelling · AO · HDRI · soft shadow · snow SSS (PR #3 · +1187/−382 · 3 files · 22:46 KST 12-28 merge · b2f486f · feat 14cdfe3) — phase2-1.0 · runner round head, glass dome, beanie pom-pom, muffler, capsule limbs and sneakers · extruded toy coin, star and 6 power-ups · rounded pines, rocks, lamps, cactus and 9 obstacles · ④ AO contact discs (runner, pool 102, props 80) · ⑤ PMREM HDRI 512×256 procedural env map for 4 envs · ⑥ PCFSoftShadowMap 1024² soft shadow · ⑧ snow SSS via onBeforeCompile · 0 createElement calls during play · Playwright 50/50 PASS · pages build 52307972851 success · main commit 35",
+          "🏗 Phase 1 — Three.js WebGL core · procedural PBR textures · automatic 2D fallback (PR #2 · +1973/−17 · 10 files · 21:49 KST 12-28 merge · 98d1888 · feat 85f119a) — Three.js r185.0 vendored locally (3 files in js/vendor 752,023 B · 0 CDN · importmap) · js/jr-zrun-three.js window.JoshuaRunGL adapter · ① procedural noise (road 256², terrain 128², detail normal 128² × 4 envs) · ② normal maps (fBM height + 3-lane tire tracks → 3×3 Sobel) · ③ roughness map (ice 0.08~0.20 · snow 0.72~0.92 · tracks/road 0.85~0.96) · auto Canvas 2D fallback on WebGL failure or contextlost · ?view=z3d preview · classic 6 modules and 2D regressions 0 · Playwright 33/33 PASS · pages build 52298397240 success · main commit 35",
           "HTML/CSS/JS split (PR #1) — index.html 8,315 lines → 360-line markup + css/joshua-run.css (2,805) + 6 js/jr-*.js modules (config-i18n, audio, dom-ui, zrun-weather, engine, boot) · fixed load order · shared global scope · live 390×844 PASS · 322-node pool, zero createElement in play",
           "Local-agent standardization — AGENTS.md, CLAUDE.md, .agents/rules (design, deploy) & .agents/skills (390×844 verify, tuning, pooling)",
           "5-level 2D↔3D view shift · Lv6/16/26 3D Z-RUN · Lv11/21 2D SIDE-RUN · 🌀 VIEW SHIFT banner + 0.6s zoom/fade · 1.5s invulnerability",
@@ -477,10 +497,10 @@
       },
       "nextUpgrades": {
         "ko": [
-          "Z런 보스 질주 · 환경별 전용 장애물·아이템"
+          "실기기 WebGL 성능·발열 점검 · 환경별 스킨·보스 확장"
         ],
         "en": [
-          "Z-Run boss sprint · biome-specific obstacles & items"
+          "Real-device WebGL performance/heat check · biome skins & boss expansion"
         ]
       },
       "tags": [
@@ -491,7 +511,10 @@
         "3.0",
         "Zombie",
         "4.0",
-        "Z-Run"
+        "Z-Run",
+        "Three.js",
+        "WebGL",
+        "PBR"
       ],
       "commitSeries": [
         {
@@ -541,21 +564,29 @@
         {
           "date": "12-24",
           "count": 0
+        },
+        {
+          "date": "12-28",
+          "count": 6
+        },
+        {
+          "date": "12-29",
+          "count": 2
         }
       ],
       "goalProgress": {
         "label": {
-          "ko": "모바일 러너 완성도",
-          "en": "Mobile Runner Polish"
+          "ko": "Three.js 3D 리마스터 12/12",
+          "en": "Three.js 3D Remaster 12/12"
         },
-        "current": 20,
-        "target": 20,
+        "current": 12,
+        "target": 12,
         "unit": {
           "ko": "항목",
           "en": "items"
         }
       },
-      "lastUpdated": "2026-12-24"
+      "lastUpdated": "2026-12-29"
     },
     {
       "id": "daily-bible-touch-60",
@@ -697,18 +728,23 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-18",
-      "updatedAt": "2026-12-26",
-      "commitsCount": 339,
+      "updatedAt": "2026-12-29",
+      "commitsCount": 349,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
       },
       "summary": {
-        "ko": "React 19 + Vite 6 · 세 줄 일기 · 긴 글 · 타임시트 · 버킷리스트",
-        "en": "React 19 + Vite 6 · diary · blog · timesheet · bucket"
+        "ko": "React 19 + Vite 6 · 일기 · 타임시트 · 버킷 · Personal BSC",
+        "en": "React 19 + Vite 6 · diary · timesheet · bucket · PBSC"
       },
       "highlights": {
         "ko": [
+          "🧩 범용 스티커 엔진 · PBSC 스티커 발행 UI · 타임시트 연동(PR #91 · +1419/−20 · 17파일 · 12-29 00:56 KST 머지 · e2d2092 · feat 25f460f) — 신규 src/types/sticker.ts(StickerDefinition → StickerRef → StickerEvent · Trigger slot_done · CapWindow day|week|none) · src/lib/stickerEngine.ts 순수 computeStickerRollups(완료 슬롯만 인정 · 하루/주 상한 · 초과분 cappedEvents) · src/lib/bscStickerSync.ts 활성 스티커 목록·타임시트 롤업 → PBSC 목표 currentValue 동기화 · PBSC 목표 모달 스티커 발행(이모지 중립 10종 프리셋 · 라벨 · 1회 인정 값 · 상한) · 목표 카드 배지·미니 진행 바 · 타임시트 EmojiPalette 🧭 목표 스티커 줄 · 기표 완료 시 자동 동기화 · 본문에서 이모지가 사라지면 참조 자동 제거 · firestore.rules 변경 0 · i18n v51 → v52 856키×3(+15) · Node 단위 17/17 PASS · Playwright 68/68 PASS · typecheck 0 · build PASS · PR CI 52326771985 · merge CI 52331392399 · Deploy 52331171571 success · main 커밋 349",
+          "🧭 Personal BSC 독립 UI /bsc.html · 분기 점검 · pbsc 동기화(PR #90 · +3396/−22 · 15파일 · 12-28 17:27 KST 머지 · 2f7f00e · feat 83eecff) — public/bsc.html(?view=bsc 리다이렉트) · React.lazy BscView · 더보기 🧭 Personal BSC · 로그인 가드 AuthModal(forced · reason bsc) · 연도 컨테이너(내장 프리셋 balanced-4·simple-3·blank) · 관점 카드·목표 모달(신호등/수치/마일스톤 · 버킷리스트 연결) · Q1~Q4·FY 분기 신호등 🟢🟡🔴 · 수치 목표 현재 값 · 회고 ≤2000자 · 모든 CRUD 로컬 tld_bsc_v1 먼저 → Firestore pbsc/{uid} push · 동기화 칩 정직 표시 · 라이트/다크 대비 20개 지점 4.5:1+ · i18n v50 → v51 841키×3(+113) · RTDB v51 · Playwright 93/93 PASS · typecheck 0 · build PASS · PR CI 52254149588 · merge CI 52256912225 · Deploy 52256761756 success · main 커밋 349",
+          "🧭 Personal BSC 기반 계층 · Template → Container → Instance(PR #89 · +2279/−0 · 4파일 · 12-28 16:39 KST 머지 · 3ae544d · feat d3ab447) — 신규 src/types/bsc.ts(중립 타입·가드·정규화 · periodKey YYYY · reviewKey YYYY-Q1..Q4|FY · linkedBucketIds ≤50) · src/lib/bscTemplates.ts 중립 내장 프리셋 3종(balanced-4 · simple-3 · blank) · src/lib/bscStore.ts IndexedDB tld_bsc_v1 + localStorage 폴백 · 컨테이너 삭제 시 objectives·reviews 한 트랜잭션 연쇄 삭제 · 버킷 삭제 시 공유 링크 정리 · 개인 수치·사연 0건 · i18n 무변경 v50 728키 · Node 단위 39/39 PASS · typecheck 0 · build PASS · PR CI 52249350682 · merge CI 52250231081 · Deploy 52249739123 success · main 커밋 349",
+          "📌 과거 날짜 우선순위 배너 확장 · 세 줄 작성 시인성(PR #88 · +79/−48 · 5파일 · 12-28 15:22 KST 머지 · b7f16ca · feat 4d8343b) — 상단 배너 기준 날짜 today → activeDateKey 확장 · 과거 날짜에도 빈칸 배너·NewGoalModal 1탭 · applyYesterdayStatus 전수 수정(과거 날짜 이월·회수·등급은 그 날 3번째 줄에만 · 오늘 오염 0) · 과거 빈 textarea placeholder(여기에 적어 보세요) · .glass.is-past 밑줄·제목 대비 강화 · focus-within 액센트 틴트 · i18n v49 → v50 728키×3(+1) · RTDB v50 · Playwright 51/51 PASS · typecheck 0 · build PASS · PR CI 52237428107 · merge CI 52238906709 · Deploy 52238822725 success",
+          "📌 오늘의 우선순위 빈칸 배너 · NewGoalModal 1탭 연결 · 완료 취소선 제거(PR #87 · +106/−40 · 5파일 · 12-28 14:42 KST 머지 · 8053d7e · feat db28d9c) — 오늘 카드 사명선언문 아래 #priorityChip.is-empty 점선 배너(＋ 오늘 우선순위 입력) · 탭 시 #priorityMenu 없이 NewGoalModal 즉시 열림 · 저장은 j|오늘|goalOverride · ✓ 완료는 취소선 대신 Bold 700 + 라이트 #047857 / 다크 #6ee7b7 · × 취소 취소선 유지 · 어제 3번째 줄·override 메뉴 보존 · i18n v48 → v49 727키×3(+2) · RTDB v49 · Playwright 70/70 PASS · typecheck 0 · build PASS · PR CI 52233262904 · merge CI 52233893321 · Deploy 52233701361 success",
           "🎉 타임시트 기표 5종·우선순위 4종 1탭 순환 토스트 + ✓ 완료 팡파레 (PR #86 · +112/−8 · 4파일 · 12-26 00:07 KST 머지) — TimesheetView useApp() showToast · celebrateGoalComplete() 재사용(DiaryView 오늘의 우선순위 같은 톤) · applyStatus(hour) 기표 5종 1탭 순환(planned → in_progress → done → forwarded → canceled → planned)마다 하단 토스트(done 새 전환만 팡파레 + success 3200ms timesheetToastStatusDone · in_progress·forwarded·planned info · canceled error) · applyPriority(hour) 우선순위 4상태 1탭 순환(null → A → B → C → null)마다 timesheetToastPriority*(A success · B·C·해제 info) · 시각 라벨 String(hour).padStart(2, 0)(08시/08:00) · 저장(낙관적 커밋+직렬 큐) 기존 그대로 · 공용 Toast·celebrateGoalComplete() 무수정 재사용(새 토스트/효과음 파일 0) · i18n v48 ko/en/ja 각 725키(+9 · placeholder {{hour}} · RTDB PUT/GET HTTP 200 87,545 bytes) · Playwright 390×844 97/97 PASS · typecheck 0 · build PASS · PR CI 51804178469 · Deploy 51804564342 · dev CI 51804702844 success · SW tld-20261225-150815-d6fe1f5 · main 커밋 339",
           "📷 Lexical 커서 위치 사진 삽입 · 툴바 📷 · FireflyCursor 4액션 (PR #85 · +774/−132 · 6파일 · 12-25 23:45 KST 머지) — lexicalCursor.ts 신설(LexicalSavedCursor anchor/focus PointCaret + plainOffset · $captureSavedCursor · $selectionFromSavedCursor · $insertRawAtSelection: $insertNodeToNearestRoot가 커서 문단을 분할해 정확히 그 자리에 삽입 · $plainOffsetOfPoint·$pointFromPlainOffset·$validCursorPoint) · CursorTrackerPlugin(registerUpdateListener·selectionchange·blur) · insertAtSavedCursor(text)·getSavedCursor()·captureCursor()·openEmojiPalette(anchor?) · LexicalToolbar full 모드 📷 버튼(data-testid toolbar-photo · aria photoAddAria · B·I·H·”·•·📷·😊·✨ | ↶·↷ 10버튼 한 줄 · compact 6버튼 그대로) · WriteView 공용 FireflyCursor plain·Lexical(full) 한 인스턴스(FireflyCursor.tsx·firefly-cursor.css 무수정 · 라이트 Red 44px·다크 Yellow 48px) · 메뉴 4액션(📷 사진 · ✨ 이모지 꾸미기 · 😊 이모지 삽입 · 💾 발행하기/수정 저장 = quickSave) · quickSave: 새 글 createEssay 후 이동 없이 수정 모드 전환(리마운트 0·커서 유지) · 수정 모드 updateEssay 후 local://pN → storage://{path} 토큰 치환 · pendingImages→keptImages · 초안 삭제 · writeSavedEditToast · i18n 변경 0(v47 716키 유지) · Playwright 390×844/360×844 53/53 PASS · typecheck 0 · build PASS(메인 번들 Lexical 유입 0 · lazy 328,534 B) · PR CI 51800207199 · Deploy 51801874627 · dev CI 51802230239 success · SW tld-20261225-144612-6ee93cb · main 커밋 339",
           "🌐 Export·회고·PNG 공유카드·essayStore 전면 i18n (PR #84 · +1601/−333 · 17파일 · 12-25 23:01 KST 머지) — cardI18n.ts 신규(makeTranslate(lang,t)·fallbackTranslate·normalizeLang·monthName ko 12월·en Dec/December·ja 12月) · ExportSheet 제목/aria·빈 상태·6버튼(전체 텍스트 복사·.txt·.json 백업·내일 캘린더)·ICS 제목/메모·PRODID 언어(//EN·//JA)·미리보기 외 N줄 · AnnualReviewSheet 연도·이전/다음 해 aria·비교 4지표·12개월 차트·카드·공유/저장·토스트 · MonthlyReviewSheet 제목(✨ {{ym}} 회고 카드)·aria·alt·공유/저장 · reviewCard.ts renderMonthlyCard/renderAnnualCard가 {lang,t}로 캔버스 문구·파일명·공유 상태 다국어(monthly_filename three-lines-diary_monthly-review_2026-12.png) · shareCard.js ShareCard.init({lang,t}) 옵션·시트 DOM/aria·배경 바·토스트·카드 문구·공유 텍스트·파일명·언어 전환 재라벨/재렌더 · blogShareCard.js BlogShareCard.init(root,{lang,t}) · essayStore.ts codeErr(i18nKey, i18nVars) 21키(essayErr*) + essayErrorText(err, t, fallback) · WriteView·BlogView 적용 · 사전 v46→v47 ko/en/ja 각 716키(+157키 · en/ja 한글 잔존 0 · RTDB PUT/GET HTTP 200 85,933 bytes) · 가시 한글 잔여 0건 · Playwright 390×844 251/251 PASS(PNG 1080×1350) · typecheck 0 · build PASS · PR CI 51795461961 · Deploy 51796462405 · dev CI 51796617553 success · SW tld-20261225-140230-372fd33 · main 커밋 339",
@@ -787,6 +823,11 @@
           "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle"
         ],
         "en": [
+          "🧩 Generic sticker engine · PBSC sticker issue UI · timesheet link (PR #91 · +1419/−20 · 17 files · 00:56 KST 12-29 merge · e2d2092 · feat 25f460f) — new src/types/sticker.ts (StickerDefinition → StickerRef → StickerEvent · trigger slot_done · capWindow day|week|none) · src/lib/stickerEngine.ts pure computeStickerRollups (completed slots only · per-day/week caps · overflow cappedEvents) · src/lib/bscStickerSync.ts active stickers and timesheet rollups sync to PBSC objective currentValue · PBSC objective modal sticker issue (10 neutral emoji presets · label · per-hit value · cap) · objective card badge and mini progress bar · timesheet EmojiPalette 🧭 goal sticker row · auto sync on done mark · refs pruned when emoji disappears from text · 0 firestore.rules changes · i18n v51 → v52 856 keys × 3 (+15) · Node unit 17/17 PASS · Playwright 68/68 PASS · typecheck 0 · build PASS · PR CI 52326771985 · merge CI 52331392399 · Deploy 52331171571 success · main commit 349",
+          "🧭 Personal BSC standalone UI /bsc.html · quarterly review · pbsc sync (PR #90 · +3396/−22 · 15 files · 17:27 KST 12-28 merge · 2f7f00e · feat 83eecff) — public/bsc.html (redirects to ?view=bsc) · React.lazy BscView · More sheet 🧭 Personal BSC · login guard AuthModal (forced · reason bsc) · year container (built-in presets balanced-4·simple-3·blank) · perspective cards and objective modal (signal/metric/milestone · bucket links) · Q1~Q4·FY signals 🟢🟡🔴 · metric current value · reflection ≤2000 chars · every CRUD local tld_bsc_v1 first → Firestore pbsc/{uid} push · honest sync chip · light/dark contrast 20 points ≥4.5:1 · i18n v50 → v51 841 keys × 3 (+113) · RTDB v51 · Playwright 93/93 PASS · typecheck 0 · build PASS · PR CI 52254149588 · merge CI 52256912225 · Deploy 52256761756 success · main commit 349",
+          "🧭 Personal BSC foundation · Template → Container → Instance (PR #89 · +2279/−0 · 4 files · 16:39 KST 12-28 merge · 3ae544d · feat d3ab447) — new src/types/bsc.ts (neutral types, guards, normalizers · periodKey YYYY · reviewKey YYYY-Q1..Q4|FY · linkedBucketIds ≤50) · src/lib/bscTemplates.ts 3 neutral built-in presets (balanced-4 · simple-3 · blank) · src/lib/bscStore.ts IndexedDB tld_bsc_v1 + localStorage fallback · deleting a container removes objectives and reviews in one transaction · shared bucket links cleaned on bucket delete · 0 personal figures/stories · i18n unchanged v50 728 keys · Node unit 39/39 PASS · typecheck 0 · build PASS · PR CI 52249350682 · merge CI 52250231081 · Deploy 52249739123 success · main commit 349",
+          "📌 Past-date priority banner expanded · writing visibility (PR #88 · +79/−48 · 5 files · 15:22 KST 12-28 merge · b7f16ca · feat 4d8343b) — banner date basis today → activeDateKey · past dates get the empty banner and NewGoalModal one-tap too · applyYesterdayStatus fixed throughout (carry, recall and rank for a past date touch only that day's third line · 0 leaks to today) · past empty textarea placeholder · stronger .glass.is-past underline and title contrast · focus-within accent tint · i18n v49 → v50 728 keys × 3 (+1) · RTDB v50 · Playwright 51/51 PASS · typecheck 0 · build PASS · PR CI 52237428107 · merge CI 52238906709 · Deploy 52238822725 success",
+          "📌 Today priority empty banner · one-tap NewGoalModal · done strike removed (PR #87 · +106/−40 · 5 files · 14:42 KST 12-28 merge · 8053d7e · feat db28d9c) — dashed #priorityChip.is-empty banner (＋ 오늘 우선순위 입력) under the mission line on today's card · tap opens NewGoalModal directly without #priorityMenu · saves to j|today|goalOverride · ✓ done uses Bold 700 + light #047857 / dark #6ee7b7 instead of strikethrough · × cancel keeps its strike · yesterday's third line and override menu kept · i18n v48 → v49 727 keys × 3 (+2) · RTDB v49 · Playwright 70/70 PASS · typecheck 0 · build PASS · PR CI 52233262904 · merge CI 52233893321 · Deploy 52233701361 success",
           "🎉 Timesheet 1-tap status · priority toast + ✓ done fanfare (PR #86 · +112/−8 · 4 files · merged 00:07 KST 12-26) — TimesheetView uses showToast from useApp() and reuses celebrateGoalComplete() (same tone as DiaryView priority) · applyStatus(hour) cycles 5 statuses on 1 tap (planned → in_progress → done → forwarded → canceled → planned) with a bottom toast per step (only a fresh done triggers the fanfare + success 3200ms timesheetToastStatusDone · in_progress, forwarded, planned info · canceled error) · applyPriority(hour) cycles 4 priority states (null → A → B → C → null) with timesheetToastPriority* (A success · B, C, clear info) · hour label String(hour).padStart(2, 0) (08시/08:00) · saving (optimistic commit + serial queue) unchanged · shared Toast and celebrateGoalComplete() reused untouched (0 new toast/sound files) · i18n v48 ko/en/ja 725 keys each (+9 · placeholder {{hour}} · RTDB PUT/GET HTTP 200 87,545 bytes) · Playwright 390×844 97/97 PASS · typecheck 0 · build PASS · PR CI 51804178469 · Deploy 51804564342 · dev CI 51804702844 success · SW tld-20261225-150815-d6fe1f5 · main commit 339",
           "📷 Insert photo at cursor in Lexical · 📷 toolbar · FireflyCursor 4 actions (PR #85 · +774/−132 · 6 files · merged 23:45 KST 12-25) — new lexicalCursor.ts (LexicalSavedCursor anchor/focus PointCaret + plainOffset · $captureSavedCursor · $selectionFromSavedCursor · $insertRawAtSelection: $insertNodeToNearestRoot splits the cursor paragraph and inserts exactly there · $plainOffsetOfPoint, $pointFromPlainOffset, $validCursorPoint) · CursorTrackerPlugin (registerUpdateListener, selectionchange, blur) · insertAtSavedCursor(text), getSavedCursor(), captureCursor(), openEmojiPalette(anchor?) · LexicalToolbar full mode 📷 button (data-testid toolbar-photo · aria photoAddAria · B·I·H·”·•·📷·😊·✨ | ↶·↷ 10 buttons in one row · compact 6 buttons unchanged) · WriteView mounts one shared FireflyCursor for plain and Lexical full (FireflyCursor.tsx and firefly-cursor.css untouched · light Red 44px, dark Yellow 48px) · menu 4 actions (📷 Photo, ✨ Decorate with emoji, 😊 Insert emoji, 💾 Publish / Save edit = quickSave) · quickSave: new post createEssay then switches to edit mode without navigation (0 remount, cursor kept) · edit mode updateEssay then local://pN → storage://{path} token swap · pendingImages → keptImages · draft cleared · writeSavedEditToast · 0 i18n changes (v47 716 keys kept) · Playwright 390×844/360×844 53/53 PASS · typecheck 0 · build PASS (0 Lexical in main bundle · lazy 328,534 B) · PR CI 51800207199 · Deploy 51801874627 · dev CI 51802230239 success · SW tld-20261225-144612-6ee93cb · main commit 339",
           "🌐 Export, review, PNG share card, essayStore full i18n (PR #84 · +1601/−333 · 17 files · merged 23:01 KST 12-25) — new cardI18n.ts (makeTranslate(lang,t), fallbackTranslate, normalizeLang, monthName ko 12월 · en Dec/December · ja 12月) · ExportSheet title/aria, empty state, 6 buttons (copy all text, .txt, .json backup, tomorrow calendar), ICS title/memo, PRODID language (//EN · //JA), preview more-lines · AnnualReviewSheet year, prev/next aria, 4 compare metrics, 12-month chart, card, share/save, toast · MonthlyReviewSheet title (✨ {{ym}} review card), aria, alt, share/save · reviewCard.ts renderMonthlyCard and renderAnnualCard take {lang,t} for canvas copy, filename and share status (monthly filename three-lines-diary_monthly-review_2026-12.png) · shareCard.js ShareCard.init({lang,t}) option, sheet DOM/aria, background bar, toast, card copy, share text, filename, relabel and re-render on language change · blogShareCard.js BlogShareCard.init(root,{lang,t}) · essayStore.ts codeErr(i18nKey, i18nVars) 21 keys (essayErr*) + essayErrorText(err, t, fallback) · wired into WriteView and BlogView · dictionary v46 → v47 ko/en/ja 716 keys each (+157 keys · 0 Korean left in en/ja · RTDB PUT/GET HTTP 200 85,933 bytes) · 0 visible Korean left · Playwright 390×844 251/251 PASS (PNG 1080×1350) · typecheck 0 · build PASS · PR CI 51795461961 · Deploy 51796462405 · dev CI 51796617553 success · SW tld-20261225-140230-372fd33 · main commit 339",
@@ -866,10 +907,16 @@
         ]
       },
       "nextUpgrades": {
-        "ko": [],
-        "en": []
+        "ko": [
+          "PBSC 주간·월간 점검 확장 · 스티커 집계 위젯",
+          "pbsc 오프라인 충돌 병합 · 템플릿 공유"
+        ],
+        "en": [
+          "PBSC weekly/monthly review · sticker rollup widget",
+          "pbsc offline conflict merge · template sharing"
+        ]
       },
-      "lastUpdated": "2026-12-26",
+      "lastUpdated": "2026-12-29",
       "tags": [
         "HTML5",
         "Glassmorphism",
@@ -881,7 +928,10 @@
         "Firebase Auth",
         "Firebase Storage",
         "TF-IDF",
-        "Emoji"
+        "Emoji",
+        "PBSC",
+        "Sticker",
+        "i18n"
       ],
       "commitSeries": [
         {
@@ -939,6 +989,14 @@
         {
           "date": "12-26",
           "count": 2
+        },
+        {
+          "date": "12-28",
+          "count": 8
+        },
+        {
+          "date": "12-29",
+          "count": 2
         }
       ]
     },
@@ -949,18 +1007,21 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-27",
-      "updatedAt": "2026-12-28",
-      "commitsCount": 21,
+      "updatedAt": "2026-12-29",
+      "commitsCount": 27,
       "title": {
         "ko": "Daily Music Player",
         "en": "Daily Music Player"
       },
       "summary": {
-        "ko": "React 19 + Vite 6 · 자켓 유리판 · WebP 압축 · IDB 캐시 · 싱크 가사",
-        "en": "React 19 + Vite 6 · jacket glass · WebP · IDB cache"
+        "ko": "React 19 + Vite 6 · 자켓 isDark 테마 · 5MB · WebP · IDB 캐시",
+        "en": "React 19 + Vite 6 · jacket isDark theme · 5MB · IDB"
       },
       "highlights": {
         "ko": [
+          "🌗 자켓 isDark 분석 · 곡별 동적 테마 · Fade-in/out · i18n v7(PR #12 · +818/−41 · 16파일 · 12-28 22:28 KST 머지 · 2e4eb99 · feat bd6bee0) — 신규 src/lib/jacketTheme.ts analyzeJacketIsDark(WCAG 상대 휘도 64×64 · luminance < 0.45 → isDark:true · 실패 시 null) · 업로드 시 compressJacketImage와 병렬 분석 → 배지 🌙 다크 / ☀️ 라이트 · tracks/{id}.isDark 저장(자켓 없는 곡은 필드 없음 · firestore.rules 변경 0) · 더보기 자켓 테마 자동 전환 스위치(role=switch · 기본 ON) · 곡 선택·play·ended마다 라이트↔다크 자동 전환(수동 테마는 현재 곡 한정) · Fade 0.65s cubic-bezier(0.22,1,0.36,1) · 배경 크로스페이드 .theme-fade-layer · 자켓 is-leaving/is-entering 이중 레이어 · prefers-reduced-motion 존중 · i18n v6 → v7 248키×3(+5) · RTDB v7 · 기존 tracks 3곡 isDark 백필 3/3(Rev 3:20 0.7896 false · John 1:12 0.0007 true) · Playwright 56/56 PASS · typecheck 0 · build PASS · PR CI 52300141299 · merge CI 52305098289 · Deploy 52304934293 success",
+          "🔁 전체 반복 blob 폴백·복구 — 공개 HTTPS 우선(PR #11 · +143/−13 · 3파일 · 12-28 21:14 KST 머지 · 56b121f · feat b5b91cb) — 공개 3곡 전체(∞) 반복으로 첫 곡 복귀 시 blob: URL 재생 거부(MEDIA_ERR_SRC_NOT_SUPPORTED) 수정 · resolveAudioSrc 공개 http(s) 트랙은 온라인일 때 원본 HTTPS 우선 · 오프라인만 IndexedDB blob 캐시 · onError·onPlayError에서 blob: 실패 시 원본 HTTPS로 1회 자동 폴백(무한 루프 방지 · 트랙 변경 시 초기화) · ▶ 재생 시 errorKey·el.error 자동 복구 · 프리페치 3종 캐시 유지 · i18n v6 유지 243키×3 · Playwright 34/34 PASS(2바퀴 6전환 원본 URL 유지) · typecheck 0 · build PASS · PR CI 52289684992 · merge CI 52292809851 · Deploy 52292646816 success",
+          "📦 미디어 업로드 용량 제한 20MB → 5MB · i18n v6(PR #10 · +17/−14 · 5파일 · 12-28 14:43 KST 머지 · da0eb2a · feat fb5103e) — trackStore MEDIA_MAX_BYTES 20*1024*1024 → 5*1024*1024 · 5MB 정확히 통과 · 5MB+1B uploadErrMediaSize 차단(createTrackUploadUrl 0회) · 업로드 시트 힌트 동적 최대 5MB · uploadErrMediaSize ko/en/ja 5MB 갱신 · i18n v5 → v6 243키×3 · Playwright 23/23 PASS · typecheck 0 · build PASS · PR CI 52233721360 · merge CI 52234511557 · Deploy 52233775881 success",
           "📝 IndexedDB 미디어 캐시 lrc 가사 추가(PR #9 · +170/−23 · 4파일 · 12-28 12:20 KST 머지) — MediaCacheKind 'audio' | 'jacket' | 'lrc' · DB dmp_media_cache_v1 v1 유지(기존 audio·jacket 캐시 보존) · LRC_CONTENT_TYPE text/plain; charset=utf-8 · getCachedLrcText(메모리→IDB) · fetchAndCacheLrc(캐시 히트 시 네트워크 0회 · 실패는 null 조용히 폴백) · peekCachedLrcText · prefetchTrackMedia 3종(audio·jacket·lrc · 인라인 lrcText 곡은 lrc 레코드 0 · blob:/data: 제외) · evictTrackMedia가 lrc 메모리 맵·레코드도 삭제 · useLyrics lrcUrl 로딩을 fetchAndCacheLrc 경유로 · 로컬 Playwright 33/33 PASS(게스트 3종 3건 3,706,502 B · 샘플 lrc 978 B 28줄 · lrc URL 차단 후 새로고침 0회 28줄 · evict 3→0건) · typecheck 0 · build PASS · PR CI 52215483665 · PR check 52215496166 · Deploy 52216094756 success · merge CI 52216212786 success · SW dmp-20261228-032049-b83fb11 · main 커밋 21",
           "🗜 자켓 이미지 클라이언트 WebP 자동 압축 · i18n v5(PR #8 · +377/−26 · 7파일 · 12-28 12:01 KST 머지) — 신규 src/lib/imageCompress.ts compressJacketImage(maxEdge 1024 · quality 0.82 · 원본 ≤10MB): createImageBitmap→Canvas 비율 리사이즈→toBlob('image/webp')→File <base>.webp · 작은 WebP(≤150KB·≤1024px) 재인코딩 스킵 · WebP 미지원·결과가 원본보다 크면 원본 유지 · 2MB 초과 시 q=0.68 1회 재시도 · UploadSheet 비동기 압축(jacketJobRef race 방지 · 압축 중 제출 비활성·aria-busy · '1.4 MB → 103 KB' 표시줄 · data-compressed) · 최종 업로드 2MB 검증 유지(HQ Functions·규칙 변경 0) · i18n v4 → v5 243키×3(ko/en/ja · uploadJacketHint · uploadJacketCompressing · uploadErrJacketSourceSize) · 실측 dbt60-2026-12-28-tms60-25-1cor3-16.png 1,515,882 B → 105,466 B WebP(93% 절감 · 1024×1024) · 2048 PNG 4,492,647 B → 90,056 B(98% 절감) · 로컬 Playwright 51/51 PASS · typecheck 0 · build PASS · PR CI 52206493131 · PR check 52206528046 · Deploy 52213720700 success · merge CI 52213832291 success · SW dmp-20261228-030210-36d1dff",
           "🎵 오늘의 말씀 《안쪽의 등불》 공개 업로드(12-28 10:54:25 KST · track tmy6mghcr4s4w196p3z · visibility public) — 고전 3:16 · tms60-25(Day 3/60) · 아티스트 몽글 · 1 Corinthians 3:16 · tms60-25 · audio 2:30.528 · 수채화 자켓 jacket.png 1,515,882 B · lyrics.lrc 1,014 B(34 타임태그 행 = 메타 6 + 가사 28행) · media.mp3 3,620,480 B · 비로그인 REST runQuery(visibility == public) 1곡 조회 · 라이브 플레이리스트 공개 1곡/1곡 · 풀블리드 자켓 1024px · 가사 28행 · 재생 0:06 확인 · 메모 2026-12-28 고전 3:16(Day 3/60) · tms-60 #25 · 파일명 dbt60-2026-12-28-tms60-25-1cor3-16",
@@ -975,6 +1036,9 @@
           "🛡️ HQ PR #52 — DailyMusicPlayer Firebase 규칙·인덱스·Storage·Functions 4종(+424/−19 · 7파일 · 12-27 16:30 KST 머지 · 5eac0c6 · feat 9b28ff5) — firestore.rules tracks/{trackId}(읽기 visibility != 'private' 또는 작성자 · 쓰기 authorUid 본인 · isValidTrack title 1~120자·visibility·mediaType) + tracks/{trackId}/comments/{commentId}(공개 트랙만 · 정확히 5필드 · 수정 본인 · 삭제 댓글 작성자 또는 원곡 작성자) · firestore.indexes.json tracks 복합 인덱스 2종 READY(visibility ASC·createdAt DESC · authorUid ASC·createdAt DESC) · storage.rules music/{uid}/{trackId}/{fileName} 읽기 규칙(클라이언트 write 금지 유지) · functions/index.js 2세대 asia-northeast3 4종: createTrackUploadUrl(GCS resumable 업로드 세션 URI · contentType↔확장자 · 20MB/2MB/64KB 상한 · 경로 서버 강제) · deleteTrackMedia · updateTrackVisibility · onTrackDeleted · scripts/firebase_storage_cors.py CORS에 PUT 추가 · Deploy Firestore Rules 52075403780 · Storage Rules 52075403770 · Functions 52075403769 · Pages 52075403819 success · CI 52075514679"
         ],
         "en": [
+          "🌗 Jacket isDark analysis · per-track dynamic theme · Fade-in/out · i18n v7 (PR #12 · +818/−41 · 16 files · 22:28 KST 12-28 merge · 2e4eb99 · feat bd6bee0) — new src/lib/jacketTheme.ts analyzeJacketIsDark (WCAG relative luminance 64×64 · luminance < 0.45 → isDark:true · null on failure) · analysed in parallel with compressJacketImage on upload → 🌙 dark / ☀️ light badge · saves tracks/{id}.isDark (no field without a jacket · 0 firestore.rules changes) · More sheet auto jacket theme switch (role=switch · default ON) · light↔dark auto switch on track pick, play and ended (manual theme limited to the current track) · Fade 0.65s cubic-bezier(0.22,1,0.36,1) · background crossfade .theme-fade-layer · jacket is-leaving/is-entering dual layer · prefers-reduced-motion respected · i18n v6 → v7 248 keys × 3 (+5) · RTDB v7 · backfilled isDark on 3 existing tracks (Rev 3:20 0.7896 false · John 1:12 0.0007 true) · Playwright 56/56 PASS · typecheck 0 · build PASS · PR CI 52300141299 · merge CI 52305098289 · Deploy 52304934293 success",
+          "🔁 Repeat-all blob fallback and recovery — public HTTPS first (PR #11 · +143/−13 · 3 files · 21:14 KST 12-28 merge · 56b121f · feat b5b91cb) — fixes blob: URL refused (MEDIA_ERR_SRC_NOT_SUPPORTED) when wrapping back to track 1 after repeat-all (∞) of 3 public tracks · resolveAudioSrc prefers the original HTTPS while online for public http(s) tracks · IndexedDB blob cache only offline · onError/onPlayError auto-fallback from a failed blob: to the original HTTPS once (no loop · reset on track change) · ▶ play clears errorKey/el.error · 3-kind prefetch cache kept · i18n v6 unchanged 243 keys × 3 · Playwright 34/34 PASS (2 loops 6 transitions keep original URL) · typecheck 0 · build PASS · PR CI 52289684992 · merge CI 52292809851 · Deploy 52292646816 success",
+          "📦 Media upload size limit 20MB → 5MB · i18n v6 (PR #10 · +17/−14 · 5 files · 14:43 KST 12-28 merge · da0eb2a · feat fb5103e) — trackStore MEDIA_MAX_BYTES 20*1024*1024 → 5*1024*1024 · exactly 5MB allowed · 5MB+1B blocked with uploadErrMediaSize (0 createTrackUploadUrl calls) · dynamic upload hint 최대 5MB · uploadErrMediaSize ko/en/ja updated to 5MB · i18n v5 → v6 243 keys × 3 · Playwright 23/23 PASS · typecheck 0 · build PASS · PR CI 52233721360 · merge CI 52234511557 · Deploy 52233775881 success",
           "📝 IndexedDB media cache adds lrc lyrics (PR #9 · +170/−23 · 4 files · 12:20 KST 12-28 merge) — MediaCacheKind 'audio' | 'jacket' | 'lrc' · DB dmp_media_cache_v1 stays v1 (existing audio/jacket caches kept) · LRC_CONTENT_TYPE text/plain; charset=utf-8 · getCachedLrcText (memory→IDB) · fetchAndCacheLrc (0 network on cache hit · quiet null fallback on failure) · peekCachedLrcText · prefetchTrackMedia prefetches all 3 (inline lrcText tracks store no lrc record · blob:/data: excluded) · evictTrackMedia clears lrc memory map and records too · useLyrics loads lrcUrl through fetchAndCacheLrc · local Playwright 33/33 PASS (guest 3 kinds 3,706,502 B · sample lrc 978 B 28 lines · 0 requests after reload with lrc URL blocked · evict 3→0) · typecheck 0 · build PASS · PR CI 52215483665 · PR check 52215496166 · Deploy 52216094756 success · merge CI 52216212786 success · SW dmp-20261228-032049-b83fb11 · main commit 21",
           "🗜 Jacket image client-side WebP auto-compress · i18n v5 (PR #8 · +377/−26 · 7 files · 12:01 KST 12-28 merge) — new src/lib/imageCompress.ts compressJacketImage (maxEdge 1024 · quality 0.82 · input ≤10MB): createImageBitmap→Canvas aspect resize→toBlob('image/webp')→File <base>.webp · small WebP (≤150KB·≤1024px) skipped · unsupported WebP or larger output keeps original · one q=0.68 retry over 2MB · UploadSheet async compress (jacketJobRef race guard · submit disabled + aria-busy while compressing · '1.4 MB → 103 KB' bar · data-compressed) · final upload keeps 2MB check (0 HQ Functions/rules changes) · i18n v4 → v5 243 keys × 3 (ko/en/ja · uploadJacketHint · uploadJacketCompressing · uploadErrJacketSourceSize) · measured dbt60-2026-12-28-tms60-25-1cor3-16.png 1,515,882 B → 105,466 B WebP (93% saved · 1024×1024) · 2048 PNG 4,492,647 B → 90,056 B (98% saved) · local Playwright 51/51 PASS · typecheck 0 · build PASS · PR CI 52206493131 · PR check 52206528046 · Deploy 52213720700 success · merge CI 52213832291 success · SW dmp-20261228-030210-36d1dff",
           "🎵 Today's devotion song 《안쪽의 등불》 public upload (10:54:25 KST 12-28 · track tmy6mghcr4s4w196p3z · visibility public) — 1 Corinthians 3:16 · tms60-25 (Day 3/60) · artist 몽글 · 1 Corinthians 3:16 · tms60-25 · audio 2:30.528 · watercolor jacket.png 1,515,882 B · lyrics.lrc 1,014 B (34 timestamp lines = 6 meta + 28 lyric lines) · media.mp3 3,620,480 B · unauthenticated REST runQuery (visibility == public) returns 1 track · live playlist public 1/1 · full-bleed jacket 1024px · 28 lyric lines · playback verified to 0:06 · memo 2026-12-28 고전 3:16 (Day 3/60) · tms-60 #25 · file name dbt60-2026-12-28-tms60-25-1cor3-16",
@@ -993,12 +1057,12 @@
         "ko": [
           "Step 3 후보 — 댓글 답글·알림·좋아요 컬렉션과 규칙 추가",
           "Firestore tracks 실시간 구독 · 영상 트랙 썸네일 자동 추출",
-          "20MB 초과 분할(재개) 업로드 · iOS 실기기 재생·업로드 회귀 점검"
+          "5MB 초과 분할(재개) 업로드 · iOS 실기기 재생·업로드 회귀 점검"
         ],
         "en": [
           "Step 3 — comment replies, notifications, track likes (new collection and rules)",
           "Firestore tracks live subscription · automatic video thumbnails",
-          "Chunked resumable upload over 20MB · iOS device playback/upload regression check"
+          "Chunked resumable upload over 5MB · iOS device playback/upload regression check"
         ]
       },
       "lastUpdated": "2026-12-28",
@@ -1017,7 +1081,7 @@
         },
         {
           "date": "12-28",
-          "count": 6
+          "count": 12
         }
       ]
     }
@@ -1472,6 +1536,261 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1229-tld-pr91-sticker-engine",
+      "date": "2026-12-29",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "세 줄 일기 PR #91 — 범용 스티커 엔진 · PBSC 스티커 발행 · i18n v52",
+        "en": "TLD PR #91 — sticker engine · PBSC sticker issue · i18n v52"
+      },
+      "detail": {
+        "ko": "🧩 범용 스티커 엔진 · PBSC 스티커 발행 UI · 타임시트 연동(PR #91 · +1419/−20 · 17파일 · 12-29 00:56 KST 머지 · e2d2092 · feat 25f460f) — 신규 src/types/sticker.ts(StickerDefinition → StickerRef → StickerEvent · Trigger slot_done · CapWindow day|week|none) · src/lib/stickerEngine.ts 순수 computeStickerRollups(완료 슬롯만 인정 · 하루/주 상한 · 초과분 cappedEvents) · src/lib/bscStickerSync.ts 활성 스티커 목록·타임시트 롤업 → PBSC 목표 currentValue 동기화 · PBSC 목표 모달 스티커 발행(이모지 중립 10종 프리셋 · 라벨 · 1회 인정 값 · 상한) · 목표 카드 배지·미니 진행 바 · 타임시트 EmojiPalette 🧭 목표 스티커 줄 · 기표 완료 시 자동 동기화 · 본문에서 이모지가 사라지면 참조 자동 제거 · firestore.rules 변경 0 · i18n v51 → v52 856키×3(+15) · Node 단위 17/17 PASS · Playwright 68/68 PASS · typecheck 0 · build PASS · PR CI 52326771985 · merge CI 52331392399 · Deploy 52331171571 success · main 커밋 349",
+        "en": "🧩 Generic sticker engine · PBSC sticker issue UI · timesheet link (PR #91 · +1419/−20 · 17 files · 00:56 KST 12-29 merge · e2d2092 · feat 25f460f) — new src/types/sticker.ts (StickerDefinition → StickerRef → StickerEvent · trigger slot_done · capWindow day|week|none) · src/lib/stickerEngine.ts pure computeStickerRollups (completed slots only · per-day/week caps · overflow cappedEvents) · src/lib/bscStickerSync.ts active stickers and timesheet rollups sync to PBSC objective currentValue · PBSC objective modal sticker issue (10 neutral emoji presets · label · per-hit value · cap) · objective card badge and mini progress bar · timesheet EmojiPalette 🧭 goal sticker row · auto sync on done mark · refs pruned when emoji disappears from text · 0 firestore.rules changes · i18n v51 → v52 856 keys × 3 (+15) · Node unit 17/17 PASS · Playwright 68/68 PASS · typecheck 0 · build PASS · PR CI 52326771985 · merge CI 52331392399 · Deploy 52331171571 success · main commit 349"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1229-jr-pr5-phase4-motion-blur-grade",
+      "date": "2026-12-29",
+      "category": "project",
+      "projectId": "joshua-run",
+      "title": {
+        "ko": "JR PR #5 — Phase 4 12/12 피날레 · 모션 블러 · 시네마틱 그레이드",
+        "en": "JR PR #5 — Phase 4 12/12 finale · motion blur · color grade"
+      },
+      "detail": {
+        "ko": "🏆 Phase 4 12/12 피날레 — 속도 연동 모션 블러 · 시네마틱 컬러 그레이드(PR #5 · +394/−23 · 3파일 · 12-29 00:56 KST 머지 · 7dd93c1 · feat a60e679) — JR_GL_VERSION phase4-1.0 · 오프스크린 WebGLRenderTarget(HalfFloat HDR · 최장변 ≤2560 · dpr 캡 2) + 풀스크린 쿼드 통합 후처리 · ⑪ 방사형 모션 블러 7-tap(중앙 안전 반경 0.185 얼굴 보호 · speed 240→470 px/s · boostTimer·터보·점프 연동 [0.002,0.028] · 부스트 스피드라인 림 비녜트) · ⑫ ACES Filmic + S-커브 + 채도 + 환경별 틴트(winter/desert/night/day 비녜트 0.20/0.24/0.30/0.16) · 실패 시 직접 렌더 폴백 · Phase 1~3·2D 폴백 100% 보존 · Playwright 94/94 PASS · pages build 52331114949 success · main 커밋 35",
+        "en": "🏆 Phase 4 12/12 finale — speed-linked motion blur · cinematic color grade (PR #5 · +394/−23 · 3 files · 00:56 KST 12-29 merge · 7dd93c1 · feat a60e679) — JR_GL_VERSION phase4-1.0 · offscreen WebGLRenderTarget (HalfFloat HDR · longest side ≤2560 · dpr cap 2) + fullscreen quad post-process · ⑪ 7-tap radial motion blur (safe radius 0.185 protects the face · speed 240→470 px/s · boostTimer, turbo and jump linked [0.002,0.028] · boost speedline rim vignette) · ⑫ ACES Filmic + S-curve + saturation + per-environment tint (winter/desert/night/day vignette 0.20/0.24/0.30/0.16) · direct render fallback on failure · Phase 1~3 and 2D fallback 100% kept · Playwright 94/94 PASS · pages build 52331114949 success · main commit 35"
+      },
+      "url": "https://githubjoshuapark.github.io/JoshuaRun/"
+    },
+    {
+      "id": "tl-1228-jr-pr4-phase3-reflection-particles-volumetric",
+      "date": "2026-12-28",
+      "category": "project",
+      "projectId": "joshua-run",
+      "title": {
+        "ko": "JR PR #4 — Phase 3 · 도로 반사 · 3D 파티클 · 볼류메트릭 빛줄기",
+        "en": "JR PR #4 — Phase 3 · road reflection · 3D particles · light"
+      },
+      "detail": {
+        "ko": "✨ Phase 3 — 도로 평면 반사 · 환경별 3D 파티클 · 볼류메트릭 라이트(PR #4 · +769/−16 · 3파일 · 12-28 23:54 KST 머지 · 2acafc9 · feat 8cdc3f9) — phase3-1.0 · ⑦ 도로 평면 반사(mirrorCamera + WebGLRenderTarget 256² · 2프레임마다 · Fresnel + roughness 얼음 마스크 · 환경별 0.48/0.36/0.12/0.055) · ⑨ 환경별 3D 파티클(THREE.Points 풀 320 · snow 300 · desert 280 · night 240 · day 220) + 발밑 스플래시 48풀(달리기 3 · 착지 12 버스트) · ⑩ 볼류메트릭 빛줄기 6 + 가로등 후광 콘 3 · Playwright 72/72 PASS · pages build 52319968171 success · main 커밋 35",
+        "en": "✨ Phase 3 — planar road reflection · per-environment 3D particles · volumetric light (PR #4 · +769/−16 · 3 files · 23:54 KST 12-28 merge · 2acafc9 · feat 8cdc3f9) — phase3-1.0 · ⑦ planar road reflection (mirrorCamera + WebGLRenderTarget 256² · every 2 frames · Fresnel + roughness ice mask · per-env 0.48/0.36/0.12/0.055) · ⑨ per-env 3D particles (THREE.Points pool 320 · snow 300 · desert 280 · night 240 · day 220) + foot splash pool 48 (3 while running · 12 on landing) · ⑩ 6 volumetric light shafts + 3 lamp halo cones · Playwright 72/72 PASS · pages build 52319968171 success · main commit 35"
+      },
+      "url": "https://githubjoshuapark.github.io/JoshuaRun/"
+    },
+    {
+      "id": "tl-1228-dee-pr64-word-search-redesign-pinyin",
+      "date": "2026-12-28",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "Daily Express PR #64 — 단어 검색 리디자인 · 4단 세그먼트 · 병음 검색",
+        "en": "DEE PR #64 — word search redesign · 4-tab · tone-free pinyin"
+      },
+      "detail": {
+        "ko": "🚀 단어 검색 리디자인 · 4단 세그먼트 · 병음 성조 무시 검색(PR #64 · +319/−81 · 6파일 · 12-28 23:32 KST 머지 · eb37001 · feat 9ba749a) — 헤더 찾아보기 → 단어 검색(browseTitle · en Word search · ja 単語検索) · 알약 카드로 돌아가기 버튼 · 단일 1px 보더 검색창 + focus --accent 링 · 4단 알약 세그먼트 [전체|English|日本語|中文](role=tablist/tab · aria-selected · ←/→/Home/End · 활성 칩 --accent 대비 최소 5.02:1) · ❤️ 좋아요(N) 토글 우측 알약 · stripDiacritics(NFD → [\\u0300-\\u036f] 제거 → NFC) · xr·xk·성조 제거 병음 인덱스(li mian→里面 · jia you/jiayou→加油 · 컵 안에→里面) · 기존 한글 초성·영어 어간·일본어·중국어 2-gram·100건 페이지네이션 유지 · i18n v20 → v21 257키×3(+4) · RTDB v21 · Playwright 40/40 PASS · typecheck 0 · build PASS · PR CI 52315590083 · merge CI 52316450164 · Deploy 52316008790 success",
+        "en": "🚀 Word search redesign · 4-tab segment · tone-free pinyin search (PR #64 · +319/−81 · 6 files · 23:32 KST 12-28 merge · eb37001 · feat 9ba749a) — header 찾아보기 → 단어 검색 (browseTitle · en Word search · ja 単語検索) · pill 카드로 돌아가기 button · single 1px border search field + focus --accent ring · 4-tab pill segment [전체|English|日本語|中文] (role=tablist/tab · aria-selected · ←/→/Home/End · active chip --accent contrast min 5.02:1) · ❤️ 좋아요(N) toggle as a compact pill on the right · stripDiacritics (NFD → strip [\\u0300-\\u036f] → NFC) · xr·xk·tone-free pinyin index (li mian→里面 · jia you/jiayou→加油 · 컵 안에→里面) · existing Korean initial, English stem, Japanese, Chinese 2-gram and 100-item paging kept · i18n v20 → v21 257 keys × 3 (+4) · RTDB v21 · Playwright 40/40 PASS · typecheck 0 · build PASS · PR CI 52315590083 · merge CI 52316450164 · Deploy 52316008790 success"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1228-jr-pr3-phase2-cute-toy-ao-hdri-shadow-sss",
+      "date": "2026-12-28",
+      "category": "project",
+      "projectId": "joshua-run",
+      "title": {
+        "ko": "JR PR #3 — Phase 2 · 큐트 토이 3D · AO · HDRI · 섀도우 · 눈 SSS",
+        "en": "JR PR #3 — Phase 2 · cute toy 3D · AO · HDRI · shadow · SSS"
+      },
+      "detail": {
+        "ko": "🌟 Phase 2 — 큐트 비닐 토이 3D 리모델링 · AO · HDRI · 소프트 섀도우 · 눈 SSS(PR #3 · +1187/−382 · 3파일 · 12-28 22:46 KST 머지 · b2f486f · feat 14cdfe3) — phase2-1.0 · 러너 둥근 헤드·유리 돔·비니 방울·머플러·캡슐 팔·다리·스니커즈 · 코인·별·파워업 6종 익스트루드 토이 · 소나무·바위·가로등·선인장·장애물 9종 라운딩 · ④ AO 접지 원반(러너·풀 102·프롭 80) · ⑤ PMREM HDRI 512×256 절차 환경맵 4환경 · ⑥ PCFSoftShadowMap 1024² 소프트 섀도우 · ⑧ 눈 SSS onBeforeCompile · 플레이 중 createElement 0건 · Playwright 50/50 PASS · pages build 52307972851 success · main 커밋 35",
+        "en": "🌟 Phase 2 — cute vinyl-toy 3D remodelling · AO · HDRI · soft shadow · snow SSS (PR #3 · +1187/−382 · 3 files · 22:46 KST 12-28 merge · b2f486f · feat 14cdfe3) — phase2-1.0 · runner round head, glass dome, beanie pom-pom, muffler, capsule limbs and sneakers · extruded toy coin, star and 6 power-ups · rounded pines, rocks, lamps, cactus and 9 obstacles · ④ AO contact discs (runner, pool 102, props 80) · ⑤ PMREM HDRI 512×256 procedural env map for 4 envs · ⑥ PCFSoftShadowMap 1024² soft shadow · ⑧ snow SSS via onBeforeCompile · 0 createElement calls during play · Playwright 50/50 PASS · pages build 52307972851 success · main commit 35"
+      },
+      "url": "https://githubjoshuapark.github.io/JoshuaRun/"
+    },
+    {
+      "id": "tl-1228-dmp-pr12-jacket-isdark-dynamic-theme-fade",
+      "date": "2026-12-28",
+      "category": "project",
+      "projectId": "daily-music-player",
+      "title": {
+        "ko": "DailyMusicPlayer PR #12 — 자켓 isDark 테마 · Fade · i18n v7",
+        "en": "DMP PR #12 — jacket isDark theme · Fade-in/out · i18n v7"
+      },
+      "detail": {
+        "ko": "🌗 자켓 isDark 분석 · 곡별 동적 테마 · Fade-in/out · i18n v7(PR #12 · +818/−41 · 16파일 · 12-28 22:28 KST 머지 · 2e4eb99 · feat bd6bee0) — 신규 src/lib/jacketTheme.ts analyzeJacketIsDark(WCAG 상대 휘도 64×64 · luminance < 0.45 → isDark:true · 실패 시 null) · 업로드 시 compressJacketImage와 병렬 분석 → 배지 🌙 다크 / ☀️ 라이트 · tracks/{id}.isDark 저장(자켓 없는 곡은 필드 없음 · firestore.rules 변경 0) · 더보기 자켓 테마 자동 전환 스위치(role=switch · 기본 ON) · 곡 선택·play·ended마다 라이트↔다크 자동 전환(수동 테마는 현재 곡 한정) · Fade 0.65s cubic-bezier(0.22,1,0.36,1) · 배경 크로스페이드 .theme-fade-layer · 자켓 is-leaving/is-entering 이중 레이어 · prefers-reduced-motion 존중 · i18n v6 → v7 248키×3(+5) · RTDB v7 · 기존 tracks 3곡 isDark 백필 3/3(Rev 3:20 0.7896 false · John 1:12 0.0007 true) · Playwright 56/56 PASS · typecheck 0 · build PASS · PR CI 52300141299 · merge CI 52305098289 · Deploy 52304934293 success",
+        "en": "🌗 Jacket isDark analysis · per-track dynamic theme · Fade-in/out · i18n v7 (PR #12 · +818/−41 · 16 files · 22:28 KST 12-28 merge · 2e4eb99 · feat bd6bee0) — new src/lib/jacketTheme.ts analyzeJacketIsDark (WCAG relative luminance 64×64 · luminance < 0.45 → isDark:true · null on failure) · analysed in parallel with compressJacketImage on upload → 🌙 dark / ☀️ light badge · saves tracks/{id}.isDark (no field without a jacket · 0 firestore.rules changes) · More sheet auto jacket theme switch (role=switch · default ON) · light↔dark auto switch on track pick, play and ended (manual theme limited to the current track) · Fade 0.65s cubic-bezier(0.22,1,0.36,1) · background crossfade .theme-fade-layer · jacket is-leaving/is-entering dual layer · prefers-reduced-motion respected · i18n v6 → v7 248 keys × 3 (+5) · RTDB v7 · backfilled isDark on 3 existing tracks (Rev 3:20 0.7896 false · John 1:12 0.0007 true) · Playwright 56/56 PASS · typecheck 0 · build PASS · PR CI 52300141299 · merge CI 52305098289 · Deploy 52304934293 success"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyMusicPlayer/"
+    },
+    {
+      "id": "tl-1228-jr-pr2-phase1-threejs-pbr-core",
+      "date": "2026-12-28",
+      "category": "project",
+      "projectId": "joshua-run",
+      "title": {
+        "ko": "JR PR #2 — Phase 1 Three.js WebGL 코어 · PBR 절차 텍스처 · 2D 폴백",
+        "en": "JR PR #2 — Phase 1 Three.js core · PBR maps · 2D fallback"
+      },
+      "detail": {
+        "ko": "🏗 Phase 1 — Three.js WebGL 코어 · PBR 절차 텍스처 · 자동 2D 폴백(PR #2 · +1973/−17 · 10파일 · 12-28 21:49 KST 머지 · 98d1888 · feat 85f119a) — Three.js r185.0 로컬 내장(js/vendor 3파일 752,023 B · CDN 0 · importmap) · js/jr-zrun-three.js window.JoshuaRunGL 어댑터 · ① Procedural noise(도로 256²·지형 128²·디테일 노멀 128² × 4환경) · ② Normal maps(fBM 높이 + 3레인 바퀴 자국 → 3×3 Sobel) · ③ Roughness map(얼음 0.08~0.20 · 눈 0.72~0.92 · 자국·도로 0.85~0.96) · WebGL 실패·contextlost 시 Canvas 2D 자동 폴백 · ?view=z3d 미리보기 · 클래식 6모듈·2D 회귀 0 · Playwright 33/33 PASS · pages build 52298397240 success · main 커밋 35",
+        "en": "🏗 Phase 1 — Three.js WebGL core · procedural PBR textures · automatic 2D fallback (PR #2 · +1973/−17 · 10 files · 21:49 KST 12-28 merge · 98d1888 · feat 85f119a) — Three.js r185.0 vendored locally (3 files in js/vendor 752,023 B · 0 CDN · importmap) · js/jr-zrun-three.js window.JoshuaRunGL adapter · ① procedural noise (road 256², terrain 128², detail normal 128² × 4 envs) · ② normal maps (fBM height + 3-lane tire tracks → 3×3 Sobel) · ③ roughness map (ice 0.08~0.20 · snow 0.72~0.92 · tracks/road 0.85~0.96) · auto Canvas 2D fallback on WebGL failure or contextlost · ?view=z3d preview · classic 6 modules and 2D regressions 0 · Playwright 33/33 PASS · pages build 52298397240 success · main commit 35"
+      },
+      "url": "https://githubjoshuapark.github.io/JoshuaRun/"
+    },
+    {
+      "id": "tl-1228-dmp-pr11-repeat-blob-fallback-recover",
+      "date": "2026-12-28",
+      "category": "project",
+      "projectId": "daily-music-player",
+      "title": {
+        "ko": "DailyMusicPlayer PR #11 — 전체 반복 blob 폴백 · 공개 HTTPS 우선",
+        "en": "DMP PR #11 — repeat-all blob fallback · public HTTPS first"
+      },
+      "detail": {
+        "ko": "🔁 전체 반복 blob 폴백·복구 — 공개 HTTPS 우선(PR #11 · +143/−13 · 3파일 · 12-28 21:14 KST 머지 · 56b121f · feat b5b91cb) — 공개 3곡 전체(∞) 반복으로 첫 곡 복귀 시 blob: URL 재생 거부(MEDIA_ERR_SRC_NOT_SUPPORTED) 수정 · resolveAudioSrc 공개 http(s) 트랙은 온라인일 때 원본 HTTPS 우선 · 오프라인만 IndexedDB blob 캐시 · onError·onPlayError에서 blob: 실패 시 원본 HTTPS로 1회 자동 폴백(무한 루프 방지 · 트랙 변경 시 초기화) · ▶ 재생 시 errorKey·el.error 자동 복구 · 프리페치 3종 캐시 유지 · i18n v6 유지 243키×3 · Playwright 34/34 PASS(2바퀴 6전환 원본 URL 유지) · typecheck 0 · build PASS · PR CI 52289684992 · merge CI 52292809851 · Deploy 52292646816 success",
+        "en": "🔁 Repeat-all blob fallback and recovery — public HTTPS first (PR #11 · +143/−13 · 3 files · 21:14 KST 12-28 merge · 56b121f · feat b5b91cb) — fixes blob: URL refused (MEDIA_ERR_SRC_NOT_SUPPORTED) when wrapping back to track 1 after repeat-all (∞) of 3 public tracks · resolveAudioSrc prefers the original HTTPS while online for public http(s) tracks · IndexedDB blob cache only offline · onError/onPlayError auto-fallback from a failed blob: to the original HTTPS once (no loop · reset on track change) · ▶ play clears errorKey/el.error · 3-kind prefetch cache kept · i18n v6 unchanged 243 keys × 3 · Playwright 34/34 PASS (2 loops 6 transitions keep original URL) · typecheck 0 · build PASS · PR CI 52289684992 · merge CI 52292809851 · Deploy 52292646816 success"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyMusicPlayer/"
+    },
+    {
+      "id": "tl-1228-dee-pr63-dock-sentence-front-example-back",
+      "date": "2026-12-28",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "Daily Express PR #63 — 하단 캡슐 문장→앞면 · 예문→뒷면 · 자동 스크롤",
+        "en": "DEE PR #63 — dock sentence→front · example→back · scroll"
+      },
+      "detail": {
+        "ko": "🔊 하단 캡슐 문장→앞면 · 예문→뒷면 + 예문 자동 스크롤(PR #63 · +43/−17 · 2파일 · 12-28 20:43 KST 머지 · 525b976 · feat 2e13b89) — #dockSentenceBtn 재생 중 재탭은 정지 · 아니면 뒷면일 때 앞면 전환 후 -e.mp3 재생 · #dockExampleBtn 재생 중 재탭은 정지 · 아니면 앞면일 때 뒷면 전환(예문 자동 스크롤) 후 -ex.mp3 재생 · 이미 뒷면이면 잘린 #exampleBox만 scrollExampleIntoView · 카드 면 유지 · i18n v20 무변경 · Playwright 35/35 PASS · typecheck 0 · build PASS · PR CI 52287640237 · merge CI 52287984738 · Deploy 52287869053 success",
+        "en": "🔊 Dock capsule sentence→front · example→back + example auto scroll (PR #63 · +43/−17 · 2 files · 20:43 KST 12-28 merge · 525b976 · feat 2e13b89) — #dockSentenceBtn tap while playing stops · otherwise flips a back card to front then plays -e.mp3 · #dockExampleBtn tap while playing stops · otherwise flips a front card to back (example auto scroll) then plays -ex.mp3 · when already on the back it only calls scrollExampleIntoView when #exampleBox is clipped · card face kept on stop · i18n v20 unchanged · Playwright 35/35 PASS · typecheck 0 · build PASS · PR CI 52287640237 · merge CI 52287984738 · Deploy 52287869053 success"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1228-dee-pr62-dock-capsule-bar-autoflip-remove",
+      "date": "2026-12-28",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "Daily Express PR #62 — 하단 유리 캡슐 바 · 앞면 듣기 자동 Flip 제거",
+        "en": "DEE PR #62 — glass capsule dock · remove auto Flip"
+      },
+      "detail": {
+        "ko": "🎛 하단 단일 유리 알약 캡슐 바 · 앞면 듣기 완료 자동 Flip 제거(PR #62 · +336/−296 · 9파일 · 12-28 20:15 KST 머지 · 70e0b17 · feat a0b0712) — 하단 독을 한 줄 유리 캡슐(.dock-capsule 54px · radius 999px: ← · 🔊 문장 · 🔊 예문 · 배속 ×0.7|×1|×1.2 · →)로 교체 · setPlaybackSpeed로 재생 중 playbackRate 즉시 반영 · 앞면 듣기 완료 450ms 자동 Flip 제거 · 5회 알아요 토스트·팡파레·축포 유지 · 6조합 EN/JP/CH×라이트/다크 AA 대비 최소 4.95:1 · i18n v19 → v20 253키×3(+2) · RTDB v20 · Playwright 92/92 PASS · typecheck 0 · build PASS · PR CI 52282812217 · merge CI 52283579381 · Deploy 52283443443 success",
+        "en": "🎛 Single glass pill capsule dock · front listen auto Flip removed (PR #62 · +336/−296 · 9 files · 20:15 KST 12-28 merge · 70e0b17 · feat a0b0712) — bottom dock replaced with a one-line glass capsule (.dock-capsule 54px · radius 999px: ← · 🔊 문장 · 🔊 예문 · speed ×0.7|×1|×1.2 · →) · setPlaybackSpeed applies playbackRate instantly while playing · removes the 450ms auto Flip after front listen complete · 5-time 알아요 toast, fanfare and confetti kept · 6 combos EN/JP/CH × light/dark AA contrast min 4.95:1 · i18n v19 → v20 253 keys × 3 (+2) · RTDB v20 · Playwright 92/92 PASS · typecheck 0 · build PASS · PR CI 52282812217 · merge CI 52283579381 · Deploy 52283443443 success"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1228-tld-pr90-bsc-standalone-ui-i18n-v51",
+      "date": "2026-12-28",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "세 줄 일기 PR #90 — Personal BSC 독립 UI · 분기 점검 · i18n v51",
+        "en": "TLD PR #90 — Personal BSC UI · quarterly review · i18n v51"
+      },
+      "detail": {
+        "ko": "🧭 Personal BSC 독립 UI /bsc.html · 분기 점검 · pbsc 동기화(PR #90 · +3396/−22 · 15파일 · 12-28 17:27 KST 머지 · 2f7f00e · feat 83eecff) — public/bsc.html(?view=bsc 리다이렉트) · React.lazy BscView · 더보기 🧭 Personal BSC · 로그인 가드 AuthModal(forced · reason bsc) · 연도 컨테이너(내장 프리셋 balanced-4·simple-3·blank) · 관점 카드·목표 모달(신호등/수치/마일스톤 · 버킷리스트 연결) · Q1~Q4·FY 분기 신호등 🟢🟡🔴 · 수치 목표 현재 값 · 회고 ≤2000자 · 모든 CRUD 로컬 tld_bsc_v1 먼저 → Firestore pbsc/{uid} push · 동기화 칩 정직 표시 · 라이트/다크 대비 20개 지점 4.5:1+ · i18n v50 → v51 841키×3(+113) · RTDB v51 · Playwright 93/93 PASS · typecheck 0 · build PASS · PR CI 52254149588 · merge CI 52256912225 · Deploy 52256761756 success · main 커밋 349",
+        "en": "🧭 Personal BSC standalone UI /bsc.html · quarterly review · pbsc sync (PR #90 · +3396/−22 · 15 files · 17:27 KST 12-28 merge · 2f7f00e · feat 83eecff) — public/bsc.html (redirects to ?view=bsc) · React.lazy BscView · More sheet 🧭 Personal BSC · login guard AuthModal (forced · reason bsc) · year container (built-in presets balanced-4·simple-3·blank) · perspective cards and objective modal (signal/metric/milestone · bucket links) · Q1~Q4·FY signals 🟢🟡🔴 · metric current value · reflection ≤2000 chars · every CRUD local tld_bsc_v1 first → Firestore pbsc/{uid} push · honest sync chip · light/dark contrast 20 points ≥4.5:1 · i18n v50 → v51 841 keys × 3 (+113) · RTDB v51 · Playwright 93/93 PASS · typecheck 0 · build PASS · PR CI 52254149588 · merge CI 52256912225 · Deploy 52256761756 success · main commit 349"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1228-hq-pr58-pbsc-firestore-rules",
+      "date": "2026-12-28",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "HQ PR #58 — firestore.rules pbsc/{uid} 본인 전용 규칙",
+        "en": "HQ PR #58 — firestore.rules pbsc/{uid} owner-only rules"
+      },
+      "detail": {
+        "ko": "🔐 firestore.rules pbsc/{uid} 본인 전용 규칙(HQ PR #58 · +100/−1 · 3파일 · 12-28 16:42 KST 머지 · e1f9039 · feat eaf30d3) — 《세 줄 일기》 Personal BSC 전용 Firestore 보안 규칙 추가(firebase/firestore.rules +98줄 · 기존 essays·tracks·user_profile·expressions·dashboard 무변경) · isOwner(uid)=request.auth.uid==uid로 타 사용자·비로그인 전면 차단 · 허용 5경로: pbsc/{uid} · templates/{templateId} · containers/{periodKey} · containers/{periodKey}/objectives/{objectiveId}(measureType signal|metric|milestone · linkedBucketIds ≤50) · reviews/{reviewKey}(quarter Q1..Q4|FY · reflection ≤2000) · 그 외 임의 서브컬렉션 기본 deny · 원격 Firebase Rules API projects.test 66/66 PASS · typecheck 0 · build PASS · PR CI 52248867692 · merge CI 52250219731 · Deploy Firestore Rules 52250109101 success · Deploy to GitHub Pages 52250109032 success · main 커밋 402",
+        "en": "🔐 firestore.rules pbsc/{uid} owner-only rules (HQ PR #58 · +100/−1 · 3 files · 16:42 KST 12-28 merge · e1f9039 · feat eaf30d3) — adds Personal BSC Firestore rules for ThreeLinesDiary (firebase/firestore.rules +98 lines · essays, tracks, user_profile, expressions, dashboard unchanged) · isOwner(uid)=request.auth.uid==uid blocks other users and guests on every path · 5 allowed paths: pbsc/{uid} · templates/{templateId} · containers/{periodKey} · containers/{periodKey}/objectives/{objectiveId} (measureType signal|metric|milestone · linkedBucketIds ≤50) · reviews/{reviewKey} (quarter Q1..Q4|FY · reflection ≤2000) · any other subcollection denied by default · remote Firebase Rules API projects.test 66/66 PASS · typecheck 0 · build PASS · PR CI 52248867692 · merge CI 52250219731 · Deploy Firestore Rules 52250109101 success · Deploy to GitHub Pages 52250109032 success · main commit 402"
+      },
+      "url": "https://github.com/GithubJoshuaPark/pickle-prjs-dash-board/pull/58"
+    },
+    {
+      "id": "tl-1228-tld-pr89-bsc-template-container-store",
+      "date": "2026-12-28",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "세 줄 일기 PR #89 — Personal BSC Template·Container 저장소 기반",
+        "en": "TLD PR #89 — Personal BSC Template·Container store"
+      },
+      "detail": {
+        "ko": "🧭 Personal BSC 기반 계층 · Template → Container → Instance(PR #89 · +2279/−0 · 4파일 · 12-28 16:39 KST 머지 · 3ae544d · feat d3ab447) — 신규 src/types/bsc.ts(중립 타입·가드·정규화 · periodKey YYYY · reviewKey YYYY-Q1..Q4|FY · linkedBucketIds ≤50) · src/lib/bscTemplates.ts 중립 내장 프리셋 3종(balanced-4 · simple-3 · blank) · src/lib/bscStore.ts IndexedDB tld_bsc_v1 + localStorage 폴백 · 컨테이너 삭제 시 objectives·reviews 한 트랜잭션 연쇄 삭제 · 버킷 삭제 시 공유 링크 정리 · 개인 수치·사연 0건 · i18n 무변경 v50 728키 · Node 단위 39/39 PASS · typecheck 0 · build PASS · PR CI 52249350682 · merge CI 52250231081 · Deploy 52249739123 success · main 커밋 349",
+        "en": "🧭 Personal BSC foundation · Template → Container → Instance (PR #89 · +2279/−0 · 4 files · 16:39 KST 12-28 merge · 3ae544d · feat d3ab447) — new src/types/bsc.ts (neutral types, guards, normalizers · periodKey YYYY · reviewKey YYYY-Q1..Q4|FY · linkedBucketIds ≤50) · src/lib/bscTemplates.ts 3 neutral built-in presets (balanced-4 · simple-3 · blank) · src/lib/bscStore.ts IndexedDB tld_bsc_v1 + localStorage fallback · deleting a container removes objectives and reviews in one transaction · shared bucket links cleaned on bucket delete · 0 personal figures/stories · i18n unchanged v50 728 keys · Node unit 39/39 PASS · typecheck 0 · build PASS · PR CI 52249350682 · merge CI 52250231081 · Deploy 52249739123 success · main commit 349"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1228-tld-pr88-past-date-priority-banner",
+      "date": "2026-12-28",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "세 줄 일기 PR #88 — 과거 날짜 우선순위 배너 · 시인성 · i18n v50",
+        "en": "TLD PR #88 — past-date banner · visibility · i18n v50"
+      },
+      "detail": {
+        "ko": "📌 과거 날짜 우선순위 배너 확장 · 세 줄 작성 시인성(PR #88 · +79/−48 · 5파일 · 12-28 15:22 KST 머지 · b7f16ca · feat 4d8343b) — 상단 배너 기준 날짜 today → activeDateKey 확장 · 과거 날짜에도 빈칸 배너·NewGoalModal 1탭 · applyYesterdayStatus 전수 수정(과거 날짜 이월·회수·등급은 그 날 3번째 줄에만 · 오늘 오염 0) · 과거 빈 textarea placeholder(여기에 적어 보세요) · .glass.is-past 밑줄·제목 대비 강화 · focus-within 액센트 틴트 · i18n v49 → v50 728키×3(+1) · RTDB v50 · Playwright 51/51 PASS · typecheck 0 · build PASS · PR CI 52237428107 · merge CI 52238906709 · Deploy 52238822725 success",
+        "en": "📌 Past-date priority banner expanded · writing visibility (PR #88 · +79/−48 · 5 files · 15:22 KST 12-28 merge · b7f16ca · feat 4d8343b) — banner date basis today → activeDateKey · past dates get the empty banner and NewGoalModal one-tap too · applyYesterdayStatus fixed throughout (carry, recall and rank for a past date touch only that day's third line · 0 leaks to today) · past empty textarea placeholder · stronger .glass.is-past underline and title contrast · focus-within accent tint · i18n v49 → v50 728 keys × 3 (+1) · RTDB v50 · Playwright 51/51 PASS · typecheck 0 · build PASS · PR CI 52237428107 · merge CI 52238906709 · Deploy 52238822725 success"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-1228-dmp-pr10-media-5mb-i18n-v6",
+      "date": "2026-12-28",
+      "category": "project",
+      "projectId": "daily-music-player",
+      "title": {
+        "ko": "DailyMusicPlayer PR #10 — 미디어 업로드 5MB 제한 · i18n v6",
+        "en": "DMP PR #10 — media upload 5MB limit · i18n v6"
+      },
+      "detail": {
+        "ko": "📦 미디어 업로드 용량 제한 20MB → 5MB · i18n v6(PR #10 · +17/−14 · 5파일 · 12-28 14:43 KST 머지 · da0eb2a · feat fb5103e) — trackStore MEDIA_MAX_BYTES 20*1024*1024 → 5*1024*1024 · 5MB 정확히 통과 · 5MB+1B uploadErrMediaSize 차단(createTrackUploadUrl 0회) · 업로드 시트 힌트 동적 최대 5MB · uploadErrMediaSize ko/en/ja 5MB 갱신 · i18n v5 → v6 243키×3 · Playwright 23/23 PASS · typecheck 0 · build PASS · PR CI 52233721360 · merge CI 52234511557 · Deploy 52233775881 success",
+        "en": "📦 Media upload size limit 20MB → 5MB · i18n v6 (PR #10 · +17/−14 · 5 files · 14:43 KST 12-28 merge · da0eb2a · feat fb5103e) — trackStore MEDIA_MAX_BYTES 20*1024*1024 → 5*1024*1024 · exactly 5MB allowed · 5MB+1B blocked with uploadErrMediaSize (0 createTrackUploadUrl calls) · dynamic upload hint 최대 5MB · uploadErrMediaSize ko/en/ja updated to 5MB · i18n v5 → v6 243 keys × 3 · Playwright 23/23 PASS · typecheck 0 · build PASS · PR CI 52233721360 · merge CI 52234511557 · Deploy 52233775881 success"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyMusicPlayer/"
+    },
+    {
+      "id": "tl-1228-hq-pr57-track-media-5mb",
+      "date": "2026-12-28",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "HQ PR #57 — createTrackUploadUrl 미디어 20MB → 5MB",
+        "en": "HQ PR #57 — createTrackUploadUrl media 20MB → 5MB"
+      },
+      "detail": {
+        "ko": "🛡 createTrackUploadUrl 미디어 용량 20MB → 5MB(HQ PR #57 · +7/−7 · 3파일 · 12-28 14:43 KST 머지 · 280d8f9 · feat 46a322a) — TRACK_MEDIA_MAX_BYTES 20*1024*1024 → 5*1024*1024(MP3/MP4/WebM/M4A) · 자켓 2MB · .lrc 64KB 유지 · 정확히 5MB 허용 · 5MB+1B invalid-argument · 단위 테스트 40/40 PASS · 글 사진 회귀 36/36 PASS · typecheck 0 · build PASS · PR CI 52233466336 · merge CI 52233885934 · Deploy Firebase Functions 52233736824 success · Deploy to GitHub Pages 52233736729 success · main 커밋 402",
+        "en": "🛡 createTrackUploadUrl media size 20MB → 5MB (HQ PR #57 · +7/−7 · 3 files · 14:43 KST 12-28 merge · 280d8f9 · feat 46a322a) — TRACK_MEDIA_MAX_BYTES 20*1024*1024 → 5*1024*1024 (MP3/MP4/WebM/M4A) · jacket 2MB and .lrc 64KB kept · exactly 5MB allowed · 5MB+1B invalid-argument · unit tests 40/40 PASS · essay photo regression 36/36 PASS · typecheck 0 · build PASS · PR CI 52233466336 · merge CI 52233885934 · Deploy Firebase Functions 52233736824 success · Deploy to GitHub Pages 52233736729 success · main commit 402"
+      },
+      "url": "https://github.com/GithubJoshuaPark/pickle-prjs-dash-board/pull/57"
+    },
+    {
+      "id": "tl-1228-tld-pr87-priority-empty-banner-i18n-v49",
+      "date": "2026-12-28",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "세 줄 일기 PR #87 — 오늘 우선순위 빈칸 배너 · 완료 취소선 제거",
+        "en": "TLD PR #87 — today empty banner · done strike removal"
+      },
+      "detail": {
+        "ko": "📌 오늘의 우선순위 빈칸 배너 · NewGoalModal 1탭 연결 · 완료 취소선 제거(PR #87 · +106/−40 · 5파일 · 12-28 14:42 KST 머지 · 8053d7e · feat db28d9c) — 오늘 카드 사명선언문 아래 #priorityChip.is-empty 점선 배너(＋ 오늘 우선순위 입력) · 탭 시 #priorityMenu 없이 NewGoalModal 즉시 열림 · 저장은 j|오늘|goalOverride · ✓ 완료는 취소선 대신 Bold 700 + 라이트 #047857 / 다크 #6ee7b7 · × 취소 취소선 유지 · 어제 3번째 줄·override 메뉴 보존 · i18n v48 → v49 727키×3(+2) · RTDB v49 · Playwright 70/70 PASS · typecheck 0 · build PASS · PR CI 52233262904 · merge CI 52233893321 · Deploy 52233701361 success",
+        "en": "📌 Today priority empty banner · one-tap NewGoalModal · done strike removed (PR #87 · +106/−40 · 5 files · 14:42 KST 12-28 merge · 8053d7e · feat db28d9c) — dashed #priorityChip.is-empty banner (＋ 오늘 우선순위 입력) under the mission line on today's card · tap opens NewGoalModal directly without #priorityMenu · saves to j|today|goalOverride · ✓ done uses Bold 700 + light #047857 / dark #6ee7b7 instead of strikethrough · × cancel keeps its strike · yesterday's third line and override menu kept · i18n v48 → v49 727 keys × 3 (+2) · RTDB v49 · Playwright 70/70 PASS · typecheck 0 · build PASS · PR CI 52233262904 · merge CI 52233893321 · Deploy 52233701361 success"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
     {
       "id": "tl-1228-bible-1cor-3-16",
       "date": "2026-12-28",
