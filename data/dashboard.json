@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-29",
-      "commitsCount": 402,
+      "commitsCount": 405,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -77,7 +77,7 @@
           "Add per-project commit sparklines & goal progress"
         ]
       },
-      "lastUpdated": "2026-12-28",
+      "lastUpdated": "2026-12-29",
       "tags": [
         "pickle-prjs-dash-board",
         "pickle-prjs-dash-board"
@@ -146,6 +146,10 @@
         {
           "date": "12-28",
           "count": 9
+        },
+        {
+          "date": "12-29",
+          "count": 3
         }
       ],
       "goalProgress": {
@@ -169,21 +173,21 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-29",
-      "commitsCount": 340,
+      "commitsCount": 341,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "React 19 + Vite 6 · 3트랙 543표현(169·318·56) · MP3 1,086",
-        "en": "React 19 + Vite 6 · 3-track 543 · EN·JA·ZH · MP3 1,086"
+        "ko": "React 19 + Vite 6 · 3트랙 549표현(171·320·58) · MP3 1,098",
+        "en": "React 19 + Vite 6 · 3-track 549 · EN·JA·ZH · MP3 1,098"
       },
       "highlights": {
         "ko": [
+          "고전 2:12 말씀 표현 6개 확장 — freely give · so that(EN 170~171) · 受け取る · 悟る(JA 319~320) · 知道 · 收到(ZH 57~58) · 총 549표현(EN 171·JA 320·ZH 58) · 신경망 MP3 1,098개 · Firestore·Storage 동기화 · 자동 스탬프 SW",
           "🚀 단어 검색 리디자인 · 4단 세그먼트 · 병음 성조 무시 검색(PR #64 · +319/−81 · 6파일 · 12-28 23:32 KST 머지 · eb37001 · feat 9ba749a) — 헤더 찾아보기 → 단어 검색(browseTitle · en Word search · ja 単語検索) · 알약 카드로 돌아가기 버튼 · 단일 1px 보더 검색창 + focus --accent 링 · 4단 알약 세그먼트 [전체|English|日本語|中文](role=tablist/tab · aria-selected · ←/→/Home/End · 활성 칩 --accent 대비 최소 5.02:1) · ❤️ 좋아요(N) 토글 우측 알약 · stripDiacritics(NFD → [\\u0300-\\u036f] 제거 → NFC) · xr·xk·성조 제거 병음 인덱스(li mian→里面 · jia you/jiayou→加油 · 컵 안에→里面) · 기존 한글 초성·영어 어간·일본어·중국어 2-gram·100건 페이지네이션 유지 · i18n v20 → v21 257키×3(+4) · RTDB v21 · Playwright 40/40 PASS · typecheck 0 · build PASS · PR CI 52315590083 · merge CI 52316450164 · Deploy 52316008790 success",
           "🔊 하단 캡슐 문장→앞면 · 예문→뒷면 + 예문 자동 스크롤(PR #63 · +43/−17 · 2파일 · 12-28 20:43 KST 머지 · 525b976 · feat 2e13b89) — #dockSentenceBtn 재생 중 재탭은 정지 · 아니면 뒷면일 때 앞면 전환 후 -e.mp3 재생 · #dockExampleBtn 재생 중 재탭은 정지 · 아니면 앞면일 때 뒷면 전환(예문 자동 스크롤) 후 -ex.mp3 재생 · 이미 뒷면이면 잘린 #exampleBox만 scrollExampleIntoView · 카드 면 유지 · i18n v20 무변경 · Playwright 35/35 PASS · typecheck 0 · build PASS · PR CI 52287640237 · merge CI 52287984738 · Deploy 52287869053 success",
           "🎛 하단 단일 유리 알약 캡슐 바 · 앞면 듣기 완료 자동 Flip 제거(PR #62 · +336/−296 · 9파일 · 12-28 20:15 KST 머지 · 70e0b17 · feat a0b0712) — 하단 독을 한 줄 유리 캡슐(.dock-capsule 54px · radius 999px: ← · 🔊 문장 · 🔊 예문 · 배속 ×0.7|×1|×1.2 · →)로 교체 · setPlaybackSpeed로 재생 중 playbackRate 즉시 반영 · 앞면 듣기 완료 450ms 자동 Flip 제거 · 5회 알아요 토스트·팡파레·축포 유지 · 6조합 EN/JP/CH×라이트/다크 AA 대비 최소 4.95:1 · i18n v19 → v20 253키×3(+2) · RTDB v20 · Playwright 92/92 PASS · typecheck 0 · build PASS · PR CI 52282812217 · merge CI 52283579381 · Deploy 52283443443 success",
-          "고전 3:16 말씀 표현 6개 확장 — In our midst · Make yourself at home(EN 168~169) · 宿る · 居心地がいい(JA 317~318) · 住在 · 里面(ZH 55~56) · 총 543표현(EN 169·JA 318·ZH 56) · 신경망 MP3 1,086개 · Firestore·Storage 동기화 · 자동 스탬프 SW",
           "💗 카드 ♥ 좌하단 · ✓ 우하단 통일 + 진행 막대 전체 폭(PR #61 · +137/−106 · 6파일 · 12-27 17:57 KST 머지) — 우상단 .card-top-actions 제거 → 앞·뒷면 .card-bottom-actions(#cardBottomActionsFront/#cardBottomActionsBack · left/right 14px · bottom 36px · 26×26)로 이동 · ♥(좋아요)는 ← 뒤로 바로 위 · ✓(암송)는 SEEN·출처 바로 위 · 같은 줄 top 549.61px · no-flip + stopPropagation 유지(버튼 탭 플립 0 · 빈 띠는 카드 뒤집기) · .card-progress 전체 폭 328.23px == .card-top-header · 트랙 240.17px · .face-front padding 40px 22px 68px · .face-back padding-bottom 68px(#backScroll bottom 543.61px · 액션 줄 위 6px) · 라이트 활성 ♥ #dc2626(비텍스트 대비 3.63~6.85:1) · 데이터·MP3·i18n v19 251키 무변경 · 로컬 Playwright 198/198 PASS · typecheck 0 · build PASS · PR CI 52081834013 · PR check 52081910756 · Deploy 52084639050 success · 라이브 100/100 PASS · SW daily-express-sw-20261227-085751-dfa0533 · main 커밋 333",
           "🎨 EN·JP·CH 3단 캡슐 탭 · 하단 독 4버튼 · 언어별 동적 컬러 테마(PR #60 · +676/−254 · 11파일 · 12-27 15:03 KST 머지) — 상단 #brandLabel을 [ EN 167 | JP 316 | CH 54 ] 세그먼트 탭(#deckTab-en/ja/zh · role=tablist · aria-selected · 80ms 즉시 전환)으로 · 하단 독 trackToggle 제거 → [ < ] [ 뜻 보기/다음 ] [ 🔊 ] [ > ] 4버튼(42px 1fr 50px 42px · 주 버튼 200px) · html[data-deck]별 동적 테마 EN 에메랄드 틸(#0F766E · 다크 #2DD4BF) · JP 사쿠라 로즈(#BE123C · 다크 #FB7185) · CH 앰버/테라코타(#B45309 · 다크 #FBBF24) 라이트/다크 토큰 · 미학습/본 것/암송 상태 폰트 컬러 자동 연동(최소 AA 4.76:1) · index.html 첫 페인트 data-deck 선반영 · 데이터·MP3·i18n v19 무변경 · 로컬 481/481 PASS · 라이브 481/481 PASS · PR CI 52065533265 · PR check 52065617454 · Deploy 52066371451 failure(Pages 타임아웃) → 재실행 52078776122 success",
           "✨ 상단 HUD 좋아요 필터 칩 제거 · 우측 🔍···· 2버튼 정리(PR #59 · +14/−75 · 7파일 · 12-27 14:24 KST 머지) — Header.tsx #hudFilterLiked(❤️ n) 제거 · 미사용 props(likedCount·filterLikedActive·onToggleLikedFilter) 삭제 · App.tsx handleToggleLikedFilter 삭제(찾아보기 BrowseSheet 좋아요 필터 #sheetFilterLikedBtn 100% 보존 · 카드 ♥ 보존) · .hud-filter-chip CSS −44줄 · 상단 우측 #hudSearchBtn·#moreBtn 2개 · MoreSheet·i18n v19 251키·data·MP3 무변경 · 로컬 Playwright 13/13 PASS · typecheck 0 · build PASS · PR CI 52061118978 · PR check 52061163154 · Deploy 52062496234 success · 라이브 58/58 PASS · SW daily-express-sw-20261227-052459-4af669b",
@@ -250,10 +254,10 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "1 Corinthians 2:12 expressions +6 — freely give · so that (EN 170–171) · 受け取る · 悟る (JA 319–320) · 知道 · 收到 (ZH 57–58) · 549 total (EN 171·JA 320·ZH 58) · 1,098 neural MP3s · Firestore & Storage sync · auto-stamped SW",
           "🚀 Word search redesign · 4-tab segment · tone-free pinyin search (PR #64 · +319/−81 · 6 files · 23:32 KST 12-28 merge · eb37001 · feat 9ba749a) — header 찾아보기 → 단어 검색 (browseTitle · en Word search · ja 単語検索) · pill 카드로 돌아가기 button · single 1px border search field + focus --accent ring · 4-tab pill segment [전체|English|日本語|中文] (role=tablist/tab · aria-selected · ←/→/Home/End · active chip --accent contrast min 5.02:1) · ❤️ 좋아요(N) toggle as a compact pill on the right · stripDiacritics (NFD → strip [\\u0300-\\u036f] → NFC) · xr·xk·tone-free pinyin index (li mian→里面 · jia you/jiayou→加油 · 컵 안에→里面) · existing Korean initial, English stem, Japanese, Chinese 2-gram and 100-item paging kept · i18n v20 → v21 257 keys × 3 (+4) · RTDB v21 · Playwright 40/40 PASS · typecheck 0 · build PASS · PR CI 52315590083 · merge CI 52316450164 · Deploy 52316008790 success",
           "🔊 Dock capsule sentence→front · example→back + example auto scroll (PR #63 · +43/−17 · 2 files · 20:43 KST 12-28 merge · 525b976 · feat 2e13b89) — #dockSentenceBtn tap while playing stops · otherwise flips a back card to front then plays -e.mp3 · #dockExampleBtn tap while playing stops · otherwise flips a front card to back (example auto scroll) then plays -ex.mp3 · when already on the back it only calls scrollExampleIntoView when #exampleBox is clipped · card face kept on stop · i18n v20 unchanged · Playwright 35/35 PASS · typecheck 0 · build PASS · PR CI 52287640237 · merge CI 52287984738 · Deploy 52287869053 success",
           "🎛 Single glass pill capsule dock · front listen auto Flip removed (PR #62 · +336/−296 · 9 files · 20:15 KST 12-28 merge · 70e0b17 · feat a0b0712) — bottom dock replaced with a one-line glass capsule (.dock-capsule 54px · radius 999px: ← · 🔊 문장 · 🔊 예문 · speed ×0.7|×1|×1.2 · →) · setPlaybackSpeed applies playbackRate instantly while playing · removes the 450ms auto Flip after front listen complete · 5-time 알아요 toast, fanfare and confetti kept · 6 combos EN/JP/CH × light/dark AA contrast min 4.95:1 · i18n v19 → v20 253 keys × 3 (+2) · RTDB v20 · Playwright 92/92 PASS · typecheck 0 · build PASS · PR CI 52282812217 · merge CI 52283579381 · Deploy 52283443443 success",
-          "1 Corinthians 3:16 expressions +6 — In our midst · Make yourself at home (EN 168–169) · 宿る · 居心地がいい (JA 317–318) · 住在 · 里面 (ZH 55–56) · 543 total (EN 169·JA 318·ZH 56) · 1,086 neural MP3s · Firestore & Storage sync · auto-stamped SW",
           "💗 Card ♥ bottom-left · ✓ bottom-right + full-width progress bars (PR #61 · +137/−106 · 6 files · 17:57 KST 12-27 merge) — removed top-right .card-top-actions → moved into .card-bottom-actions on both faces (#cardBottomActionsFront/#cardBottomActionsBack · left/right 14px · bottom 36px · 26×26) · ♥ (like) right above ← 뒤로 · ✓ (memorized) right above SEEN/source · same row top 549.61px · keeps no-flip + stopPropagation (button tap never flips · strip between buttons flips) · .card-progress full width 328.23px == .card-top-header · track 240.17px · .face-front padding 40px 22px 68px · .face-back padding-bottom 68px (#backScroll bottom 543.61px, 6px above actions row) · light active ♥ #dc2626 (non-text contrast 3.63–6.85:1) · data/MP3/i18n v19 251 keys unchanged · local Playwright 198/198 PASS · typecheck 0 · build PASS · PR CI 52081834013 · PR check 52081910756 · Deploy 52084639050 success · live 100/100 PASS · SW daily-express-sw-20261227-085751-dfa0533 · main commit 333",
           "🎨 EN·JP·CH 3-way capsule tabs · 4-button dock · per-language dynamic theme (PR #60 · +676/−254 · 11 files · 15:03 KST 12-27 merge) — top #brandLabel becomes [ EN 167 | JP 316 | CH 54 ] segment tabs (#deckTab-en/ja/zh · role=tablist · aria-selected · 80ms switch) · dock trackToggle removed → [ < ] [ meaning/next ] [ 🔊 ] [ > ] 4 buttons (42px 1fr 50px 42px · primary 200px) · html[data-deck] dynamic theme: EN emerald teal (#0F766E · dark #2DD4BF), JP sakura rose (#BE123C · dark #FB7185), CH amber/terracotta (#B45309 · dark #FBBF24) light/dark tokens · unseen/seen/known status font colours linked (min AA 4.76:1) · index.html pre-paint data-deck · data/MP3/i18n v19 unchanged · local 481/481 PASS · live 481/481 PASS · PR CI 52065533265 · PR check 52065617454 · Deploy 52066371451 failure (Pages timeout) → rerun 52078776122 success",
           "✨ Removed the HUD liked filter chip · 2 buttons on the right (PR #59 · +14/−75 · 7 files · 14:24 KST 12-27 merge) — removed Header.tsx #hudFilterLiked (❤️ n) · dropped unused props (likedCount, filterLikedActive, onToggleLikedFilter) · removed App.tsx handleToggleLikedFilter (browse sheet liked filter #sheetFilterLikedBtn 100% kept · card ♥ kept) · .hud-filter-chip CSS −44 lines · top-right #hudSearchBtn · #moreBtn only · MoreSheet/i18n v19 251 keys/data/MP3 unchanged · local Playwright 13/13 PASS · typecheck 0 · build PASS · PR CI 52061118978 · PR check 52061163154 · Deploy 52062496234 success · live 58/58 PASS · SW daily-express-sw-20261227-052459-4af669b",
@@ -330,7 +334,7 @@
           "Word search to likes/study link polish"
         ]
       },
-      "lastUpdated": "2026-12-28",
+      "lastUpdated": "2026-12-29",
       "tags": [
         "daily-english-express",
         "DailyEnglishExpress"
@@ -399,6 +403,10 @@
         {
           "date": "12-28",
           "count": 7
+        },
+        {
+          "date": "12-29",
+          "count": 1
         }
       ],
       "goalProgress": {
@@ -406,7 +414,7 @@
           "ko": "핵심 표현 1,000개 1차 목표",
           "en": "1,000 Expressions Goal (Phase 1)"
         },
-        "current": 543,
+        "current": 549,
         "target": 1000,
         "unit": {
           "ko": "개",
@@ -1088,6 +1096,29 @@
   ],
   "learning": [
     {
+      "id": "lrn-1229-bible-1cor-2-12",
+      "date": "2026-12-29",
+      "categoryKey": "bible",
+      "category": {
+        "ko": "말씀 · 묵상",
+        "en": "Bible & Faith"
+      },
+      "title": {
+        "ko": "고전 2:12 · 성령 묵상",
+        "en": "1 Corinthians 2:12 · His Spirit"
+      },
+      "tags": [
+        "고전 2:12",
+        "가스펠 MP3",
+        "일상 어휘 6건",
+        "영어 묵상"
+      ],
+      "detail": {
+        "ko": "우리가 세상의 영을 받지 아니하고 오직 하나님께로 온 영을 받았으니 이는 우리로 하여금 하나님께서 우리에게 은혜로 주신 것들을 알게 하려 하심이라 · 성령 · 가스펠 MP3 《조용히 건네받은 것》(파스텔/과슈 자켓 · 149.9초) · 일상 표현 6건(EN 2·JA 2·ZH 2)",
+        "en": "What we have received is not the spirit of the world, but the Spirit who is from God, so that we may understand what God has freely given us. · His Spirit · Gospel MP3 “조용히 건네받은 것” (pastel/gouache jacket · 149.9s) · 6 daily phrases (EN 2·JA 2·ZH 2)"
+      }
+    },
+    {
       "id": "lrn-1228-bible-1cor-3-16",
       "date": "2026-12-28",
       "categoryKey": "bible",
@@ -1536,6 +1567,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1229-bible-1cor-2-12",
+      "date": "2026-12-29",
+      "category": "learning",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "고전 2:12 아침 말씀 · 노래 · 일상 표현 6건 추가",
+        "en": "1 Corinthians 2:12 Devotion, Song & 6 Daily Phrases"
+      },
+      "detail": {
+        "ko": "Daily Express — 성령(고전 2:12) · 노래 《조용히 건네받은 것》(파스텔/과슈 자켓 · 149.9초 · DailyMusicPlayer 공개 트랙 tmy7u6k0p3i31010w01) · 영어 2건(freely give · so that)·일본어 2건(受け取る · 悟る)·중국어 2건(知道 · 收到) · 총 549표현(EN 171·JA 320·ZH 58) · 신규 신경망 MP3 12개 → 1,098개(EN 342·JA 640·ZH 116) · Firestore expressions/meta·track_en·track_ja·track_zh(549·171·320·58) + Storage 동기화(신규 12개 HTTP 200 · 원격 객체 1,099) · main 직접 커밋 c14ec5d(Deploy run 52395752144 success · SW daily-express-sw-20261228-220737-c14ec5d) · main 커밋 341",
+        "en": "Daily Express — His Spirit (1 Corinthians 2:12) · song “조용히 건네받은 것” (pastel/gouache jacket · 149.9s · DailyMusicPlayer public track tmy7u6k0p3i31010w01) · +2 EN (freely give · so that), +2 JA (受け取る · 悟る) & +2 ZH (知道 · 收到) · 549 total (EN 171·JA 320·ZH 58) · +12 neural MP3s → 1,098 (EN 342·JA 640·ZH 116) · Firestore expressions/meta, track_en, track_ja & track_zh synced (549·171·320·58) + Storage (12 new HTTP 200 · 1,099 remote objects) · direct main commit c14ec5d (Deploy run 52395752144 success · SW daily-express-sw-20261228-220737-c14ec5d) · main commit 341"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1229-tld-pr91-sticker-engine",
       "date": "2026-12-29",
