@@ -200,6 +200,7 @@ npm run preview                      # dist/ 미리보기 → http://localhost:4
 
 - **`user_profile/{uid}` 단일 통합 블록** — 예전 ThreeLinesDiary PIN 프로필(`nickname`·`pinHash`·`salt`, `allow read: if true`) 중복 블록은 제거됐습니다. 대시보드 Auth 문서는 **본인만 읽기**(이메일·역할 공개 읽기 금지), `isAuthShape` 로 본인·`email`·`roles` 위조 금지, 삭제 규칙 없음. 기존 PIN 프로필 문서가 남아 있는 경우에만 `isDiaryProfile && !isAuthDoc` 로 생성·수정이 허용됩니다(새 코드는 쓰지 않음).
 - **`essays/{essayId}`** — `allow read: if (resource.data.visibility != 'private') || (request.auth != null && request.auth.uid == resource.data.authorUid)`(🌐 공개는 누구나 · 🔒 비공개는 로그인한 작성자 본인만) · `create`: 로그인 + `isValidEssay`(`authorUid == auth.uid`, `trackId == 'simpleEssay'`, 길이 제한, `visibility in ['public','private']`, `id == essayId`) · `update`: 작성자 본인 + `authorUid` 유지 + `isValidEssay` · `delete`: 작성자 본인.
+- **`pbsc/{uid}` (《세 줄 일기》 Personal BSC, 2026-12-28 HQ PR #58)** — 로그인한 본인(`request.auth != null && request.auth.uid == uid`)만 읽기·쓰기(타 사용자·비로그인 전면 차단). `pbsc/{uid}`(루트 `schemaVersion` int · 선택 `activePeriodKey`·`updatedAt`) 아래 `templates/{templateId}` · `containers/{periodKey}` → `objectives/{objectiveId}` · `reviews/{reviewKey}` 5개 경로만 명시 허용하고 알 수 없는 임의 서브컬렉션은 기본 deny. 선택 필드 타입·크기 가드(`title` ≤120 · `themeLine` ≤300 · `reflection` ≤2000 · `linkedBucketIds` list ≤50 등)만 두고 복합 인덱스는 불필요합니다.
 - **`expressions` · `dashboard`** — 공개 읽기 전용(`read: true` · `write: false`).
 
 ```rules
