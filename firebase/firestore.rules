@@ -164,6 +164,104 @@ service cloud.firestore {
         && request.resource.data.joinedDt == resource.data.joinedDt;
     }
 
+    // 《세 줄 일기》 Personal BSC(pbsc) — 2026-12-28 HQ PR #58
+    //  · 모든 경로 read/write: 로그인한 본인(request.auth != null && request.auth.uid == uid)만 — 타 사용자·비로그인 전면 차단
+    //  · 구조: pbsc/{uid} → templates/{templateId} · containers/{periodKey} → objectives/{objectiveId} · reviews/{reviewKey}
+    //  · 위 5개 경로만 허용하고 알 수 없는 임의 서브컬렉션은 기본 deny(allow 없음)
+    //  · 클라이언트 진화를 막지 않도록 알려진 필드만 타입·크기 가드(선택 필드는 hasAny 패턴)
+    match /pbsc/{uid} {
+      function isOwner(ownerUid) {
+        return request.auth != null && request.auth.uid == ownerUid;
+      }
+      function isValidPbscRoot(d) {
+        return d.schemaVersion is int
+          && (!d.keys().hasAny(['activePeriodKey']) || (d.activePeriodKey is string && d.activePeriodKey.size() <= 40))
+          && (!d.keys().hasAny(['updatedAt']) || (d.updatedAt is number || d.updatedAt is timestamp));
+      }
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) && isValidPbscRoot(request.resource.data);
+      allow update: if isOwner(uid) && isValidPbscRoot(request.resource.data);
+      allow delete: if isOwner(uid);
+
+      // 사용자 커스텀 템플릿 — pbsc/{uid}/templates/{templateId}
+      match /templates/{templateId} {
+        function isValidTemplate(d) {
+          return (!d.keys().hasAny(['id']) || (d.id is string && d.id.size() <= 80))
+            && (!d.keys().hasAny(['title']) || (d.title is string && d.title.size() <= 120))
+            && (!d.keys().hasAny(['defaultTitle']) || (d.defaultTitle is string && d.defaultTitle.size() <= 120))
+            && (!d.keys().hasAny(['description']) || (d.description is string && d.description.size() <= 500))
+            && (!d.keys().hasAny(['defaultDesc']) || (d.defaultDesc is string && d.defaultDesc.size() <= 500))
+            && (!d.keys().hasAny(['titleKey']) || (d.titleKey is string && d.titleKey.size() <= 120))
+            && (!d.keys().hasAny(['descKey']) || (d.descKey is string && d.descKey.size() <= 120))
+            && (!d.keys().hasAny(['cycleRule']) || d.cycleRule is string || d.cycleRule is map)
+            && (!d.keys().hasAny(['perspectiveDefs']) || (d.perspectiveDefs is list && d.perspectiveDefs.size() <= 20))
+            && (!d.keys().hasAny(['builtIn']) || d.builtIn is bool)
+            && (!d.keys().hasAny(['order']) || d.order is int)
+            && (!d.keys().hasAny(['createdAt']) || (d.createdAt is number || d.createdAt is timestamp))
+            && (!d.keys().hasAny(['updatedAt']) || (d.updatedAt is number || d.updatedAt is timestamp));
+        }
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidTemplate(request.resource.data);
+        allow update: if isOwner(uid) && isValidTemplate(request.resource.data);
+        allow delete: if isOwner(uid);
+      }
+
+      // 연도/주기 그릇 — pbsc/{uid}/containers/{periodKey} (예: "2027")
+      match /containers/{periodKey} {
+        function isValidContainer(d) {
+          return (!d.keys().hasAny(['id']) || (d.id is string && d.id.size() <= 80))
+            && (!d.keys().hasAny(['periodKey']) || (d.periodKey is string && d.periodKey.size() <= 40))
+            && (!d.keys().hasAny(['title']) || (d.title is string && d.title.size() <= 120))
+            && (!d.keys().hasAny(['themeLine']) || (d.themeLine is string && d.themeLine.size() <= 300))
+            && (!d.keys().hasAny(['cycleRule']) || d.cycleRule is string || d.cycleRule is map)
+            && (!d.keys().hasAny(['perspectiveDefs']) || (d.perspectiveDefs is list && d.perspectiveDefs.size() <= 20))
+            && (!d.keys().hasAny(['sourceTemplateId']) || d.sourceTemplateId == null || (d.sourceTemplateId is string && d.sourceTemplateId.size() <= 80))
+            && (!d.keys().hasAny(['status']) || (d.status is string && d.status.size() <= 40))
+            && (!d.keys().hasAny(['createdAt']) || (d.createdAt is number || d.createdAt is timestamp))
+            && (!d.keys().hasAny(['updatedAt']) || (d.updatedAt is number || d.updatedAt is timestamp));
+        }
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidContainer(request.resource.data);
+        allow update: if isOwner(uid) && isValidContainer(request.resource.data);
+        allow delete: if isOwner(uid);
+
+        // 관점별 목표 — pbsc/{uid}/containers/{periodKey}/objectives/{objectiveId}
+        match /objectives/{objectiveId} {
+          function isValidObjective(d) {
+            return (!d.keys().hasAny(['id']) || (d.id is string && d.id.size() <= 80))
+              && (!d.keys().hasAny(['perspectiveKey']) || (d.perspectiveKey is string && d.perspectiveKey.size() <= 80))
+              && (!d.keys().hasAny(['title']) || (d.title is string && d.title.size() <= 120))
+              && (!d.keys().hasAny(['measureType']) || (d.measureType is string && d.measureType in ['signal', 'metric', 'milestone']))
+              && (!d.keys().hasAny(['target']) || d.target == null || d.target is map)
+              && (!d.keys().hasAny(['linkedBucketIds']) || (d.linkedBucketIds is list && d.linkedBucketIds.size() <= 50))
+              && (!d.keys().hasAny(['order']) || d.order is int)
+              && (!d.keys().hasAny(['createdAt']) || (d.createdAt is number || d.createdAt is timestamp))
+              && (!d.keys().hasAny(['updatedAt']) || (d.updatedAt is number || d.updatedAt is timestamp));
+          }
+          allow read: if isOwner(uid);
+          allow create: if isOwner(uid) && isValidObjective(request.resource.data);
+          allow update: if isOwner(uid) && isValidObjective(request.resource.data);
+          allow delete: if isOwner(uid);
+        }
+      }
+
+      // 분기/연말 점검 기록 — pbsc/{uid}/reviews/{reviewKey} (예: "2027-Q1")
+      match /reviews/{reviewKey} {
+        function isValidReview(d) {
+          return (!d.keys().hasAny(['periodKey']) || (d.periodKey is string && d.periodKey.size() <= 40))
+            && (!d.keys().hasAny(['quarter']) || (d.quarter is string && d.quarter in ['Q1', 'Q2', 'Q3', 'Q4', 'FY']))
+            && (!d.keys().hasAny(['signals']) || d.signals is map)
+            && (!d.keys().hasAny(['metrics']) || d.metrics == null || d.metrics is map)
+            && (!d.keys().hasAny(['reflection']) || (d.reflection is string && d.reflection.size() <= 2000))
+            && (!d.keys().hasAny(['updatedAt']) || (d.updatedAt is number || d.updatedAt is timestamp));
+        }
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidReview(request.resource.data);
+        allow update: if isOwner(uid) && isValidReview(request.resource.data);
+        allow delete: if isOwner(uid);
+      }
+    }
+
     match /expressions/{docId} { allow read: if true; allow write: if false; }
     match /dashboard/{docId}   { allow read: if true; allow write: if false; }
   }
