@@ -20,7 +20,7 @@
  *
  * 내보낸 Firestore 트리거:
  *   - onEssayDeleted    : essays/{essayId} 문서 삭제 시 Storage essays/{authorUid}/{essayId}/ 접두사 고아 사진 자동 정리
- *   - onTrackDeleted    : tracks/{trackId} 문서 삭제 시 Storage music/{authorUid}/{trackId}/ 접두사 고아 파일 자동 정리
+ *   - onTrackDeleted    : tracks/{trackId} 문서 삭제 시 Storage music/{authorUid}/{trackId}/ 접두사 고아 파일 + tracks/{trackId}/comments 서브컬렉션 자동 정리
  *
  * 배포(로컬 맥에서 Firebase CLI 로그인 후):
  *   firebase deploy --only functions --project joshua-24f46
@@ -751,9 +751,19 @@ async function handleUpdateTrackVisibility(request) {
 
 const updateTrackVisibility = onCall({ region: REGION, cors: CORS_ORIGINS }, handleUpdateTrackVisibility);
 
+/** 정리 실패 에러를 로그 친화적인 문자열로 요약한다(onTrackDeleted 부분 실패 메시지용). */
+function describeTrackDeleteError(err) {
+  if (err && typeof err.message === 'string' && err.message) return err.message;
+  return String(err || '알 수 없는 오류');
+}
+
 /**
- * tracks/{trackId} 문서 삭제 트리거 — 고아 미디어 0건 안전망.
- * snap.data().authorUid 가 있으면 Storage music/{authorUid}/{trackId}/ 접두사 파일을 일괄 삭제한다.
+ * tracks/{trackId} 문서 삭제 트리거 — 고아 데이터 0건 안전망.
+ * trackId 가 유효하면 두 정리를 Promise.allSettled 로 서로 독립 실행한다(하나가 실패해도 나머지는 반드시 실행).
+ *   ① Firestore tracks/{trackId}/comments 서브컬렉션 — authorUid 유무와 무관하게 항상 recursiveDelete.
+ *   ② Storage music/{authorUid}/{trackId}/ 접두사 파일 — authorUid 가 있고 경로 문자가 안전할 때만 deleteFiles({ prefix, force: true }).
+ * 둘 중 하나라도 실패하면 에러 내용을 포함해 throw → Cloud Functions 로그·재시도가 누락을 감지한다.
+ * 반환: { ok: true, skipped: false, trackId, prefix, storageDeleted, commentsDeleted } (Storage 를 건너뛰면 prefix=null·storageDeleted=false).
  */
 async function handleTrackDeleted(event) {
   const snap = event && event.data;
@@ -763,16 +773,49 @@ async function handleTrackDeleted(event) {
     (event && event.params && typeof event.params.trackId === 'string' && event.params.trackId) ||
     (snap && typeof snap.id === 'string' ? snap.id : '');
 
-  if (!authorUid || !trackId) {
-    return { ok: true, skipped: true, reason: 'authorUid 또는 trackId 없음' };
+  if (!trackId) {
+    return { ok: true, skipped: true, reason: 'trackId 없음' };
   }
-  if (!TRACK_PATH_SEGMENT_RE.test(authorUid) || !TRACK_PATH_SEGMENT_RE.test(trackId)) {
+  if (!TRACK_PATH_SEGMENT_RE.test(trackId)) {
     return { ok: true, skipped: true, reason: '경로 문자 검증 실패' };
   }
 
-  const prefix = `${TRACK_MEDIA_ROOT}/${authorUid}/${trackId}/`;
-  await getStorage().bucket().deleteFiles({ prefix, force: true });
-  return { ok: true, skipped: false, trackId, prefix };
+  const db = getFirestore();
+  const prefix =
+    authorUid && TRACK_PATH_SEGMENT_RE.test(authorUid)
+      ? `${TRACK_MEDIA_ROOT}/${authorUid}/${trackId}/`
+      : null;
+
+  const commentsTask = async () =>
+    db.recursiveDelete(db.collection('tracks').doc(trackId).collection('comments'));
+  const storageTask = async () => {
+    if (!prefix) return null;
+    return getStorage().bucket().deleteFiles({ prefix, force: true });
+  };
+  const [commentsResult, storageResult] = await Promise.allSettled([
+    commentsTask(),
+    storageTask(),
+  ]);
+
+  const failures = [];
+  if (commentsResult.status === 'rejected') {
+    failures.push(`comments 서브컬렉션 정리 실패: ${describeTrackDeleteError(commentsResult.reason)}`);
+  }
+  if (storageResult.status === 'rejected') {
+    failures.push(`Storage ${prefix} 정리 실패: ${describeTrackDeleteError(storageResult.reason)}`);
+  }
+  if (failures.length > 0) {
+    throw new Error(`onTrackDeleted(${trackId}) 부분 실패 — ${failures.join(' / ')}`);
+  }
+
+  return {
+    ok: true,
+    skipped: false,
+    trackId,
+    prefix,
+    storageDeleted: prefix !== null && storageResult.status === 'fulfilled',
+    commentsDeleted: commentsResult.status === 'fulfilled',
+  };
 }
 
 const onTrackDeleted = onDocumentDeleted(
