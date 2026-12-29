@@ -20,17 +20,19 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-29",
-      "commitsCount": 405,
+      "commitsCount": 411,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
       },
       "summary": {
-        "ko": "React 19 + Vite 6 + TS 5.7 · 허브 · Functions · 자동 스탬프 SW",
-        "en": "React 19 + Vite 6 + TS 5.7 · Hub · Functions · Auto SW"
+        "ko": "React 19 + Vite 6 + TS 5.7 · 허브 · Functions · 사촌 앱 브리지",
+        "en": "React 19 + Vite 6 · Hub · Functions · DMP Bridge"
       },
       "highlights": {
         "ko": [
+          "🔐 사촌 앱 브리지 getCousinPublicTracks 확장 + onTrackWritten(HQ PR #62 · +385/−18 · 3파일 · 12-29 15:43 KST 머지 · d7de487 · feat deabd5f) — 선택형 q(널 허용 · GET ?q= · POST {q} · 본문 8KB 상한 · trim 후 최대 120자 · 빈 값·미지정은 전체 공개 최신순) · limit 50 → 500(COUSIN_PUBLIC_TRACKS_LIMIT 500) · verseKey 포함 13필드 화이트리스트(명시 verseKey 우선 · verseRef→artist→title→memo에서 66권 영문·한국어 별칭표로 표준 키 파생 예 1cor-2-12 · 내부 필드 0건) · 정규화 like '%q%' 필터(verseKey 우선 일치 + 공백·구두점 제거 haystack includes · 1Cor2:12 ↔ 1 Corinthians 2:12 ↔ 고전 2:12 상호 매칭) · 응답 { version, tracks } 하위 호환 · Cache-Control private, no-cache · onTrackWritten onDocumentWritten('tracks/{trackId}', retry:true) → meta/publicTracks version increment(1) + serverTimestamp · meta 없으면 tracks-<sha16> 폴백 · 단위 30/30 PASS · DMP Functions 회귀 40/40 PASS · node --check PASS · PR CI 52464667180 · push CI 52464611520 · Deploy Functions 52466749349 · Deploy Pages 52466749246 success · main 커밋 411",
+          "🔐 사촌 앱(DailyBibleTouch60) 연동 DMP 공개 트랙 브리지 함수 2종(HQ PR #61 · +450/−2 · 3파일 · 12-29 11:57 KST 머지 · f9b182e · feat ea17fd7) — functions/index.js에 defineSecret('DMP_BRIDGE_KEY') + onRequest 2종(getCousinPublicTracks · getCousinTrackMedia · asia-northeast3 · 256MiB · timeout 30s · CORS 옵션 없음) · x-bridge-key 헤더를 길이 사전 체크 + SHA-256 timingSafeEqual 검증(불일치·누락·미설정 모두 401 unauthorized · Cache-Control no-store) · GET/POST(그 외 405 + Allow) · 공개 tracks visibility==public 최신순 limit 50 + 2차 필터 · 응답 12필드 화이트리스트(id·title·artist·verseRef·pack·durationSec·isDark·mimeType·hasJacket·hasLyrics·createdAt·updatedAt · 내부 필드 0건) · getCousinTrackMedia ?trackId=^[A-Za-z0-9_-]{4,64}$&kind=audio|jacket|lyrics → 400/404 동일 응답 · 실제 저장 경로 music/{authorUid}/{trackId}/{fileName} 검증 · 공개 Storage URL 반환(expiresAt null · signBlob 없음) · 브리지 단위 25/25 PASS · DMP Functions 회귀 40/40 PASS · node --check PASS · PR CI 52426721938 · Deploy Functions 52437110596 · Deploy Pages 52437110608 success · main 커밋 411",
           "🔐 firestore.rules pbsc/{uid} 본인 전용 규칙(HQ PR #58 · +100/−1 · 3파일 · 12-28 16:42 KST 머지 · e1f9039 · feat eaf30d3) — 《세 줄 일기》 Personal BSC 전용 Firestore 보안 규칙 추가(firebase/firestore.rules +98줄 · 기존 essays·tracks·user_profile·expressions·dashboard 무변경) · isOwner(uid)=request.auth.uid==uid로 타 사용자·비로그인 전면 차단 · 허용 5경로: pbsc/{uid} · templates/{templateId} · containers/{periodKey} · containers/{periodKey}/objectives/{objectiveId}(measureType signal|metric|milestone · linkedBucketIds ≤50) · reviews/{reviewKey}(quarter Q1..Q4|FY · reflection ≤2000) · 그 외 임의 서브컬렉션 기본 deny · 원격 Firebase Rules API projects.test 66/66 PASS · typecheck 0 · build PASS · PR CI 52248867692 · merge CI 52250219731 · Deploy Firestore Rules 52250109101 success · Deploy to GitHub Pages 52250109032 success · main 커밋 402",
           "🛡 createTrackUploadUrl 미디어 용량 20MB → 5MB(HQ PR #57 · +7/−7 · 3파일 · 12-28 14:43 KST 머지 · 280d8f9 · feat 46a322a) — TRACK_MEDIA_MAX_BYTES 20*1024*1024 → 5*1024*1024(MP3/MP4/WebM/M4A) · 자켓 2MB · .lrc 64KB 유지 · 정확히 5MB 허용 · 5MB+1B invalid-argument · 단위 테스트 40/40 PASS · 글 사진 회귀 36/36 PASS · typecheck 0 · build PASS · PR CI 52233466336 · merge CI 52233885934 · Deploy Firebase Functions 52233736824 success · Deploy to GitHub Pages 52233736729 success · main 커밋 402",
           "🧹 onTrackDeleted comments 서브컬렉션 완전 정리(HQ PR #55 · +56/−13 · 3파일 · 12-28 09:47 KST 머지 · 4dbe7eb · feat 6360ce7) — DailyMusicPlayer 트랙 삭제 시 tracks/{trackId}/comments가 고아로 남던 문제 수정 · handleTrackDeleted가 comments를 recursiveDelete로 항상 삭제(authorUid 없어도) · Storage music/{authorUid}/{trackId}/ deleteFiles({ prefix, force: true })는 authorUid 경로 검증 통과 시에만 · Promise.allSettled 병렬 독립 실행 · 하나라도 실패하면 에러 내용 포함 throw · 반환 { ok, skipped, trackId, prefix, storageDeleted, commentsDeleted } · 단위 테스트 39/39 PASS(신규 6건) · 글 사진 회귀 36/36 PASS · typecheck 0 · build PASS · PR CI 52197039600 · PR check 52197062353 · Deploy Firebase Functions 52197505349 success · Deploy to GitHub Pages 52197505423 success · dev CI 52197638710 success · Functions 10/10 ACTIVE · GEN_2 · onTrackDeleted updateTime 09:49 KST",
@@ -49,6 +51,8 @@
           "더보기 메뉴 공유 복사 & 말랑한 PWA 아이콘 4종"
         ],
         "en": [
+          "🔐 Cousin bridge getCousinPublicTracks expanded + onTrackWritten (HQ PR #62 · +385/−18 · 3 files · 15:43 KST 12-29 merge · d7de487 · feat deabd5f) — optional nullable q (GET ?q= · POST {q} · 8KB body cap · trimmed to 120 chars · empty or absent returns all public tracks newest first) · limit 50 → 500 (COUSIN_PUBLIC_TRACKS_LIMIT 500) · 13-field whitelist including verseKey (explicit verseKey first · derived from verseRef, artist, title, memo via 66-book English/Korean alias table e.g. 1cor-2-12 · 0 internal fields) · normalised like '%q%' filter (verseKey exact match first + punctuation-free haystack includes · 1Cor2:12 ↔ 1 Corinthians 2:12 ↔ 고전 2:12 cross-match) · { version, tracks } response kept backward compatible · Cache-Control private, no-cache · onTrackWritten onDocumentWritten('tracks/{trackId}', retry:true) bumps meta/publicTracks version increment(1) + serverTimestamp · tracks-<sha16> fallback without meta · unit 30/30 PASS · DMP Functions regression 40/40 PASS · node --check PASS · PR CI 52464667180 · push CI 52464611520 · Deploy Functions 52466749349 · Deploy Pages 52466749246 success · main commit 411",
+          "🔐 Cousin-app (DailyBibleTouch60) bridge functions ×2 for DMP public tracks (HQ PR #61 · +450/−2 · 3 files · 11:57 KST 12-29 merge · f9b182e · feat ea17fd7) — functions/index.js adds defineSecret('DMP_BRIDGE_KEY') and 2 onRequest functions (getCousinPublicTracks · getCousinTrackMedia · asia-northeast3 · 256MiB · 30s timeout · no CORS option) · x-bridge-key header verified with length pre-check + SHA-256 timingSafeEqual (mismatch, missing or unset secret all 401 unauthorized · Cache-Control no-store) · GET/POST (else 405 + Allow) · public tracks visibility==public newest first limit 50 + server-side second filter · 12-field whitelist (id, title, artist, verseRef, pack, durationSec, isDark, mimeType, hasJacket, hasLyrics, createdAt, updatedAt · 0 internal fields) · verseRef/pack fallback from artist, title, memo · getCousinTrackMedia ?trackId=^[A-Za-z0-9_-]{4,64}$&kind=audio|jacket|lyrics → same 400/404 response · real storage path music/{authorUid}/{trackId}/{fileName} checked · public Storage URL returned (expiresAt null · no signBlob) · bridge unit 25/25 PASS · DMP Functions regression 40/40 PASS · node --check PASS · PR CI 52426721938 · Deploy Functions 52437110596 · Deploy Pages 52437110608 success · main commit 411",
           "🔐 firestore.rules pbsc/{uid} owner-only rules (HQ PR #58 · +100/−1 · 3 files · 16:42 KST 12-28 merge · e1f9039 · feat eaf30d3) — adds Personal BSC Firestore rules for ThreeLinesDiary (firebase/firestore.rules +98 lines · essays, tracks, user_profile, expressions, dashboard unchanged) · isOwner(uid)=request.auth.uid==uid blocks other users and guests on every path · 5 allowed paths: pbsc/{uid} · templates/{templateId} · containers/{periodKey} · containers/{periodKey}/objectives/{objectiveId} (measureType signal|metric|milestone · linkedBucketIds ≤50) · reviews/{reviewKey} (quarter Q1..Q4|FY · reflection ≤2000) · any other subcollection denied by default · remote Firebase Rules API projects.test 66/66 PASS · typecheck 0 · build PASS · PR CI 52248867692 · merge CI 52250219731 · Deploy Firestore Rules 52250109101 success · Deploy to GitHub Pages 52250109032 success · main commit 402",
           "🛡 createTrackUploadUrl media size 20MB → 5MB (HQ PR #57 · +7/−7 · 3 files · 14:43 KST 12-28 merge · 280d8f9 · feat 46a322a) — TRACK_MEDIA_MAX_BYTES 20*1024*1024 → 5*1024*1024 (MP3/MP4/WebM/M4A) · jacket 2MB and .lrc 64KB kept · exactly 5MB allowed · 5MB+1B invalid-argument · unit tests 40/40 PASS · essay photo regression 36/36 PASS · typecheck 0 · build PASS · PR CI 52233466336 · merge CI 52233885934 · Deploy Firebase Functions 52233736824 success · Deploy to GitHub Pages 52233736729 success · main commit 402",
           "🧹 onTrackDeleted fully cleans up the comments subcollection (HQ PR #55 · +56/−13 · 3 files · 09:47 KST 12-28 merge · 4dbe7eb · feat 6360ce7) — fixes orphaned tracks/{trackId}/comments left after a DailyMusicPlayer track delete · handleTrackDeleted always runs recursiveDelete on comments (even without authorUid) · Storage music/{authorUid}/{trackId}/ deleteFiles({ prefix, force: true }) only when authorUid passes path validation · Promise.allSettled runs both independently · throws with error details if either fails · returns { ok, skipped, trackId, prefix, storageDeleted, commentsDeleted } · unit tests 39/39 PASS (+6 new) · essay photo regression 36/36 PASS · typecheck 0 · build PASS · PR CI 52197039600 · PR check 52197062353 · Deploy Firebase Functions 52197505349 success · Deploy to GitHub Pages 52197505423 success · dev CI 52197638710 success · Functions 10/10 ACTIVE · GEN_2 · onTrackDeleted updateTime 09:49 KST",
@@ -149,7 +153,7 @@
         },
         {
           "date": "12-29",
-          "count": 3
+          "count": 9
         }
       ],
       "goalProgress": {
@@ -611,18 +615,26 @@
       "status": "active",
       "visibility": "private",
       "createdAt": "2025-11-01",
-      "updatedAt": "2026-12-25",
-      "commitsCount": 942,
+      "updatedAt": "2026-12-29",
+      "commitsCount": 965,
       "title": {
         "ko": "Daily Bible Touch 60",
         "en": "Daily Bible Touch 60"
       },
       "summary": {
-        "ko": "매일 성경 암송 · AI 묵상 · Next.js 15 · Firebase PWA",
-        "en": "AI Bible Meditation · Next.js 15 · Firebase · PWA"
+        "ko": "매일 성경 암송 · 말씀 노래 플레이어 · Next.js 15 · Firebase",
+        "en": "Daily Bible · verse song player · Next.js 15 · PWA"
       },
       "highlights": {
         "ko": [
+          "✨ Compact 초미니 플로팅 유리 필 캡슐 · 자유 드래그 · 위치 기억(PR #31 · +677/−477 · 8파일 · 12-29 18:41 KST 머지 · d0b1678 · feat 33a7a3e) — Compact 초미니 플로팅 유리 필 캡슐(124×66px · ↗ Full 48×48 · ▶/■ Play·Stop 52×52 두 버튼만 · 모달·딤드·헤더·목록·카드·진행바 제거 · 캡슐 밖 투명 pointer-events none) · Pointer Events 자유 드래그(6px 미만 탭 · 6px 이상 드래그 · safe-area 클램프 · localStorage dbt60_dmp_capsule_pos 위치 기억 · 드래그 중 scale 1.04) · 모핑 분리(위치 래퍼 ↔ 안쪽 모핑) · compact 첫 문맥 곡 자동 선택 · body 스크롤 잠금 해제 · tsc 0 · build PASS(27/27) · Playwright 56/56 PASS · Deploy 52493432221 success · main 커밋 965",
+          "✨ Compact ↔ Full 0.45s 슬로우 모핑 전환 · 재생 끊김 0 · reduced-motion 1ms(PR #30 · +432/−25 · 6파일 · 12-29 16:54 KST 머지 · bd8104a · feat 8ac0ba7) — Compact ↔ Full 0.45s 슬로우 모핑 전환(0.45s cubic-bezier(0.22,1,0.36,1) · scale·opacity·blur 교차 · dmp-morph-full-out/in · dmp-morph-compact-in/out · 딤드 디졸브) · 전환 중 두 레이아웃 동시 마운트 교차(종료 레이아웃만 언마운트 · 열기 애니메이션 재생 0) · isTransitioning 450ms 연타 방어 · 같은 <audio> sameNode=true · pause/emptied/loadstart 0건 · prefers-reduced-motion 1ms · tsc 0 · build PASS · Playwright 65/65 PASS(최종 61/61) · Deploy 52476783004 success · main 커밋 965",
+          "🚀 DailyBibleTouch60 릴리즈 — verse-index 정본 · Compact ↔ Full 토글(PR #29 · dev→main · +1325/−68 · 14파일 · 12-29 16:31 KST 머지 · 8b3cda9 · feat e0d10c4) — PR #27(580fcdf · public/data/verse-index.json 정본 371구절 · prebuild · CORS *) + PR #28(e0d10c4 · Compact ↔ Full 토글 버튼) main 릴리즈 · https://dailybibletouch60.web.app/data/verse-index.json HTTP/2 200 · CORS * 확인 · Deploy 52473471515 success · main 커밋 965",
+          "🔄 DmpMusicPlayer Compact ↔ Full 토글 버튼 · 같은 audio · localStorage 기억(PR #28 · +298/−68 · 7파일 · 12-29 16:20 KST 머지 · e0d10c4 · feat b7f5adf) — DmpMusicPlayer Compact ↔ Full 토글 버튼 — 상단 ✕ 왼쪽 44×44 원형 유리 버튼(Minimize2 ↔ Maximize2 · aria-label 작게 보기/크게 보기) · 숨김 audio를 포털로 승격해 같은 <audio> DOM 유지(재생 끊김 0) · displayMode 명시 prop 우선 · 미지정 시 localStorage dbt60_dmp_display_mode(기본 full) · i18n switchToCompact/switchToFull 5개국어 · tsc 0 · build PASS · Playwright PASS · main 커밋 965",
+          "📖 verse-index.json 정본 371구절 인덱스 · prebuild 자동 최신화 · CORS *(PR #27 · +1027/−0 · 7파일 · 12-29 16:19 KST 머지 · 580fcdf · feat 7184281) — public/data/verse-index.json 정본 성구 인덱스 공개 — scripts/generate-verse-index.mjs → 371구절·4팩(tms-60 60 · tms-180 180 · psalms-100 100 · custom 31) · version 내용 SHA-256 앞 16자 003c7a4eae736ac1 · verseKey 표준(DMP·HQ와 정확 일치 · 영/한 참조 371/371 검증) · package.json prebuild 자동 최신화 · firebase.json /data/verse-index.json CORS * · Cache-Control max-age=300 · verse-key-books.json 66권 + dmpBridge.ts 시편·데살로니가 verseKey 1순위 매칭 371/371 · 인덱스 정합성 28/28 PASS · 회귀 19/19 PASS · tsc 0 · build PASS · Deploy 52473471515 success · main 커밋 965",
+          "🎵 DMP ?q 패스스루 · verseKey 1순위 매칭 · version 캐시 동기화 · 500곡(PR #26 · +557/−100 · 9파일 · 12-29 15:44 KST 머지 · 1f3bc32 · feat a7a85cc) — DMP ?q= 패스스루(서버 프록시 GET/POST q trim 120자 → HQ getCousinPublicTracks?q=) · 응답 verseKey 보존 · HQ version 보존 { ok:true, version, tracks } · DMP_MAX_TRACKS 50 → 500 · DmpMusicPlayer query? prop · verseKey 1순위 정확 일치 → 토큰 includes 폴백(이 말씀 (2) · 전체 (6)) · IndexedDB 캐시 ?q 별도 키 public_tracks::q::<query> · version 같으면 메타 갱신 생략(깜빡임 0) · 다르면 사라진 곡 미디어만 정리 · 오프라인 캐시 유지 · 프록시 단위 20/20+29/29 · 클라이언트 19/19 PASS · tsc 0 · build PASS · Playwright 45/45 PASS · Deploy 52466804502 success · main 커밋 965",
+          "🎵 DmpMusicPlayer 범용 컴포넌트화 — full 풀스크린 · compact 미니 모달 · adapter(PR #25 · +3292/−985 · 12파일 · 12-29 14:52 KST 머지 · 4a83697 · feat 7528c75) — DmpMusicPlayer 범용 컴포넌트화 — displayMode full(100dvh 풀스크린 IMG_8184 · 자켓 풀블리드 · isDark 유리 테마 · 5버튼 반복·이전·재생·다음·배속 · .lrc 싱크 가사 · 플레이리스트 시트) ↔ compact(미니 모달 IMG_8183 · useDmpPlayerEngine 공유) · 선택형 계약 adapter · contextFilter · labels · secondaryAction · dmpBridge/dmpBridgeCache/functions 무변경 · dmpPlayer 37키×5개 언어(+10) · tsc 0 · build PASS(27/27) · Playwright 82/82 PASS(최종 69/69) · Deploy 52459820877 success · main 커밋 965",
+          "🎵 DMP 공개 트랙 연동 — 서버 프록시 · IndexedDB 캐시 · 말씀 노래 미니 플레이어(PR #24 · +2955/−0 · 8파일 · 12-29 11:53 KST 머지 · c5a466b · feat 9a3f88f) — 사촌 앱 DailyMusicPlayer 공개 트랙 연동 — 서버 프록시 2종(getDmpTracksProxy · getDmpTrackMediaProxy · asia-east1 · defineSecret DMP_BRIDGE_KEY · HQ 브리지 서버-대-서버 호출 · CORS dailybibletouch60.web.app+localhost만 · 안전 오류 코드 NOT_CONFIGURED/NOT_FOUND/UPSTREAM_ERROR) · IndexedDB dbt60_dmp_cache_v1(tracks_meta + media Blob · 15분 신선도 · 최대 20곡 LRU · 전체 120MB · 곡별 20MB) · DmpMusicPlayer.tsx 말씀 노래 미니 플레이어(🎵 버튼 · 현재 성구 매칭 '이 말씀 (n)' · iOS Safari 안전 재생 · 진행바 · .lrc 싱크 가사 · 캐시 상태 배지 · 5개국어 dmpPlayer 27키×5=135) · 프록시 단위 29/29 PASS · tsc 0 · build PASS(27/27) · Playwright 390×844 34/34 PASS · Deploy 52436546166 success · main 커밋 965",
           "✨ 첫 사용자 언어 온보딩 모달 극단적 단순화(PR #23 · +234/−76 · 2파일 · 12-25 19:19 KST 머지) — LanguageSelectModal isOnboarding 모드만 초단순화(설정 모드 isOnboarding=false 100% 기존 그대로) · 헤더 Welcome · 欢迎 · ようこそ 3개국어 부제 제거 → 🌐 Globe + Language 1줄 + X · 행 min-h-[58px] px-4 py-3 좌측 [국기 text-2xl] + 원어명만(englishName·역본·KB 제거) · 우측 최대 1개(다운로드 진행률 > 추천 행 배지 1개(Recommended/おすすめ) > 현재 언어 옅은 체크) · 푸터 기기 내 언어팩 캐시 0KB + 캐시 비우기 숨김 · 추천 최상단 정렬·다운로드·선택·onCompleteOnboarding·Esc 닫힘 그대로 · tsc 0 · build PASS · Playwright 390×844 144/144 PASS(머지 후 라이브 49/49 PASS) · Deploy 51769444540 success(19:26 KST · v261225192031) · main 커밋 942",
           "🌐 인앱 브라우저 안내 배너 5개국어 i18n(PR #22 · +183/−9 · 3파일) — InAppBrowserHandler.tsx 하드코딩 한국어 9키를 useI18n + src/data/i18n.json inAppBrowser 섹션(9키 × kor·eng·id·zh·ja = 45문자열)으로 이전 · LangsToggle 클릭 즉시 전환(새로고침 없음 · non-kor 한글 잔존 0) · 복사/복사됨 2.5초 원복 · 클립보드 실패 prompt 번역 · amber 배너·다크모드·h-8 버튼·truncate 유지 · iPhone Safari(비인앱) 배너 미표시 회귀 확인 · Playwright 390×844 635/635 PASS · tsc 0 · build PASS 27/27 · Deploy 51764485448 success · RTDB /i18n 동기화 스텝 · main 커밋 940",
           "📱 암송 카드 모바일 ⋯ 더보기 상단 툴바 통합 + 아낀 44px 본문 높이 환원(PR #21 · +248/−96 · 3파일) — 모바일 로그인에서 입력 영역 아래 ⋯ 원형 버튼을 상단 툴바 [초급 ⌄][✏️][🔊🎵][👁️][📖][⋯] 한 줄 끝으로 이동 · MemorizeVerseViewer trailingSlot prop 추가 · 본문 border-l-2 래퍼 min-h-[148px] 수직 중앙 정렬(103.8→148.0px +44.2px) · 카드 높이 614.6→614.9px(+0.3px) · 360px 관리자 6버튼 한 줄 겹침 0 · PC·모바일 비로그인 스크린샷 MD5 동일 · 하네스 276/276 PASS · tsc 0 · build PASS 27/27 · Deploy 51749003448 success · main 커밋 938",
@@ -639,6 +651,14 @@
           "GitHub Actions CI/CD · 텔레그램 배포 알림 연동"
         ],
         "en": [
+          "✨ Compact mini floating glass pill capsule · free drag · position memory (PR #31 · +677/−477 · 8 files · 18:41 KST 12-29 merge · d0b1678 · feat 33a7a3e) — Compact mini floating glass pill capsule (124×66px · only two buttons ↗ Full 48×48 and ▶/■ Play·Stop 52×52 · modal, dim, header, list, card and progress bar removed · outside the capsule transparent pointer-events none) · Pointer Events free drag (tap below 6px · drag at 6px or more · safe-area clamp · localStorage dbt60_dmp_capsule_pos position memory · scale 1.04 while dragging) · morph separated (position wrapper ↔ inner morph) · compact auto-selects first context track · body scroll lock released · tsc 0 · build PASS (27/27) · Playwright 56/56 PASS · Deploy 52493432221 success · main commit 965",
+          "✨ Compact ↔ Full 0.45s slow morph transition · 0 playback gap · reduced-motion 1ms (PR #30 · +432/−25 · 6 files · 16:54 KST 12-29 merge · bd8104a · feat 8ac0ba7) — Compact ↔ Full 0.45s slow morph transition (0.45s cubic-bezier(0.22,1,0.36,1) · scale, opacity, blur crossover · dmp-morph-full-out/in · dmp-morph-compact-in/out · dim dissolve) · both layouts mounted only during transition (only the exiting one unmounts · 0 open animation replay) · isTransitioning 450ms guard against double taps · same <audio> sameNode=true · 0 pause/emptied/loadstart events · prefers-reduced-motion 1ms · tsc 0 · build PASS · Playwright 65/65 PASS (final 61/61) · Deploy 52476783004 success · main commit 965",
+          "🚀 DailyBibleTouch60 release — verse-index canon · Compact ↔ Full toggle (PR #29 · dev→main · +1325/−68 · 14 files · 16:31 KST 12-29 merge · 8b3cda9 · feat e0d10c4) — PR #27 (580fcdf · public/data/verse-index.json canon 371 verses · prebuild · CORS *) + PR #28 (e0d10c4 · Compact ↔ Full toggle) released to main · https://dailybibletouch60.web.app/data/verse-index.json HTTP/2 200 · CORS * confirmed · Deploy 52473471515 success · main commit 965",
+          "🔄 DmpMusicPlayer Compact ↔ Full toggle · same audio · localStorage memory (PR #28 · +298/−68 · 7 files · 16:20 KST 12-29 merge · e0d10c4 · feat b7f5adf) — DmpMusicPlayer Compact ↔ Full toggle — 44×44 round glass button left of the top ✕ (Minimize2 ↔ Maximize2 · aria-label switchToCompact/switchToFull) · hidden audio promoted to a portal so the same <audio> DOM stays (0 playback gap) · explicit displayMode prop wins · otherwise localStorage dbt60_dmp_display_mode (default full) · i18n switchToCompact/switchToFull in 5 languages · tsc 0 · build PASS · Playwright PASS · main commit 965",
+          "📖 verse-index.json canon 371 verses · prebuild refresh · CORS * (PR #27 · +1027/−0 · 7 files · 16:19 KST 12-29 merge · 580fcdf · feat 7184281) — public/data/verse-index.json canon verse index published — scripts/generate-verse-index.mjs → 371 verses · 4 packs (tms-60 60 · tms-180 180 · psalms-100 100 · custom 31) · version = content SHA-256 first 16 chars 003c7a4eae736ac1 · verseKey standard (matches DMP and HQ exactly · EN/KO refs verified 371/371) · package.json prebuild auto refresh · firebase.json /data/verse-index.json CORS * · Cache-Control max-age=300 · verse-key-books.json 66 books + dmpBridge.ts Psalms/Thessalonians verseKey first match 371/371 · index consistency 28/28 PASS · regression 19/19 PASS · tsc 0 · build PASS · Deploy 52473471515 success · main commit 965",
+          "🎵 DMP ?q pass-through · verseKey first match · version cache sync · 500 tracks (PR #26 · +557/−100 · 9 files · 15:44 KST 12-29 merge · 1f3bc32 · feat a7a85cc) — DMP ?q= pass-through (server proxy GET/POST q trimmed to 120 chars → HQ getCousinPublicTracks?q=) · verseKey kept in response · HQ version kept { ok:true, version, tracks } · DMP_MAX_TRACKS 50 → 500 · DmpMusicPlayer query? prop · verseKey exact match first → token includes fallback (이 말씀 (2) · 전체 (6)) · IndexedDB cache key per ?q public_tracks::q::<query> · same version skips metadata write (0 flicker) · changed version removes only vanished tracks' media · offline cache kept · proxy unit 20/20+29/29 · client 19/19 PASS · tsc 0 · build PASS · Playwright 45/45 PASS · Deploy 52466804502 success · main commit 965",
+          "🎵 DmpMusicPlayer generalised — full screen · compact mini modal · adapter (PR #25 · +3292/−985 · 12 files · 14:52 KST 12-29 merge · 4a83697 · feat 7528c75) — DmpMusicPlayer made a generic component — displayMode full (100dvh full screen IMG_8184 · full-bleed jacket · isDark glass theme · 5 buttons repeat/prev/play/next/speed · .lrc synced lyrics · playlist sheet) ↔ compact (mini modal IMG_8183 · shared useDmpPlayerEngine) · optional contract adapter · contextFilter · labels · secondaryAction · dmpBridge/dmpBridgeCache/functions unchanged · dmpPlayer 37 keys × 5 languages (+10) · tsc 0 · build PASS (27/27) · Playwright 82/82 PASS (final 69/69) · Deploy 52459820877 success · main commit 965",
+          "🎵 DMP public tracks link — server proxy · IndexedDB cache · verse song mini player (PR #24 · +2955/−0 · 8 files · 11:53 KST 12-29 merge · c5a466b · feat 9a3f88f) — links cousin app DailyMusicPlayer public tracks — 2 server proxies (getDmpTracksProxy · getDmpTrackMediaProxy · asia-east1 · defineSecret DMP_BRIDGE_KEY · server-to-server HQ bridge call · CORS only dailybibletouch60.web.app + localhost · safe error codes NOT_CONFIGURED/NOT_FOUND/UPSTREAM_ERROR) · IndexedDB dbt60_dmp_cache_v1 (tracks_meta + media Blob · 15-min freshness · 20-track LRU · 120MB total · 20MB per track) · DmpMusicPlayer.tsx verse song mini player (🎵 button · current verse match '이 말씀 (n)' · iOS Safari safe playback · progress bar · .lrc synced lyrics · cache badge · 5 languages dmpPlayer 27 keys × 5 = 135) · proxy unit 29/29 PASS · tsc 0 · build PASS (27/27) · Playwright 390×844 34/34 PASS · Deploy 52436546166 success · main commit 965",
           "✨ First-visit language onboarding modal radically simplified (PR #23 · +234/−76 · 2 files · merged 19:19 KST 12-25) — only the LanguageSelectModal isOnboarding mode is simplified (settings mode isOnboarding=false 100% unchanged) · header 3-language subtitle (Welcome · 欢迎 · ようこそ) removed → 🌐 Globe + one Language row + X · rows min-h-[58px] px-4 py-3 with only [flag text-2xl] + native name on the left (englishName, version, KB removed) · at most 1 element on the right (download progress > 1 recommended badge (Recommended/おすすめ) > faint check for current language) · footer device language-pack cache 0KB and cache clear hidden · recommended-first sort, download, select, onCompleteOnboarding, Esc close unchanged · tsc 0 · build PASS · Playwright 390×844 144/144 PASS (49/49 live PASS after merge) · Deploy 51769444540 success (19:26 KST · v261225192031) · main commit 942",
           "🌐 In-app browser notice banner in 5 languages i18n (PR #22 · +183/−9 · 3 files) — 9 hardcoded Korean strings in InAppBrowserHandler.tsx moved to useI18n + src/data/i18n.json inAppBrowser section (9 keys × kor·eng·id·zh·ja = 45 strings) · LangsToggle switches instantly with no reload (0 Korean left in non-kor) · Copied resets after 2.5s · clipboard-failure prompt translated · amber banner, dark mode, h-8 buttons, truncate kept · iPhone Safari (non-in-app) banner not shown regression checked · Playwright 390×844 635/635 PASS · tsc 0 · build PASS 27/27 · Deploy 51764485448 success · RTDB /i18n sync step · main commit 940",
           "📱 Memorize card mobile ⋯ More merged into top toolbar + 44px returned to verse height (PR #21 · +248/−96 · 3 files) — signed-in mobile moves the ⋯ round button below the input area to the end of the top toolbar row [초급 ⌄][✏️][🔊🎵][👁️][📖][⋯] · MemorizeVerseViewer gains trailingSlot prop · verse border-l-2 wrapper min-h-[148px] vertically centred (103.8→148.0px +44.2px) · card height 614.6→614.9px (+0.3px) · 360px admin 6 buttons one row no overlap · PC and mobile signed-out screenshots MD5-identical · harness 276/276 PASS · tsc 0 · build PASS 27/27 · Deploy 51749003448 success · main commit 938",
@@ -657,18 +677,20 @@
       },
       "nextUpgrades": {
         "ko": [
-          "dev 브랜치 신규 기능 고도화 및 다국어·음성 품질 개선"
+          "말씀 노래 플레이어 실기기 iOS Safari 검증 · 다국어·음성 품질 개선"
         ],
         "en": [
-          "dev branch feature upgrades and multilingual audio polish"
+          "Verse song player real-device iOS Safari check · multilingual audio polish"
         ]
       },
-      "lastUpdated": "2026-12-25",
+      "lastUpdated": "2026-12-29",
       "tags": [
         "Next.js 15",
         "Firebase",
         "Genkit",
-        "PWA"
+        "PWA",
+        "IndexedDB",
+        "DMP"
       ],
       "commitSeries": [
         {
@@ -722,6 +744,10 @@
         {
           "date": "12-25",
           "count": 10
+        },
+        {
+          "date": "12-29",
+          "count": 23
         }
       ],
       "goalProgress": {
@@ -729,7 +755,7 @@
           "ko": "dev 브랜치 고도화",
           "en": "dev Branch Polish"
         },
-        "current": 916,
+        "current": 965,
         "target": 900,
         "unit": {
           "ko": "커밋",
@@ -1026,17 +1052,21 @@
       "visibility": "public",
       "createdAt": "2026-12-27",
       "updatedAt": "2026-12-29",
-      "commitsCount": 31,
+      "commitsCount": 39,
       "title": {
         "ko": "Daily Music Player",
         "en": "Daily Music Player"
       },
       "summary": {
-        "ko": "React 19 + Vite 6 · 오프라인 스냅샷 · 자켓 테마 · 5MB · IDB 캐시",
-        "en": "React 19 + Vite 6 · offline snapshot · theme · 5MB"
+        "ko": "React 19 + Vite 6 · 스와이프 · verseKey · verse-index · 5MB",
+        "en": "React 19 + Vite 6 · swipe · verseKey · index · 5MB"
       },
       "highlights": {
         "ko": [
+          "🚀 DailyMusicPlayer 릴리즈 — PR #16 스와이프 액션 · PR #17 verse-index 자동완성(PR #18 · dev→main · +1142/−114 · 10파일 · 12-29 16:30 KST 머지 · 150d697 · feat d19f850) — PR #16(1473bfc · 플레이리스트 좌우 스와이프 액션 트레이 · 행 109px→66px · ⋯ 접근성 폴백 · i18n v10 258키) + PR #17(d19f850 · DBT60 정본 verse-index.json 연동 업로드 자동완성 · 4팩 빠른 선택 칩 · 부드러운 오타 경고 · i18n v11 261키 · 404/오프라인 폴백) main 릴리즈 · PR CI 52473252238 · push CI 52473648129 · Deploy Pages 52473384502 success · main 커밋 39",
+          "🔎 DBT60 정본 verse-index.json 연동 업로드 자동완성 · 팩 빠른 선택 · 부드러운 오타 경고(PR #17 · +653/−18 · 8파일 · 12-29 16:19 KST 머지 · d19f850 · feat 2d27e7f) — 신규 src/lib/verseIndexClient.ts — DBT60 정본 verse-index.json(371구절·4팩) fetch + localStorage 캐시 dmp_verse_index_v1 + version 비교 + 5초 타임아웃 + 404/오프라인/잘못된 JSON 조용한 폴백 · 성구 참조 자동완성(한글·영문·키 입력 → 최대 6건 후보 → 탭 1번으로 verseRef·verseKey·pack 자동 입력) · 팩 빠른 선택 칩 4종(네비게이토 60 · 제자훈련 180 · 시편&잠언 100 · 자유 등록 31) + datalist · 정본 371구절에 없는 구절만 부드러운 오타 경고 배지(업로드 버튼 비활성화 0) · trackStore.uploadTrack 정본 verseKey 우선 저장 · i18n v10→v11 261키×3(+3) · RTDB v11 · test:verse 33/33 PASS · Playwright 72/72 PASS · typecheck 0 · build PASS · push CI 52471783984 success · main 커밋 39",
+          "↔️ 플레이리스트 좌우 스와이프 액션 트레이 · 하단 버튼 줄 제거 · ⋯ 접근성 폴백(PR #16 · +498/−105 · 6파일 · 12-29 15:44 KST 머지 · 1473bfc · feat 022886e) — 신규 src/components/SwipeTrackRow.tsx — 내 곡 행 하단 [🔒 비공개로 바꾸기][🗑 삭제] 줄 제거(행 높이 109px → 66px · 390×844에서 6곡+7번째 일부) · Pointer Events ← 스와이프로 184px 트레이 열림(|dx|>|dy|일 때만 가로 확정 · touch-action pan-y · 40% 또는 빠른 플릭) · 트레이 🔒 비공개↔🌐 공개 토글 + 🗑 삭제(기존 ConfirmDialog 유지) · 열림 최대 1행 · 타인 곡 트레이 없음 · 44×44 ⋯ 버튼(aria-expanded · aria-controls) 키보드 폴백 · prefers-reduced-motion 0.01ms · i18n v9→v10 258키×3(+2) · RTDB v10 · Playwright 74/74 PASS · typecheck 0 · build PASS · push CI 52466874240 success · main 커밋 39",
+          "🏷 파일명 성구 파싱 · 업로드 자동 프리필 · verseKey 저장 · 6곡 백필(PR #15 · +632/−15 · 12파일 · 12-29 15:43 KST 머지 · 49f0292 · feat 5d7dd23) — 신규 src/lib/verseRefParser.ts(parseVerseRef · parseDbt60Filename · BIBLE_BOOKS 66권) — 파일명 dbt60-{YYYY-MM-DD}-{pack}-{NN}-{verseKey}.{ext} → verseKey 1cor-2-12 · verseRef 1 Corinthians 2:12 · pack tms60-26 · 자유 표기·한글(고전 2:12)·복수 절 파싱 · 비성경 파일명은 조용히 통과(차단 0) · UploadSheet 파일명→제목→아티스트 자동 프리필 · 표준 키 배지(upload-verse-key) · Firestore 선택 필드 verseKey·verseRef·pack·originalFileName 저장 · docToTrack·trackSnapshot 보존 · 기존 공개 6곡 verseKey 백필 6/6(스킵 0 · 실패 0) · meta/publicTracks v1 생성 · i18n v8→v9 256키×3(+7) · RTDB v9 · 단위 33/33 PASS · Playwright 45/45 PASS · typecheck 0 · build PASS · PR CI 52464396278 · push CI 52464365016 · Deploy Pages 52466653730 success · main 커밋 39",
           "✈️ 비행기 모드 오프라인 메타 스냅샷 · 캐시 곡 재생(PR #14 · +239/−24 · 7파일 · 12-29 09:31 KST 머지 · 6c72b97 · feat 9776600) — 신규 src/lib/trackSnapshot.ts(+166) — saveTracksMetaSnapshot(공개 곡만 localStorage dmp_tracks_meta_v1 {v:1, savedAt, tracks} · private 0건 · QuotaExceededError 무시) · loadTracksMetaSnapshot(손상·중복·private 재필터) · hydrateSnapshotMedia(IndexedDB dmp_media_cache_v1 오디오·자켓·가사 blob → Object URL · 네트워크 0) · App.tsx 폴백 ① Firestore ok → 공개 스냅샷 갱신 ② 실패·오프라인 → 스냅샷 복원 + trackSource offline ③ 스냅샷 없음 → SAMPLE_TRACKS · PlaylistTab 출처 칩 sourceOffline · i18n v7 → v8 249키×3(+1) · RTDB v8 · Firestore 공개 트랙 6곡 실측(1Cor2:12 · 조용히 건네받은 것 · 1John 5:13 · 안쪽의 등불 · John 1:12 · Revelation 3:20) · 로컬 390×844 Playwright 66/66 PASS(온라인 1회 진입 스냅샷 9,654B · 비행기 모드 복원 452ms · blob: 재생 readyState 4 · 최초 오프라인 샘플 폴백) · 라이브 스모크 36/36 PASS(오프라인 복원 467ms · SW dmp-20261229-003205-6c72b97) · typecheck 0 · build PASS · PR CI 52407135530 · push CI 52407103894 · merge CI 52417818653 · Deploy 52417527102 success · main 커밋 31",
           "🚀 부팅 시 샘플 선로딩 제거 · 업로드 타임아웃 120s→300s(PR #13 · +13/−3 · 2파일 · 12-29 07:54 KST 머지 · cfbdaf9 · feat 151838f) — App.tsx initialLoadDone 가드(Firestore 첫 조회 전 tracks 빈 배열 · 실패·오프라인·0건일 때만 SAMPLE_TRACKS 폴백) · 부팅 중 샘플 john5-24-v4.mp3 ERR_ABORTED 제거 · trackStore UPLOAD_TIMEOUT_MS 120000 → 300000 · MEDIA_MAX_BYTES 5MB 유지 · 로컬 390×844 Playwright 46/46 PASS(samples/* 요청 0건 · 콘솔 ERR_ABORTED 0 · 공개 6곡 자동 선택 · isDark 자동 테마) · 라이브 스모크 30/30 PASS(SW dmp-20261228-225442-cfbdaf9) · typecheck 0 · build PASS · PR CI 52402031923 · push CI 52402005200 · merge CI 52403598425 · Deploy 52403232702 success · main 커밋 29",
           "🌗 자켓 isDark 분석 · 곡별 동적 테마 · Fade-in/out · i18n v7(PR #12 · +818/−41 · 16파일 · 12-28 22:28 KST 머지 · 2e4eb99 · feat bd6bee0) — 신규 src/lib/jacketTheme.ts analyzeJacketIsDark(WCAG 상대 휘도 64×64 · luminance < 0.45 → isDark:true · 실패 시 null) · 업로드 시 compressJacketImage와 병렬 분석 → 배지 🌙 다크 / ☀️ 라이트 · tracks/{id}.isDark 저장(자켓 없는 곡은 필드 없음 · firestore.rules 변경 0) · 더보기 자켓 테마 자동 전환 스위치(role=switch · 기본 ON) · 곡 선택·play·ended마다 라이트↔다크 자동 전환(수동 테마는 현재 곡 한정) · Fade 0.65s cubic-bezier(0.22,1,0.36,1) · 배경 크로스페이드 .theme-fade-layer · 자켓 is-leaving/is-entering 이중 레이어 · prefers-reduced-motion 존중 · i18n v6 → v7 248키×3(+5) · RTDB v7 · 기존 tracks 3곡 isDark 백필 3/3(Rev 3:20 0.7896 false · John 1:12 0.0007 true) · Playwright 56/56 PASS · typecheck 0 · build PASS · PR CI 52300141299 · merge CI 52305098289 · Deploy 52304934293 success",
@@ -1056,6 +1086,10 @@
           "🛡️ HQ PR #52 — DailyMusicPlayer Firebase 규칙·인덱스·Storage·Functions 4종(+424/−19 · 7파일 · 12-27 16:30 KST 머지 · 5eac0c6 · feat 9b28ff5) — firestore.rules tracks/{trackId}(읽기 visibility != 'private' 또는 작성자 · 쓰기 authorUid 본인 · isValidTrack title 1~120자·visibility·mediaType) + tracks/{trackId}/comments/{commentId}(공개 트랙만 · 정확히 5필드 · 수정 본인 · 삭제 댓글 작성자 또는 원곡 작성자) · firestore.indexes.json tracks 복합 인덱스 2종 READY(visibility ASC·createdAt DESC · authorUid ASC·createdAt DESC) · storage.rules music/{uid}/{trackId}/{fileName} 읽기 규칙(클라이언트 write 금지 유지) · functions/index.js 2세대 asia-northeast3 4종: createTrackUploadUrl(GCS resumable 업로드 세션 URI · contentType↔확장자 · 20MB/2MB/64KB 상한 · 경로 서버 강제) · deleteTrackMedia · updateTrackVisibility · onTrackDeleted · scripts/firebase_storage_cors.py CORS에 PUT 추가 · Deploy Firestore Rules 52075403780 · Storage Rules 52075403770 · Functions 52075403769 · Pages 52075403819 success · CI 52075514679"
         ],
         "en": [
+          "🚀 DailyMusicPlayer release — PR #16 swipe actions · PR #17 verse-index autocomplete (PR #18 · dev→main · +1142/−114 · 10 files · 16:30 KST 12-29 merge · 150d697 · feat d19f850) — PR #16 (1473bfc · playlist left/right swipe action tray · rows 109px→66px · ⋯ accessibility fallback · i18n v10 258 keys) + PR #17 (d19f850 · DBT60 canon verse-index.json upload autocomplete · 4 pack quick chips · soft typo warning · i18n v11 261 keys · 404/offline fallback) released to main · PR CI 52473252238 · push CI 52473648129 · Deploy Pages 52473384502 success · main commit 39",
+          "🔎 Upload autocomplete linked to DBT60 canon verse-index.json · pack quick chips · soft typo warning (PR #17 · +653/−18 · 8 files · 16:19 KST 12-29 merge · d19f850 · feat 2d27e7f) — new src/lib/verseIndexClient.ts — fetches DBT60 canon verse-index.json (371 verses · 4 packs) + localStorage cache dmp_verse_index_v1 + version compare + 5s timeout + silent fallback on 404/offline/bad JSON · verse reference autocomplete (Korean, English, key input → up to 6 suggestions → one tap fills verseRef, verseKey, pack) · 4 pack quick chips (Navigators 60 · Discipleship 180 · Psalms & Proverbs 100 · custom 31) + datalist · soft typo warning badge only when a verse is not in the 371 canon (upload button never disabled) · trackStore.uploadTrack prefers canon verseKey · i18n v10→v11 261 keys × 3 (+3) · RTDB v11 · test:verse 33/33 PASS · Playwright 72/72 PASS · typecheck 0 · build PASS · push CI 52471783984 success · main commit 39",
+          "↔️ Playlist left/right swipe action tray · bottom button row removed · ⋯ accessibility fallback (PR #16 · +498/−105 · 6 files · 15:44 KST 12-29 merge · 1473bfc · feat 022886e) — new src/components/SwipeTrackRow.tsx — removed the per-own-track [🔒 make private][🗑 delete] row (row height 109px → 66px · 6 tracks + part of the 7th at 390×844) · Pointer Events ← swipe opens a 184px tray (horizontal only when |dx|>|dy| · touch-action pan-y · 40% distance or quick flick) · tray 🔒 private↔🌐 public toggle + 🗑 delete (existing ConfirmDialog kept) · max 1 row open · no tray for others' tracks · 44×44 ⋯ button (aria-expanded · aria-controls) keyboard fallback · prefers-reduced-motion 0.01ms · i18n v9→v10 258 keys × 3 (+2) · RTDB v10 · Playwright 74/74 PASS · typecheck 0 · build PASS · push CI 52466874240 success · main commit 39",
+          "🏷 Filename verse parsing · upload auto-prefill · verseKey stored · 6-track backfill (PR #15 · +632/−15 · 12 files · 15:43 KST 12-29 merge · 49f0292 · feat 5d7dd23) — new src/lib/verseRefParser.ts (parseVerseRef · parseDbt60Filename · BIBLE_BOOKS 66 books) — filename dbt60-{YYYY-MM-DD}-{pack}-{NN}-{verseKey}.{ext} → verseKey 1cor-2-12 · verseRef 1 Corinthians 2:12 · pack tms60-26 · free-form, Korean (고전 2:12) and multi-verse parsing · non-Bible filenames pass silently (0 blocking) · UploadSheet auto-prefill filename→title→artist · standard key badge (upload-verse-key) · Firestore optional fields verseKey, verseRef, pack, originalFileName stored · kept in docToTrack and trackSnapshot · backfilled verseKey on 6 existing public tracks 6/6 (0 skipped · 0 failed) · meta/publicTracks v1 created · i18n v8→v9 256 keys × 3 (+7) · RTDB v9 · unit 33/33 PASS · Playwright 45/45 PASS · typecheck 0 · build PASS · PR CI 52464396278 · push CI 52464365016 · Deploy Pages 52466653730 success · main commit 39",
           "✈️ Airplane-mode offline meta snapshot · cached playback (PR #14 · +239/−24 · 7 files · 09:31 KST 12-29 merge · 6c72b97 · feat 9776600) — new src/lib/trackSnapshot.ts (+166) — saveTracksMetaSnapshot (public tracks only → localStorage dmp_tracks_meta_v1 {v:1, savedAt, tracks} · 0 private · QuotaExceededError ignored) · loadTracksMetaSnapshot (re-filters corrupted, duplicate, private) · hydrateSnapshotMedia (IndexedDB dmp_media_cache_v1 audio/jacket/lyrics blobs → Object URLs · 0 network) · App.tsx fallback ① Firestore ok → refresh public snapshot ② failure/offline → restore snapshot + trackSource offline ③ no snapshot → SAMPLE_TRACKS · PlaylistTab source chip sourceOffline · i18n v7 → v8 249 keys × 3 (+1) · RTDB v8 · 6 public tracks measured in Firestore (1Cor2:12 · 조용히 건네받은 것 · 1John 5:13 · 안쪽의 등불 · John 1:12 · Revelation 3:20) · local 390×844 Playwright 66/66 PASS (online first visit snapshot 9,654 B · airplane-mode restore 452 ms · blob: playback readyState 4 · first-offline sample fallback) · live smoke 36/36 PASS (offline restore 467 ms · SW dmp-20261229-003205-6c72b97) · typecheck 0 · build PASS · PR CI 52407135530 · push CI 52407103894 · merge CI 52417818653 · Deploy 52417527102 success · main commit 31",
           "🚀 No boot sample preload · upload timeout 120s→300s (PR #13 · +13/−3 · 2 files · 07:54 KST 12-29 merge · cfbdaf9 · feat 151838f) — App.tsx initialLoadDone guard (empty tracks before first Firestore response · SAMPLE_TRACKS fallback only on failure, offline or 0 rows) · removes sample john5-24-v4.mp3 ERR_ABORTED during boot · trackStore UPLOAD_TIMEOUT_MS 120000 → 300000 · MEDIA_MAX_BYTES 5MB kept · local 390×844 Playwright 46/46 PASS (0 samples/* requests · 0 console ERR_ABORTED · 6 public tracks auto-selected · isDark auto theme) · live smoke 30/30 PASS (SW dmp-20261228-225442-cfbdaf9) · typecheck 0 · build PASS · PR CI 52402031923 · push CI 52402005200 · merge CI 52403598425 · Deploy 52403232702 success · main commit 29",
           "🌗 Jacket isDark analysis · per-track dynamic theme · Fade-in/out · i18n v7 (PR #12 · +818/−41 · 16 files · 22:28 KST 12-28 merge · 2e4eb99 · feat bd6bee0) — new src/lib/jacketTheme.ts analyzeJacketIsDark (WCAG relative luminance 64×64 · luminance < 0.45 → isDark:true · null on failure) · analysed in parallel with compressJacketImage on upload → 🌙 dark / ☀️ light badge · saves tracks/{id}.isDark (no field without a jacket · 0 firestore.rules changes) · More sheet auto jacket theme switch (role=switch · default ON) · light↔dark auto switch on track pick, play and ended (manual theme limited to the current track) · Fade 0.65s cubic-bezier(0.22,1,0.36,1) · background crossfade .theme-fade-layer · jacket is-leaving/is-entering dual layer · prefers-reduced-motion respected · i18n v6 → v7 248 keys × 3 (+5) · RTDB v7 · backfilled isDark on 3 existing tracks (Rev 3:20 0.7896 false · John 1:12 0.0007 true) · Playwright 56/56 PASS · typecheck 0 · build PASS · PR CI 52300141299 · merge CI 52305098289 · Deploy 52304934293 success",
@@ -1094,7 +1128,9 @@
         "React 19",
         "Vite 6",
         "Firebase",
-        "PWA"
+        "PWA",
+        "verseKey",
+        "i18n"
       ],
       "commitSeries": [
         {
@@ -1107,7 +1143,7 @@
         },
         {
           "date": "12-29",
-          "count": 4
+          "count": 12
         }
       ]
     }
@@ -1585,6 +1621,216 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1229-dbt-pr31-compact-floating-pill-capsule-drag",
+      "date": "2026-12-29",
+      "category": "project",
+      "projectId": "daily-bible-touch-60",
+      "title": {
+        "ko": "DMP Compact 초미니 플로팅 필 캡슐 · 자유 드래그 · 위치 기억",
+        "en": "DMP floating pill capsule · free drag · position memory"
+      },
+      "detail": {
+        "ko": "Daily Bible Touch 60 PR #31(+677/−477 · 8파일 · 12-29 18:41:30 KST 머지 · d0b1678 · feat 33a7a3e) — Compact 초미니 플로팅 유리 필 캡슐(124×66px · ↗ Full 48×48 · ▶/■ Play·Stop 52×52 두 버튼만 · 모달·딤드·헤더·목록·카드·진행바 제거 · 캡슐 밖 투명 pointer-events none) · Pointer Events 자유 드래그(6px 미만 탭 · 6px 이상 드래그 · safe-area 클램프 · localStorage dbt60_dmp_capsule_pos 위치 기억 · 드래그 중 scale 1.04) · 모핑 분리(위치 래퍼 ↔ 안쪽 모핑) · compact 첫 문맥 곡 자동 선택 · body 스크롤 잠금 해제 · tsc 0 · build PASS(27/27) · Playwright 56/56 PASS · Deploy 52493432221 success · main 커밋 965",
+        "en": "Daily Bible Touch 60 PR #31 (+677/−477 · 8 files · 18:41:30 KST 12-29 merge · d0b1678 · feat 33a7a3e) — Compact mini floating glass pill capsule (124×66px · only two buttons ↗ Full 48×48 and ▶/■ Play·Stop 52×52 · modal, dim, header, list, card and progress bar removed · outside the capsule transparent pointer-events none) · Pointer Events free drag (tap below 6px · drag at 6px or more · safe-area clamp · localStorage dbt60_dmp_capsule_pos position memory · scale 1.04 while dragging) · morph separated (position wrapper ↔ inner morph) · compact auto-selects first context track · body scroll lock released · tsc 0 · build PASS (27/27) · Playwright 56/56 PASS · Deploy 52493432221 success · main commit 965"
+      },
+      "url": "https://dailybibletouch60.web.app/"
+    },
+    {
+      "id": "tl-1229-dbt-pr30-compact-full-045s-slow-morph",
+      "date": "2026-12-29",
+      "category": "project",
+      "projectId": "daily-bible-touch-60",
+      "title": {
+        "ko": "DMP Compact ↔ Full 0.45s 슬로우 모핑 전환 · 재생 끊김 0",
+        "en": "DMP Compact ↔ Full 0.45s slow morph · 0 playback gap"
+      },
+      "detail": {
+        "ko": "Daily Bible Touch 60 PR #30(+432/−25 · 6파일 · 12-29 16:54:41 KST 머지 · bd8104a · feat 8ac0ba7) — Compact ↔ Full 0.45s 슬로우 모핑 전환(0.45s cubic-bezier(0.22,1,0.36,1) · scale·opacity·blur 교차 · dmp-morph-full-out/in · dmp-morph-compact-in/out · 딤드 디졸브) · 전환 중 두 레이아웃 동시 마운트 교차(종료 레이아웃만 언마운트 · 열기 애니메이션 재생 0) · isTransitioning 450ms 연타 방어 · 같은 <audio> sameNode=true · pause/emptied/loadstart 0건 · prefers-reduced-motion 1ms · tsc 0 · build PASS · Playwright 65/65 PASS(최종 61/61) · Deploy 52476783004 success · main 커밋 965",
+        "en": "Daily Bible Touch 60 PR #30 (+432/−25 · 6 files · 16:54:41 KST 12-29 merge · bd8104a · feat 8ac0ba7) — Compact ↔ Full 0.45s slow morph transition (0.45s cubic-bezier(0.22,1,0.36,1) · scale, opacity, blur crossover · dmp-morph-full-out/in · dmp-morph-compact-in/out · dim dissolve) · both layouts mounted only during transition (only the exiting one unmounts · 0 open animation replay) · isTransitioning 450ms guard against double taps · same <audio> sameNode=true · 0 pause/emptied/loadstart events · prefers-reduced-motion 1ms · tsc 0 · build PASS · Playwright 65/65 PASS (final 61/61) · Deploy 52476783004 success · main commit 965"
+      },
+      "url": "https://dailybibletouch60.web.app/"
+    },
+    {
+      "id": "tl-1229-dbt-pr29-release-verse-index-compact-full-toggle",
+      "date": "2026-12-29",
+      "category": "project",
+      "projectId": "daily-bible-touch-60",
+      "title": {
+        "ko": "DBT60 릴리즈 — verse-index 정본 · Compact ↔ Full 토글",
+        "en": "DBT60 release — verse-index canon · Compact ↔ Full toggle"
+      },
+      "detail": {
+        "ko": "Daily Bible Touch 60 PR #29(dev→main 릴리즈 · +1325/−68 · 14파일 · 12-29 16:31:17 KST 머지 · 8b3cda9 · feat e0d10c4) — PR #27(580fcdf · public/data/verse-index.json 정본 371구절 · prebuild · CORS *) + PR #28(e0d10c4 · Compact ↔ Full 토글 버튼) main 릴리즈 · https://dailybibletouch60.web.app/data/verse-index.json HTTP/2 200 · CORS * 확인 · Deploy 52473471515 success · main 커밋 965",
+        "en": "Daily Bible Touch 60 PR #29 (dev→main release · +1325/−68 · 14 files · 16:31:17 KST 12-29 merge · 8b3cda9 · feat e0d10c4) — PR #27 (580fcdf · public/data/verse-index.json canon 371 verses · prebuild · CORS *) + PR #28 (e0d10c4 · Compact ↔ Full toggle) released to main · https://dailybibletouch60.web.app/data/verse-index.json HTTP/2 200 · CORS * confirmed · Deploy 52473471515 success · main commit 965"
+      },
+      "url": "https://dailybibletouch60.web.app/"
+    },
+    {
+      "id": "tl-1229-dmp-pr18-release-swipe-verse-index",
+      "date": "2026-12-29",
+      "category": "project",
+      "projectId": "daily-music-player",
+      "title": {
+        "ko": "DailyMusicPlayer PR #18 — 스와이프 액션 · verse-index 릴리즈",
+        "en": "DMP PR #18 — release · swipe actions · verse-index"
+      },
+      "detail": {
+        "ko": "🚀 DailyMusicPlayer 릴리즈 — PR #16 스와이프 액션 · PR #17 verse-index 자동완성(PR #18 · dev→main · +1142/−114 · 10파일 · 12-29 16:30 KST 머지 · 150d697 · feat d19f850) — PR #16(1473bfc · 플레이리스트 좌우 스와이프 액션 트레이 · 행 109px→66px · ⋯ 접근성 폴백 · i18n v10 258키) + PR #17(d19f850 · DBT60 정본 verse-index.json 연동 업로드 자동완성 · 4팩 빠른 선택 칩 · 부드러운 오타 경고 · i18n v11 261키 · 404/오프라인 폴백) main 릴리즈 · PR CI 52473252238 · push CI 52473648129 · Deploy Pages 52473384502 success · main 커밋 39",
+        "en": "🚀 DailyMusicPlayer release — PR #16 swipe actions · PR #17 verse-index autocomplete (PR #18 · dev→main · +1142/−114 · 10 files · 16:30 KST 12-29 merge · 150d697 · feat d19f850) — PR #16 (1473bfc · playlist left/right swipe action tray · rows 109px→66px · ⋯ accessibility fallback · i18n v10 258 keys) + PR #17 (d19f850 · DBT60 canon verse-index.json upload autocomplete · 4 pack quick chips · soft typo warning · i18n v11 261 keys · 404/offline fallback) released to main · PR CI 52473252238 · push CI 52473648129 · Deploy Pages 52473384502 success · main commit 39"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyMusicPlayer/"
+    },
+    {
+      "id": "tl-1229-dbt-pr28-compact-full-toggle-localstorage",
+      "date": "2026-12-29",
+      "category": "project",
+      "projectId": "daily-bible-touch-60",
+      "title": {
+        "ko": "DmpMusicPlayer Compact ↔ Full 토글 버튼 · localStorage 기억",
+        "en": "DmpMusicPlayer Compact ↔ Full toggle · localStorage memory"
+      },
+      "detail": {
+        "ko": "Daily Bible Touch 60 PR #28(+298/−68 · 7파일 · 12-29 16:20:28 KST 머지 · e0d10c4 · feat b7f5adf) — DmpMusicPlayer Compact ↔ Full 토글 버튼 — 상단 ✕ 왼쪽 44×44 원형 유리 버튼(Minimize2 ↔ Maximize2 · aria-label 작게 보기/크게 보기) · 숨김 audio를 포털로 승격해 같은 <audio> DOM 유지(재생 끊김 0) · displayMode 명시 prop 우선 · 미지정 시 localStorage dbt60_dmp_display_mode(기본 full) · i18n switchToCompact/switchToFull 5개국어 · tsc 0 · build PASS · Playwright PASS · main 커밋 965",
+        "en": "Daily Bible Touch 60 PR #28 (+298/−68 · 7 files · 16:20:28 KST 12-29 merge · e0d10c4 · feat b7f5adf) — DmpMusicPlayer Compact ↔ Full toggle — 44×44 round glass button left of the top ✕ (Minimize2 ↔ Maximize2 · aria-label switchToCompact/switchToFull) · hidden audio promoted to a portal so the same <audio> DOM stays (0 playback gap) · explicit displayMode prop wins · otherwise localStorage dbt60_dmp_display_mode (default full) · i18n switchToCompact/switchToFull in 5 languages · tsc 0 · build PASS · Playwright PASS · main commit 965"
+      },
+      "url": "https://dailybibletouch60.web.app/"
+    },
+    {
+      "id": "tl-1229-dbt-pr27-verse-index-json-canon-371",
+      "date": "2026-12-29",
+      "category": "project",
+      "projectId": "daily-bible-touch-60",
+      "title": {
+        "ko": "verse-index.json 정본 371구절 · prebuild · CORS *",
+        "en": "verse-index.json canon 371 verses · prebuild · CORS *"
+      },
+      "detail": {
+        "ko": "Daily Bible Touch 60 PR #27(+1027/−0 · 7파일 · 12-29 16:19:58 KST 머지 · 580fcdf · feat 7184281) — public/data/verse-index.json 정본 성구 인덱스 공개 — scripts/generate-verse-index.mjs → 371구절·4팩(tms-60 60 · tms-180 180 · psalms-100 100 · custom 31) · version 내용 SHA-256 앞 16자 003c7a4eae736ac1 · verseKey 표준(DMP·HQ와 정확 일치 · 영/한 참조 371/371 검증) · package.json prebuild 자동 최신화 · firebase.json /data/verse-index.json CORS * · Cache-Control max-age=300 · verse-key-books.json 66권 + dmpBridge.ts 시편·데살로니가 verseKey 1순위 매칭 371/371 · 인덱스 정합성 28/28 PASS · 회귀 19/19 PASS · tsc 0 · build PASS · Deploy 52473471515 success · main 커밋 965",
+        "en": "Daily Bible Touch 60 PR #27 (+1027/−0 · 7 files · 16:19:58 KST 12-29 merge · 580fcdf · feat 7184281) — public/data/verse-index.json canon verse index published — scripts/generate-verse-index.mjs → 371 verses · 4 packs (tms-60 60 · tms-180 180 · psalms-100 100 · custom 31) · version = content SHA-256 first 16 chars 003c7a4eae736ac1 · verseKey standard (matches DMP and HQ exactly · EN/KO refs verified 371/371) · package.json prebuild auto refresh · firebase.json /data/verse-index.json CORS * · Cache-Control max-age=300 · verse-key-books.json 66 books + dmpBridge.ts Psalms/Thessalonians verseKey first match 371/371 · index consistency 28/28 PASS · regression 19/19 PASS · tsc 0 · build PASS · Deploy 52473471515 success · main commit 965"
+      },
+      "url": "https://dailybibletouch60.web.app/"
+    },
+    {
+      "id": "tl-1229-dmp-pr17-verse-index-autocomplete-typo-warning",
+      "date": "2026-12-29",
+      "category": "project",
+      "projectId": "daily-music-player",
+      "title": {
+        "ko": "DailyMusicPlayer PR #17 — verse-index 자동완성 · 오타 경고 · v11",
+        "en": "DMP PR #17 — verse-index autocomplete · typo warning · v11"
+      },
+      "detail": {
+        "ko": "🔎 DBT60 정본 verse-index.json 연동 업로드 자동완성 · 팩 빠른 선택 · 부드러운 오타 경고(PR #17 · +653/−18 · 8파일 · 12-29 16:19 KST 머지 · d19f850 · feat 2d27e7f) — 신규 src/lib/verseIndexClient.ts — DBT60 정본 verse-index.json(371구절·4팩) fetch + localStorage 캐시 dmp_verse_index_v1 + version 비교 + 5초 타임아웃 + 404/오프라인/잘못된 JSON 조용한 폴백 · 성구 참조 자동완성(한글·영문·키 입력 → 최대 6건 후보 → 탭 1번으로 verseRef·verseKey·pack 자동 입력) · 팩 빠른 선택 칩 4종(네비게이토 60 · 제자훈련 180 · 시편&잠언 100 · 자유 등록 31) + datalist · 정본 371구절에 없는 구절만 부드러운 오타 경고 배지(업로드 버튼 비활성화 0) · trackStore.uploadTrack 정본 verseKey 우선 저장 · i18n v10→v11 261키×3(+3) · RTDB v11 · test:verse 33/33 PASS · Playwright 72/72 PASS · typecheck 0 · build PASS · push CI 52471783984 success · main 커밋 39",
+        "en": "🔎 Upload autocomplete linked to DBT60 canon verse-index.json · pack quick chips · soft typo warning (PR #17 · +653/−18 · 8 files · 16:19 KST 12-29 merge · d19f850 · feat 2d27e7f) — new src/lib/verseIndexClient.ts — fetches DBT60 canon verse-index.json (371 verses · 4 packs) + localStorage cache dmp_verse_index_v1 + version compare + 5s timeout + silent fallback on 404/offline/bad JSON · verse reference autocomplete (Korean, English, key input → up to 6 suggestions → one tap fills verseRef, verseKey, pack) · 4 pack quick chips (Navigators 60 · Discipleship 180 · Psalms & Proverbs 100 · custom 31) + datalist · soft typo warning badge only when a verse is not in the 371 canon (upload button never disabled) · trackStore.uploadTrack prefers canon verseKey · i18n v10→v11 261 keys × 3 (+3) · RTDB v11 · test:verse 33/33 PASS · Playwright 72/72 PASS · typecheck 0 · build PASS · push CI 52471783984 success · main commit 39"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyMusicPlayer/"
+    },
+    {
+      "id": "tl-1229-dmp-pr16-playlist-swipe-action-tray",
+      "date": "2026-12-29",
+      "category": "project",
+      "projectId": "daily-music-player",
+      "title": {
+        "ko": "DailyMusicPlayer PR #16 — 좌우 스와이프 액션 트레이 · i18n v10",
+        "en": "DMP PR #16 — swipe action tray · 66px rows · i18n v10"
+      },
+      "detail": {
+        "ko": "↔️ 플레이리스트 좌우 스와이프 액션 트레이 · 하단 버튼 줄 제거 · ⋯ 접근성 폴백(PR #16 · +498/−105 · 6파일 · 12-29 15:44 KST 머지 · 1473bfc · feat 022886e) — 신규 src/components/SwipeTrackRow.tsx — 내 곡 행 하단 [🔒 비공개로 바꾸기][🗑 삭제] 줄 제거(행 높이 109px → 66px · 390×844에서 6곡+7번째 일부) · Pointer Events ← 스와이프로 184px 트레이 열림(|dx|>|dy|일 때만 가로 확정 · touch-action pan-y · 40% 또는 빠른 플릭) · 트레이 🔒 비공개↔🌐 공개 토글 + 🗑 삭제(기존 ConfirmDialog 유지) · 열림 최대 1행 · 타인 곡 트레이 없음 · 44×44 ⋯ 버튼(aria-expanded · aria-controls) 키보드 폴백 · prefers-reduced-motion 0.01ms · i18n v9→v10 258키×3(+2) · RTDB v10 · Playwright 74/74 PASS · typecheck 0 · build PASS · push CI 52466874240 success · main 커밋 39",
+        "en": "↔️ Playlist left/right swipe action tray · bottom button row removed · ⋯ accessibility fallback (PR #16 · +498/−105 · 6 files · 15:44 KST 12-29 merge · 1473bfc · feat 022886e) — new src/components/SwipeTrackRow.tsx — removed the per-own-track [🔒 make private][🗑 delete] row (row height 109px → 66px · 6 tracks + part of the 7th at 390×844) · Pointer Events ← swipe opens a 184px tray (horizontal only when |dx|>|dy| · touch-action pan-y · 40% distance or quick flick) · tray 🔒 private↔🌐 public toggle + 🗑 delete (existing ConfirmDialog kept) · max 1 row open · no tray for others' tracks · 44×44 ⋯ button (aria-expanded · aria-controls) keyboard fallback · prefers-reduced-motion 0.01ms · i18n v9→v10 258 keys × 3 (+2) · RTDB v10 · Playwright 74/74 PASS · typecheck 0 · build PASS · push CI 52466874240 success · main commit 39"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyMusicPlayer/"
+    },
+    {
+      "id": "tl-1229-dbt-pr26-q-passthrough-versekey-version-cache",
+      "date": "2026-12-29",
+      "category": "project",
+      "projectId": "daily-bible-touch-60",
+      "title": {
+        "ko": "DMP ?q 패스스루 · verseKey 1순위 · version 캐시 동기화",
+        "en": "DMP ?q pass-through · verseKey first · version cache sync"
+      },
+      "detail": {
+        "ko": "Daily Bible Touch 60 PR #26(+557/−100 · 9파일 · 12-29 15:44:16 KST 머지 · 1f3bc32 · feat a7a85cc) — DMP ?q= 패스스루(서버 프록시 GET/POST q trim 120자 → HQ getCousinPublicTracks?q=) · 응답 verseKey 보존 · HQ version 보존 { ok:true, version, tracks } · DMP_MAX_TRACKS 50 → 500 · DmpMusicPlayer query? prop · verseKey 1순위 정확 일치 → 토큰 includes 폴백(이 말씀 (2) · 전체 (6)) · IndexedDB 캐시 ?q 별도 키 public_tracks::q::<query> · version 같으면 메타 갱신 생략(깜빡임 0) · 다르면 사라진 곡 미디어만 정리 · 오프라인 캐시 유지 · 프록시 단위 20/20+29/29 · 클라이언트 19/19 PASS · tsc 0 · build PASS · Playwright 45/45 PASS · Deploy 52466804502 success · main 커밋 965",
+        "en": "Daily Bible Touch 60 PR #26 (+557/−100 · 9 files · 15:44:16 KST 12-29 merge · 1f3bc32 · feat a7a85cc) — DMP ?q= pass-through (server proxy GET/POST q trimmed to 120 chars → HQ getCousinPublicTracks?q=) · verseKey kept in response · HQ version kept { ok:true, version, tracks } · DMP_MAX_TRACKS 50 → 500 · DmpMusicPlayer query? prop · verseKey exact match first → token includes fallback (이 말씀 (2) · 전체 (6)) · IndexedDB cache key per ?q public_tracks::q::<query> · same version skips metadata write (0 flicker) · changed version removes only vanished tracks' media · offline cache kept · proxy unit 20/20+29/29 · client 19/19 PASS · tsc 0 · build PASS · Playwright 45/45 PASS · Deploy 52466804502 success · main commit 965"
+      },
+      "url": "https://dailybibletouch60.web.app/"
+    },
+    {
+      "id": "tl-1229-hq-pr62-cousin-bridge-q-versekey-ontrackwritten",
+      "date": "2026-12-29",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "HQ PR #62 — 사촌 앱 브리지 확장 · ?q · verseKey · onTrackWritten",
+        "en": "HQ PR #62 — cousin bridge · ?q · verseKey · onTrackWritten"
+      },
+      "detail": {
+        "ko": "🔐 사촌 앱 브리지 getCousinPublicTracks 확장 + onTrackWritten(HQ PR #62 · +385/−18 · 3파일 · 12-29 15:43 KST 머지 · d7de487 · feat deabd5f) — 선택형 q(널 허용 · GET ?q= · POST {q} · 본문 8KB 상한 · trim 후 최대 120자 · 빈 값·미지정은 전체 공개 최신순) · limit 50 → 500(COUSIN_PUBLIC_TRACKS_LIMIT 500) · verseKey 포함 13필드 화이트리스트(명시 verseKey 우선 · verseRef→artist→title→memo에서 66권 영문·한국어 별칭표로 표준 키 파생 예 1cor-2-12 · 내부 필드 0건) · 정규화 like '%q%' 필터(verseKey 우선 일치 + 공백·구두점 제거 haystack includes · 1Cor2:12 ↔ 1 Corinthians 2:12 ↔ 고전 2:12 상호 매칭) · 응답 { version, tracks } 하위 호환 · Cache-Control private, no-cache · onTrackWritten onDocumentWritten('tracks/{trackId}', retry:true) → meta/publicTracks version increment(1) + serverTimestamp · meta 없으면 tracks-<sha16> 폴백 · 단위 30/30 PASS · DMP Functions 회귀 40/40 PASS · node --check PASS · PR CI 52464667180 · push CI 52464611520 · Deploy Functions 52466749349 · Deploy Pages 52466749246 success · main 커밋 411",
+        "en": "🔐 Cousin bridge getCousinPublicTracks expanded + onTrackWritten (HQ PR #62 · +385/−18 · 3 files · 15:43 KST 12-29 merge · d7de487 · feat deabd5f) — optional nullable q (GET ?q= · POST {q} · 8KB body cap · trimmed to 120 chars · empty or absent returns all public tracks newest first) · limit 50 → 500 (COUSIN_PUBLIC_TRACKS_LIMIT 500) · 13-field whitelist including verseKey (explicit verseKey first · derived from verseRef, artist, title, memo via 66-book English/Korean alias table e.g. 1cor-2-12 · 0 internal fields) · normalised like '%q%' filter (verseKey exact match first + punctuation-free haystack includes · 1Cor2:12 ↔ 1 Corinthians 2:12 ↔ 고전 2:12 cross-match) · { version, tracks } response kept backward compatible · Cache-Control private, no-cache · onTrackWritten onDocumentWritten('tracks/{trackId}', retry:true) bumps meta/publicTracks version increment(1) + serverTimestamp · tracks-<sha16> fallback without meta · unit 30/30 PASS · DMP Functions regression 40/40 PASS · node --check PASS · PR CI 52464667180 · push CI 52464611520 · Deploy Functions 52466749349 · Deploy Pages 52466749246 success · main commit 411"
+      },
+      "url": "https://github.com/GithubJoshuaPark/pickle-prjs-dash-board/pull/62"
+    },
+    {
+      "id": "tl-1229-dmp-pr15-filename-verse-parse-auto-prefill",
+      "date": "2026-12-29",
+      "category": "project",
+      "projectId": "daily-music-player",
+      "title": {
+        "ko": "DailyMusicPlayer PR #15 — 파일명 성구 파싱 · 업로드 자동 프리필",
+        "en": "DMP PR #15 — filename verse parse · auto-prefill · verseKey"
+      },
+      "detail": {
+        "ko": "🏷 파일명 성구 파싱 · 업로드 자동 프리필 · verseKey 저장 · 6곡 백필(PR #15 · +632/−15 · 12파일 · 12-29 15:43 KST 머지 · 49f0292 · feat 5d7dd23) — 신규 src/lib/verseRefParser.ts(parseVerseRef · parseDbt60Filename · BIBLE_BOOKS 66권) — 파일명 dbt60-{YYYY-MM-DD}-{pack}-{NN}-{verseKey}.{ext} → verseKey 1cor-2-12 · verseRef 1 Corinthians 2:12 · pack tms60-26 · 자유 표기·한글(고전 2:12)·복수 절 파싱 · 비성경 파일명은 조용히 통과(차단 0) · UploadSheet 파일명→제목→아티스트 자동 프리필 · 표준 키 배지(upload-verse-key) · Firestore 선택 필드 verseKey·verseRef·pack·originalFileName 저장 · docToTrack·trackSnapshot 보존 · 기존 공개 6곡 verseKey 백필 6/6(스킵 0 · 실패 0) · meta/publicTracks v1 생성 · i18n v8→v9 256키×3(+7) · RTDB v9 · 단위 33/33 PASS · Playwright 45/45 PASS · typecheck 0 · build PASS · PR CI 52464396278 · push CI 52464365016 · Deploy Pages 52466653730 success · main 커밋 39",
+        "en": "🏷 Filename verse parsing · upload auto-prefill · verseKey stored · 6-track backfill (PR #15 · +632/−15 · 12 files · 15:43 KST 12-29 merge · 49f0292 · feat 5d7dd23) — new src/lib/verseRefParser.ts (parseVerseRef · parseDbt60Filename · BIBLE_BOOKS 66 books) — filename dbt60-{YYYY-MM-DD}-{pack}-{NN}-{verseKey}.{ext} → verseKey 1cor-2-12 · verseRef 1 Corinthians 2:12 · pack tms60-26 · free-form, Korean (고전 2:12) and multi-verse parsing · non-Bible filenames pass silently (0 blocking) · UploadSheet auto-prefill filename→title→artist · standard key badge (upload-verse-key) · Firestore optional fields verseKey, verseRef, pack, originalFileName stored · kept in docToTrack and trackSnapshot · backfilled verseKey on 6 existing public tracks 6/6 (0 skipped · 0 failed) · meta/publicTracks v1 created · i18n v8→v9 256 keys × 3 (+7) · RTDB v9 · unit 33/33 PASS · Playwright 45/45 PASS · typecheck 0 · build PASS · PR CI 52464396278 · push CI 52464365016 · Deploy Pages 52466653730 success · main commit 39"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyMusicPlayer/"
+    },
+    {
+      "id": "tl-1229-dbt-pr25-dmpmusicplayer-generic-full-compact",
+      "date": "2026-12-29",
+      "category": "project",
+      "projectId": "daily-bible-touch-60",
+      "title": {
+        "ko": "DmpMusicPlayer 범용화 — full 풀스크린 · compact · adapter",
+        "en": "DmpMusicPlayer generalised — full screen · compact · adapter"
+      },
+      "detail": {
+        "ko": "Daily Bible Touch 60 PR #25(+3292/−985 · 12파일 · 12-29 14:52:33 KST 머지 · 4a83697 · feat 7528c75) — DmpMusicPlayer 범용 컴포넌트화 — displayMode full(100dvh 풀스크린 IMG_8184 · 자켓 풀블리드 · isDark 유리 테마 · 5버튼 반복·이전·재생·다음·배속 · .lrc 싱크 가사 · 플레이리스트 시트) ↔ compact(미니 모달 IMG_8183 · useDmpPlayerEngine 공유) · 선택형 계약 adapter · contextFilter · labels · secondaryAction · dmpBridge/dmpBridgeCache/functions 무변경 · dmpPlayer 37키×5개 언어(+10) · tsc 0 · build PASS(27/27) · Playwright 82/82 PASS(최종 69/69) · Deploy 52459820877 success · main 커밋 965",
+        "en": "Daily Bible Touch 60 PR #25 (+3292/−985 · 12 files · 14:52:33 KST 12-29 merge · 4a83697 · feat 7528c75) — DmpMusicPlayer made a generic component — displayMode full (100dvh full screen IMG_8184 · full-bleed jacket · isDark glass theme · 5 buttons repeat/prev/play/next/speed · .lrc synced lyrics · playlist sheet) ↔ compact (mini modal IMG_8183 · shared useDmpPlayerEngine) · optional contract adapter · contextFilter · labels · secondaryAction · dmpBridge/dmpBridgeCache/functions unchanged · dmpPlayer 37 keys × 5 languages (+10) · tsc 0 · build PASS (27/27) · Playwright 82/82 PASS (final 69/69) · Deploy 52459820877 success · main commit 965"
+      },
+      "url": "https://dailybibletouch60.web.app/"
+    },
+    {
+      "id": "tl-1229-hq-pr61-cousin-bridge-bridge-key-functions",
+      "date": "2026-12-29",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "HQ PR #61 — 사촌 앱 브리지 함수 2종 · DMP 공개 트랙",
+        "en": "HQ PR #61 — two cousin bridge functions · DMP public tracks"
+      },
+      "detail": {
+        "ko": "🔐 사촌 앱(DailyBibleTouch60) 연동 DMP 공개 트랙 브리지 함수 2종(HQ PR #61 · +450/−2 · 3파일 · 12-29 11:57 KST 머지 · f9b182e · feat ea17fd7) — functions/index.js에 defineSecret('DMP_BRIDGE_KEY') + onRequest 2종(getCousinPublicTracks · getCousinTrackMedia · asia-northeast3 · 256MiB · timeout 30s · CORS 옵션 없음) · x-bridge-key 헤더를 길이 사전 체크 + SHA-256 timingSafeEqual 검증(불일치·누락·미설정 모두 401 unauthorized · Cache-Control no-store) · GET/POST(그 외 405 + Allow) · 공개 tracks visibility==public 최신순 limit 50 + 2차 필터 · 응답 12필드 화이트리스트(id·title·artist·verseRef·pack·durationSec·isDark·mimeType·hasJacket·hasLyrics·createdAt·updatedAt · 내부 필드 0건) · getCousinTrackMedia ?trackId=^[A-Za-z0-9_-]{4,64}$&kind=audio|jacket|lyrics → 400/404 동일 응답 · 실제 저장 경로 music/{authorUid}/{trackId}/{fileName} 검증 · 공개 Storage URL 반환(expiresAt null · signBlob 없음) · 브리지 단위 25/25 PASS · DMP Functions 회귀 40/40 PASS · node --check PASS · PR CI 52426721938 · Deploy Functions 52437110596 · Deploy Pages 52437110608 success · main 커밋 411",
+        "en": "🔐 Cousin-app (DailyBibleTouch60) bridge functions ×2 for DMP public tracks (HQ PR #61 · +450/−2 · 3 files · 11:57 KST 12-29 merge · f9b182e · feat ea17fd7) — functions/index.js adds defineSecret('DMP_BRIDGE_KEY') and 2 onRequest functions (getCousinPublicTracks · getCousinTrackMedia · asia-northeast3 · 256MiB · 30s timeout · no CORS option) · x-bridge-key header verified with length pre-check + SHA-256 timingSafeEqual (mismatch, missing or unset secret all 401 unauthorized · Cache-Control no-store) · GET/POST (else 405 + Allow) · public tracks visibility==public newest first limit 50 + server-side second filter · 12-field whitelist (id, title, artist, verseRef, pack, durationSec, isDark, mimeType, hasJacket, hasLyrics, createdAt, updatedAt · 0 internal fields) · verseRef/pack fallback from artist, title, memo · getCousinTrackMedia ?trackId=^[A-Za-z0-9_-]{4,64}$&kind=audio|jacket|lyrics → same 400/404 response · real storage path music/{authorUid}/{trackId}/{fileName} checked · public Storage URL returned (expiresAt null · no signBlob) · bridge unit 25/25 PASS · DMP Functions regression 40/40 PASS · node --check PASS · PR CI 52426721938 · Deploy Functions 52437110596 · Deploy Pages 52437110608 success · main commit 411"
+      },
+      "url": "https://github.com/GithubJoshuaPark/pickle-prjs-dash-board/pull/61"
+    },
+    {
+      "id": "tl-1229-dbt-pr24-dmp-bridge-proxy-idb-mini-player",
+      "date": "2026-12-29",
+      "category": "project",
+      "projectId": "daily-bible-touch-60",
+      "title": {
+        "ko": "DMP 공개 트랙 연동 — 서버 프록시 · IndexedDB 캐시 · 미니 플레이어",
+        "en": "DMP tracks link — proxy · IndexedDB cache · mini player"
+      },
+      "detail": {
+        "ko": "Daily Bible Touch 60 PR #24(+2955/−0 · 8파일 · 12-29 11:53:08 KST 머지 · c5a466b · feat 9a3f88f) — 사촌 앱 DailyMusicPlayer 공개 트랙 연동 — 서버 프록시 2종(getDmpTracksProxy · getDmpTrackMediaProxy · asia-east1 · defineSecret DMP_BRIDGE_KEY · HQ 브리지 서버-대-서버 호출 · CORS dailybibletouch60.web.app+localhost만 · 안전 오류 코드 NOT_CONFIGURED/NOT_FOUND/UPSTREAM_ERROR) · IndexedDB dbt60_dmp_cache_v1(tracks_meta + media Blob · 15분 신선도 · 최대 20곡 LRU · 전체 120MB · 곡별 20MB) · DmpMusicPlayer.tsx 말씀 노래 미니 플레이어(🎵 버튼 · 현재 성구 매칭 '이 말씀 (n)' · iOS Safari 안전 재생 · 진행바 · .lrc 싱크 가사 · 캐시 상태 배지 · 5개국어 dmpPlayer 27키×5=135) · 프록시 단위 29/29 PASS · tsc 0 · build PASS(27/27) · Playwright 390×844 34/34 PASS · Deploy 52436546166 success · main 커밋 965",
+        "en": "Daily Bible Touch 60 PR #24 (+2955/−0 · 8 files · 11:53:08 KST 12-29 merge · c5a466b · feat 9a3f88f) — links cousin app DailyMusicPlayer public tracks — 2 server proxies (getDmpTracksProxy · getDmpTrackMediaProxy · asia-east1 · defineSecret DMP_BRIDGE_KEY · server-to-server HQ bridge call · CORS only dailybibletouch60.web.app + localhost · safe error codes NOT_CONFIGURED/NOT_FOUND/UPSTREAM_ERROR) · IndexedDB dbt60_dmp_cache_v1 (tracks_meta + media Blob · 15-min freshness · 20-track LRU · 120MB total · 20MB per track) · DmpMusicPlayer.tsx verse song mini player (🎵 button · current verse match '이 말씀 (n)' · iOS Safari safe playback · progress bar · .lrc synced lyrics · cache badge · 5 languages dmpPlayer 27 keys × 5 = 135) · proxy unit 29/29 PASS · tsc 0 · build PASS (27/27) · Playwright 390×844 34/34 PASS · Deploy 52436546166 success · main commit 965"
+      },
+      "url": "https://dailybibletouch60.web.app/"
+    },
     {
       "id": "tl-1229-dmp-pr14-offline-snapshot-i18n-v8",
       "date": "2026-12-29",
