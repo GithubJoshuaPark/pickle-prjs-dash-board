@@ -23,6 +23,9 @@ export interface MoreSheetProps {
   isSignedIn: boolean;
   email: string;
   showAdminBadge: boolean;
+  /** 🛡️ 관리자 전용 사용자 관리 버튼 노출 — 로그인 + Custom Claim admin + user_profile.roles 'admin' 이중 확인 */
+  showAdminUsers: boolean;
+  onAdminUsers: () => void;
   /** 현재 글씨체 이름 (#menuFontCurrent) — useFontSelect */
   fontName: string;
   /** 글자 크기 단계 · aria-label — useFontSize */
@@ -56,6 +59,8 @@ export function MoreSheet({
   isSignedIn,
   email,
   showAdminBadge,
+  showAdminUsers,
+  onAdminUsers,
   fontName,
   fontSizeStep,
   fontSizeLabel,
@@ -144,6 +149,18 @@ export function MoreSheet({
         <button type="button" className="menu-btn" id="menuClearCache" onClick={onClearCache}>
           {t('menuClear')}
         </button>
+        {/* 2026-12-29 HQ PR — 관리자(Claim admin + user_profile.roles admin) 전용 사용자 관리 진입점 */}
+        {showAdminUsers ? (
+          <button
+            type="button"
+            className="menu-btn admin-menu-btn"
+            id="menuAdminUsers"
+            data-testid="more-admin-users"
+            onClick={onAdminUsers}
+          >
+            {t('adminMenuButton')}
+          </button>
+        ) : null}
 
         {/* 실수로 로그아웃이 눌리지 않도록 계정 블록은 시트 맨 아래 */}
         <div className="acct-block" id="acctBlock">

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AdminUsersView,
   AuthModal,
   CalendarChart,
   DetailSheet,
@@ -99,6 +100,8 @@ export default function App() {
   const [detailProject, setDetailProject] = useState<ProjectItem | null>(null);
   const [moreOpen, setMoreOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
+  // 2026-12-29 HQ PR — 관리자 전용 사용자 관리 뷰(Claim admin + user_profile.roles admin 이중 확인 시에만 열림)
+  const [adminUsersOpen, setAdminUsersOpen] = useState(false);
   const [uiToast, setUiToast] = useState<ToastState>(HIDDEN_TOAST);
   const toastTimerRef = useRef<number | null>(null);
 
@@ -451,6 +454,11 @@ export default function App() {
     setAuthOpen(true);
   };
 
+  const handleOpenAdminUsers = () => {
+    setMoreOpen(false);
+    setAdminUsersOpen(true);
+  };
+
   const handleLogout = useCallback(async () => {
     const r = await auth.signOut();
     if (r && r.ok) {
@@ -496,6 +504,9 @@ export default function App() {
 
   const acctEmail = auth.user?.email || auth.user?.displayName || '';
   const showAdminBadge = Array.isArray(auth.user?.roles) && auth.user.roles.includes('admin');
+  // 관리자 전용 사용자 관리 진입 — 로그인 + Custom Claim isAdmin + user_profile.roles 에 'admin' 포함(이중 확인)
+  const profileRoles = Array.isArray(auth.profile?.roles) ? auth.profile.roles : [];
+  const showAdminUsers = auth.isSignedIn && auth.isAdmin && profileRoles.includes('admin');
   const iconSrc = `${import.meta.env.BASE_URL}icon-192.png`;
 
   return (
@@ -613,6 +624,8 @@ export default function App() {
         isSignedIn={auth.isSignedIn}
         email={acctEmail}
         showAdminBadge={showAdminBadge}
+        showAdminUsers={showAdminUsers}
+        onAdminUsers={handleOpenAdminUsers}
         fontName={fontSelect.currentFont.name}
         fontSizeStep={fontSize.step}
         fontSizeLabel={fontSize.label}
@@ -655,6 +668,15 @@ export default function App() {
           return outcome;
         }}
         onToast={(text, type) => showToast(text, { type })}
+      />
+
+      {/* 2026-12-29 HQ PR — 관리자 전용 사용자 관리(완전 삭제 · admin/본인 보호 · 2단계 이메일 확인) */}
+      <AdminUsersView
+        t={t}
+        lang={lang}
+        open={adminUsersOpen && showAdminUsers}
+        onClose={() => setAdminUsersOpen(false)}
+        onToast={showToast}
       />
 
       <KeyCopyToast toast={activeToast} />

@@ -81,8 +81,16 @@ service cloud.firestore {
           && (!d.keys().hasAny(['memo']) || (d.memo is string && d.memo.size() <= 2000))
           && (!d.keys().hasAny(['durationSec']) || (d.durationSec is number && d.durationSec >= 0 && d.durationSec <= 86400));
       }
+      // 2026-12-29 — 관리자 읽기 허용: Custom Claim admin === true + email_verified === true (🔒 비공개 곡도 관리자 목록에서 확인·복원 가능)
+      //  · read 에만 추가한다. create/update/delete 는 기존 작성자 본인(authorUid == auth.uid)만 유지 — 쓰기 완화 금지.
+      function isAdminReader() {
+        return request.auth != null
+          && request.auth.token.get('email_verified', false) == true
+          && request.auth.token.get('admin', false) == true;
+      }
       allow read: if (resource.data.visibility != 'private')
-        || (request.auth != null && request.auth.uid == resource.data.authorUid);
+        || (request.auth != null && request.auth.uid == resource.data.authorUid)
+        || isAdminReader();
       allow create: if request.auth != null
         && isValidTrack(request.resource.data);
       allow update: if request.auth != null
@@ -116,7 +124,8 @@ service cloud.firestore {
             && d.updatedAt is timestamp
             && d.updatedAt >= d.createdAt;
         }
-        allow read: if isPublicTrack();
+        // 2026-12-29 — 관리자 읽기 허용(비공개 곡 댓글도 관리자만) · 작성·수정·삭제는 공개곡 + 본인 유지
+        allow read: if isPublicTrack() || isAdminReader();
         allow create: if request.auth != null
           && isPublicTrack()
           && isValidTrackComment(request.resource.data);

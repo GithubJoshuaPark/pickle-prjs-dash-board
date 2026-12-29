@@ -303,3 +303,57 @@ export interface DashboardFirebaseDataApi {
   metaKeyOf(meta: Record<string, unknown> | null | undefined): string;
   summary(): { status: string; reads: number };
 }
+
+/* ─────────────────── 관리자 전용 사용자 관리 (HQ listUsersByAdmin · deleteUserAccountByAdmin) ─────────────────── */
+
+export type AdminSyncStatus = 'matched' | 'auth_only' | 'profile_only';
+
+export interface AdminUser {
+  uid: string;
+  email: string;
+  displayName: string;
+  disabled: boolean;
+  emailVerified: boolean;
+  roles: string[];
+  hasAuth: boolean;
+  hasProfile: boolean;
+  isAdmin: boolean;
+  isSelf: boolean;
+  syncStatus: AdminSyncStatus;
+  joinedDt: string | null;
+  latestLoginDt: string | null;
+  createdAt: string | null;
+  lastSignInTime: string | null;
+}
+
+export interface AdminUserSummary {
+  authCount: number;
+  profileCount: number;
+  matchedCount: number;
+  authOnlyCount: number;
+  profileOnlyCount: number;
+  adminCount: number;
+}
+
+export interface AdminListUsersResponse {
+  summary: AdminUserSummary;
+  users: AdminUser[];
+}
+
+export interface AdminDeleteCounts {
+  storageEssays: number;
+  storageMusic: number;
+  essays: number;
+  tracks: number;
+  comments: number;
+  pbscDeleted: number;
+  profileDeleted: number;
+  authDeleted: number;
+}
+
+export interface AdminDeleteUserResponse {
+  success: boolean;
+  deletedUid: string;
+  deletedEmail: string;
+  counts: AdminDeleteCounts;
+}

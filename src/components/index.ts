@@ -41,6 +41,9 @@ export type {
   PwaInstallToastType,
 } from './PwaInstallSheet';
 
+export { AdminUsersView } from './AdminUsersView';
+export type { AdminUsersViewProps } from './AdminUsersView';
+
 export { AuthModal } from './AuthModal';
 export type { AuthModalProps } from './AuthModal';
 
