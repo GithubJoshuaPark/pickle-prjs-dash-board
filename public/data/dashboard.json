@@ -173,17 +173,19 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-29",
-      "commitsCount": 341,
+      "commitsCount": 344,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "React 19 + Vite 6 · 3트랙 549표현(171·320·58) · MP3 1,098",
-        "en": "React 19 + Vite 6 · 3-track 549 · EN·JA·ZH · MP3 1,098"
+        "ko": "React 19 + Vite 6 · 3트랙 579표현(181·330·68) · MP3 1,158",
+        "en": "React 19 + Vite 6 · 3-track 579 · EN·JA·ZH · MP3 1,158"
       },
       "highlights": {
         "ko": [
+          "👋 상황별 인사 10선 3트랙 추가 — EN 172~181 · JA 321~330 · ZH 59~68(12-29 08:39 KST main 직접 커밋 2a7565f · data/expressions.json +9227/−6305) — source Daily Express · Greetings · 총 579표현(EN 181 · JA 330 · ZH 68) · 신경망 MP3 +60개(문장·예문 각 1) → 1,158개 · audioVersion 2 · Firestore expressions/meta · track_en · track_ja · track_zh 동기화(itemCount 579 · 181/330/68 · contentHash 711debef) · Storage 신규 MP3 60개 HTTP 200 · 공개 expressions.json HTTP 200 · sha256 d453d055 · push CI 52410894517 · Deploy 52410111830 success · SW daily-express-sw-20261228-233939-2a7565f · main 커밋 344",
+          "🔊 iOS 오디오 재생 수정 · 공유 Audio 즉시 언락 · 원본 HTTPS 폴백 · TTS 복구(PR #65 · +316/−66 · 2파일 · 12-29 08:37 KST 머지 · eb19dc1 · feat 0c6bf7e) — useAudioPlayer.ts 모듈 공유 HTMLAudioElement(getSharedAudio)를 play() 동기 구간(첫 await 전)에서 잡아 user-gesture 안에서 즉시 언락 · 온라인은 storageUrlFor 원본 HTTPS(?alt=media&v=2) 즉시 src 할당·play() · IndexedDB·메모리 캐시 저장은 resolveAudio 백그라운드 디커플링 · 오프라인(navigator.onLine === false) 한정 blob 캐시 1순위 · blob 실패 시 원본 HTTPS 1회 자동 폴백 · TTS setTimeout(20) 제거 → 동기 speechSynthesis.speak · 먹통 방지 안전 타임아웃(loading 10s · TTS 15~90s · 완료 워치독 +8s/30s → recoverToIdle) · i18n 무변경 v21 257키 · 로컬 390×844 Playwright 66/66 PASS · 머지 후 라이브 390×844 49/49 PASS(스토리지 52-e/52-ex.mp3 206 · speaking 고착 0 · SW daily-express-sw-20261228-233939-2a7565f) · typecheck 0 · build PASS · PR CI 52409518984 · push CI 52409450587 · merge CI 52409973617 · Deploy 52409824063 success",
           "고전 2:12 말씀 표현 6개 확장 — freely give · so that(EN 170~171) · 受け取る · 悟る(JA 319~320) · 知道 · 收到(ZH 57~58) · 총 549표현(EN 171·JA 320·ZH 58) · 신경망 MP3 1,098개 · Firestore·Storage 동기화 · 자동 스탬프 SW",
           "🚀 단어 검색 리디자인 · 4단 세그먼트 · 병음 성조 무시 검색(PR #64 · +319/−81 · 6파일 · 12-28 23:32 KST 머지 · eb37001 · feat 9ba749a) — 헤더 찾아보기 → 단어 검색(browseTitle · en Word search · ja 単語検索) · 알약 카드로 돌아가기 버튼 · 단일 1px 보더 검색창 + focus --accent 링 · 4단 알약 세그먼트 [전체|English|日本語|中文](role=tablist/tab · aria-selected · ←/→/Home/End · 활성 칩 --accent 대비 최소 5.02:1) · ❤️ 좋아요(N) 토글 우측 알약 · stripDiacritics(NFD → [\\u0300-\\u036f] 제거 → NFC) · xr·xk·성조 제거 병음 인덱스(li mian→里面 · jia you/jiayou→加油 · 컵 안에→里面) · 기존 한글 초성·영어 어간·일본어·중국어 2-gram·100건 페이지네이션 유지 · i18n v20 → v21 257키×3(+4) · RTDB v21 · Playwright 40/40 PASS · typecheck 0 · build PASS · PR CI 52315590083 · merge CI 52316450164 · Deploy 52316008790 success",
           "🔊 하단 캡슐 문장→앞면 · 예문→뒷면 + 예문 자동 스크롤(PR #63 · +43/−17 · 2파일 · 12-28 20:43 KST 머지 · 525b976 · feat 2e13b89) — #dockSentenceBtn 재생 중 재탭은 정지 · 아니면 뒷면일 때 앞면 전환 후 -e.mp3 재생 · #dockExampleBtn 재생 중 재탭은 정지 · 아니면 앞면일 때 뒷면 전환(예문 자동 스크롤) 후 -ex.mp3 재생 · 이미 뒷면이면 잘린 #exampleBox만 scrollExampleIntoView · 카드 면 유지 · i18n v20 무변경 · Playwright 35/35 PASS · typecheck 0 · build PASS · PR CI 52287640237 · merge CI 52287984738 · Deploy 52287869053 success",
@@ -254,6 +256,8 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "👋 10 situational greetings in 3 tracks — EN 172–181 · JA 321–330 · ZH 59–68 (direct main commit 2a7565f · 08:39 KST 12-29 · data/expressions.json +9227/−6305) — source Daily Express · Greetings · 579 total (EN 181 · JA 330 · ZH 68) · +60 neural MP3s (sentence and example each) → 1,158 · audioVersion 2 · Firestore expressions/meta, track_en, track_ja & track_zh synced (itemCount 579 · 181/330/68 · contentHash 711debef) · 60 new Storage MP3s HTTP 200 · public expressions.json HTTP 200 · sha256 d453d055 · push CI 52410894517 · Deploy 52410111830 success · SW daily-express-sw-20261228-233939-2a7565f · main commit 344",
+          "🔊 iOS audio playback fix · shared Audio unlock · original HTTPS fallback · TTS recovery (PR #65 · +316/−66 · 2 files · 08:37 KST 12-29 merge · eb19dc1 · feat 0c6bf7e) — useAudioPlayer.ts grabs the module-shared HTMLAudioElement (getSharedAudio) in the synchronous play() section (before the first await) to unlock within the user gesture · online assigns the storageUrlFor original HTTPS (?alt=media&v=2) src and calls play() instantly · IndexedDB and memory cache writes decoupled in background resolveAudio · offline (navigator.onLine === false) only blob cache first · auto fallback from a failed blob to the original HTTPS once · TTS setTimeout(20) removed → synchronous speechSynthesis.speak · hang-prevention safety timeouts (loading 10s · TTS 15~90s · completion watchdog +8s/30s → recoverToIdle) · i18n unchanged v21 257 keys · local 390×844 Playwright 66/66 PASS · post-merge live 390×844 49/49 PASS (storage 52-e/52-ex.mp3 206 · speaking stuck 0 · SW daily-express-sw-20261228-233939-2a7565f) · typecheck 0 · build PASS · PR CI 52409518984 · push CI 52409450587 · merge CI 52409973617 · Deploy 52409824063 success",
           "1 Corinthians 2:12 expressions +6 — freely give · so that (EN 170–171) · 受け取る · 悟る (JA 319–320) · 知道 · 收到 (ZH 57–58) · 549 total (EN 171·JA 320·ZH 58) · 1,098 neural MP3s · Firestore & Storage sync · auto-stamped SW",
           "🚀 Word search redesign · 4-tab segment · tone-free pinyin search (PR #64 · +319/−81 · 6 files · 23:32 KST 12-28 merge · eb37001 · feat 9ba749a) — header 찾아보기 → 단어 검색 (browseTitle · en Word search · ja 単語検索) · pill 카드로 돌아가기 button · single 1px border search field + focus --accent ring · 4-tab pill segment [전체|English|日本語|中文] (role=tablist/tab · aria-selected · ←/→/Home/End · active chip --accent contrast min 5.02:1) · ❤️ 좋아요(N) toggle as a compact pill on the right · stripDiacritics (NFD → strip [\\u0300-\\u036f] → NFC) · xr·xk·tone-free pinyin index (li mian→里面 · jia you/jiayou→加油 · 컵 안에→里面) · existing Korean initial, English stem, Japanese, Chinese 2-gram and 100-item paging kept · i18n v20 → v21 257 keys × 3 (+4) · RTDB v21 · Playwright 40/40 PASS · typecheck 0 · build PASS · PR CI 52315590083 · merge CI 52316450164 · Deploy 52316008790 success",
           "🔊 Dock capsule sentence→front · example→back + example auto scroll (PR #63 · +43/−17 · 2 files · 20:43 KST 12-28 merge · 525b976 · feat 2e13b89) — #dockSentenceBtn tap while playing stops · otherwise flips a back card to front then plays -e.mp3 · #dockExampleBtn tap while playing stops · otherwise flips a front card to back (example auto scroll) then plays -ex.mp3 · when already on the back it only calls scrollExampleIntoView when #exampleBox is clipped · card face kept on stop · i18n v20 unchanged · Playwright 35/35 PASS · typecheck 0 · build PASS · PR CI 52287640237 · merge CI 52287984738 · Deploy 52287869053 success",
@@ -406,7 +410,7 @@
         },
         {
           "date": "12-29",
-          "count": 1
+          "count": 4
         }
       ],
       "goalProgress": {
@@ -414,7 +418,7 @@
           "ko": "핵심 표현 1,000개 1차 목표",
           "en": "1,000 Expressions Goal (Phase 1)"
         },
-        "current": 549,
+        "current": 579,
         "target": 1000,
         "unit": {
           "ko": "개",
@@ -430,17 +434,18 @@
       "visibility": "public",
       "createdAt": "2026-12-10",
       "updatedAt": "2026-12-29",
-      "commitsCount": 35,
+      "commitsCount": 37,
       "title": {
         "ko": "Joshua Run",
         "en": "Joshua Run"
       },
       "summary": {
-        "ko": "Three.js WebGL 3D 12/12 · 5레벨 Z런 · 4환경 · 2D 자동 폴백",
-        "en": "Three.js WebGL 3D 12/12 · 5-Level Z-Run · 4 Biomes · 2D"
+        "ko": "Three.js WebGL 3D 12/12 · Phase 5 측면 3D · 5레벨 Z런 · 2D",
+        "en": "Three.js WebGL 3D 12/12 · Phase 5 side 3D · Z-Run"
       },
       "highlights": {
         "ko": [
+          "🎨 Phase 5 side3d-1.0 — 좌>>우 횡스크롤 풀 3D · 투명 배경(PR #6 · +1127/−16 · 6파일 · 12-29 06:59 KST 머지 · 57cfbac · feat 0d51855) — JR_SIDE_VERSION side3d-1.0 · WebGLRenderer({alpha:true}) clearAlpha 0 · 배경 사진 #wp-layer-a/b 보존(배경 RGB 차 최대 2) · 같은 캔버스·같은 렌더러·재부모화로 풀 102 + AO 원반 · 러너 리그 · 좀비 4 재사용(sceneChildren 251↔41) · 환경 4종 지면 PBR + 점선 러닝 패스 + 커브 레일 · SIDE_PX 0.02 · FOV 40° · PITCH 14° 1:1 매핑 · 러너 rotation.y 0.72 · PCFSoftShadowMap 1024² radius 4 + 접지 AO · 보케 ≤150 · 빛줄기 3 · WebGL 불가·contextlost·forceSideFallback 시 flat DOM 2D 자동 폴백 · z3d Phase 1~4 12/12 회귀 0 · 플레이 중 createElement 0 · 로컬 Playwright 92/92 PASS · 머지 후 라이브 16/16 PASS(side3d 8 + z3d snow 8 · 에러 0) · pages build 52394499589 success · main 커밋 37",
           "🏆 Phase 4 12/12 피날레 — 속도 연동 모션 블러 · 시네마틱 컬러 그레이드(PR #5 · +394/−23 · 3파일 · 12-29 00:56 KST 머지 · 7dd93c1 · feat a60e679) — JR_GL_VERSION phase4-1.0 · 오프스크린 WebGLRenderTarget(HalfFloat HDR · 최장변 ≤2560 · dpr 캡 2) + 풀스크린 쿼드 통합 후처리 · ⑪ 방사형 모션 블러 7-tap(중앙 안전 반경 0.185 얼굴 보호 · speed 240→470 px/s · boostTimer·터보·점프 연동 [0.002,0.028] · 부스트 스피드라인 림 비녜트) · ⑫ ACES Filmic + S-커브 + 채도 + 환경별 틴트(winter/desert/night/day 비녜트 0.20/0.24/0.30/0.16) · 실패 시 직접 렌더 폴백 · Phase 1~3·2D 폴백 100% 보존 · Playwright 94/94 PASS · pages build 52331114949 success · main 커밋 35",
           "✨ Phase 3 — 도로 평면 반사 · 환경별 3D 파티클 · 볼류메트릭 라이트(PR #4 · +769/−16 · 3파일 · 12-28 23:54 KST 머지 · 2acafc9 · feat 8cdc3f9) — phase3-1.0 · ⑦ 도로 평면 반사(mirrorCamera + WebGLRenderTarget 256² · 2프레임마다 · Fresnel + roughness 얼음 마스크 · 환경별 0.48/0.36/0.12/0.055) · ⑨ 환경별 3D 파티클(THREE.Points 풀 320 · snow 300 · desert 280 · night 240 · day 220) + 발밑 스플래시 48풀(달리기 3 · 착지 12 버스트) · ⑩ 볼류메트릭 빛줄기 6 + 가로등 후광 콘 3 · Playwright 72/72 PASS · pages build 52319968171 success · main 커밋 35",
           "🌟 Phase 2 — 큐트 비닐 토이 3D 리모델링 · AO · HDRI · 소프트 섀도우 · 눈 SSS(PR #3 · +1187/−382 · 3파일 · 12-28 22:46 KST 머지 · b2f486f · feat 14cdfe3) — phase2-1.0 · 러너 둥근 헤드·유리 돔·비니 방울·머플러·캡슐 팔·다리·스니커즈 · 코인·별·파워업 6종 익스트루드 토이 · 소나무·바위·가로등·선인장·장애물 9종 라운딩 · ④ AO 접지 원반(러너·풀 102·프롭 80) · ⑤ PMREM HDRI 512×256 절차 환경맵 4환경 · ⑥ PCFSoftShadowMap 1024² 소프트 섀도우 · ⑧ 눈 SSS onBeforeCompile · 플레이 중 createElement 0건 · Playwright 50/50 PASS · pages build 52307972851 success · main 커밋 35",
@@ -472,6 +477,7 @@
           "오른손 엄지 점프 버튼 & iOS Safari 모션·오디오 잠금 우회"
         ],
         "en": [
+          "🎨 Phase 5 side3d-1.0 — left>>right side-scroll full 3D · transparent background (PR #6 · +1127/−16 · 6 files · 06:59 KST 12-29 merge · 57cfbac · feat 0d51855) — JR_SIDE_VERSION side3d-1.0 · WebGLRenderer({alpha:true}) clearAlpha 0 · wallpaper #wp-layer-a/b kept (background RGB diff max 2) · same canvas, same renderer, re-parenting reuses the 102-mesh pool + AO discs, runner rig and 4 zombies (sceneChildren 251↔41) · 4-env ground PBR + dashed running path + curve rails · SIDE_PX 0.02 · FOV 40° · PITCH 14° 1:1 mapping · runner rotation.y 0.72 · PCFSoftShadowMap 1024² radius 4 + contact AO · bokeh ≤150 · 3 light shafts · auto flat-DOM 2D fallback on no WebGL, contextlost or forceSideFallback · z3d Phase 1~4 12/12 regression 0 · 0 createElement during play · local Playwright 92/92 PASS · post-merge live 16/16 PASS (side3d 8 + z3d snow 8 · 0 errors) · pages build 52394499589 success · main commit 37",
           "🏆 Phase 4 12/12 finale — speed-linked motion blur · cinematic color grade (PR #5 · +394/−23 · 3 files · 00:56 KST 12-29 merge · 7dd93c1 · feat a60e679) — JR_GL_VERSION phase4-1.0 · offscreen WebGLRenderTarget (HalfFloat HDR · longest side ≤2560 · dpr cap 2) + fullscreen quad post-process · ⑪ 7-tap radial motion blur (safe radius 0.185 protects the face · speed 240→470 px/s · boostTimer, turbo and jump linked [0.002,0.028] · boost speedline rim vignette) · ⑫ ACES Filmic + S-curve + saturation + per-environment tint (winter/desert/night/day vignette 0.20/0.24/0.30/0.16) · direct render fallback on failure · Phase 1~3 and 2D fallback 100% kept · Playwright 94/94 PASS · pages build 52331114949 success · main commit 35",
           "✨ Phase 3 — planar road reflection · per-environment 3D particles · volumetric light (PR #4 · +769/−16 · 3 files · 23:54 KST 12-28 merge · 2acafc9 · feat 8cdc3f9) — phase3-1.0 · ⑦ planar road reflection (mirrorCamera + WebGLRenderTarget 256² · every 2 frames · Fresnel + roughness ice mask · per-env 0.48/0.36/0.12/0.055) · ⑨ per-env 3D particles (THREE.Points pool 320 · snow 300 · desert 280 · night 240 · day 220) + foot splash pool 48 (3 while running · 12 on landing) · ⑩ 6 volumetric light shafts + 3 lamp halo cones · Playwright 72/72 PASS · pages build 52319968171 success · main commit 35",
           "🌟 Phase 2 — cute vinyl-toy 3D remodelling · AO · HDRI · soft shadow · snow SSS (PR #3 · +1187/−382 · 3 files · 22:46 KST 12-28 merge · b2f486f · feat 14cdfe3) — phase2-1.0 · runner round head, glass dome, beanie pom-pom, muffler, capsule limbs and sneakers · extruded toy coin, star and 6 power-ups · rounded pines, rocks, lamps, cactus and 9 obstacles · ④ AO contact discs (runner, pool 102, props 80) · ⑤ PMREM HDRI 512×256 procedural env map for 4 envs · ⑥ PCFSoftShadowMap 1024² soft shadow · ⑧ snow SSS via onBeforeCompile · 0 createElement calls during play · Playwright 50/50 PASS · pages build 52307972851 success · main commit 35",
@@ -522,7 +528,9 @@
         "Z-Run",
         "Three.js",
         "WebGL",
-        "PBR"
+        "PBR",
+        "side3d",
+        "Phase 5"
       ],
       "commitSeries": [
         {
@@ -579,7 +587,7 @@
         },
         {
           "date": "12-29",
-          "count": 2
+          "count": 4
         }
       ],
       "goalProgress": {
@@ -737,7 +745,7 @@
       "visibility": "public",
       "createdAt": "2026-12-18",
       "updatedAt": "2026-12-29",
-      "commitsCount": 349,
+      "commitsCount": 351,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
@@ -748,6 +756,7 @@
       },
       "highlights": {
         "ko": [
+          "🏷️ 오늘의 우선순위 배너 오른쪽 Priority(A/B/C) 배지 독립 탭 분리(PR #92 · +149/−53 · 6파일 · 12-29 06:59 KST 머지 · 84d32a1 · feat 38df064) — DiaryView #priorityChipRank 형제 button 분리(중첩 button 0 · .priority-row 한 장 유리 배너 유지 · min-width 52px · min-height 44px · 왼쪽 1px 구분선 · :active·:focus-visible) · 1탭 cycleBannerRank() A → B → C → A(#priorityMenu 안 열림 · #rankBtn 동일 토스트 톤) · 저장 키 j|activeDateKey|rank · yesterday j|yKey|rank · 과거 날짜 today 키 오염 0 · 빈칸 배너 등급 버튼 미렌더 · AppLayout PrjBtnStyle :not(.priority-rank-btn) · 라이트 C 배지 #b45309 → #9a4a08 대비 5.30:1(A 4.59 · B 6.24 · 다크 7.96/6.88/8.08) · i18n v52 → v53 857키×3(+1 priorityChipRankAria) · RTDB v53 · 로컬 390×844 Playwright 94/94 PASS · 머지 후 라이브 390×844 26/26 PASS(SW tld-20261228-215955-84d32a1 · RTDB v53 857키 일치) · typecheck 0 · build PASS · PR CI 52390128198 · push CI 52390028792 · merge CI 52394870499 · Deploy 52394411075 success · main 커밋 351",
           "🧩 범용 스티커 엔진 · PBSC 스티커 발행 UI · 타임시트 연동(PR #91 · +1419/−20 · 17파일 · 12-29 00:56 KST 머지 · e2d2092 · feat 25f460f) — 신규 src/types/sticker.ts(StickerDefinition → StickerRef → StickerEvent · Trigger slot_done · CapWindow day|week|none) · src/lib/stickerEngine.ts 순수 computeStickerRollups(완료 슬롯만 인정 · 하루/주 상한 · 초과분 cappedEvents) · src/lib/bscStickerSync.ts 활성 스티커 목록·타임시트 롤업 → PBSC 목표 currentValue 동기화 · PBSC 목표 모달 스티커 발행(이모지 중립 10종 프리셋 · 라벨 · 1회 인정 값 · 상한) · 목표 카드 배지·미니 진행 바 · 타임시트 EmojiPalette 🧭 목표 스티커 줄 · 기표 완료 시 자동 동기화 · 본문에서 이모지가 사라지면 참조 자동 제거 · firestore.rules 변경 0 · i18n v51 → v52 856키×3(+15) · Node 단위 17/17 PASS · Playwright 68/68 PASS · typecheck 0 · build PASS · PR CI 52326771985 · merge CI 52331392399 · Deploy 52331171571 success · main 커밋 349",
           "🧭 Personal BSC 독립 UI /bsc.html · 분기 점검 · pbsc 동기화(PR #90 · +3396/−22 · 15파일 · 12-28 17:27 KST 머지 · 2f7f00e · feat 83eecff) — public/bsc.html(?view=bsc 리다이렉트) · React.lazy BscView · 더보기 🧭 Personal BSC · 로그인 가드 AuthModal(forced · reason bsc) · 연도 컨테이너(내장 프리셋 balanced-4·simple-3·blank) · 관점 카드·목표 모달(신호등/수치/마일스톤 · 버킷리스트 연결) · Q1~Q4·FY 분기 신호등 🟢🟡🔴 · 수치 목표 현재 값 · 회고 ≤2000자 · 모든 CRUD 로컬 tld_bsc_v1 먼저 → Firestore pbsc/{uid} push · 동기화 칩 정직 표시 · 라이트/다크 대비 20개 지점 4.5:1+ · i18n v50 → v51 841키×3(+113) · RTDB v51 · Playwright 93/93 PASS · typecheck 0 · build PASS · PR CI 52254149588 · merge CI 52256912225 · Deploy 52256761756 success · main 커밋 349",
           "🧭 Personal BSC 기반 계층 · Template → Container → Instance(PR #89 · +2279/−0 · 4파일 · 12-28 16:39 KST 머지 · 3ae544d · feat d3ab447) — 신규 src/types/bsc.ts(중립 타입·가드·정규화 · periodKey YYYY · reviewKey YYYY-Q1..Q4|FY · linkedBucketIds ≤50) · src/lib/bscTemplates.ts 중립 내장 프리셋 3종(balanced-4 · simple-3 · blank) · src/lib/bscStore.ts IndexedDB tld_bsc_v1 + localStorage 폴백 · 컨테이너 삭제 시 objectives·reviews 한 트랜잭션 연쇄 삭제 · 버킷 삭제 시 공유 링크 정리 · 개인 수치·사연 0건 · i18n 무변경 v50 728키 · Node 단위 39/39 PASS · typecheck 0 · build PASS · PR CI 52249350682 · merge CI 52250231081 · Deploy 52249739123 success · main 커밋 349",
@@ -831,6 +840,7 @@
           "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle"
         ],
         "en": [
+          "🏷️ Priority (A/B/C) badge on the right of today's priority banner split into its own tap (PR #92 · +149/−53 · 6 files · 06:59 KST 12-29 merge · 84d32a1 · feat 38df064) — DiaryView #priorityChipRank as a sibling button (0 nested buttons · one .priority-row glass banner kept · min-width 52px · min-height 44px · 1px left divider · :active, :focus-visible) · one tap cycleBannerRank() A → B → C → A (never opens #priorityMenu · same toast tones as #rankBtn) · saves j|activeDateKey|rank · yesterday j|yKey|rank · 0 leaks to today keys from past dates · no rank button on an empty banner · AppLayout PrjBtnStyle :not(.priority-rank-btn) · light C badge #b45309 → #9a4a08 contrast 5.30:1 (A 4.59 · B 6.24 · dark 7.96/6.88/8.08) · i18n v52 → v53 857 keys × 3 (+1 priorityChipRankAria) · RTDB v53 · local 390×844 Playwright 94/94 PASS · post-merge live 390×844 26/26 PASS (SW tld-20261228-215955-84d32a1 · RTDB v53 857 keys equal) · typecheck 0 · build PASS · PR CI 52390128198 · push CI 52390028792 · merge CI 52394870499 · Deploy 52394411075 success · main commit 351",
           "🧩 Generic sticker engine · PBSC sticker issue UI · timesheet link (PR #91 · +1419/−20 · 17 files · 00:56 KST 12-29 merge · e2d2092 · feat 25f460f) — new src/types/sticker.ts (StickerDefinition → StickerRef → StickerEvent · trigger slot_done · capWindow day|week|none) · src/lib/stickerEngine.ts pure computeStickerRollups (completed slots only · per-day/week caps · overflow cappedEvents) · src/lib/bscStickerSync.ts active stickers and timesheet rollups sync to PBSC objective currentValue · PBSC objective modal sticker issue (10 neutral emoji presets · label · per-hit value · cap) · objective card badge and mini progress bar · timesheet EmojiPalette 🧭 goal sticker row · auto sync on done mark · refs pruned when emoji disappears from text · 0 firestore.rules changes · i18n v51 → v52 856 keys × 3 (+15) · Node unit 17/17 PASS · Playwright 68/68 PASS · typecheck 0 · build PASS · PR CI 52326771985 · merge CI 52331392399 · Deploy 52331171571 success · main commit 349",
           "🧭 Personal BSC standalone UI /bsc.html · quarterly review · pbsc sync (PR #90 · +3396/−22 · 15 files · 17:27 KST 12-28 merge · 2f7f00e · feat 83eecff) — public/bsc.html (redirects to ?view=bsc) · React.lazy BscView · More sheet 🧭 Personal BSC · login guard AuthModal (forced · reason bsc) · year container (built-in presets balanced-4·simple-3·blank) · perspective cards and objective modal (signal/metric/milestone · bucket links) · Q1~Q4·FY signals 🟢🟡🔴 · metric current value · reflection ≤2000 chars · every CRUD local tld_bsc_v1 first → Firestore pbsc/{uid} push · honest sync chip · light/dark contrast 20 points ≥4.5:1 · i18n v50 → v51 841 keys × 3 (+113) · RTDB v51 · Playwright 93/93 PASS · typecheck 0 · build PASS · PR CI 52254149588 · merge CI 52256912225 · Deploy 52256761756 success · main commit 349",
           "🧭 Personal BSC foundation · Template → Container → Instance (PR #89 · +2279/−0 · 4 files · 16:39 KST 12-28 merge · 3ae544d · feat d3ab447) — new src/types/bsc.ts (neutral types, guards, normalizers · periodKey YYYY · reviewKey YYYY-Q1..Q4|FY · linkedBucketIds ≤50) · src/lib/bscTemplates.ts 3 neutral built-in presets (balanced-4 · simple-3 · blank) · src/lib/bscStore.ts IndexedDB tld_bsc_v1 + localStorage fallback · deleting a container removes objectives and reviews in one transaction · shared bucket links cleaned on bucket delete · 0 personal figures/stories · i18n unchanged v50 728 keys · Node unit 39/39 PASS · typecheck 0 · build PASS · PR CI 52249350682 · merge CI 52250231081 · Deploy 52249739123 success · main commit 349",
@@ -1004,7 +1014,7 @@
         },
         {
           "date": "12-29",
-          "count": 2
+          "count": 4
         }
       ]
     },
@@ -1016,17 +1026,19 @@
       "visibility": "public",
       "createdAt": "2026-12-27",
       "updatedAt": "2026-12-29",
-      "commitsCount": 27,
+      "commitsCount": 31,
       "title": {
         "ko": "Daily Music Player",
         "en": "Daily Music Player"
       },
       "summary": {
-        "ko": "React 19 + Vite 6 · 자켓 isDark 테마 · 5MB · WebP · IDB 캐시",
-        "en": "React 19 + Vite 6 · jacket isDark theme · 5MB · IDB"
+        "ko": "React 19 + Vite 6 · 오프라인 스냅샷 · 자켓 테마 · 5MB · IDB 캐시",
+        "en": "React 19 + Vite 6 · offline snapshot · theme · 5MB"
       },
       "highlights": {
         "ko": [
+          "✈️ 비행기 모드 오프라인 메타 스냅샷 · 캐시 곡 재생(PR #14 · +239/−24 · 7파일 · 12-29 09:31 KST 머지 · 6c72b97 · feat 9776600) — 신규 src/lib/trackSnapshot.ts(+166) — saveTracksMetaSnapshot(공개 곡만 localStorage dmp_tracks_meta_v1 {v:1, savedAt, tracks} · private 0건 · QuotaExceededError 무시) · loadTracksMetaSnapshot(손상·중복·private 재필터) · hydrateSnapshotMedia(IndexedDB dmp_media_cache_v1 오디오·자켓·가사 blob → Object URL · 네트워크 0) · App.tsx 폴백 ① Firestore ok → 공개 스냅샷 갱신 ② 실패·오프라인 → 스냅샷 복원 + trackSource offline ③ 스냅샷 없음 → SAMPLE_TRACKS · PlaylistTab 출처 칩 sourceOffline · i18n v7 → v8 249키×3(+1) · RTDB v8 · Firestore 공개 트랙 6곡 실측(1Cor2:12 · 조용히 건네받은 것 · 1John 5:13 · 안쪽의 등불 · John 1:12 · Revelation 3:20) · 로컬 390×844 Playwright 66/66 PASS(온라인 1회 진입 스냅샷 9,654B · 비행기 모드 복원 452ms · blob: 재생 readyState 4 · 최초 오프라인 샘플 폴백) · 라이브 스모크 36/36 PASS(오프라인 복원 467ms · SW dmp-20261229-003205-6c72b97) · typecheck 0 · build PASS · PR CI 52407135530 · push CI 52407103894 · merge CI 52417818653 · Deploy 52417527102 success · main 커밋 31",
+          "🚀 부팅 시 샘플 선로딩 제거 · 업로드 타임아웃 120s→300s(PR #13 · +13/−3 · 2파일 · 12-29 07:54 KST 머지 · cfbdaf9 · feat 151838f) — App.tsx initialLoadDone 가드(Firestore 첫 조회 전 tracks 빈 배열 · 실패·오프라인·0건일 때만 SAMPLE_TRACKS 폴백) · 부팅 중 샘플 john5-24-v4.mp3 ERR_ABORTED 제거 · trackStore UPLOAD_TIMEOUT_MS 120000 → 300000 · MEDIA_MAX_BYTES 5MB 유지 · 로컬 390×844 Playwright 46/46 PASS(samples/* 요청 0건 · 콘솔 ERR_ABORTED 0 · 공개 6곡 자동 선택 · isDark 자동 테마) · 라이브 스모크 30/30 PASS(SW dmp-20261228-225442-cfbdaf9) · typecheck 0 · build PASS · PR CI 52402031923 · push CI 52402005200 · merge CI 52403598425 · Deploy 52403232702 success · main 커밋 29",
           "🌗 자켓 isDark 분석 · 곡별 동적 테마 · Fade-in/out · i18n v7(PR #12 · +818/−41 · 16파일 · 12-28 22:28 KST 머지 · 2e4eb99 · feat bd6bee0) — 신규 src/lib/jacketTheme.ts analyzeJacketIsDark(WCAG 상대 휘도 64×64 · luminance < 0.45 → isDark:true · 실패 시 null) · 업로드 시 compressJacketImage와 병렬 분석 → 배지 🌙 다크 / ☀️ 라이트 · tracks/{id}.isDark 저장(자켓 없는 곡은 필드 없음 · firestore.rules 변경 0) · 더보기 자켓 테마 자동 전환 스위치(role=switch · 기본 ON) · 곡 선택·play·ended마다 라이트↔다크 자동 전환(수동 테마는 현재 곡 한정) · Fade 0.65s cubic-bezier(0.22,1,0.36,1) · 배경 크로스페이드 .theme-fade-layer · 자켓 is-leaving/is-entering 이중 레이어 · prefers-reduced-motion 존중 · i18n v6 → v7 248키×3(+5) · RTDB v7 · 기존 tracks 3곡 isDark 백필 3/3(Rev 3:20 0.7896 false · John 1:12 0.0007 true) · Playwright 56/56 PASS · typecheck 0 · build PASS · PR CI 52300141299 · merge CI 52305098289 · Deploy 52304934293 success",
           "🔁 전체 반복 blob 폴백·복구 — 공개 HTTPS 우선(PR #11 · +143/−13 · 3파일 · 12-28 21:14 KST 머지 · 56b121f · feat b5b91cb) — 공개 3곡 전체(∞) 반복으로 첫 곡 복귀 시 blob: URL 재생 거부(MEDIA_ERR_SRC_NOT_SUPPORTED) 수정 · resolveAudioSrc 공개 http(s) 트랙은 온라인일 때 원본 HTTPS 우선 · 오프라인만 IndexedDB blob 캐시 · onError·onPlayError에서 blob: 실패 시 원본 HTTPS로 1회 자동 폴백(무한 루프 방지 · 트랙 변경 시 초기화) · ▶ 재생 시 errorKey·el.error 자동 복구 · 프리페치 3종 캐시 유지 · i18n v6 유지 243키×3 · Playwright 34/34 PASS(2바퀴 6전환 원본 URL 유지) · typecheck 0 · build PASS · PR CI 52289684992 · merge CI 52292809851 · Deploy 52292646816 success",
           "📦 미디어 업로드 용량 제한 20MB → 5MB · i18n v6(PR #10 · +17/−14 · 5파일 · 12-28 14:43 KST 머지 · da0eb2a · feat fb5103e) — trackStore MEDIA_MAX_BYTES 20*1024*1024 → 5*1024*1024 · 5MB 정확히 통과 · 5MB+1B uploadErrMediaSize 차단(createTrackUploadUrl 0회) · 업로드 시트 힌트 동적 최대 5MB · uploadErrMediaSize ko/en/ja 5MB 갱신 · i18n v5 → v6 243키×3 · Playwright 23/23 PASS · typecheck 0 · build PASS · PR CI 52233721360 · merge CI 52234511557 · Deploy 52233775881 success",
@@ -1044,6 +1056,8 @@
           "🛡️ HQ PR #52 — DailyMusicPlayer Firebase 규칙·인덱스·Storage·Functions 4종(+424/−19 · 7파일 · 12-27 16:30 KST 머지 · 5eac0c6 · feat 9b28ff5) — firestore.rules tracks/{trackId}(읽기 visibility != 'private' 또는 작성자 · 쓰기 authorUid 본인 · isValidTrack title 1~120자·visibility·mediaType) + tracks/{trackId}/comments/{commentId}(공개 트랙만 · 정확히 5필드 · 수정 본인 · 삭제 댓글 작성자 또는 원곡 작성자) · firestore.indexes.json tracks 복합 인덱스 2종 READY(visibility ASC·createdAt DESC · authorUid ASC·createdAt DESC) · storage.rules music/{uid}/{trackId}/{fileName} 읽기 규칙(클라이언트 write 금지 유지) · functions/index.js 2세대 asia-northeast3 4종: createTrackUploadUrl(GCS resumable 업로드 세션 URI · contentType↔확장자 · 20MB/2MB/64KB 상한 · 경로 서버 강제) · deleteTrackMedia · updateTrackVisibility · onTrackDeleted · scripts/firebase_storage_cors.py CORS에 PUT 추가 · Deploy Firestore Rules 52075403780 · Storage Rules 52075403770 · Functions 52075403769 · Pages 52075403819 success · CI 52075514679"
         ],
         "en": [
+          "✈️ Airplane-mode offline meta snapshot · cached playback (PR #14 · +239/−24 · 7 files · 09:31 KST 12-29 merge · 6c72b97 · feat 9776600) — new src/lib/trackSnapshot.ts (+166) — saveTracksMetaSnapshot (public tracks only → localStorage dmp_tracks_meta_v1 {v:1, savedAt, tracks} · 0 private · QuotaExceededError ignored) · loadTracksMetaSnapshot (re-filters corrupted, duplicate, private) · hydrateSnapshotMedia (IndexedDB dmp_media_cache_v1 audio/jacket/lyrics blobs → Object URLs · 0 network) · App.tsx fallback ① Firestore ok → refresh public snapshot ② failure/offline → restore snapshot + trackSource offline ③ no snapshot → SAMPLE_TRACKS · PlaylistTab source chip sourceOffline · i18n v7 → v8 249 keys × 3 (+1) · RTDB v8 · 6 public tracks measured in Firestore (1Cor2:12 · 조용히 건네받은 것 · 1John 5:13 · 안쪽의 등불 · John 1:12 · Revelation 3:20) · local 390×844 Playwright 66/66 PASS (online first visit snapshot 9,654 B · airplane-mode restore 452 ms · blob: playback readyState 4 · first-offline sample fallback) · live smoke 36/36 PASS (offline restore 467 ms · SW dmp-20261229-003205-6c72b97) · typecheck 0 · build PASS · PR CI 52407135530 · push CI 52407103894 · merge CI 52417818653 · Deploy 52417527102 success · main commit 31",
+          "🚀 No boot sample preload · upload timeout 120s→300s (PR #13 · +13/−3 · 2 files · 07:54 KST 12-29 merge · cfbdaf9 · feat 151838f) — App.tsx initialLoadDone guard (empty tracks before first Firestore response · SAMPLE_TRACKS fallback only on failure, offline or 0 rows) · removes sample john5-24-v4.mp3 ERR_ABORTED during boot · trackStore UPLOAD_TIMEOUT_MS 120000 → 300000 · MEDIA_MAX_BYTES 5MB kept · local 390×844 Playwright 46/46 PASS (0 samples/* requests · 0 console ERR_ABORTED · 6 public tracks auto-selected · isDark auto theme) · live smoke 30/30 PASS (SW dmp-20261228-225442-cfbdaf9) · typecheck 0 · build PASS · PR CI 52402031923 · push CI 52402005200 · merge CI 52403598425 · Deploy 52403232702 success · main commit 29",
           "🌗 Jacket isDark analysis · per-track dynamic theme · Fade-in/out · i18n v7 (PR #12 · +818/−41 · 16 files · 22:28 KST 12-28 merge · 2e4eb99 · feat bd6bee0) — new src/lib/jacketTheme.ts analyzeJacketIsDark (WCAG relative luminance 64×64 · luminance < 0.45 → isDark:true · null on failure) · analysed in parallel with compressJacketImage on upload → 🌙 dark / ☀️ light badge · saves tracks/{id}.isDark (no field without a jacket · 0 firestore.rules changes) · More sheet auto jacket theme switch (role=switch · default ON) · light↔dark auto switch on track pick, play and ended (manual theme limited to the current track) · Fade 0.65s cubic-bezier(0.22,1,0.36,1) · background crossfade .theme-fade-layer · jacket is-leaving/is-entering dual layer · prefers-reduced-motion respected · i18n v6 → v7 248 keys × 3 (+5) · RTDB v7 · backfilled isDark on 3 existing tracks (Rev 3:20 0.7896 false · John 1:12 0.0007 true) · Playwright 56/56 PASS · typecheck 0 · build PASS · PR CI 52300141299 · merge CI 52305098289 · Deploy 52304934293 success",
           "🔁 Repeat-all blob fallback and recovery — public HTTPS first (PR #11 · +143/−13 · 3 files · 21:14 KST 12-28 merge · 56b121f · feat b5b91cb) — fixes blob: URL refused (MEDIA_ERR_SRC_NOT_SUPPORTED) when wrapping back to track 1 after repeat-all (∞) of 3 public tracks · resolveAudioSrc prefers the original HTTPS while online for public http(s) tracks · IndexedDB blob cache only offline · onError/onPlayError auto-fallback from a failed blob: to the original HTTPS once (no loop · reset on track change) · ▶ play clears errorKey/el.error · 3-kind prefetch cache kept · i18n v6 unchanged 243 keys × 3 · Playwright 34/34 PASS (2 loops 6 transitions keep original URL) · typecheck 0 · build PASS · PR CI 52289684992 · merge CI 52292809851 · Deploy 52292646816 success",
           "📦 Media upload size limit 20MB → 5MB · i18n v6 (PR #10 · +17/−14 · 5 files · 14:43 KST 12-28 merge · da0eb2a · feat fb5103e) — trackStore MEDIA_MAX_BYTES 20*1024*1024 → 5*1024*1024 · exactly 5MB allowed · 5MB+1B blocked with uploadErrMediaSize (0 createTrackUploadUrl calls) · dynamic upload hint 최대 5MB · uploadErrMediaSize ko/en/ja updated to 5MB · i18n v5 → v6 243 keys × 3 · Playwright 23/23 PASS · typecheck 0 · build PASS · PR CI 52233721360 · merge CI 52234511557 · Deploy 52233775881 success",
@@ -1073,7 +1087,7 @@
           "Chunked resumable upload over 5MB · iOS device playback/upload regression check"
         ]
       },
-      "lastUpdated": "2026-12-28",
+      "lastUpdated": "2026-12-29",
       "tags": [
         "daily-music-player",
         "DailyMusicPlayer",
@@ -1090,6 +1104,10 @@
         {
           "date": "12-28",
           "count": 12
+        },
+        {
+          "date": "12-29",
+          "count": 4
         }
       ]
     }
@@ -1567,6 +1585,96 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1229-dmp-pr14-offline-snapshot-i18n-v8",
+      "date": "2026-12-29",
+      "category": "project",
+      "projectId": "daily-music-player",
+      "title": {
+        "ko": "DailyMusicPlayer PR #14 — 비행기 모드 오프라인 스냅샷 · 캐시 재생",
+        "en": "DMP PR #14 — airplane-mode offline snapshot · cached play"
+      },
+      "detail": {
+        "ko": "✈️ 비행기 모드 오프라인 메타 스냅샷 · 캐시 곡 재생(PR #14 · +239/−24 · 7파일 · 12-29 09:31 KST 머지 · 6c72b97 · feat 9776600) — 신규 src/lib/trackSnapshot.ts(+166) — saveTracksMetaSnapshot(공개 곡만 localStorage dmp_tracks_meta_v1 {v:1, savedAt, tracks} · private 0건 · QuotaExceededError 무시) · loadTracksMetaSnapshot(손상·중복·private 재필터) · hydrateSnapshotMedia(IndexedDB dmp_media_cache_v1 오디오·자켓·가사 blob → Object URL · 네트워크 0) · App.tsx 폴백 ① Firestore ok → 공개 스냅샷 갱신 ② 실패·오프라인 → 스냅샷 복원 + trackSource offline ③ 스냅샷 없음 → SAMPLE_TRACKS · PlaylistTab 출처 칩 sourceOffline · i18n v7 → v8 249키×3(+1) · RTDB v8 · Firestore 공개 트랙 6곡 실측(1Cor2:12 · 조용히 건네받은 것 · 1John 5:13 · 안쪽의 등불 · John 1:12 · Revelation 3:20) · 로컬 390×844 Playwright 66/66 PASS(온라인 1회 진입 스냅샷 9,654B · 비행기 모드 복원 452ms · blob: 재생 readyState 4 · 최초 오프라인 샘플 폴백) · 라이브 스모크 36/36 PASS(오프라인 복원 467ms · SW dmp-20261229-003205-6c72b97) · typecheck 0 · build PASS · PR CI 52407135530 · push CI 52407103894 · merge CI 52417818653 · Deploy 52417527102 success · main 커밋 31",
+        "en": "✈️ Airplane-mode offline meta snapshot · cached playback (PR #14 · +239/−24 · 7 files · 09:31 KST 12-29 merge · 6c72b97 · feat 9776600) — new src/lib/trackSnapshot.ts (+166) — saveTracksMetaSnapshot (public tracks only → localStorage dmp_tracks_meta_v1 {v:1, savedAt, tracks} · 0 private · QuotaExceededError ignored) · loadTracksMetaSnapshot (re-filters corrupted, duplicate, private) · hydrateSnapshotMedia (IndexedDB dmp_media_cache_v1 audio/jacket/lyrics blobs → Object URLs · 0 network) · App.tsx fallback ① Firestore ok → refresh public snapshot ② failure/offline → restore snapshot + trackSource offline ③ no snapshot → SAMPLE_TRACKS · PlaylistTab source chip sourceOffline · i18n v7 → v8 249 keys × 3 (+1) · RTDB v8 · 6 public tracks measured in Firestore (1Cor2:12 · 조용히 건네받은 것 · 1John 5:13 · 안쪽의 등불 · John 1:12 · Revelation 3:20) · local 390×844 Playwright 66/66 PASS (online first visit snapshot 9,654 B · airplane-mode restore 452 ms · blob: playback readyState 4 · first-offline sample fallback) · live smoke 36/36 PASS (offline restore 467 ms · SW dmp-20261229-003205-6c72b97) · typecheck 0 · build PASS · PR CI 52407135530 · push CI 52407103894 · merge CI 52417818653 · Deploy 52417527102 success · main commit 31"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyMusicPlayer/"
+    },
+    {
+      "id": "tl-1229-dee-greetings-30-579-expressions",
+      "date": "2026-12-29",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "Daily Express — 상황별 인사 30선 · 총 579표현 · MP3 1,158",
+        "en": "DEE — 30 situational greetings · 579 expressions · MP3 1,158"
+      },
+      "detail": {
+        "ko": "👋 상황별 인사 10선 3트랙 추가 — EN 172~181 · JA 321~330 · ZH 59~68(12-29 08:39 KST main 직접 커밋 2a7565f · data/expressions.json +9227/−6305) — source Daily Express · Greetings · 총 579표현(EN 181 · JA 330 · ZH 68) · 신경망 MP3 +60개(문장·예문 각 1) → 1,158개 · audioVersion 2 · Firestore expressions/meta · track_en · track_ja · track_zh 동기화(itemCount 579 · 181/330/68 · contentHash 711debef) · Storage 신규 MP3 60개 HTTP 200 · 공개 expressions.json HTTP 200 · sha256 d453d055 · push CI 52410894517 · Deploy 52410111830 success · SW daily-express-sw-20261228-233939-2a7565f · main 커밋 344",
+        "en": "👋 10 situational greetings in 3 tracks — EN 172–181 · JA 321–330 · ZH 59–68 (direct main commit 2a7565f · 08:39 KST 12-29 · data/expressions.json +9227/−6305) — source Daily Express · Greetings · 579 total (EN 181 · JA 330 · ZH 68) · +60 neural MP3s (sentence and example each) → 1,158 · audioVersion 2 · Firestore expressions/meta, track_en, track_ja & track_zh synced (itemCount 579 · 181/330/68 · contentHash 711debef) · 60 new Storage MP3s HTTP 200 · public expressions.json HTTP 200 · sha256 d453d055 · push CI 52410894517 · Deploy 52410111830 success · SW daily-express-sw-20261228-233939-2a7565f · main commit 344"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1229-dee-pr65-ios-audio-shared-unlock-https-fallback",
+      "date": "2026-12-29",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "Daily Express PR #65 — iOS 오디오 재생 수정 · 공유 Audio 언락 · TTS 복구",
+        "en": "DEE PR #65 — iOS audio fix · shared Audio unlock · TTS"
+      },
+      "detail": {
+        "ko": "🔊 iOS 오디오 재생 수정 · 공유 Audio 즉시 언락 · 원본 HTTPS 폴백 · TTS 복구(PR #65 · +316/−66 · 2파일 · 12-29 08:37 KST 머지 · eb19dc1 · feat 0c6bf7e) — useAudioPlayer.ts 모듈 공유 HTMLAudioElement(getSharedAudio)를 play() 동기 구간(첫 await 전)에서 잡아 user-gesture 안에서 즉시 언락 · 온라인은 storageUrlFor 원본 HTTPS(?alt=media&v=2) 즉시 src 할당·play() · IndexedDB·메모리 캐시 저장은 resolveAudio 백그라운드 디커플링 · 오프라인(navigator.onLine === false) 한정 blob 캐시 1순위 · blob 실패 시 원본 HTTPS 1회 자동 폴백 · TTS setTimeout(20) 제거 → 동기 speechSynthesis.speak · 먹통 방지 안전 타임아웃(loading 10s · TTS 15~90s · 완료 워치독 +8s/30s → recoverToIdle) · i18n 무변경 v21 257키 · 로컬 390×844 Playwright 66/66 PASS · 머지 후 라이브 390×844 49/49 PASS(스토리지 52-e/52-ex.mp3 206 · speaking 고착 0 · SW daily-express-sw-20261228-233939-2a7565f) · typecheck 0 · build PASS · PR CI 52409518984 · push CI 52409450587 · merge CI 52409973617 · Deploy 52409824063 success",
+        "en": "🔊 iOS audio playback fix · shared Audio unlock · original HTTPS fallback · TTS recovery (PR #65 · +316/−66 · 2 files · 08:37 KST 12-29 merge · eb19dc1 · feat 0c6bf7e) — useAudioPlayer.ts grabs the module-shared HTMLAudioElement (getSharedAudio) in the synchronous play() section (before the first await) to unlock within the user gesture · online assigns the storageUrlFor original HTTPS (?alt=media&v=2) src and calls play() instantly · IndexedDB and memory cache writes decoupled in background resolveAudio · offline (navigator.onLine === false) only blob cache first · auto fallback from a failed blob to the original HTTPS once · TTS setTimeout(20) removed → synchronous speechSynthesis.speak · hang-prevention safety timeouts (loading 10s · TTS 15~90s · completion watchdog +8s/30s → recoverToIdle) · i18n unchanged v21 257 keys · local 390×844 Playwright 66/66 PASS · post-merge live 390×844 49/49 PASS (storage 52-e/52-ex.mp3 206 · speaking stuck 0 · SW daily-express-sw-20261228-233939-2a7565f) · typecheck 0 · build PASS · PR CI 52409518984 · push CI 52409450587 · merge CI 52409973617 · Deploy 52409824063 success"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-1229-dmp-pr13-preload-remove-upload-timeout-300s",
+      "date": "2026-12-29",
+      "category": "project",
+      "projectId": "daily-music-player",
+      "title": {
+        "ko": "DailyMusicPlayer PR #13 — 샘플 선로딩 제거 · 업로드 타임아웃 300s",
+        "en": "DMP PR #13 — no sample preload · upload timeout 300s"
+      },
+      "detail": {
+        "ko": "🚀 부팅 시 샘플 선로딩 제거 · 업로드 타임아웃 120s→300s(PR #13 · +13/−3 · 2파일 · 12-29 07:54 KST 머지 · cfbdaf9 · feat 151838f) — App.tsx initialLoadDone 가드(Firestore 첫 조회 전 tracks 빈 배열 · 실패·오프라인·0건일 때만 SAMPLE_TRACKS 폴백) · 부팅 중 샘플 john5-24-v4.mp3 ERR_ABORTED 제거 · trackStore UPLOAD_TIMEOUT_MS 120000 → 300000 · MEDIA_MAX_BYTES 5MB 유지 · 로컬 390×844 Playwright 46/46 PASS(samples/* 요청 0건 · 콘솔 ERR_ABORTED 0 · 공개 6곡 자동 선택 · isDark 자동 테마) · 라이브 스모크 30/30 PASS(SW dmp-20261228-225442-cfbdaf9) · typecheck 0 · build PASS · PR CI 52402031923 · push CI 52402005200 · merge CI 52403598425 · Deploy 52403232702 success · main 커밋 29",
+        "en": "🚀 No boot sample preload · upload timeout 120s→300s (PR #13 · +13/−3 · 2 files · 07:54 KST 12-29 merge · cfbdaf9 · feat 151838f) — App.tsx initialLoadDone guard (empty tracks before first Firestore response · SAMPLE_TRACKS fallback only on failure, offline or 0 rows) · removes sample john5-24-v4.mp3 ERR_ABORTED during boot · trackStore UPLOAD_TIMEOUT_MS 120000 → 300000 · MEDIA_MAX_BYTES 5MB kept · local 390×844 Playwright 46/46 PASS (0 samples/* requests · 0 console ERR_ABORTED · 6 public tracks auto-selected · isDark auto theme) · live smoke 30/30 PASS (SW dmp-20261228-225442-cfbdaf9) · typecheck 0 · build PASS · PR CI 52402031923 · push CI 52402005200 · merge CI 52403598425 · Deploy 52403232702 success · main commit 29"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyMusicPlayer/"
+    },
+    {
+      "id": "tl-1229-jr-pr6-phase5-side3d-transparent-3d",
+      "date": "2026-12-29",
+      "category": "project",
+      "projectId": "joshua-run",
+      "title": {
+        "ko": "JR PR #6 — Phase 5 side3d-1.0 · 좌>>우 횡스크롤 투명 3D",
+        "en": "JR PR #6 — Phase 5 side3d-1.0 · side-scroll transparent 3D"
+      },
+      "detail": {
+        "ko": "🎨 Phase 5 side3d-1.0 — 좌>>우 횡스크롤 풀 3D · 투명 배경(PR #6 · +1127/−16 · 6파일 · 12-29 06:59 KST 머지 · 57cfbac · feat 0d51855) — JR_SIDE_VERSION side3d-1.0 · WebGLRenderer({alpha:true}) clearAlpha 0 · 배경 사진 #wp-layer-a/b 보존(배경 RGB 차 최대 2) · 같은 캔버스·같은 렌더러·재부모화로 풀 102 + AO 원반 · 러너 리그 · 좀비 4 재사용(sceneChildren 251↔41) · 환경 4종 지면 PBR + 점선 러닝 패스 + 커브 레일 · SIDE_PX 0.02 · FOV 40° · PITCH 14° 1:1 매핑 · 러너 rotation.y 0.72 · PCFSoftShadowMap 1024² radius 4 + 접지 AO · 보케 ≤150 · 빛줄기 3 · WebGL 불가·contextlost·forceSideFallback 시 flat DOM 2D 자동 폴백 · z3d Phase 1~4 12/12 회귀 0 · 플레이 중 createElement 0 · 로컬 Playwright 92/92 PASS · 머지 후 라이브 16/16 PASS(side3d 8 + z3d snow 8 · 에러 0) · pages build 52394499589 success · main 커밋 37",
+        "en": "🎨 Phase 5 side3d-1.0 — left>>right side-scroll full 3D · transparent background (PR #6 · +1127/−16 · 6 files · 06:59 KST 12-29 merge · 57cfbac · feat 0d51855) — JR_SIDE_VERSION side3d-1.0 · WebGLRenderer({alpha:true}) clearAlpha 0 · wallpaper #wp-layer-a/b kept (background RGB diff max 2) · same canvas, same renderer, re-parenting reuses the 102-mesh pool + AO discs, runner rig and 4 zombies (sceneChildren 251↔41) · 4-env ground PBR + dashed running path + curve rails · SIDE_PX 0.02 · FOV 40° · PITCH 14° 1:1 mapping · runner rotation.y 0.72 · PCFSoftShadowMap 1024² radius 4 + contact AO · bokeh ≤150 · 3 light shafts · auto flat-DOM 2D fallback on no WebGL, contextlost or forceSideFallback · z3d Phase 1~4 12/12 regression 0 · 0 createElement during play · local Playwright 92/92 PASS · post-merge live 16/16 PASS (side3d 8 + z3d snow 8 · 0 errors) · pages build 52394499589 success · main commit 37"
+      },
+      "url": "https://githubjoshuapark.github.io/JoshuaRun/"
+    },
+    {
+      "id": "tl-1229-tld-pr92-priority-rank-badge-independent-tap",
+      "date": "2026-12-29",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "세 줄 일기 PR #92 — 우선순위 배너 등급(A/B/C) 배지 독립 탭 · i18n v53",
+        "en": "TLD PR #92 — priority rank (A/B/C) badge own tap · i18n v53"
+      },
+      "detail": {
+        "ko": "🏷️ 오늘의 우선순위 배너 오른쪽 Priority(A/B/C) 배지 독립 탭 분리(PR #92 · +149/−53 · 6파일 · 12-29 06:59 KST 머지 · 84d32a1 · feat 38df064) — DiaryView #priorityChipRank 형제 button 분리(중첩 button 0 · .priority-row 한 장 유리 배너 유지 · min-width 52px · min-height 44px · 왼쪽 1px 구분선 · :active·:focus-visible) · 1탭 cycleBannerRank() A → B → C → A(#priorityMenu 안 열림 · #rankBtn 동일 토스트 톤) · 저장 키 j|activeDateKey|rank · yesterday j|yKey|rank · 과거 날짜 today 키 오염 0 · 빈칸 배너 등급 버튼 미렌더 · AppLayout PrjBtnStyle :not(.priority-rank-btn) · 라이트 C 배지 #b45309 → #9a4a08 대비 5.30:1(A 4.59 · B 6.24 · 다크 7.96/6.88/8.08) · i18n v52 → v53 857키×3(+1 priorityChipRankAria) · RTDB v53 · 로컬 390×844 Playwright 94/94 PASS · 머지 후 라이브 390×844 26/26 PASS(SW tld-20261228-215955-84d32a1 · RTDB v53 857키 일치) · typecheck 0 · build PASS · PR CI 52390128198 · push CI 52390028792 · merge CI 52394870499 · Deploy 52394411075 success · main 커밋 351",
+        "en": "🏷️ Priority (A/B/C) badge on the right of today's priority banner split into its own tap (PR #92 · +149/−53 · 6 files · 06:59 KST 12-29 merge · 84d32a1 · feat 38df064) — DiaryView #priorityChipRank as a sibling button (0 nested buttons · one .priority-row glass banner kept · min-width 52px · min-height 44px · 1px left divider · :active, :focus-visible) · one tap cycleBannerRank() A → B → C → A (never opens #priorityMenu · same toast tones as #rankBtn) · saves j|activeDateKey|rank · yesterday j|yKey|rank · 0 leaks to today keys from past dates · no rank button on an empty banner · AppLayout PrjBtnStyle :not(.priority-rank-btn) · light C badge #b45309 → #9a4a08 contrast 5.30:1 (A 4.59 · B 6.24 · dark 7.96/6.88/8.08) · i18n v52 → v53 857 keys × 3 (+1 priorityChipRankAria) · RTDB v53 · local 390×844 Playwright 94/94 PASS · post-merge live 390×844 26/26 PASS (SW tld-20261228-215955-84d32a1 · RTDB v53 857 keys equal) · typecheck 0 · build PASS · PR CI 52390128198 · push CI 52390028792 · merge CI 52394870499 · Deploy 52394411075 success · main commit 351"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
     {
       "id": "tl-1229-bible-1cor-2-12",
       "date": "2026-12-29",
