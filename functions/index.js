@@ -1842,10 +1842,15 @@ async function handleListUsersByAdmin(request, deps = {}) {
     entry.profileRoles = profileRoles;
     entry.profileEmail = profileEmail;
     entry.profileEmailVerified = data.isEmailVerified === true;
+    // Auth 기준값 우선 — joinedDt 는 Auth.creationTime 이 있을 때만 유지하고(없을 때만 profile 사용),
+    // latestLoginDt 는 Auth.lastSignInTime 과 profile.latestLoginDt 중 더 최신 시각을 채택한다.
+    // (user_profile.latestLoginDt 는 옛 날짜로 남아 있을 수 있어 무조건 덮어쓰면 최신 로그인이 가려진다.)
     const profileJoined = bridgeIsoTimestamp(data.joinedDt);
-    if (profileJoined) entry.joinedDt = profileJoined;
+    if (profileJoined && !entry.joinedDt) entry.joinedDt = profileJoined;
     const profileLatest = bridgeIsoTimestamp(data.latestLoginDt);
-    if (profileLatest) entry.latestLoginDt = profileLatest;
+    if (profileLatest && adminDateRank(profileLatest) > adminDateRank(entry.latestLoginDt)) {
+      entry.latestLoginDt = profileLatest;
+    }
   }
 
   const users = [];
