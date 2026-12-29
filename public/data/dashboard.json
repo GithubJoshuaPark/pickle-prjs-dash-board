@@ -4,7 +4,7 @@
     "owner": "Joshua",
     "githubUser": "GithubJoshuaPark",
     "joinedAt": "2026-12-03",
-    "updatedAt": "2026-12-29",
+    "updatedAt": "2026-12-30",
     "mission": {
       "ko": "지식 증강 → 경험·직관 결합 프로젝트 실행·고도화 → 도파민 충전과 누림",
       "en": "Knowledge Augmentation → Experience-Driven Projects & Upgrades → Joyful Momentum"
@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2026-12-29",
-      "commitsCount": 411,
+      "commitsCount": 422,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -81,7 +81,7 @@
           "Add per-project commit sparklines & goal progress"
         ]
       },
-      "lastUpdated": "2026-12-29",
+      "lastUpdated": "2026-12-30",
       "tags": [
         "pickle-prjs-dash-board",
         "pickle-prjs-dash-board"
@@ -154,6 +154,10 @@
         {
           "date": "12-29",
           "count": 9
+        },
+        {
+          "date": "12-30",
+          "count": 3
         }
       ],
       "goalProgress": {
@@ -176,21 +180,21 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-29",
-      "commitsCount": 344,
+      "updatedAt": "2026-12-30",
+      "commitsCount": 345,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
       },
       "summary": {
-        "ko": "React 19 + Vite 6 · 3트랙 579표현(181·330·68) · MP3 1,158",
-        "en": "React 19 + Vite 6 · 3-track 579 · EN·JA·ZH · MP3 1,158"
+        "ko": "React 19 + Vite 6 · 3트랙 585표현(183·332·70) · MP3 1,170",
+        "en": "React 19 + Vite 6 · 3-track 585 · EN·JA·ZH · MP3 1,170"
       },
       "highlights": {
         "ko": [
+          "사 41:10 말씀 표현 6개 확장 — I'm with you · have someone's back(EN 182~183) · 支える · 寄り添う(JA 331~332) · 别怕 · 帮你(ZH 69~70) · 총 585표현(EN 183·JA 332·ZH 70) · 신경망 MP3 1,170개 · Firestore·Storage 동기화 · 자동 스탬프 SW",
           "👋 상황별 인사 10선 3트랙 추가 — EN 172~181 · JA 321~330 · ZH 59~68(12-29 08:39 KST main 직접 커밋 2a7565f · data/expressions.json +9227/−6305) — source Daily Express · Greetings · 총 579표현(EN 181 · JA 330 · ZH 68) · 신경망 MP3 +60개(문장·예문 각 1) → 1,158개 · audioVersion 2 · Firestore expressions/meta · track_en · track_ja · track_zh 동기화(itemCount 579 · 181/330/68 · contentHash 711debef) · Storage 신규 MP3 60개 HTTP 200 · 공개 expressions.json HTTP 200 · sha256 d453d055 · push CI 52410894517 · Deploy 52410111830 success · SW daily-express-sw-20261228-233939-2a7565f · main 커밋 344",
           "🔊 iOS 오디오 재생 수정 · 공유 Audio 즉시 언락 · 원본 HTTPS 폴백 · TTS 복구(PR #65 · +316/−66 · 2파일 · 12-29 08:37 KST 머지 · eb19dc1 · feat 0c6bf7e) — useAudioPlayer.ts 모듈 공유 HTMLAudioElement(getSharedAudio)를 play() 동기 구간(첫 await 전)에서 잡아 user-gesture 안에서 즉시 언락 · 온라인은 storageUrlFor 원본 HTTPS(?alt=media&v=2) 즉시 src 할당·play() · IndexedDB·메모리 캐시 저장은 resolveAudio 백그라운드 디커플링 · 오프라인(navigator.onLine === false) 한정 blob 캐시 1순위 · blob 실패 시 원본 HTTPS 1회 자동 폴백 · TTS setTimeout(20) 제거 → 동기 speechSynthesis.speak · 먹통 방지 안전 타임아웃(loading 10s · TTS 15~90s · 완료 워치독 +8s/30s → recoverToIdle) · i18n 무변경 v21 257키 · 로컬 390×844 Playwright 66/66 PASS · 머지 후 라이브 390×844 49/49 PASS(스토리지 52-e/52-ex.mp3 206 · speaking 고착 0 · SW daily-express-sw-20261228-233939-2a7565f) · typecheck 0 · build PASS · PR CI 52409518984 · push CI 52409450587 · merge CI 52409973617 · Deploy 52409824063 success",
-          "고전 2:12 말씀 표현 6개 확장 — freely give · so that(EN 170~171) · 受け取る · 悟る(JA 319~320) · 知道 · 收到(ZH 57~58) · 총 549표현(EN 171·JA 320·ZH 58) · 신경망 MP3 1,098개 · Firestore·Storage 동기화 · 자동 스탬프 SW",
           "🚀 단어 검색 리디자인 · 4단 세그먼트 · 병음 성조 무시 검색(PR #64 · +319/−81 · 6파일 · 12-28 23:32 KST 머지 · eb37001 · feat 9ba749a) — 헤더 찾아보기 → 단어 검색(browseTitle · en Word search · ja 単語検索) · 알약 카드로 돌아가기 버튼 · 단일 1px 보더 검색창 + focus --accent 링 · 4단 알약 세그먼트 [전체|English|日本語|中文](role=tablist/tab · aria-selected · ←/→/Home/End · 활성 칩 --accent 대비 최소 5.02:1) · ❤️ 좋아요(N) 토글 우측 알약 · stripDiacritics(NFD → [\\u0300-\\u036f] 제거 → NFC) · xr·xk·성조 제거 병음 인덱스(li mian→里面 · jia you/jiayou→加油 · 컵 안에→里面) · 기존 한글 초성·영어 어간·일본어·중국어 2-gram·100건 페이지네이션 유지 · i18n v20 → v21 257키×3(+4) · RTDB v21 · Playwright 40/40 PASS · typecheck 0 · build PASS · PR CI 52315590083 · merge CI 52316450164 · Deploy 52316008790 success",
           "🔊 하단 캡슐 문장→앞면 · 예문→뒷면 + 예문 자동 스크롤(PR #63 · +43/−17 · 2파일 · 12-28 20:43 KST 머지 · 525b976 · feat 2e13b89) — #dockSentenceBtn 재생 중 재탭은 정지 · 아니면 뒷면일 때 앞면 전환 후 -e.mp3 재생 · #dockExampleBtn 재생 중 재탭은 정지 · 아니면 앞면일 때 뒷면 전환(예문 자동 스크롤) 후 -ex.mp3 재생 · 이미 뒷면이면 잘린 #exampleBox만 scrollExampleIntoView · 카드 면 유지 · i18n v20 무변경 · Playwright 35/35 PASS · typecheck 0 · build PASS · PR CI 52287640237 · merge CI 52287984738 · Deploy 52287869053 success",
           "🎛 하단 단일 유리 알약 캡슐 바 · 앞면 듣기 완료 자동 Flip 제거(PR #62 · +336/−296 · 9파일 · 12-28 20:15 KST 머지 · 70e0b17 · feat a0b0712) — 하단 독을 한 줄 유리 캡슐(.dock-capsule 54px · radius 999px: ← · 🔊 문장 · 🔊 예문 · 배속 ×0.7|×1|×1.2 · →)로 교체 · setPlaybackSpeed로 재생 중 playbackRate 즉시 반영 · 앞면 듣기 완료 450ms 자동 Flip 제거 · 5회 알아요 토스트·팡파레·축포 유지 · 6조합 EN/JP/CH×라이트/다크 AA 대비 최소 4.95:1 · i18n v19 → v20 253키×3(+2) · RTDB v20 · Playwright 92/92 PASS · typecheck 0 · build PASS · PR CI 52282812217 · merge CI 52283579381 · Deploy 52283443443 success",
@@ -260,9 +264,9 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "Isaiah 41:10 expressions +6 — I'm with you · have someone's back (EN 182–183) · 支える · 寄り添う (JA 331–332) · 别怕 · 帮你 (ZH 69–70) · 585 total (EN 183·JA 332·ZH 70) · 1,170 neural MP3s · Firestore & Storage sync · auto-stamped SW",
           "👋 10 situational greetings in 3 tracks — EN 172–181 · JA 321–330 · ZH 59–68 (direct main commit 2a7565f · 08:39 KST 12-29 · data/expressions.json +9227/−6305) — source Daily Express · Greetings · 579 total (EN 181 · JA 330 · ZH 68) · +60 neural MP3s (sentence and example each) → 1,158 · audioVersion 2 · Firestore expressions/meta, track_en, track_ja & track_zh synced (itemCount 579 · 181/330/68 · contentHash 711debef) · 60 new Storage MP3s HTTP 200 · public expressions.json HTTP 200 · sha256 d453d055 · push CI 52410894517 · Deploy 52410111830 success · SW daily-express-sw-20261228-233939-2a7565f · main commit 344",
           "🔊 iOS audio playback fix · shared Audio unlock · original HTTPS fallback · TTS recovery (PR #65 · +316/−66 · 2 files · 08:37 KST 12-29 merge · eb19dc1 · feat 0c6bf7e) — useAudioPlayer.ts grabs the module-shared HTMLAudioElement (getSharedAudio) in the synchronous play() section (before the first await) to unlock within the user gesture · online assigns the storageUrlFor original HTTPS (?alt=media&v=2) src and calls play() instantly · IndexedDB and memory cache writes decoupled in background resolveAudio · offline (navigator.onLine === false) only blob cache first · auto fallback from a failed blob to the original HTTPS once · TTS setTimeout(20) removed → synchronous speechSynthesis.speak · hang-prevention safety timeouts (loading 10s · TTS 15~90s · completion watchdog +8s/30s → recoverToIdle) · i18n unchanged v21 257 keys · local 390×844 Playwright 66/66 PASS · post-merge live 390×844 49/49 PASS (storage 52-e/52-ex.mp3 206 · speaking stuck 0 · SW daily-express-sw-20261228-233939-2a7565f) · typecheck 0 · build PASS · PR CI 52409518984 · push CI 52409450587 · merge CI 52409973617 · Deploy 52409824063 success",
-          "1 Corinthians 2:12 expressions +6 — freely give · so that (EN 170–171) · 受け取る · 悟る (JA 319–320) · 知道 · 收到 (ZH 57–58) · 549 total (EN 171·JA 320·ZH 58) · 1,098 neural MP3s · Firestore & Storage sync · auto-stamped SW",
           "🚀 Word search redesign · 4-tab segment · tone-free pinyin search (PR #64 · +319/−81 · 6 files · 23:32 KST 12-28 merge · eb37001 · feat 9ba749a) — header 찾아보기 → 단어 검색 (browseTitle · en Word search · ja 単語検索) · pill 카드로 돌아가기 button · single 1px border search field + focus --accent ring · 4-tab pill segment [전체|English|日本語|中文] (role=tablist/tab · aria-selected · ←/→/Home/End · active chip --accent contrast min 5.02:1) · ❤️ 좋아요(N) toggle as a compact pill on the right · stripDiacritics (NFD → strip [\\u0300-\\u036f] → NFC) · xr·xk·tone-free pinyin index (li mian→里面 · jia you/jiayou→加油 · 컵 안에→里面) · existing Korean initial, English stem, Japanese, Chinese 2-gram and 100-item paging kept · i18n v20 → v21 257 keys × 3 (+4) · RTDB v21 · Playwright 40/40 PASS · typecheck 0 · build PASS · PR CI 52315590083 · merge CI 52316450164 · Deploy 52316008790 success",
           "🔊 Dock capsule sentence→front · example→back + example auto scroll (PR #63 · +43/−17 · 2 files · 20:43 KST 12-28 merge · 525b976 · feat 2e13b89) — #dockSentenceBtn tap while playing stops · otherwise flips a back card to front then plays -e.mp3 · #dockExampleBtn tap while playing stops · otherwise flips a front card to back (example auto scroll) then plays -ex.mp3 · when already on the back it only calls scrollExampleIntoView when #exampleBox is clipped · card face kept on stop · i18n v20 unchanged · Playwright 35/35 PASS · typecheck 0 · build PASS · PR CI 52287640237 · merge CI 52287984738 · Deploy 52287869053 success",
           "🎛 Single glass pill capsule dock · front listen auto Flip removed (PR #62 · +336/−296 · 9 files · 20:15 KST 12-28 merge · 70e0b17 · feat a0b0712) — bottom dock replaced with a one-line glass capsule (.dock-capsule 54px · radius 999px: ← · 🔊 문장 · 🔊 예문 · speed ×0.7|×1|×1.2 · →) · setPlaybackSpeed applies playbackRate instantly while playing · removes the 450ms auto Flip after front listen complete · 5-time 알아요 toast, fanfare and confetti kept · 6 combos EN/JP/CH × light/dark AA contrast min 4.95:1 · i18n v19 → v20 253 keys × 3 (+2) · RTDB v20 · Playwright 92/92 PASS · typecheck 0 · build PASS · PR CI 52282812217 · merge CI 52283579381 · Deploy 52283443443 success",
@@ -342,7 +346,7 @@
           "Word search to likes/study link polish"
         ]
       },
-      "lastUpdated": "2026-12-29",
+      "lastUpdated": "2026-12-30",
       "tags": [
         "daily-english-express",
         "DailyEnglishExpress"
@@ -415,6 +419,10 @@
         {
           "date": "12-29",
           "count": 4
+        },
+        {
+          "date": "12-30",
+          "count": 1
         }
       ],
       "goalProgress": {
@@ -422,7 +430,7 @@
           "ko": "핵심 표현 1,000개 1차 목표",
           "en": "1,000 Expressions Goal (Phase 1)"
         },
-        "current": 579,
+        "current": 585,
         "target": 1000,
         "unit": {
           "ko": "개",
@@ -1150,6 +1158,29 @@
   ],
   "learning": [
     {
+      "id": "lrn-1230-bible-isa-41-10",
+      "date": "2026-12-30",
+      "categoryKey": "bible",
+      "category": {
+        "ko": "말씀 · 묵상",
+        "en": "Bible & Faith"
+      },
+      "title": {
+        "ko": "사 41:10 · 능력 묵상",
+        "en": "Isaiah 41:10 · His Strength"
+      },
+      "tags": [
+        "사 41:10",
+        "가스펠 MP3",
+        "일상 어휘 6건",
+        "영어 묵상"
+      ],
+      "detail": {
+        "ko": "두려워하지 말라 내가 너와 함께 함이라 놀라지 말라 나는 네 하나님이 됨이라 내가 너를 굳세게 하리라 참으로 너를 도와주리라 참으로 나의 의로운 오른손으로 너를 붙들리라 · 능력 · 가스펠 MP3 《기대어 선 아침》(따뜻한 필름 사진 자켓 · 150.2초) · 일상 표현 6건(EN 2·JA 2·ZH 2)",
+        "en": "So do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you; I will uphold you with my righteous right hand. · His Strength · Gospel MP3 “기대어 선 아침” (warm film photo jacket · 150.2s) · 6 daily phrases (EN 2·JA 2·ZH 2)"
+      }
+    },
+    {
       "id": "lrn-1229-bible-1cor-2-12",
       "date": "2026-12-29",
       "categoryKey": "bible",
@@ -1621,6 +1652,21 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-1230-bible-isa-41-10",
+      "date": "2026-12-30",
+      "category": "learning",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "사 41:10 아침 말씀 · 노래 · 일상 표현 6건 추가",
+        "en": "Isaiah 41:10 Devotion, Song & 6 Daily Phrases"
+      },
+      "detail": {
+        "ko": "Daily Express — 능력(사 41:10) · 노래 《기대어 선 아침》(따뜻한 필름 사진 자켓 · 150.2초 · DailyMusicPlayer 공개 트랙 tmy8wghm32f6t0g4o5j) · 영어 2건(I'm with you · have someone's back)·일본어 2건(支える · 寄り添う)·중국어 2건(别怕 · 帮你) · 총 585표현(EN 183·JA 332·ZH 70) · 신규 신경망 MP3 12개 → 1,170개(EN 366·JA 664·ZH 140) · Firestore expressions/meta·track_en·track_ja·track_zh(585·183·332·70) + Storage 동기화(신규 12개 HTTP 200 · 원격 객체 1,171) · main 직접 커밋 7b6e68b(Deploy run 52559638880 success) · main 커밋 345",
+        "en": "Daily Express — His Strength (Isaiah 41:10) · song “기대어 선 아침” (warm film photo jacket · 150.2s · DailyMusicPlayer public track tmy8wghm32f6t0g4o5j) · +2 EN (I'm with you · have someone's back), +2 JA (支える · 寄り添う) & +2 ZH (别怕 · 帮你) · 585 total (EN 183·JA 332·ZH 70) · +12 neural MP3s → 1,170 (EN 366·JA 664·ZH 140) · Firestore expressions/meta, track_en, track_ja & track_zh synced (585·183·332·70) + Storage (12 new HTTP 200 · 1,171 remote objects) · direct main commit 7b6e68b (Deploy run 52559638880 success) · main commit 345"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-1229-dbt-pr31-compact-floating-pill-capsule-drag",
       "date": "2026-12-29",
