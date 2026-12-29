@@ -167,8 +167,8 @@ function parseProfile(uid: string, fields: Record<string, FirestoreRestValue> | 
   };
 }
 
-/** 이미 초기화된 같은 Firebase 앱 인스턴스에서 현재 사용자의 ID 토큰을 가져온다. */
-async function getFirebaseIdToken(): Promise<string | null> {
+/** 이미 초기화된 같은 Firebase 앱 인스턴스에서 현재 사용자의 ID 토큰을 가져온다. (관리자 Callable 호출에서도 재사용) */
+export async function getFirebaseIdToken(): Promise<string | null> {
   try {
     const appMod = (await import(/* @vite-ignore */ `${FIREBASE_CDN}firebase-app.js`)) as FirebaseAppModule;
     const authMod = (await import(/* @vite-ignore */ `${FIREBASE_CDN}firebase-auth.js`)) as FirebaseAuthModule;

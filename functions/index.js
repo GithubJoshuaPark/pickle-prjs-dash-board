@@ -539,8 +539,8 @@ function validateTrackVisibilityValue(value) {
 }
 
 /** tracks/{trackId} 문서 조회 — 없으면 null (삭제 정리는 허용 · 공개 범위 변경은 not-found) */
-async function getTrackDocIfAny(trackId) {
-  const snap = await getFirestore().doc(`tracks/${trackId}`).get();
+async function getTrackDocIfAny(trackId, db = getFirestore()) {
+  const snap = await db.doc(`tracks/${trackId}`).get();
   if (!snap || !snap.exists) return null;
   const data = typeof snap.data === 'function' ? snap.data() : null;
   return data || {};
@@ -831,31 +831,62 @@ const deleteTrackMedia = onCall({ region: REGION, cors: CORS_ORIGINS }, handleDe
 
 /**
  * 《DailyMusicPlayer》 트랙 미디어 공개 범위(customMetadata.visibility) 동기화 핸들러.
- * tracks/{trackId} 문서가 있어야 하고 authorUid 가 본인이어야 한다(없으면 not-found · 타인이면 permission-denied).
- * music/{uid}/{trackId}/ 접두사 객체 전부의 customMetadata 를 { visibility, uid, trackId } 로 병렬 갱신한다.
- * 반환: { ok: true, trackId, visibility, updated, failed }
+ *  · 곡 소유자(authorUid === caller.uid): 기존 동작 그대로 — music/{uid}/{trackId}/ 객체 전부의
+ *    customMetadata 를 { visibility, uid, trackId } 로 병렬 갱신 → { ok: true, trackId, visibility, updated, failed }.
+ *  · 관리자 대행(2026-12-29 확장): 소유자가 아니어도 requireAdminWithProfile(Custom Claim admin === true ·
+ *    email_verified === true · user_profile/{caller.uid}.roles 에 'admin') 통과 시 허용한다.
+ *    → Storage music/{track.authorUid}/{trackId}/ 객체 metadata 갱신 + Firestore tracks/{trackId}.visibility 도
+ *      Admin SDK 로 함께 갱신(클라이언트는 타인 곡 updateDoc 이 규칙상 막혀 있어 서버에서 반영) + [ADMIN AUDIT] 로그.
+ *      meta/publicTracks.version 은 기존 onTrackWritten 트리거가 자동 증가시킨다.
+ *      Storage 갱신이 일부라도 실패하면 Firestore visibility 는 바꾸지 않는다(trackUpdated: false).
+ *  · tracks/{trackId} 문서가 없으면 not-found, 소유자도 관리자도 아니면 permission-denied.
+ *  · 반환(소유자): { ok: true, trackId, visibility, updated, failed }
+ *    반환(관리자 대행): { ok: true, success: true, adminAction: true, trackId, visibility, authorUid, updated, failed, trackUpdated }
  */
-async function handleUpdateTrackVisibility(request) {
+async function handleUpdateTrackVisibility(request, deps = {}) {
+  const db = deps.db || getFirestore();
+  const bucket = deps.bucket || getStorage().bucket();
+  const log = deps.logger || {
+    info: (...args) => console.log(...args),
+    warn: (...args) => console.warn(...args),
+    error: (...args) => console.error(...args),
+  };
   const user = requireVerifiedUser(request);
   const data = (request && request.data) || {};
   const trackId = validateTrackId(data.trackId);
   const visibility = validateTrackVisibilityValue(data.visibility);
 
-  const track = await getTrackDocIfAny(trackId);
+  const track = await getTrackDocIfAny(trackId, db);
   if (!track) {
     throw new HttpsError('not-found', '트랙을 찾을 수 없습니다.');
   }
-  if (track.authorUid !== user.uid) {
-    throw new HttpsError('permission-denied', '본인 트랙의 공개 범위만 바꿀 수 있습니다.');
+  const isOwner = track.authorUid === user.uid;
+  let adminCaller = null;
+  if (!isOwner) {
+    let caller = null;
+    try {
+      caller = await requireAdminWithProfile(request, { db });
+    } catch (err) {
+      if (err instanceof HttpsError && err.code === 'permission-denied') caller = null;
+      else throw err;
+    }
+    if (!caller) {
+      throw new HttpsError('permission-denied', '본인 트랙의 공개 범위만 바꿀 수 있습니다.');
+    }
+    adminCaller = caller;
   }
 
-  const prefix = `${TRACK_MEDIA_ROOT}/${user.uid}/${trackId}/`;
-  const [files] = await getStorage().bucket().getFiles({ prefix });
+  const authorUid = typeof track.authorUid === 'string' ? track.authorUid.trim() : '';
+  if (!authorUid || !TRACK_PATH_SEGMENT_RE.test(authorUid)) {
+    throw new HttpsError('failed-precondition', '트랙 소유자 정보가 올바르지 않아 공개 범위를 바꿀 수 없습니다.');
+  }
+  const prefix = `${TRACK_MEDIA_ROOT}/${authorUid}/${trackId}/`;
+  const [files] = await bucket.getFiles({ prefix });
 
   const results = await Promise.all(
     files.map(async (file) => {
       try {
-        await file.setMetadata({ metadata: { visibility, uid: user.uid, trackId } });
+        await file.setMetadata({ metadata: { visibility, uid: authorUid, trackId } });
         return { ok: true, path: file.name };
       } catch (err) {
         if (isStorageNotFoundError(err)) {
@@ -877,6 +908,30 @@ async function handleUpdateTrackVisibility(request) {
     if (result.ok) updated.push(result.path);
     else failed.push({ path: result.path, code: result.code, message: result.message });
   }
+
+  if (adminCaller) {
+    const fromVisibility = typeof track.visibility === 'string' ? track.visibility : 'unknown';
+    log.info(
+      `[ADMIN AUDIT] admin ${adminCaller.email || ''} (${adminCaller.uid}) changed track ${trackId} visibility ${fromVisibility} -> ${visibility} (author ${authorUid})`,
+    );
+    let trackUpdated = false;
+    if (failed.length === 0) {
+      await db.collection('tracks').doc(trackId).update({ visibility });
+      trackUpdated = true;
+    }
+    return {
+      ok: true,
+      success: true,
+      adminAction: true,
+      trackId,
+      visibility,
+      authorUid,
+      updated,
+      failed,
+      trackUpdated,
+    };
+  }
+
   return { ok: true, trackId, visibility, updated, failed };
 }
 
@@ -1579,6 +1634,613 @@ const getCousinTrackMedia = onRequest(
   handleGetCousinTrackMedia,
 );
 
+/* ------------------------------------------------------------------ *
+ * 관리자 전용 사용자 관리 — listUsersByAdmin · deleteUserAccountByAdmin (2026-12-29)
+ *  · 권한 이중 검증(requireAdminWithProfile): requireAdmin(Custom Claim admin === true · email_verified)
+ *    + Firestore user_profile/{callerUid}.roles 에 'admin' 포함.
+ *  · 보호 가드: ① 관리자 본인(caller.uid) 삭제 금지 ② 대상이 admin(Custom Claim 또는 user_profile.roles)이면 삭제 금지
+ *  · 완전 삭제 순서: Storage(essays/{uid}/ · music/{uid}/) → Firestore(essays·tracks(+comments) → 타인 콘텐츠 comments(인덱스 없으면 부모 순회 폴백)
+ *    → pbsc/{uid}(templates·containers·objectives·reviews) → user_profile/{uid}) → Firebase Auth(auth.deleteUser)
+ *  · RTDB: joshua-24f46 RTDB 루트에는 공개 읽기 전용 `/i18n` 만 있고 사용자별(`users/{uid}` 등) 노드가 없다 → 삭제 대상 0건(해당 없음)
+ *  · 기존 트리거(onEssayDeleted · onTrackDeleted · onTrackWritten)와 멱등하게 공존한다.
+ * ------------------------------------------------------------------ */
+
+const USER_PROFILE_COLLECTION = 'user_profile';
+const PBSC_COLLECTION = 'pbsc';
+const ADMIN_LIST_PAGE_SIZE = 1000;
+const ADMIN_LIST_MAX_PAGES = 50;
+const ADMIN_DELETE_BATCH_SIZE = 400;
+const ADMIN_DELETE_UID_RE = /^[A-Za-z0-9_-]{1,128}$/;
+const ADMIN_USER_STORAGE_ROOTS = Object.freeze(['essays', 'music']);
+const ADMIN_SYNC_MATCHED = 'matched';
+const ADMIN_SYNC_AUTH_ONLY = 'auth_only';
+const ADMIN_SYNC_PROFILE_ONLY = 'profile_only';
+
+/** 이메일 정규화 — 소문자 · 앞뒤 공백 제거 */
+function normalizeAdminEmail(value) {
+  return typeof value === 'string' ? value.trim().toLowerCase() : '';
+}
+
+/** roles 배열에 'admin' 이 포함되는지 */
+function rolesIncludeAdmin(roles) {
+  return Array.isArray(roles) && roles.some((role) => String(role) === 'admin');
+}
+
+/** roles 배열을 문자열 배열로 복사 */
+function rolesFromClaimList(rawRoles) {
+  return Array.isArray(rawRoles) ? rawRoles.map(String) : [];
+}
+
+/** Auth 사용자 레코드의 customAttributes(JSON 문자열) → 객체 */
+function parseAuthCustomClaims(record) {
+  const raw = record && record.customAttributes;
+  if (typeof raw !== 'string' || !raw.trim()) return {};
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch (err) {
+    return {};
+  }
+}
+
+/**
+ * 관리자 권한 이중 검증 — requireAdmin(Custom Claim) + user_profile/{uid}.roles 에 'admin'.
+ * user_profile 문서가 없거나 roles 에 'admin' 이 없으면 HttpsError('permission-denied').
+ */
+async function requireAdminWithProfile(request, options = {}) {
+  const db = options.db || getFirestore();
+  const admin = requireAdmin(request);
+  const snap = await db.collection(USER_PROFILE_COLLECTION).doc(admin.uid).get();
+  const profile =
+    snap && snap.exists && typeof snap.data === 'function' ? snap.data() || {} : null;
+  if (!profile) {
+    throw new HttpsError('permission-denied', 'Admin 권한이 필요합니다. (프로필 없음)', {
+      reason: 'admin_required',
+    });
+  }
+  const profileRoles = rolesFromClaimList(profile.roles);
+  if (!profileRoles.includes('admin')) {
+    throw new HttpsError('permission-denied', 'Admin 권한이 필요합니다. (프로필 관리자 역할 없음)', {
+      reason: 'admin_required',
+    });
+  }
+  return Object.assign({}, admin, { profileRoles });
+}
+
+/** Firebase Auth 전체 사용자 — listUsers(1000) 페이지 루프(최대 50페이지 = 50,000명 안전 상한) */
+async function listAllAuthUsers(auth) {
+  const users = [];
+  let pageToken;
+  for (let page = 0; page < ADMIN_LIST_MAX_PAGES; page += 1) {
+    const result = await auth.listUsers(ADMIN_LIST_PAGE_SIZE, pageToken);
+    const batch = result && Array.isArray(result.users) ? result.users : [];
+    for (const user of batch) users.push(user);
+    pageToken = result && result.pageToken;
+    if (!pageToken) break;
+  }
+  return users;
+}
+
+function adminDateRank(value) {
+  if (typeof value !== 'string' || !value) return 0;
+  const ms = Date.parse(value);
+  return Number.isFinite(ms) ? ms : 0;
+}
+
+/** 정렬: 본인 → 관리자 → 최근 로그인/가입 최신순 → 이메일 오름차순 */
+function sortAdminUsers(users) {
+  return users.sort((a, b) => {
+    if (a.isSelf !== b.isSelf) return a.isSelf ? -1 : 1;
+    if (a.isAdmin !== b.isAdmin) return a.isAdmin ? -1 : 1;
+    const aRank = adminDateRank(a.latestLoginDt || a.lastSignInTime || a.createdAt);
+    const bRank = adminDateRank(b.latestLoginDt || b.lastSignInTime || b.createdAt);
+    if (aRank !== bRank) return bRank - aRank;
+    return String(a.email || a.uid).localeCompare(String(b.email || b.uid));
+  });
+}
+
+/**
+ * listUsersByAdmin 핸들러 — Firebase Auth 전체 사용자 + Firestore user_profile 전체 문서 병합.
+ * 반환: { summary: { authCount, profileCount, matchedCount, authOnlyCount, profileOnlyCount, adminCount }, users }
+ */
+async function handleListUsersByAdmin(request, deps = {}) {
+  const db = deps.db || getFirestore();
+  const auth = deps.auth || getAuth();
+  const caller = await requireAdminWithProfile(request, { db });
+
+  const [authUsers, profileSnap] = await Promise.all([
+    listAllAuthUsers(auth),
+    db.collection(USER_PROFILE_COLLECTION).get(),
+  ]);
+  const profileDocs = profileSnap && Array.isArray(profileSnap.docs) ? profileSnap.docs : [];
+
+  const merged = new Map();
+  for (const record of authUsers) {
+    const uid = record && typeof record.uid === 'string' ? record.uid : '';
+    if (!uid) continue;
+    const claims = parseAuthCustomClaims(record);
+    const metadata = (record && record.metadata) || {};
+    const createdAt = bridgeIsoTimestamp(metadata.creationTime);
+    merged.set(uid, {
+      uid,
+      email: normalizeAdminEmail(record.email),
+      displayName: typeof record.displayName === 'string' ? record.displayName : '',
+      disabled: record.disabled === true,
+      emailVerified: record.emailVerified === true,
+      roles: rolesFromClaimList(claims.roles),
+      claimAdmin: claims.admin === true,
+      hasAuth: true,
+      hasProfile: false,
+      profileRoles: [],
+      profileEmail: '',
+      profileEmailVerified: false,
+      joinedDt: createdAt,
+      latestLoginDt: bridgeIsoTimestamp(metadata.lastSignInTime),
+      createdAt,
+      lastSignInTime: bridgeIsoTimestamp(metadata.lastSignInTime),
+    });
+  }
+  for (const doc of profileDocs) {
+    const uid = doc && typeof doc.id === 'string' ? doc.id : '';
+    if (!uid) continue;
+    const data = typeof doc.data === 'function' ? doc.data() || {} : {};
+    const profileRoles = rolesFromClaimList(data.roles);
+    const profileEmail = normalizeAdminEmail(data.email);
+    let entry = merged.get(uid);
+    if (!entry) {
+      const joined = bridgeIsoTimestamp(data.joinedDt);
+      entry = {
+        uid,
+        email: profileEmail,
+        displayName: '',
+        disabled: false,
+        emailVerified: data.isEmailVerified === true,
+        roles: [],
+        claimAdmin: false,
+        hasAuth: false,
+        hasProfile: true,
+        profileRoles: [],
+        profileEmail: '',
+        profileEmailVerified: false,
+        joinedDt: joined,
+        latestLoginDt: bridgeIsoTimestamp(data.latestLoginDt),
+        createdAt: bridgeIsoTimestamp(data.createdAt) || joined,
+        lastSignInTime: null,
+      };
+      merged.set(uid, entry);
+    }
+    entry.hasProfile = true;
+    entry.profileRoles = profileRoles;
+    entry.profileEmail = profileEmail;
+    entry.profileEmailVerified = data.isEmailVerified === true;
+    const profileJoined = bridgeIsoTimestamp(data.joinedDt);
+    if (profileJoined) entry.joinedDt = profileJoined;
+    const profileLatest = bridgeIsoTimestamp(data.latestLoginDt);
+    if (profileLatest) entry.latestLoginDt = profileLatest;
+  }
+
+  const users = [];
+  const summary = {
+    authCount: authUsers.length,
+    profileCount: profileDocs.length,
+    matchedCount: 0,
+    authOnlyCount: 0,
+    profileOnlyCount: 0,
+    adminCount: 0,
+  };
+  for (const entry of merged.values()) {
+    const syncStatus =
+      entry.hasAuth && entry.hasProfile
+        ? ADMIN_SYNC_MATCHED
+        : entry.hasAuth
+          ? ADMIN_SYNC_AUTH_ONLY
+          : ADMIN_SYNC_PROFILE_ONLY;
+    if (syncStatus === ADMIN_SYNC_MATCHED) summary.matchedCount += 1;
+    else if (syncStatus === ADMIN_SYNC_AUTH_ONLY) summary.authOnlyCount += 1;
+    else summary.profileOnlyCount += 1;
+
+    const isAdmin = entry.claimAdmin === true || rolesIncludeAdmin(entry.profileRoles);
+    if (isAdmin) summary.adminCount += 1;
+    users.push({
+      uid: entry.uid,
+      email: entry.email || entry.profileEmail || '',
+      displayName: entry.displayName,
+      disabled: entry.disabled,
+      emailVerified: entry.hasAuth ? entry.emailVerified : entry.profileEmailVerified,
+      roles: entry.hasProfile ? entry.profileRoles : entry.roles,
+      hasAuth: entry.hasAuth,
+      hasProfile: entry.hasProfile,
+      isAdmin,
+      isSelf: entry.uid === caller.uid,
+      syncStatus,
+      joinedDt: entry.joinedDt || null,
+      latestLoginDt: entry.latestLoginDt || null,
+      createdAt: entry.createdAt || null,
+      lastSignInTime: entry.lastSignInTime || null,
+    });
+  }
+
+  return { summary, users: sortAdminUsers(users) };
+}
+
+/** Storage 접두사(essays/{uid}/ · music/{uid}/) 파일 수 사전 집계 후 deleteFiles({ prefix, force: true }) */
+async function deleteStoragePrefixAndCount(bucket, prefix) {
+  const listed = await bucket.getFiles({ prefix });
+  const files = Array.isArray(listed) ? listed[0] : [];
+  const count = Array.isArray(files) ? files.length : 0;
+  await bucket.deleteFiles({ prefix, force: true });
+  return count;
+}
+
+/** 내가 쓴 글/곡 문서 — 문서마다 recursiveDelete 로 서브컬렉션(comments)까지 함께 삭제 */
+async function deleteOwnedContentWithComments(db, collectionName, uid) {
+  const snap = await db.collection(collectionName).where('authorUid', '==', uid).get();
+  const docs = snap && Array.isArray(snap.docs) ? snap.docs : [];
+  for (const doc of docs) {
+    await db.recursiveDelete(doc.ref);
+  }
+  return docs.length;
+}
+
+/** 컬렉션 그룹 인덱스(comments.authorUid · COLLECTION_GROUP) 부재 오류인지 판별 */
+function isMissingCollectionGroupIndexError(err) {
+  const code = err && err.code !== undefined ? String(err.code) : '';
+  const message = String((err && err.message) || err || '');
+  return (
+    code === '9' ||
+    code.includes('FAILED_PRECONDITION') ||
+    message.includes('FAILED_PRECONDITION') ||
+    /requires (an? )?(COLLECTION_GROUP\w* )?index/i.test(message) ||
+    message.includes('COLLECTION_GROUP')
+  );
+}
+
+/** 타인 글/곡에 남긴 내 댓글 — 댓글 서브컬렉션 보유 부모(essays · tracks)를 순회해 authorUid == uid 댓글 수집 */
+async function collectAuthoredCommentsViaParentScan(db, uid) {
+  const found = [];
+  for (const parent of ['essays', 'tracks']) {
+    const parentSnap = await db.collection(parent).get();
+    const parents = parentSnap && Array.isArray(parentSnap.docs) ? parentSnap.docs : [];
+    for (const parentDoc of parents) {
+      const commentSnap = await parentDoc.ref.collection('comments').where('authorUid', '==', uid).get();
+      const docs = commentSnap && Array.isArray(commentSnap.docs) ? commentSnap.docs : [];
+      for (const doc of docs) found.push(doc);
+    }
+  }
+  return found;
+}
+
+/** 댓글 문서 목록을 400개 단위 배치로 나눠 삭제한 수를 반환 */
+async function deleteCommentDocsInChunks(db, docs) {
+  let deleted = 0;
+  for (let i = 0; i < docs.length; i += ADMIN_DELETE_BATCH_SIZE) {
+    const chunk = docs.slice(i, i + ADMIN_DELETE_BATCH_SIZE);
+    const batch = db.batch();
+    for (const doc of chunk) batch.delete(doc.ref);
+    await batch.commit();
+    deleted += chunk.length;
+  }
+  return deleted;
+}
+
+/**
+ * 타인 글/곡에 남긴 내 댓글 삭제 — 400개 청크 배치.
+ *  · 우선 collectionGroup('comments').where('authorUid','==',uid) 로 한 번에 조회한다.
+ *  · comments.authorUid COLLECTION_GROUP 인덱스가 아직 없어 FAILED_PRECONDITION 이 나면
+ *    부모(essays · tracks) 순회 + 하위 comments where(authorUid == uid)(COLLECTION 단일 필드 인덱스) 로 같은 결과를 얻는다.
+ */
+async function deleteAuthoredCommentsInChunks(db, uid) {
+  let docs = null;
+  if (typeof db.collectionGroup === 'function') {
+    try {
+      const snap = await db.collectionGroup('comments').where('authorUid', '==', uid).get();
+      docs = snap && Array.isArray(snap.docs) ? snap.docs : [];
+    } catch (err) {
+      if (!isMissingCollectionGroupIndexError(err)) throw err;
+      docs = null;
+    }
+  }
+  if (docs === null) {
+    docs = await collectAuthoredCommentsViaParentScan(db, uid);
+  }
+  return deleteCommentDocsInChunks(db, docs);
+}
+
+/** pbsc/{uid} 하위 트리(templates · containers · containers/{periodKey}/objectives · reviews) + 루트 문서 수 집계 */
+async function countPbscTree(db, uid) {
+  const rootRef = db.collection(PBSC_COLLECTION).doc(uid);
+  const listDocs = async (ref) => {
+    const snap = await ref.get();
+    return snap && Array.isArray(snap.docs) ? snap.docs : [];
+  };
+  let count = 0;
+  const rootSnap = await rootRef.get();
+  if (rootSnap && rootSnap.exists) count += 1;
+  const [templates, containers, reviews] = await Promise.all([
+    listDocs(rootRef.collection('templates')),
+    listDocs(rootRef.collection('containers')),
+    listDocs(rootRef.collection('reviews')),
+  ]);
+  count += templates.length + containers.length + reviews.length;
+  for (const container of containers) {
+    const objectives = await listDocs(container.ref.collection('objectives'));
+    count += objectives.length;
+  }
+  return count;
+}
+
+/**
+ * deleteUserAccountByAdmin 핸들러 — 대상 사용자의 Storage · Firestore · Auth 데이터 완전 삭제.
+ * 입력: { uid: string, confirmEmail?: string }
+ * 반환: { success: true, deletedUid, deletedEmail, counts: { storageEssays, storageMusic, essays, tracks, comments, pbscDeleted, profileDeleted, authDeleted } }
+ */
+async function handleDeleteUserAccountByAdmin(request, deps = {}) {
+  const db = deps.db || getFirestore();
+  const auth = deps.auth || getAuth();
+  const bucket = deps.bucket || getStorage().bucket();
+  const log = deps.logger || {
+    info: (...args) => console.log(...args),
+    warn: (...args) => console.warn(...args),
+    error: (...args) => console.error(...args),
+  };
+  const caller = await requireAdminWithProfile(request, { db });
+
+  const data = (request && request.data) || {};
+  if (typeof data.uid !== 'string' || !data.uid.trim()) {
+    throw new HttpsError('invalid-argument', '삭제할 대상 사용자 uid 가 필요합니다.', {
+      reason: 'invalid_uid',
+    });
+  }
+  const uid = data.uid.trim();
+  if (!ADMIN_DELETE_UID_RE.test(uid)) {
+    throw new HttpsError('invalid-argument', 'uid 형식이 올바르지 않습니다.', {
+      reason: 'invalid_uid',
+    });
+  }
+  if (uid === caller.uid) {
+    throw new HttpsError('failed-precondition', '관리자 본인 계정은 삭제할 수 없습니다.', {
+      reason: 'self_delete',
+    });
+  }
+  let confirmEmail;
+  if (
+    Object.prototype.hasOwnProperty.call(data, 'confirmEmail') &&
+    data.confirmEmail !== undefined &&
+    data.confirmEmail !== null
+  ) {
+    if (typeof data.confirmEmail !== 'string') {
+      throw new HttpsError('invalid-argument', '확인 이메일 형식이 올바르지 않습니다.', {
+        reason: 'invalid_confirm_email',
+      });
+    }
+    confirmEmail = normalizeAdminEmail(data.confirmEmail);
+  }
+
+  let authUser = null;
+  try {
+    authUser = await auth.getUser(uid);
+  } catch (err) {
+    if (!err || err.code !== 'auth/user-not-found') throw err;
+  }
+  const profileSnap = await db.collection(USER_PROFILE_COLLECTION).doc(uid).get();
+  const profileExists = Boolean(profileSnap && profileSnap.exists);
+  const profile =
+    profileExists && typeof profileSnap.data === 'function' ? profileSnap.data() || {} : null;
+  if (!authUser && !profileExists) {
+    throw new HttpsError('not-found', '대상 사용자를 찾을 수 없습니다.', {
+      reason: 'target_not_found',
+    });
+  }
+  const claims = (authUser && authUser.customClaims) || {};
+  if (claims.admin === true || rolesIncludeAdmin(profile && profile.roles)) {
+    throw new HttpsError('permission-denied', '관리자 계정은 강제 탈퇴/삭제할 수 없습니다.', {
+      reason: 'admin_target',
+    });
+  }
+  const targetEmail =
+    normalizeAdminEmail(authUser && authUser.email) || normalizeAdminEmail(profile && profile.email);
+  if (confirmEmail !== undefined) {
+    if (!targetEmail || confirmEmail !== targetEmail) {
+      throw new HttpsError('invalid-argument', '확인 이메일이 일치하지 않습니다.', {
+        reason: 'email_mismatch',
+      });
+    }
+  }
+
+  // 감사 로그 — 누가 · 누구를 · 어떤 이메일로 요청했는지만 남긴다(토큰·시크릿 금지).
+  log.info(
+    `[ADMIN AUDIT] admin ${caller.email || ''} (${caller.uid}) deleting user ${targetEmail || '(no email)'} (${uid})`,
+  );
+
+  const counts = {
+    storageEssays: 0,
+    storageMusic: 0,
+    essays: 0,
+    tracks: 0,
+    comments: 0,
+    pbscDeleted: 0,
+    profileDeleted: 0,
+    authDeleted: 0,
+  };
+  try {
+    // 1) Firebase Storage — essays/{uid}/ · music/{uid}/
+    counts.storageEssays = await deleteStoragePrefixAndCount(
+      bucket,
+      `${ADMIN_USER_STORAGE_ROOTS[0]}/${uid}/`,
+    );
+    counts.storageMusic = await deleteStoragePrefixAndCount(
+      bucket,
+      `${ADMIN_USER_STORAGE_ROOTS[1]}/${uid}/`,
+    );
+
+    // 2) Firestore — 내 글/곡(문서 + comments 서브컬렉션) → 타인 콘텐츠에 남긴 내 댓글 → pbsc/{uid} → user_profile/{uid}
+    counts.essays = await deleteOwnedContentWithComments(db, 'essays', uid);
+    counts.tracks = await deleteOwnedContentWithComments(db, 'tracks', uid);
+    counts.comments = await deleteAuthoredCommentsInChunks(db, uid);
+    const pbscTotal = await countPbscTree(db, uid);
+    if (pbscTotal > 0) {
+      await db.recursiveDelete(db.collection(PBSC_COLLECTION).doc(uid));
+    }
+    counts.pbscDeleted = pbscTotal;
+    if (profileExists) {
+      await db.collection(USER_PROFILE_COLLECTION).doc(uid).delete();
+      counts.profileDeleted = 1;
+    }
+
+    // 3) Realtime Database — joshua-24f46 RTDB 에는 사용자별 노드가 없다(공개 읽기 전용 /i18n 뿐) → 해당 없음(0건)
+
+    // 4) Firebase Auth — auth.deleteUser(uid) · auth/user-not-found 는 안전 통과
+    try {
+      await auth.deleteUser(uid);
+      counts.authDeleted = 1;
+    } catch (err) {
+      if (!err || err.code !== 'auth/user-not-found') throw err;
+    }
+  } catch (err) {
+    log.error(
+      `[ADMIN AUDIT] deletion failed for ${uid}: ${err && err.message ? err.message : err}`,
+    );
+    if (err instanceof HttpsError) throw err;
+    throw new HttpsError('internal', '사용자 계정 삭제 처리 중 오류가 발생했습니다.', {
+      reason: 'internal_error',
+    });
+  }
+
+  log.info(
+    `[ADMIN AUDIT] deleted user ${targetEmail || '(no email)'} (${uid}) counts=${JSON.stringify(counts)}`,
+  );
+  return { success: true, deletedUid: uid, deletedEmail: targetEmail, counts };
+}
+
+/* ------------------------------------------------------------------ *
+ * 관리자 전용 트랙(곡) · 관련 데이터 삭제 — deleteSongAndEtcByAdmin (2026-12-29)
+ *  · requireAdminWithProfile 이중 검증(Custom Claim admin + user_profile.roles admin) · 입력 { trackId }
+ *  · Storage music/{authorUid}/{trackId}/ 전체(파일 수 사전 집계) → tracks/{trackId}/comments 수 집계
+ *    → db.recursiveDelete(tracks/{trackId}) (문서 + comments 서브컬렉션)
+ *  · 문서에 music/{authorUid}/{trackId}/ 밖의 storagePaths 가 섞여 있어도 절대 지우지 않는다(프리픽스 안전 가드).
+ *  · 기존 트리거와 멱등하게 공존한다 — onTrackDeleted(댓글·고아 파일 정리 반복은 no-op) ·
+ *    onTrackWritten(meta/publicTracks.version 자동 증가는 의도된 동작).
+ * ------------------------------------------------------------------ */
+
+/** tracks/{trackId}.storagePaths 값 중 music/{authorUid}/{trackId}/ 프리픽스에 정확히 속하는 경로만 모은다(안전 가드) */
+function collectTrackStoragePathsInPrefix(data, authorUid, trackId) {
+  const out = [];
+  const paths = data && data.storagePaths;
+  if (!paths || typeof paths !== 'object' || Array.isArray(paths)) return out;
+  const prefix = `${TRACK_MEDIA_ROOT}/${authorUid}/${trackId}/`;
+  for (const value of Object.values(paths)) {
+    if (typeof value !== 'string') continue;
+    const path = value.trim();
+    if (!path || path.includes('..')) continue;
+    if (path.startsWith(prefix) && COUSIN_TRACK_MEDIA_PATH_RE.test(path) && !out.includes(path)) {
+      out.push(path);
+    }
+  }
+  return out;
+}
+
+/**
+ * deleteSongAndEtcByAdmin 핸들러 — 관리자가 트랙 1곡과 그 미디어·댓글을 완전 삭제한다.
+ * 입력: { trackId: string }
+ * 반환: { success: true, deletedTrackId, authorUid, title, counts: { storageFiles, comments, trackDeleted } }
+ */
+async function handleDeleteSongAndEtcByAdmin(request, deps = {}) {
+  const db = deps.db || getFirestore();
+  const bucket = deps.bucket || getStorage().bucket();
+  const log = deps.logger || {
+    info: (...args) => console.log(...args),
+    warn: (...args) => console.warn(...args),
+    error: (...args) => console.error(...args),
+  };
+  const caller = await requireAdminWithProfile(request, { db });
+
+  const data = (request && request.data) || {};
+  if (typeof data.trackId !== 'string' || !data.trackId.trim()) {
+    throw new HttpsError('invalid-argument', '삭제할 트랙 trackId 가 필요합니다.', {
+      reason: 'invalid_track_id',
+    });
+  }
+  const trackId = data.trackId.trim();
+  if (trackId.includes('/') || trackId.includes('..') || !TRACK_ID_RE.test(trackId)) {
+    throw new HttpsError('invalid-argument', 'trackId 형식이 올바르지 않습니다.', {
+      reason: 'invalid_track_id',
+    });
+  }
+
+  const trackRef = db.collection('tracks').doc(trackId);
+  const trackSnap = await trackRef.get();
+  if (!trackSnap || !trackSnap.exists) {
+    throw new HttpsError('not-found', '트랙을 찾을 수 없습니다.', { reason: 'track_not_found' });
+  }
+  const track = typeof trackSnap.data === 'function' ? trackSnap.data() || {} : {};
+  const rawAuthorUid = typeof track.authorUid === 'string' ? track.authorUid.trim() : '';
+  const authorUid = rawAuthorUid && TRACK_PATH_SEGMENT_RE.test(rawAuthorUid) ? rawAuthorUid : '';
+  const title = typeof track.title === 'string' ? track.title : '';
+
+  // 감사 로그 — 누가 · 어떤 트랙을 · 누구 소유인지(토큰·시크릿 금지).
+  log.info(
+    `[ADMIN AUDIT] admin ${caller.email || ''} (${caller.uid}) deleting track ${trackId} (author ${authorUid || 'unknown'} · title ${title})`,
+  );
+
+  const counts = { storageFiles: 0, comments: 0, trackDeleted: 0 };
+  try {
+    // 1) Storage — music/{authorUid}/{trackId}/ 프리픽스만 삭제(문서의 다른 경로는 절대 건드리지 않는다)
+    if (authorUid) {
+      const safePaths = collectTrackStoragePathsInPrefix(track, authorUid, trackId);
+      const declared = track.storagePaths && typeof track.storagePaths === 'object' && !Array.isArray(track.storagePaths)
+        ? Object.values(track.storagePaths).filter((v) => typeof v === 'string' && v.trim())
+        : [];
+      const ignoredCount = declared.filter((v) => !safePaths.includes(v.trim())).length;
+      if (ignoredCount > 0) {
+        log.warn(`[ADMIN AUDIT] track ${trackId}: ${ignoredCount} storagePaths outside music/${authorUid}/${trackId}/ ignored`);
+      }
+      counts.storageFiles = await deleteStoragePrefixAndCount(
+        bucket,
+        `${TRACK_MEDIA_ROOT}/${authorUid}/${trackId}/`,
+      );
+    }
+
+    // 2) 댓글 수 사전 집계 → 3) tracks/{trackId} 문서 + comments 서브컬렉션 recursiveDelete
+    const commentsSnap = await trackRef.collection('comments').get();
+    counts.comments =
+      commentsSnap && Array.isArray(commentsSnap.docs)
+        ? commentsSnap.docs.length
+        : commentsSnap && typeof commentsSnap.size === 'number'
+          ? commentsSnap.size
+          : 0;
+    await db.recursiveDelete(trackRef);
+    counts.trackDeleted = 1;
+  } catch (err) {
+    log.error(
+      `[ADMIN AUDIT] track deletion failed for ${trackId}: ${err && err.message ? err.message : err}`,
+    );
+    if (err instanceof HttpsError) throw err;
+    throw new HttpsError('internal', '트랙 삭제 처리 중 오류가 발생했습니다.', {
+      reason: 'internal_error',
+    });
+  }
+
+  log.info(`[ADMIN AUDIT] deleted track ${trackId} counts=${JSON.stringify(counts)}`);
+  return {
+    success: true,
+    deletedTrackId: trackId,
+    authorUid: rawAuthorUid,
+    title,
+    counts,
+  };
+}
+
+const deleteSongAndEtcByAdmin = onCall(
+  { region: REGION, cors: CORS_ORIGINS },
+  handleDeleteSongAndEtcByAdmin,
+);
+
+const listUsersByAdmin = onCall({ region: REGION, cors: CORS_ORIGINS }, handleListUsersByAdmin);
+const deleteUserAccountByAdmin = onCall(
+  { region: REGION, cors: CORS_ORIGINS },
+  handleDeleteUserAccountByAdmin,
+);
+
 exports.adminHealth = adminHealth;
 exports.syncAdminClaim = syncAdminClaim;
 exports.uploadEssayImage = uploadEssayImage;
@@ -1592,6 +2254,9 @@ exports.onTrackDeleted = onTrackDeleted;
 exports.onTrackWritten = onTrackWritten;
 exports.getCousinPublicTracks = getCousinPublicTracks;
 exports.getCousinTrackMedia = getCousinTrackMedia;
+exports.listUsersByAdmin = listUsersByAdmin;
+exports.deleteUserAccountByAdmin = deleteUserAccountByAdmin;
+exports.deleteSongAndEtcByAdmin = deleteSongAndEtcByAdmin;
 
 // 로컬 단위 테스트용(열거되지 않아 Firebase CLI 가 함수로 배포하지 않는다).
 Object.defineProperty(exports, '__test', {
@@ -1672,6 +2337,33 @@ Object.defineProperty(exports, '__test', {
     handleGetCousinTrackMedia,
     getCousinPublicTracks,
     getCousinTrackMedia,
+    // 관리자 전용 사용자 관리 (2026-12-29) — listUsersByAdmin · deleteUserAccountByAdmin
+    requireAdminWithProfile,
+    normalizeAdminEmail,
+    rolesIncludeAdmin,
+    parseAuthCustomClaims,
+    listAllAuthUsers,
+    sortAdminUsers,
+    deleteStoragePrefixAndCount,
+    deleteOwnedContentWithComments,
+    deleteAuthoredCommentsInChunks,
+    isMissingCollectionGroupIndexError,
+    collectAuthoredCommentsViaParentScan,
+    deleteCommentDocsInChunks,
+    countPbscTree,
+    handleListUsersByAdmin,
+    handleDeleteUserAccountByAdmin,
+    listUsersByAdmin,
+    deleteUserAccountByAdmin,
+    // 관리자 전용 트랙 삭제 (2026-12-29) — deleteSongAndEtcByAdmin
+    collectTrackStoragePathsInPrefix,
+    handleDeleteSongAndEtcByAdmin,
+    deleteSongAndEtcByAdmin,
+    USER_PROFILE_COLLECTION,
+    PBSC_COLLECTION,
+    ADMIN_DELETE_BATCH_SIZE,
+    ADMIN_DELETE_UID_RE,
+    ADMIN_USER_STORAGE_ROOTS,
     COUSIN_PUBLIC_TRACKS_LIMIT,
     COUSIN_QUERY_MAX,
     COUSIN_VERSE_KEY_MAX,

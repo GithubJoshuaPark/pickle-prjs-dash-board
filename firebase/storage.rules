@@ -32,8 +32,13 @@ service firebase.storage {
     //     메타데이터가 없는 객체는 공개로 간주한다 — 시드 스크립트가 만든 샘플 트랙도 그대로 들을 수 있게.)
     match /music/{uid}/{trackId}/{fileName} {
       allow write: if false;
+      // 2026-12-29 — 관리자 읽기 허용: Custom Claim admin === true + email_verified === true (🔒 비공개 곡 미디어도 관리자가 확인)
+      //  · read 에만 추가한다. write 는 기존처럼 전면 차단(allow write: if false) — Functions(Admin SDK) 만 쓰기·수정·삭제.
       allow read: if (request.auth != null && request.auth.uid == uid)
-        || (resource != null && resource.metadata.get('visibility', 'public') != 'private');
+        || (resource != null && resource.metadata.get('visibility', 'public') != 'private')
+        || (request.auth != null
+            && request.auth.token.get('email_verified', false) == true
+            && request.auth.token.get('admin', false) == true);
     }
 
     match /{allPaths=**} {

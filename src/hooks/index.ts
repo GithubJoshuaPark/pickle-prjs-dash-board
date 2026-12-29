@@ -11,7 +11,15 @@ export {
 } from './useRtdbI18n';
 export type { UseRtdbI18nResult } from './useRtdbI18n';
 
-export { useAuth, authErrorKey } from './useAuth';
+export { useAuth, authErrorKey, getFirebaseIdToken } from './useAuth';
+
+export {
+  useAdminUsers,
+  fetchAdminUsers,
+  deleteAdminUser,
+  adminErrorKey,
+} from './useAdminUsers';
+export type { AdminApiError, UseAdminUsersResult } from './useAdminUsers';
 export type { AuthActionSource, AuthErrorState, UseAuthResult } from './useAuth';
 
 export {

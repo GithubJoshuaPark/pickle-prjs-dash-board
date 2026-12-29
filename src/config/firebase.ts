@@ -24,5 +24,9 @@ export const FIRESTORE_REST_BASE = `https://firestore.googleapis.com/v1/projects
 export const RTDB_BASE = `https://${FIREBASE_CONFIG.projectId}-default-rtdb.asia-southeast1.firebasedatabase.app`;
 export const RTDB_I18N_BASE = `${RTDB_BASE}/i18n`;
 
+/** Cloud Functions (2nd Gen) HTTPS Callable — 리전 asia-northeast3 · 관리자 사용자 관리(listUsersByAdmin · deleteUserAccountByAdmin) */
+export const CLOUD_FUNCTIONS_REGION = 'asia-northeast3';
+export const CLOUD_FUNCTIONS_BASE = `https://${CLOUD_FUNCTIONS_REGION}-${FIREBASE_CONFIG.projectId}.cloudfunctions.net`;
+
 export const DASHBOARD_PROJECT_ID = 'pickle-prjs-dash-board';
 export const DASHBOARD_I18N_RTDB_BASE = `${RTDB_I18N_BASE}/${DASHBOARD_PROJECT_ID}`;
