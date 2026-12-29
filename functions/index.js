@@ -19,7 +19,7 @@
  *   - updateTrackVisibility     : 트랙 작성자 본인 확인 후 music/{uid}/{trackId}/ customMetadata.visibility 동기화
  *
  * 내보낸 onRequest 함수(사촌 앱 《DailyBibleTouch60》 연동 — 서버-대-서버 전용 · x-bridge-key 헤더 검증):
- *   - getCousinPublicTracks     : 공개 트랙(visibility == 'public') 최대 50건 최신순 공개 투영 목록
+ *   - getCousinPublicTracks     : 공개 트랙(visibility == 'public') 최신순 최대 500건 공개 투영 목록 · 선택형 검색어 q(정규화 like '%q%') · meta/publicTracks.version
  *   - getCousinTrackMedia       : 공개 트랙의 오디오/자켓/가사 Storage 객체 공개 URL · contentType · sizeBytes
  *     ※ 시크릿 이름은 DMP_BRIDGE_KEY(값은 Secret Manager 에만 · 소스·문서·테스트에 남기지 않는다).
  *     ※ 두 함수 모두 브라우저용이 아니라 서버-대-서버 전용이므로 CORS 헤더를 발행하지 않는다.
@@ -27,6 +27,7 @@
  * 내보낸 Firestore 트리거:
  *   - onEssayDeleted    : essays/{essayId} 문서 삭제 시 Storage essays/{authorUid}/{essayId}/ 접두사 고아 사진 자동 정리
  *   - onTrackDeleted    : tracks/{trackId} 문서 삭제 시 Storage music/{authorUid}/{trackId}/ 접두사 고아 파일 + tracks/{trackId}/comments 서브컬렉션 자동 정리
+ *   - onTrackWritten    : tracks/{trackId} 문서 생성·수정·삭제 시 meta/publicTracks.version 자동 증가(브리지 공급원 버전)
  *
  * 배포(로컬 맥에서 Firebase CLI 로그인 후):
  *   firebase deploy --only functions --project joshua-24f46
@@ -37,14 +38,14 @@
  */
 
 const { onCall, onRequest, HttpsError } = require('firebase-functions/v2/https');
-const { onDocumentDeleted } = require('firebase-functions/v2/firestore');
+const { onDocumentDeleted, onDocumentWritten } = require('firebase-functions/v2/firestore');
 const { setGlobalOptions } = require('firebase-functions/v2');
 const { defineSecret } = require('firebase-functions/params');
 const crypto = require('node:crypto');
 const { initializeApp } = require('firebase-admin/app');
 const { getAuth } = require('firebase-admin/auth');
 const { getStorage } = require('firebase-admin/storage');
-const { getFirestore } = require('firebase-admin/firestore');
+const { getFirestore, FieldValue } = require('firebase-admin/firestore');
 
 initializeApp();
 
@@ -91,7 +92,15 @@ const TRACK_EXT_BY_CONTENT_TYPE = Object.freeze({
 //  · 인증은 Secret Manager 시크릿 DMP_BRIDGE_KEY(x-bridge-key 헤더) 하나뿐이며 값은 소스에 두지 않는다.
 //  · 함수 옵션 secrets: [DMP_BRIDGE_KEY] 로 런타임 환경변수에 주입된다.
 const DMP_BRIDGE_KEY = defineSecret('DMP_BRIDGE_KEY');
-const COUSIN_PUBLIC_TRACKS_LIMIT = 50;
+// 371구절 기준 1년 365곡+ 에서도 예전 구절 곡이 밀려나지 않도록 50 → 500 (2026-12-29).
+const COUSIN_PUBLIC_TRACKS_LIMIT = 500;
+// 선택형 검색어 ?q=... · POST { q } — trim 후 최대 120자.
+const COUSIN_QUERY_MAX = 120;
+const COUSIN_REQUEST_BODY_MAX_BYTES = 8 * 1024;
+// 표준 verseKey(1cor-2-12 · 1john-5-13 · john-1-12 · rev-3-20) 최대 길이.
+const COUSIN_VERSE_KEY_MAX = 40;
+// 브리지 공급원 버전 문서 — onTrackWritten 이 증가시키고 getCousinPublicTracks 가 함께 내려준다.
+const COUSIN_PUBLIC_TRACKS_META_PATH = 'meta/publicTracks';
 const COUSIN_TRACK_ID_RE = /^[A-Za-z0-9_-]{4,64}$/;
 const COUSIN_MEDIA_KINDS = Object.freeze(['audio', 'jacket', 'lyrics']);
 const COUSIN_MEDIA_KIND_TO_PATH_KEY = Object.freeze({ audio: 'media', jacket: 'jacket', lyrics: 'lrc' });
@@ -109,6 +118,8 @@ const COUSIN_MEDIA_MIME_BY_EXT = Object.freeze({
   lrc: 'text/plain',
 });
 const COUSIN_JSON_CACHE_CONTROL = 'private, max-age=300';
+// 트랙 목록은 version 비교가 바로 반영되도록 캐시하지 않는다(no-cache · getCousinTrackMedia 는 300초 유지).
+const COUSIN_TRACKS_JSON_CACHE_CONTROL = 'private, no-cache';
 const COUSIN_TITLE_MAX = 120;
 const COUSIN_ARTIST_MAX = 80;
 const COUSIN_VERSE_REF_MAX = 60;
@@ -118,6 +129,86 @@ const COUSIN_PACK_MAX = 40;
 const COUSIN_VERSE_REF_RE = /((?:[1-3]\s*)?[A-Z][A-Za-z]{1,14}\.?\s*\d{1,3}:\d{1,3}|[가-힣]{1,4}\s*\d{1,3}:\d{1,3})/;
 //  · 곡 팩 예: "tms60-26" · "tms-60 #25" → "tms60-25"
 const COUSIN_PACK_RE = /\btms[-_ ]?(\d{1,4})[-_ ]#?(\d{1,4})\b/i;
+//  · 표준 verseKey(영문 소문자 책 코드-장-절) 별칭표 — 값은 소문자 · 공백·구두점 없이 정규화된 형태만 적는다.
+//    (영문 정식·약어 + 한국어 정식·약어 · 예: '1 Corinthians' → 1cor · '고전' → 1cor · '계' → rev)
+const COUSIN_BOOK_ALIASES = Object.freeze({
+  gen: ['genesis', 'gen', 'ge', 'gn', '창세기', '창'],
+  exod: ['exodus', 'exod', 'exo', 'ex', '출애굽기', '출'],
+  lev: ['leviticus', 'lev', 'le', 'lv', '레위기', '레'],
+  num: ['numbers', 'num', 'nu', 'nm', '민수기', '민'],
+  deut: ['deuteronomy', 'deut', 'deu', 'dt', '신명기', '신'],
+  josh: ['joshua', 'josh', 'jos', '여호수아', '수'],
+  judg: ['judges', 'judg', 'jdg', 'jgs', '사사기', '삿'],
+  ruth: ['ruth', 'rut', 'ru', '룻기', '룻'],
+  '1sam': ['1samuel', '1sam', '1sa', '1sm', '사무엘상', '삼상'],
+  '2sam': ['2samuel', '2sam', '2sa', '2sm', '사무엘하', '삼하'],
+  '1kgs': ['1kings', '1kgs', '1kg', '1ki', '열왕기상', '왕상'],
+  '2kgs': ['2kings', '2kgs', '2kg', '2ki', '열왕기하', '왕하'],
+  '1chr': ['1chronicles', '1chr', '1ch', '역대상', '대상'],
+  '2chr': ['2chronicles', '2chr', '2ch', '역대하', '대하'],
+  ezra: ['ezra', 'ezr', '에스라', '스'],
+  neh: ['nehemiah', 'neh', 'ne', '느헤미야', '느'],
+  esth: ['esther', 'esth', 'est', 'es', '에스더', '에'],
+  job: ['job', 'jb', '욥기', '욥'],
+  ps: ['psalms', 'psalm', 'psa', 'psm', 'ps', '시편', '시'],
+  prov: ['proverbs', 'prov', 'pro', 'pr', '잠언', '잠'],
+  eccl: ['ecclesiastes', 'eccl', 'ecc', 'ec', 'qoh', '전도서', '전'],
+  song: ['songofsolomon', 'songofsongs', 'songs', 'song', 'sos', 'sng', 'canticles', 'cant', '아가', '아'],
+  isa: ['isaiah', 'isa', 'is', '이사야', '사'],
+  jer: ['jeremiah', 'jer', 'je', '예레미야', '렘'],
+  lam: ['lamentations', 'lam', 'la', '예레미야애가', '애가', '애'],
+  ezek: ['ezekiel', 'ezek', 'eze', 'ezk', '에스겔', '겔'],
+  dan: ['daniel', 'dan', 'da', 'dn', '다니엘', '단'],
+  hos: ['hosea', 'hos', 'ho', '호세아', '호'],
+  joel: ['joel', 'joe', 'jl', '요엘', '욜'],
+  amos: ['amos', 'amo', 'am', '아모스', '암'],
+  obad: ['obadiah', 'obad', 'oba', 'ob', '오바댜', '옵'],
+  jonah: ['jonah', 'jon', 'jnh', '요나', '욘'],
+  mic: ['micah', 'mic', 'mi', '미가', '미'],
+  nah: ['nahum', 'nah', 'na', '나훔', '나'],
+  hab: ['habakkuk', 'hab', 'hb', '하박국', '합'],
+  zeph: ['zephaniah', 'zeph', 'zep', 'zp', '스바냐', '습'],
+  hag: ['haggai', 'hag', 'hg', '학개', '학'],
+  zech: ['zechariah', 'zech', 'zec', 'zc', '스가랴', '슥'],
+  mal: ['malachi', 'mal', 'ml', '말라기', '말'],
+  matt: ['matthew', 'matt', 'mat', 'mt', '마태복음', '마태', '마'],
+  mark: ['mark', 'mrk', 'mar', 'mk', '마가복음', '마가', '막'],
+  luke: ['luke', 'luk', 'lk', '누가복음', '누가', '눅'],
+  john: ['john', 'jhn', 'jn', '요한복음', '요한', '요'],
+  acts: ['acts', 'act', 'ac', '사도행전', '행'],
+  rom: ['romans', 'rom', 'ro', 'rm', '로마서', '롬'],
+  '1cor': ['1corinthians', '1cor', '1co', '1cr', '고린도전서', '고전'],
+  '2cor': ['2corinthians', '2cor', '2co', '2cr', '고린도후서', '고후'],
+  gal: ['galatians', 'gal', 'ga', '갈라디아서', '갈'],
+  eph: ['ephesians', 'eph', 'ephes', '에베소서', '엡'],
+  phil: ['philippians', 'phil', 'php', 'pp', '빌립보서', '빌'],
+  col: ['colossians', 'col', 'cl', '골로새서', '골'],
+  '1thess': ['1thessalonians', '1thess', '1th', '1ts', '데살로니가전서', '살전'],
+  '2thess': ['2thessalonians', '2thess', '2th', '2ts', '데살로니가후서', '살후'],
+  '1tim': ['1timothy', '1tim', '1ti', '1tm', '디모데전서', '딤전'],
+  '2tim': ['2timothy', '2tim', '2ti', '2tm', '디모데후서', '딤후'],
+  titus: ['titus', 'tit', 'ti', '디도서', '딛'],
+  phlm: ['philemon', 'phlm', 'phm', 'philem', '빌레몬서', '몬'],
+  heb: ['hebrews', 'heb', 'he', '히브리서', '히'],
+  jas: ['james', 'jas', 'jam', 'jm', '야고보서', '약'],
+  '1pet': ['1peter', '1pet', '1pe', '1pt', '베드로전서', '벧전'],
+  '2pet': ['2peter', '2pet', '2pe', '2pt', '베드로후서', '벧후'],
+  '1john': ['1john', '1jn', '1jhn', '요한일서', '요일', '요한1서', '1요한'],
+  '2john': ['2john', '2jn', '2jhn', '요한이서', '요이', '요한2서', '2요한'],
+  '3john': ['3john', '3jn', '3jhn', '요한삼서', '요삼', '요한3서', '3요한'],
+  jude: ['jude', 'jud', 'jd', '유다서', '유'],
+  rev: ['revelation', 'revelations', 'rev', 're', 'apocalypse', '요한계시록', '계시록', '계'],
+});
+const COUSIN_BOOK_ALIAS_TO_KEY = (() => {
+  const map = new Map();
+  for (const [key, aliases] of Object.entries(COUSIN_BOOK_ALIASES)) {
+    map.set(key, key);
+    for (const alias of aliases) map.set(alias, key);
+  }
+  return map;
+})();
+// 긴 제목·아티스트 안에 섞인 구절 표기(예: '조용히 건네받은 것 (1Cor 2:12)')을 찾는 스캔 패턴.
+const COUSIN_VERSE_KEY_SCAN_RE = /(?:[1-3]?[A-Za-z]{2,14})-\d{1,3}-\d{1,3}|(?:[1-3]\s*)?[A-Za-z]{2,15}\.?\s*\d{1,3}\s*[:.\-]\s*\d{1,3}|[가-힣]{1,6}\s*\d{1,3}\s*[:.\-장]\s*\d{1,3}\s*절?/g;
 
 // GitHub Pages 라이브 + 로컬 개발 origin 만 허용한다.
 const CORS_ORIGINS = [
@@ -863,6 +954,34 @@ const onTrackDeleted = onDocumentDeleted(
   handleTrackDeleted,
 );
 
+/**
+ * tracks/{trackId} 문서 생성·수정·삭제 트리거 — 사촌 앱 브리지 공급원 버전 증가(onTrackWritten, 2026-12-29).
+ * 클라이언트의 쓰기 경로·권한과 무관하게 Admin SDK 로 meta/publicTracks.version 을 FieldValue.increment(1) 로 올리고
+ * updatedAt 을 FieldValue.serverTimestamp() 로 갱신한다(문서가 없으면 merge 생성 → version 1).
+ * 공개↔비공개 전환·생성·수정·삭제 어느 쓰기든 version 이 오르므로(과다 증가는 무해 · 누락 0) 브리지 응답의 version 이 바뀐다.
+ * getCousinPublicTracks 가 이 version 을 함께 내려 사촌 앱이 캐시(tracks_meta)를 무효화하는 판단에 쓴다.
+ */
+async function handleTrackWritten() {
+  try {
+    await getFirestore()
+      .doc(COUSIN_PUBLIC_TRACKS_META_PATH)
+      .set(
+        { version: FieldValue.increment(1), updatedAt: FieldValue.serverTimestamp() },
+        { merge: true },
+      );
+    return { ok: true };
+  } catch (err) {
+    console.error('onTrackWritten failed:', err && err.message ? err.message : err);
+    throw err;
+  }
+}
+
+// retry: true — 일시적 실패로 버전 증가가 누락되지 않도록 재시도한다(증가가 중복돼도 단조 증가일 뿐 무해).
+const onTrackWritten = onDocumentWritten(
+  { document: 'tracks/{trackId}', region: REGION, retry: true },
+  handleTrackWritten,
+);
+
 /* ------------------------------------------------------------------ *
  * 사촌 앱(《DailyBibleTouch60》) 연동 브리지 — getCousinPublicTracks · getCousinTrackMedia
  *  · 서버-대-서버 전용: `x-bridge-key` 헤더를 DMP_BRIDGE_KEY 시크릿과 상수시간 비교한다.
@@ -960,6 +1079,80 @@ function bridgeExtractPack(data) {
   return null;
 }
 
+/** 검색어·표기 비교용 정규화 — 소문자 + 공백·구두점·기호 제거 ('1 Corinthians 2:12' → '1corinthians212') */
+function bridgeNormalizeSearchText(value) {
+  if (typeof value !== 'string') return '';
+  return value.toLowerCase().normalize('NFC').replace(/[\s\p{P}\p{S}]+/gu, '');
+}
+
+/**
+ * 구절 표기 → 표준 verseKey(영문 소문자 책 코드-장-절, 예: 1cor-2-12 · 1john-5-13 · john-1-12 · rev-3-20).
+ * ① 이미 표준 키 형태(1cor-2-12)이거나 ② 일반 표기(1 Corinthians 2:12 · 1Cor2:12 · 1 Cor. 2:12 · 고전 2:12 · 고전 2장 12절)일 때
+ * 아는 책 이름 별칭표(COUSIN_BOOK_ALIAS_TO_KEY)와 일치할 때만 키를 돌려준다(아니면 null).
+ */
+function parseCousinVerseKey(input) {
+  if (typeof input !== 'string') return null;
+  const raw = input.normalize('NFC').trim();
+  if (!raw) return null;
+  const canonical = /^([1-3]?[a-z]{2,14})-(\d{1,3})-(\d{1,3})$/.exec(raw.toLowerCase());
+  if (canonical) {
+    const bookKey = COUSIN_BOOK_ALIAS_TO_KEY.get(canonical[1]);
+    if (bookKey) return `${bookKey}-${Number(canonical[2])}-${Number(canonical[3])}`;
+  }
+  let text = raw.toLowerCase();
+  text = text.replace(/^(first|1st)\s*\.?\s*/i, '1 ');
+  text = text.replace(/^(second|2nd)\s*\.?\s*/i, '2 ');
+  text = text.replace(/^(third|3rd)\s*\.?\s*/i, '3 ');
+  text = text.replace(/^(iii|ii|i)(?=[\s.])/i, (match) => String(match.length));
+  text = text.replace(/[.．]/g, '').replace(/\s+/g, '');
+  const match = /^((?:[1-3])?[a-z가-힣]+?)(\d{1,3})(?:[:.·\-]|장)(\d{1,3})절?$/.exec(text);
+  if (!match) return null;
+  const bookKey = COUSIN_BOOK_ALIAS_TO_KEY.get(match[1]);
+  if (!bookKey) return null;
+  return `${bookKey}-${Number(match[2])}-${Number(match[3])}`;
+}
+
+/** 문자열 전체 또는 안에 섞인 구절 표기에서 첫 표준 verseKey 를 찾는다. */
+function extractCousinVerseKeyFromText(input) {
+  if (typeof input !== 'string') return null;
+  const raw = input.normalize('NFC').trim();
+  if (!raw) return null;
+  const whole = parseCousinVerseKey(raw);
+  if (whole) return whole;
+  COUSIN_VERSE_KEY_SCAN_RE.lastIndex = 0;
+  let scanned = 0;
+  let match;
+  while ((match = COUSIN_VERSE_KEY_SCAN_RE.exec(raw)) !== null && scanned < 8) {
+    scanned += 1;
+    const key = parseCousinVerseKey(match[0]);
+    if (key) return key;
+    if (match.index === COUSIN_VERSE_KEY_SCAN_RE.lastIndex) COUSIN_VERSE_KEY_SCAN_RE.lastIndex += 1;
+  }
+  return null;
+}
+
+/**
+ * 표준 verseKey — 명시 data.verseKey 우선, 없으면 verseRef · artist · title · memo 에서 영문 표준 키 파생.
+ * 명시 값이 해석 불가지만 키 모양(a-z0-9 + 하이픈)이면 소문자 그대로 쓴다.
+ */
+function bridgeExtractVerseKey(data) {
+  if (!data || typeof data !== 'object') return null;
+  const explicit = bridgeSafeString(data.verseKey, COUSIN_VERSE_KEY_MAX);
+  if (explicit) {
+    const normalized = extractCousinVerseKeyFromText(explicit);
+    if (normalized) return normalized;
+    const lower = explicit.toLowerCase();
+    if (/^[a-z0-9]+(?:-[a-z0-9]+){1,3}$/.test(lower)) return lower;
+  }
+  const fields = [data.verseRef, data.artist, data.title, data.memo];
+  for (const field of fields) {
+    if (typeof field !== 'string' || !field) continue;
+    const key = extractCousinVerseKeyFromText(field);
+    if (key) return key;
+  }
+  return null;
+}
+
 /**
  * 공개 트랙 문서 → 사촌 앱 공개 투영(엄격한 화이트리스트).
  * 비공개(visibility !== 'public') 문서는 null.
@@ -990,6 +1183,7 @@ function projectPublicTrack(docId, data) {
     title: bridgeSafeString(data.title, COUSIN_TITLE_MAX),
     artist: bridgeSafeString(data.artist, COUSIN_ARTIST_MAX),
     verseRef: bridgeExtractVerseRef(data),
+    verseKey: bridgeExtractVerseKey(data),
     pack: bridgeExtractPack(data),
     durationSec,
     isDark: data.isDark === true,
@@ -1099,9 +1293,157 @@ function resolveCousinMediaObjectPath(trackId, kind, data) {
 }
 
 /**
+ * POST 본문 JSON 객체 읽기 — req.body 가 이미 파싱된 객체·문자열이면 그것을 쓰고,
+ * 아니면 스트림을 최대 8KB 만 읽어 JSON.parse 한다. 실패 · 비객체는 null(검색어 없음 = 전체 목록).
+ */
+async function readBridgeJsonBody(req) {
+  if (!req) return null;
+  const body = req.body;
+  if (body !== undefined && body !== null) {
+    if (typeof body === 'object' && !Array.isArray(body)) return body;
+    if (typeof body === 'string') {
+      try {
+        const parsed = JSON.parse(body);
+        return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null;
+      } catch (err) {
+        return null;
+      }
+    }
+    return null;
+  }
+  if (typeof req.on !== 'function' || req.readableEnded === true) return null;
+  return new Promise((resolve) => {
+    const chunks = [];
+    let size = 0;
+    let settled = false;
+    const done = (value) => {
+      if (!settled) {
+        settled = true;
+        resolve(value);
+      }
+    };
+    req.on('data', (chunk) => {
+      if (settled) return;
+      const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(String(chunk));
+      size += buf.length;
+      if (size > COUSIN_REQUEST_BODY_MAX_BYTES) {
+        done(null);
+        return;
+      }
+      chunks.push(buf);
+    });
+    req.on('end', () => {
+      if (settled) return;
+      const text = Buffer.concat(chunks).toString('utf8').trim();
+      if (!text) {
+        done(null);
+        return;
+      }
+      try {
+        const parsed = JSON.parse(text);
+        done(parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null);
+      } catch (err) {
+        done(null);
+      }
+    });
+    req.on('error', () => done(null));
+    req.on('aborted', () => done(null));
+  });
+}
+
+/** 선택형 검색어 q 정규화 — 문자열만 수용, trim 후 최대 120자. 빈 문자열 · null · 비문자열 · 미지정은 '' (전체 목록). */
+function normalizeCousinQuery(raw) {
+  if (typeof raw !== 'string') return '';
+  return raw.trim().slice(0, COUSIN_QUERY_MAX).trim();
+}
+
+/** GET ?q=... 또는 POST { q } 에서 검색어 읽기(POST 본문 q → 없으면 query.q 폴백). */
+async function readCousinQuery(req) {
+  const method = String((req && req.method) || 'GET').toUpperCase();
+  let raw = null;
+  if (method === 'POST') {
+    const body = await readBridgeJsonBody(req);
+    if (body && Object.prototype.hasOwnProperty.call(body, 'q')) {
+      if (body.q === null) return '';
+      if (typeof body.q === 'string') raw = body.q;
+    }
+  }
+  if (raw === null) {
+    const query = (req && req.query) || {};
+    if (typeof query.q === 'string') raw = query.q;
+  }
+  return normalizeCousinQuery(raw);
+}
+
+/**
+ * 정규화 like '%q%' 필터.
+ *  · q 에서 표준 verseKey 가 파생되면 track.verseKey === qKey 완전 일치를 우선 인정한다.
+ *  · 공백·구두점 제거 소문자 haystack(verseKey · verseRef · pack · title · artist)에 normalizedQ 가 includes 되는지 검사.
+ *  · '1Cor2:12' ↔ '1 Corinthians 2:12' ↔ '1cor-2-12' 가 서로 매칭된다(verseKey 일치 + 정규화 비교).
+ *  · q 가 없거나 빈 문자열·구두점뿐이면(정규화 결과 빈 값) 전체 목록을 그대로 돌려준다.
+ */
+function filterCousinTracksByQuery(tracks, rawQuery) {
+  const list = Array.isArray(tracks) ? tracks : [];
+  const query = normalizeCousinQuery(rawQuery);
+  if (!query) return list.slice();
+  const qKey = extractCousinVerseKeyFromText(query);
+  const normalizedQ = bridgeNormalizeSearchText(query);
+  if (!qKey && !normalizedQ) return list.slice();
+  return list.filter((track) => {
+    if (!track) return false;
+    if (qKey && track.verseKey === qKey) return true;
+    if (!normalizedQ) return false;
+    const haystack = bridgeNormalizeSearchText(
+      [track.verseKey, track.verseRef, track.pack, track.title, track.artist]
+        .filter((value) => typeof value === 'string' && value)
+        .join(' '),
+    );
+    return haystack.includes(normalizedQ);
+  });
+}
+
+/** meta/publicTracks.version 정규화 — 0 이상 유한 숫자(문자열 숫자는 숫자로) · 그 밖의 비어 있지 않은 문자열은 그대로(64자). */
+function bridgeNormalizeTracksVersion(raw) {
+  if (typeof raw === 'number' && Number.isFinite(raw) && raw >= 0) return raw;
+  if (typeof raw === 'string') {
+    const trimmed = raw.trim();
+    if (!trimmed) return null;
+    if (/^\d+$/.test(trimmed)) return Number(trimmed);
+    return trimmed.slice(0, 64);
+  }
+  return null;
+}
+
+/** meta/publicTracks 가 없거나 읽지 못했을 때 공개 트랙 전체의 id+updatedAt 으로 만든 결정적 폴백 버전(없으면 '0'). */
+function bridgeFallbackTracksVersion(tracks) {
+  const list = Array.isArray(tracks) ? tracks : [];
+  if (list.length === 0) return '0';
+  const basis = list
+    .map((track) => `${track && track.id ? track.id : ''}:${track && track.updatedAt ? track.updatedAt : ''}`)
+    .join('|');
+  const digest = crypto.createHash('sha256').update(basis, 'utf8').digest('hex').slice(0, 16);
+  return `tracks-${digest}`;
+}
+
+/** 내부 공급원 버전 읽기 — meta/publicTracks.version 우선, 없거나 읽기 오류면 tracks 기반 폴백 해시. */
+async function readCousinPublicTracksVersion(db, tracks) {
+  try {
+    const snap = await db.doc(COUSIN_PUBLIC_TRACKS_META_PATH).get();
+    const data = snap && snap.exists === true && typeof snap.data === 'function' ? snap.data() : null;
+    const normalized = bridgeNormalizeTracksVersion(data && data.version);
+    if (normalized !== null) return normalized;
+  } catch (err) {
+    console.error('readCousinPublicTracksVersion failed:', err && err.message ? err.message : err);
+  }
+  return bridgeFallbackTracksVersion(tracks);
+}
+
+/**
  * getCousinPublicTracks 핸들러 — GET(또는 POST).
- * x-bridge-key 검증 → Firestore tracks 에서 visibility == 'public' 최신순 최대 50건 조회
- * → 서버 2차 필터(data.visibility === 'public') → 공개 투영 { tracks: [...] } 반환.
+ * x-bridge-key 검증 → Firestore tracks 에서 visibility == 'public' 최신순 최대 500건 조회
+ * → 서버 2차 필터(data.visibility === 'public') → 공개 투영(13필드 · verseKey 포함)
+ * → 선택형 q(?q=... 또는 POST { q }) 정규화 like '%q%' 필터
+ * → meta/publicTracks.version 과 함께 { version, tracks } 반환.
  */
 async function handleGetCousinPublicTracks(req, res) {
   if (!isAuthorizedBridgeRequest(req)) {
@@ -1115,22 +1457,26 @@ async function handleGetCousinPublicTracks(req, res) {
     return;
   }
   try {
-    const snap = await getFirestore()
+    const db = getFirestore();
+    const searchQuery = await readCousinQuery(req);
+    const snap = await db
       .collection('tracks')
       .where('visibility', '==', 'public')
       .orderBy('createdAt', 'desc')
       .limit(COUSIN_PUBLIC_TRACKS_LIMIT)
       .get();
     const docs = snap && Array.isArray(snap.docs) ? snap.docs : [];
-    const tracks = [];
+    const projected = [];
     for (const doc of docs) {
       const data = doc && typeof doc.data === 'function' ? doc.data() : null;
       // 서버 2차 필터 — 쿼리 결과에 비공개 문서가 섞여도 절대 내보내지 않는다.
       if (!data || data.visibility !== 'public') continue;
-      const projected = projectPublicTrack(doc.id, data);
-      if (projected) tracks.push(projected);
+      const track = projectPublicTrack(doc.id, data);
+      if (track) projected.push(track);
     }
-    sendBridgeJson(res, 200, { tracks }, COUSIN_JSON_CACHE_CONTROL);
+    const version = await readCousinPublicTracksVersion(db, projected);
+    const tracks = filterCousinTracksByQuery(projected, searchQuery);
+    sendBridgeJson(res, 200, { version, tracks }, COUSIN_TRACKS_JSON_CACHE_CONTROL);
   } catch (err) {
     console.error('getCousinPublicTracks failed:', err && err.message ? err.message : err);
     sendBridgeJson(res, 500, { ok: false, error: 'internal_error' });
@@ -1243,6 +1589,7 @@ exports.createTrackUploadUrl = createTrackUploadUrl;
 exports.deleteTrackMedia = deleteTrackMedia;
 exports.updateTrackVisibility = updateTrackVisibility;
 exports.onTrackDeleted = onTrackDeleted;
+exports.onTrackWritten = onTrackWritten;
 exports.getCousinPublicTracks = getCousinPublicTracks;
 exports.getCousinTrackMedia = getCousinTrackMedia;
 
@@ -1291,6 +1638,8 @@ Object.defineProperty(exports, '__test', {
     deleteTrackMedia,
     updateTrackVisibility,
     onTrackDeleted,
+    onTrackWritten,
+    handleTrackWritten,
     // 사촌 앱 브리지
     bridgeSafeString,
     bridgeIsoTimestamp,
@@ -1299,6 +1648,17 @@ Object.defineProperty(exports, '__test', {
     bridgeMimeTypeForTrack,
     bridgeExtractVerseRef,
     bridgeExtractPack,
+    bridgeNormalizeSearchText,
+    parseCousinVerseKey,
+    extractCousinVerseKeyFromText,
+    bridgeExtractVerseKey,
+    readBridgeJsonBody,
+    normalizeCousinQuery,
+    readCousinQuery,
+    filterCousinTracksByQuery,
+    bridgeNormalizeTracksVersion,
+    bridgeFallbackTracksVersion,
+    readCousinPublicTracksVersion,
     projectPublicTrack,
     getBridgeSecretValue,
     readBridgeKeyHeader,
@@ -1313,6 +1673,11 @@ Object.defineProperty(exports, '__test', {
     getCousinPublicTracks,
     getCousinTrackMedia,
     COUSIN_PUBLIC_TRACKS_LIMIT,
+    COUSIN_QUERY_MAX,
+    COUSIN_VERSE_KEY_MAX,
+    COUSIN_PUBLIC_TRACKS_META_PATH,
+    COUSIN_TRACKS_JSON_CACHE_CONTROL,
+    COUSIN_BOOK_ALIASES,
     COUSIN_TRACK_ID_RE,
     COUSIN_MEDIA_KINDS,
     COUSIN_MEDIA_KIND_TO_PATH_KEY,
