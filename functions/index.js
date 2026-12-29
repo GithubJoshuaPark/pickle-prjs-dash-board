@@ -17,9 +17,10 @@
  *   - createTrackUploadUrl      : 《DailyMusicPlayer》 트랙 미디어(MP3/MP4 · 자켓 · .lrc) 업로드 세션 발급 (music/{uid}/{trackId}/{fileName})
  *   - deleteTrackMedia          : 트랙 작성자 본인 확인 후 music/{uid}/{trackId}/ 접두사 파일 삭제
  *   - updateTrackVisibility     : 트랙 작성자 본인 확인 후 music/{uid}/{trackId}/ customMetadata.visibility 동기화
+ *   - updateTrackMeta           : 트랙 메타데이터(제목·아티스트·구절·팩·메모) 수정 — 작성자 또는 관리자 · verseKey 재파생 · revision 원자 증가
  *
  * 내보낸 onRequest 함수(사촌 앱 《DailyBibleTouch60》 연동 — 서버-대-서버 전용 · x-bridge-key 헤더 검증):
- *   - getCousinPublicTracks     : 공개 트랙(visibility == 'public') 최신순 최대 500건 공개 투영 목록 · 선택형 검색어 q(정규화 like '%q%') · meta/publicTracks.version
+ *   - getCousinPublicTracks     : 공개 트랙(visibility == 'public') 최신순 최대 500건 공개 투영 목록(14필드 · revision 포함) · 선택형 검색어 q(정규화 like '%q%') · meta/publicTracks.version
  *   - getCousinTrackMedia       : 공개 트랙의 오디오/자켓/가사 Storage 객체 공개 URL · contentType · sizeBytes
  *     ※ 시크릿 이름은 DMP_BRIDGE_KEY(값은 Secret Manager 에만 · 소스·문서·테스트에 남기지 않는다).
  *     ※ 두 함수 모두 브라우저용이 아니라 서버-대-서버 전용이므로 CORS 헤더를 발행하지 않는다.
@@ -74,6 +75,12 @@ const TRACK_MEDIA_MAX_BYTES = 5 * 1024 * 1024; // MP3/MP4 — 5MB
 const TRACK_IMAGE_MAX_BYTES = 2 * 1024 * 1024; // 자켓 — 2MB
 const TRACK_TEXT_MAX_BYTES = 64 * 1024; // .lrc 가사 — 64KB
 const TRACK_VISIBILITY_VALUES = Object.freeze(['public', 'private']);
+// 《DailyMusicPlayer》 곡 메타데이터 수정(updateTrackMeta) 화이트리스트 5필드 한도 — 2026-12-30
+const TRACK_META_TITLE_MAX = 120;
+const TRACK_META_ARTIST_MAX = 80;
+const TRACK_META_VERSE_REF_MAX = 120;
+const TRACK_META_PACK_MAX = 60;
+const TRACK_META_MEMO_MAX = 2000;
 // contentType → 허용 확장자(소문자) — 오디오 · 비디오 · 자켓 이미지 · .lrc(text/plain)
 const TRACK_EXT_BY_CONTENT_TYPE = Object.freeze({
   'audio/mpeg': ['mp3'],
@@ -538,6 +545,36 @@ function validateTrackVisibilityValue(value) {
   return value;
 }
 
+/**
+ * updateTrackMeta title 검증 — 필수 · 문자열 · trim 후 1~120자. 위반 시 invalid-argument.
+ */
+function validateTrackMetaTitle(value) {
+  if (typeof value !== 'string') {
+    throw new HttpsError('invalid-argument', 'title 은(는) 필수입니다.');
+  }
+  const trimmed = value.trim();
+  if (trimmed.length < 1 || trimmed.length > TRACK_META_TITLE_MAX) {
+    throw new HttpsError('invalid-argument', `title 은(는) 1~${TRACK_META_TITLE_MAX}자여야 합니다.`);
+  }
+  return trimmed;
+}
+
+/**
+ * updateTrackMeta 선택 문자열 필드 검증 — 미지정/빈 값은 '' · 문자열만 허용 · trim 후 최대 maxLength 자.
+ * 위반 시 invalid-argument.
+ */
+function normalizeTrackMetaOptionalText(value, fieldName, maxLength) {
+  if (value === undefined || value === null) return '';
+  if (typeof value !== 'string') {
+    throw new HttpsError('invalid-argument', `${fieldName} 은(는) 문자열이어야 합니다.`);
+  }
+  const trimmed = value.trim();
+  if (trimmed.length > maxLength) {
+    throw new HttpsError('invalid-argument', `${fieldName} 은(는) 최대 ${maxLength}자까지 입력할 수 있습니다.`);
+  }
+  return trimmed;
+}
+
 /** tracks/{trackId} 문서 조회 — 없으면 null (삭제 정리는 허용 · 공개 범위 변경은 not-found) */
 async function getTrackDocIfAny(trackId, db = getFirestore()) {
   const snap = await db.doc(`tracks/${trackId}`).get();
@@ -937,6 +974,123 @@ async function handleUpdateTrackVisibility(request, deps = {}) {
 
 const updateTrackVisibility = onCall({ region: REGION, cors: CORS_ORIGINS }, handleUpdateTrackVisibility);
 
+/**
+ * 《DailyMusicPlayer》 곡 메타데이터(제목·아티스트·구절·팩·메모) 수정 핸들러(2026-12-30).
+ *  · 로그인(request.auth.uid) 필수 — 없으면 HttpsError('unauthenticated').
+ *  · trackId 검증 → tracks/{trackId} 문서 조회(없으면 not-found).
+ *  · 권한: 작성자(data.authorUid === callerUid) 또는 관리자(requireAdminWithProfile — Custom Claim admin === true ·
+ *    email_verified === true · user_profile/{callerUid}.roles 에 'admin' 포함). 그 외 permission-denied.
+ *  · 화이트리스트 5필드만 수신·검증·정규화 — title(필수 · trim 1~120) · artist(≤80) · verseRef(≤120) · pack(≤60) · memo(≤2000).
+ *    authorUid · visibility · storagePaths · createdAt 같은 내부 필드는 절대 수신·변경하지 않는다.
+ *  · verseKey 재파생 — 공개 투영(getCousinPublicTracks)과 같은 파생 함수(bridgeExtractVerseKey)로 새 필드에서 다시 계산해 저장한다
+ *    (verseRef → artist → title → memo 순 · 파생 불가면 null).
+ *  · revision 원자 증가 — 트랜잭션에서 current(정수 ≥1 · 없거나 잘못된 값이면 1) + 1 → 최초 수정 시 2 저장.
+ *  · updatedAt: FieldValue.serverTimestamp().
+ *  · 관리자가 타인 곡을 수정하면 [ADMIN AUDIT] 로그를 남긴다.
+ *  · onTrackWritten 트리거가 meta/publicTracks.version +1 · 공개 곡 수 재집계를 자동 수행한다.
+ *  · 반환: { success: true, trackId, revision, verseRef, verseKey, pack, title, artist, memo }
+ */
+async function handleUpdateTrackMeta(request, deps = {}) {
+  const db = deps.db || getFirestore();
+  const log = deps.logger || {
+    info: (...args) => console.log(...args),
+    warn: (...args) => console.warn(...args),
+    error: (...args) => console.error(...args),
+  };
+
+  const rawCallerUid = request && request.auth && request.auth.uid;
+  const callerUid = typeof rawCallerUid === 'string' ? rawCallerUid.trim() : '';
+  if (!callerUid) {
+    throw new HttpsError('unauthenticated', '로그인이 필요합니다.');
+  }
+  const data = (request && request.data) || {};
+  const trackId = validateTrackId(data.trackId);
+  const trackRef = db.collection('tracks').doc(trackId);
+  const token = (request && request.auth && request.auth.token) || {};
+  const callerEmail = typeof token.email === 'string' ? token.email : '';
+
+  const outcome = await db.runTransaction(async (tx) => {
+    const snap = await tx.get(trackRef);
+    const track =
+      snap && snap.exists === true && typeof snap.data === 'function' ? snap.data() || {} : null;
+    if (!track) {
+      throw new HttpsError('not-found', '트랙을 찾을 수 없습니다.');
+    }
+
+    const authorUid = typeof track.authorUid === 'string' ? track.authorUid.trim() : '';
+    let adminCaller = null;
+    if (authorUid !== callerUid) {
+      let caller = null;
+      try {
+        caller = await requireAdminWithProfile(request, { db });
+      } catch (err) {
+        if (err instanceof HttpsError && err.code === 'permission-denied') caller = null;
+        else throw err;
+      }
+      if (!caller) {
+        throw new HttpsError('permission-denied', '본인 또는 관리자만 곡 정보를 수정할 수 있습니다.');
+      }
+      adminCaller = caller;
+    }
+
+    // 화이트리스트 5필드만 수신·검증·정규화한다(그 외 요청 필드는 무시).
+    const title = validateTrackMetaTitle(data.title);
+    const artist = normalizeTrackMetaOptionalText(data.artist, 'artist', TRACK_META_ARTIST_MAX);
+    const verseRef = normalizeTrackMetaOptionalText(data.verseRef, 'verseRef', TRACK_META_VERSE_REF_MAX);
+    const pack = normalizeTrackMetaOptionalText(data.pack, 'pack', TRACK_META_PACK_MAX);
+    const memo = normalizeTrackMetaOptionalText(data.memo, 'memo', TRACK_META_MEMO_MAX);
+
+    // verseKey 재파생 — getCousinPublicTracks 공개 투영과 같은 파생 함수를 그대로 쓴다.
+    const verseKey = bridgeExtractVerseKey({ verseRef, artist, title, memo });
+    const currentRevision =
+      Number.isInteger(track.revision) && track.revision >= 1 ? track.revision : 1;
+    const nextRevision = currentRevision + 1;
+
+    tx.update(trackRef, {
+      title,
+      artist,
+      verseRef,
+      verseKey,
+      pack,
+      memo,
+      revision: nextRevision,
+      updatedAt: FieldValue.serverTimestamp(),
+    });
+
+    return {
+      adminCaller,
+      authorUid,
+      nextRevision,
+      title,
+      artist,
+      verseRef,
+      verseKey,
+      pack,
+      memo,
+    };
+  });
+
+  if (outcome.adminCaller) {
+    log.info(
+      `[ADMIN AUDIT] admin ${outcome.adminCaller.email || callerEmail} (${outcome.adminCaller.uid || callerUid}) updated track ${trackId} meta (author ${outcome.authorUid}) — revision ${outcome.nextRevision}`,
+    );
+  }
+
+  return {
+    success: true,
+    trackId,
+    revision: outcome.nextRevision,
+    verseRef: outcome.verseRef,
+    verseKey: outcome.verseKey || '',
+    pack: outcome.pack,
+    title: outcome.title,
+    artist: outcome.artist,
+    memo: outcome.memo,
+  };
+}
+
+const updateTrackMeta = onCall({ region: REGION, cors: CORS_ORIGINS }, handleUpdateTrackMeta);
+
 /** 정리 실패 에러를 로그 친화적인 문자열로 요약한다(onTrackDeleted 부분 실패 메시지용). */
 function describeTrackDeleteError(err) {
   if (err && typeof err.message === 'string' && err.message) return err.message;
@@ -1238,7 +1392,7 @@ function bridgeExtractVerseKey(data) {
 }
 
 /**
- * 공개 트랙 문서 → 사촌 앱 공개 투영(엄격한 화이트리스트).
+ * 공개 트랙 문서 → 사촌 앱 공개 투영(엄격한 화이트리스트 · 14필드 · revision 포함).
  * 비공개(visibility !== 'public') 문서는 null.
  * 소유자 내부 필드(authorUid · uid · email · storagePaths · audioUrl/jacketUrl/lrcUrl · lrc · memo 원문)는 절대 포함하지 않는다.
  */
@@ -1262,6 +1416,8 @@ function projectPublicTrack(docId, data) {
       : null;
   const createdAt = bridgeIsoTimestamp(data.createdAt);
   const updatedAt = bridgeIsoTimestamp(data.updatedAt) || createdAt;
+  // 곡별 revision — updateTrackMeta 가 원자 증가 · 미수정 기존 곡(필드 없음/잘못된 값)은 1 로 투영한다.
+  const revision = Number.isInteger(data.revision) && data.revision >= 1 ? data.revision : 1;
   return {
     id,
     title: bridgeSafeString(data.title, COUSIN_TITLE_MAX),
@@ -1276,6 +1432,7 @@ function projectPublicTrack(docId, data) {
     hasLyrics,
     createdAt,
     updatedAt,
+    revision,
   };
 }
 
@@ -1525,7 +1682,7 @@ async function readCousinPublicTracksVersion(db, tracks) {
 /**
  * getCousinPublicTracks 핸들러 — GET(또는 POST).
  * x-bridge-key 검증 → Firestore tracks 에서 visibility == 'public' 최신순 최대 500건 조회
- * → 서버 2차 필터(data.visibility === 'public') → 공개 투영(13필드 · verseKey 포함)
+ * → 서버 2차 필터(data.visibility === 'public') → 공개 투영(14필드 · verseKey · revision 포함)
  * → 선택형 q(?q=... 또는 POST { q }) 정규화 like '%q%' 필터
  * → meta/publicTracks.version 과 함께 { version, tracks } 반환.
  */
@@ -2284,6 +2441,7 @@ exports.onEssayDeleted = onEssayDeleted;
 exports.createTrackUploadUrl = createTrackUploadUrl;
 exports.deleteTrackMedia = deleteTrackMedia;
 exports.updateTrackVisibility = updateTrackVisibility;
+exports.updateTrackMeta = updateTrackMeta;
 exports.onTrackDeleted = onTrackDeleted;
 exports.onTrackWritten = onTrackWritten;
 exports.getCousinPublicTracks = getCousinPublicTracks;
@@ -2326,6 +2484,15 @@ Object.defineProperty(exports, '__test', {
     handleCreateTrackUploadUrl,
     handleDeleteTrackMedia,
     handleUpdateTrackVisibility,
+    validateTrackMetaTitle,
+    normalizeTrackMetaOptionalText,
+    handleUpdateTrackMeta,
+    updateTrackMeta,
+    TRACK_META_TITLE_MAX,
+    TRACK_META_ARTIST_MAX,
+    TRACK_META_VERSE_REF_MAX,
+    TRACK_META_PACK_MAX,
+    TRACK_META_MEMO_MAX,
     handleTrackDeleted,
     TRACK_MEDIA_ROOT,
     TRACK_MEDIA_MAX_BYTES,
