@@ -27,7 +27,7 @@
  * 내보낸 Firestore 트리거:
  *   - onEssayDeleted    : essays/{essayId} 문서 삭제 시 Storage essays/{authorUid}/{essayId}/ 접두사 고아 사진 자동 정리
  *   - onTrackDeleted    : tracks/{trackId} 문서 삭제 시 Storage music/{authorUid}/{trackId}/ 접두사 고아 파일 + tracks/{trackId}/comments 서브컬렉션 자동 정리
- *   - onTrackWritten    : tracks/{trackId} 문서 생성·수정·삭제 시 meta/publicTracks.version 자동 증가(브리지 공급원 버전)
+ *   - onTrackWritten    : tracks/{trackId} 문서 생성·수정·삭제 시 meta/publicTracks.version 자동 증가 + count(공개 곡 수) 정확 동기화(브리지 공급원 버전)
  *
  * 배포(로컬 맥에서 Firebase CLI 로그인 후):
  *   firebase deploy --only functions --project joshua-24f46
@@ -1010,18 +1010,47 @@ const onTrackDeleted = onDocumentDeleted(
 );
 
 /**
- * tracks/{trackId} 문서 생성·수정·삭제 트리거 — 사촌 앱 브리지 공급원 버전 증가(onTrackWritten, 2026-12-29).
+ * 공개 트랙 수 집계 — meta/publicTracks.count 정확 동기화용(onTrackWritten 전용, 2026-12-29).
+ *  · 1순위: Firestore 집계 쿼리 where('visibility','==','public').count().get() → data().count (읽기 과금 최소).
+ *  · 실패(집계 미지원·인덱스 오류 등) 시: 같은 조건 .get() 스냅샷 .size 폴백.
+ *  · 둘 다 실패하면 throw → handleTrackWritten 이 version·count 를 쓰지 않고 재시도(retry: true).
+ */
+async function countPublicTracks(db) {
+  const query = db.collection('tracks').where('visibility', '==', 'public');
+  try {
+    const agg = await query.count().get();
+    const payload = agg && typeof agg.data === 'function' ? agg.data() : null;
+    const value = payload ? payload.count : null;
+    if (typeof value === 'number' && Number.isFinite(value) && value >= 0) return value;
+    throw new Error('invalid aggregate count result');
+  } catch (aggErr) {
+    console.error(
+      'countPublicTracks aggregate failed, falling back to get():',
+      aggErr && aggErr.message ? aggErr.message : aggErr,
+    );
+    const snap = await query.get();
+    if (snap && typeof snap.size === 'number') return snap.size;
+    return snap && Array.isArray(snap.docs) ? snap.docs.length : 0;
+  }
+}
+
+/**
+ * tracks/{trackId} 문서 생성·수정·삭제 트리거 — 사촌 앱 브리지 공급원 버전 증가 + 공개 곡 수 동기화(onTrackWritten, 2026-12-29).
  * 클라이언트의 쓰기 경로·권한과 무관하게 Admin SDK 로 meta/publicTracks.version 을 FieldValue.increment(1) 로 올리고
- * updatedAt 을 FieldValue.serverTimestamp() 로 갱신한다(문서가 없으면 merge 생성 → version 1).
+ * updatedAt 을 FieldValue.serverTimestamp() 로 갱신하며, 현재 공개 트랙 수(where visibility == 'public')를
+ * count 필드에 정확히 다시 써 넣는다(문서가 없으면 merge 생성 → version 1).
  * 공개↔비공개 전환·생성·수정·삭제 어느 쓰기든 version 이 오르므로(과다 증가는 무해 · 누락 0) 브리지 응답의 version 이 바뀐다.
  * getCousinPublicTracks 가 이 version 을 함께 내려 사촌 앱이 캐시(tracks_meta)를 무효화하는 판단에 쓴다.
  */
 async function handleTrackWritten() {
   try {
-    await getFirestore()
+    const db = getFirestore();
+    // tracks 컬렉션 변경 시에만 도는 트리거이므로 집계 쿼리 1회로 공개 곡 수를 정확히 맞춘다.
+    const count = await countPublicTracks(db);
+    await db
       .doc(COUSIN_PUBLIC_TRACKS_META_PATH)
       .set(
-        { version: FieldValue.increment(1), updatedAt: FieldValue.serverTimestamp() },
+        { version: FieldValue.increment(1), updatedAt: FieldValue.serverTimestamp(), count },
         { merge: true },
       );
     return { ok: true };
@@ -2305,6 +2334,7 @@ Object.defineProperty(exports, '__test', {
     onTrackDeleted,
     onTrackWritten,
     handleTrackWritten,
+    countPublicTracks,
     // 사촌 앱 브리지
     bridgeSafeString,
     bridgeIsoTimestamp,
