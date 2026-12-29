@@ -18,6 +18,12 @@
  *   - deleteTrackMedia          : 트랙 작성자 본인 확인 후 music/{uid}/{trackId}/ 접두사 파일 삭제
  *   - updateTrackVisibility     : 트랙 작성자 본인 확인 후 music/{uid}/{trackId}/ customMetadata.visibility 동기화
  *
+ * 내보낸 onRequest 함수(사촌 앱 《DailyBibleTouch60》 연동 — 서버-대-서버 전용 · x-bridge-key 헤더 검증):
+ *   - getCousinPublicTracks     : 공개 트랙(visibility == 'public') 최대 50건 최신순 공개 투영 목록
+ *   - getCousinTrackMedia       : 공개 트랙의 오디오/자켓/가사 Storage 객체 공개 URL · contentType · sizeBytes
+ *     ※ 시크릿 이름은 DMP_BRIDGE_KEY(값은 Secret Manager 에만 · 소스·문서·테스트에 남기지 않는다).
+ *     ※ 두 함수 모두 브라우저용이 아니라 서버-대-서버 전용이므로 CORS 헤더를 발행하지 않는다.
+ *
  * 내보낸 Firestore 트리거:
  *   - onEssayDeleted    : essays/{essayId} 문서 삭제 시 Storage essays/{authorUid}/{essayId}/ 접두사 고아 사진 자동 정리
  *   - onTrackDeleted    : tracks/{trackId} 문서 삭제 시 Storage music/{authorUid}/{trackId}/ 접두사 고아 파일 + tracks/{trackId}/comments 서브컬렉션 자동 정리
@@ -30,9 +36,11 @@
  *   const { data } = await fn({ postId, fileName, contentType, dataBase64, visibility });
  */
 
-const { onCall, HttpsError } = require('firebase-functions/v2/https');
+const { onCall, onRequest, HttpsError } = require('firebase-functions/v2/https');
 const { onDocumentDeleted } = require('firebase-functions/v2/firestore');
 const { setGlobalOptions } = require('firebase-functions/v2');
+const { defineSecret } = require('firebase-functions/params');
+const crypto = require('node:crypto');
 const { initializeApp } = require('firebase-admin/app');
 const { getAuth } = require('firebase-admin/auth');
 const { getStorage } = require('firebase-admin/storage');
@@ -78,6 +86,38 @@ const TRACK_EXT_BY_CONTENT_TYPE = Object.freeze({
   'image/png': ['png'],
   'text/plain': ['lrc'],
 });
+
+// 사촌 앱(《DailyBibleTouch60》) 연동 브리지 — 서버-대-서버 전용 공개 트랙 조회 · 미디어 정보
+//  · 인증은 Secret Manager 시크릿 DMP_BRIDGE_KEY(x-bridge-key 헤더) 하나뿐이며 값은 소스에 두지 않는다.
+//  · 함수 옵션 secrets: [DMP_BRIDGE_KEY] 로 런타임 환경변수에 주입된다.
+const DMP_BRIDGE_KEY = defineSecret('DMP_BRIDGE_KEY');
+const COUSIN_PUBLIC_TRACKS_LIMIT = 50;
+const COUSIN_TRACK_ID_RE = /^[A-Za-z0-9_-]{4,64}$/;
+const COUSIN_MEDIA_KINDS = Object.freeze(['audio', 'jacket', 'lyrics']);
+const COUSIN_MEDIA_KIND_TO_PATH_KEY = Object.freeze({ audio: 'media', jacket: 'jacket', lyrics: 'lrc' });
+// Storage 객체 경로는 music/{authorUid}/{trackId}/{fileName} 형식만 허용한다(경로 주입 차단).
+const COUSIN_TRACK_MEDIA_PATH_RE = /^music\/([A-Za-z0-9_-]{1,128})\/([A-Za-z0-9_-]{4,80})\/([A-Za-z0-9._-]{1,120})$/;
+const COUSIN_MEDIA_MIME_BY_EXT = Object.freeze({
+  mp3: 'audio/mpeg',
+  m4a: 'audio/mp4',
+  mp4: 'video/mp4',
+  webm: 'video/webm',
+  webp: 'image/webp',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  png: 'image/png',
+  lrc: 'text/plain',
+});
+const COUSIN_JSON_CACHE_CONTROL = 'private, max-age=300';
+const COUSIN_TITLE_MAX = 120;
+const COUSIN_ARTIST_MAX = 80;
+const COUSIN_VERSE_REF_MAX = 60;
+const COUSIN_PACK_MAX = 40;
+// 공개 투영에서 구절 표기·곡 팩 표기를 뽑는 패턴(명시 필드가 없을 때만 사용)
+//  · 구절 예: "1 Corinthians 2:12" · "1Cor2:12" · "John 1:12" · "고전 2:12"
+const COUSIN_VERSE_REF_RE = /((?:[1-3]\s*)?[A-Z][A-Za-z]{1,14}\.?\s*\d{1,3}:\d{1,3}|[가-힣]{1,4}\s*\d{1,3}:\d{1,3})/;
+//  · 곡 팩 예: "tms60-26" · "tms-60 #25" → "tms60-25"
+const COUSIN_PACK_RE = /\btms[-_ ]?(\d{1,4})[-_ ]#?(\d{1,4})\b/i;
 
 // GitHub Pages 라이브 + 로컬 개발 origin 만 허용한다.
 const CORS_ORIGINS = [
@@ -823,6 +863,376 @@ const onTrackDeleted = onDocumentDeleted(
   handleTrackDeleted,
 );
 
+/* ------------------------------------------------------------------ *
+ * 사촌 앱(《DailyBibleTouch60》) 연동 브리지 — getCousinPublicTracks · getCousinTrackMedia
+ *  · 서버-대-서버 전용: `x-bridge-key` 헤더를 DMP_BRIDGE_KEY 시크릿과 상수시간 비교한다.
+ *  · 불일치 · 누락 · 시크릿 미설정은 모두 같은 401 로 응답하고 상세 원인을 내보내지 않는다.
+ *  · CORS 옵션을 주지 않아(onRequest 기본값) 임의 Origin 을 반사하지 않는다.
+ * ------------------------------------------------------------------ */
+
+/** 공개 투영용 문자열 — 문자열일 때만 trim 후 길이 상한으로 자른다 */
+function bridgeSafeString(value, maxLength) {
+  if (typeof value !== 'string') return '';
+  return value.trim().slice(0, maxLength);
+}
+
+/** Firestore Timestamp · Date · ISO 문자열 · 밀리초 숫자 → ISO 8601 문자열(해석 불가면 null) */
+function bridgeIsoTimestamp(value) {
+  if (value === null || value === undefined) return null;
+  let date = null;
+  if (typeof value === 'string') {
+    const ms = Date.parse(value);
+    if (Number.isFinite(ms)) date = new Date(ms);
+  } else if (value instanceof Date) {
+    date = value;
+  } else if (typeof value === 'object') {
+    if (typeof value.toDate === 'function') {
+      try {
+        const converted = value.toDate();
+        if (converted instanceof Date) date = converted;
+      } catch (err) {
+        date = null;
+      }
+    } else if (typeof value.seconds === 'number' && Number.isFinite(value.seconds)) {
+      const nanos = typeof value.nanoseconds === 'number' && Number.isFinite(value.nanoseconds) ? value.nanoseconds : 0;
+      date = new Date(value.seconds * 1000 + Math.floor(nanos / 1e6));
+    }
+  } else if (typeof value === 'number' && Number.isFinite(value)) {
+    date = new Date(value);
+  }
+  if (!date || Number.isNaN(date.getTime())) return null;
+  return date.toISOString();
+}
+
+/** tracks/{id}.storagePaths[key] 문자열 추출(없으면 '') */
+function bridgeStoragePathOf(data, key) {
+  const paths = data && data.storagePaths;
+  if (!paths || typeof paths !== 'object' || Array.isArray(paths)) return '';
+  const value = paths[key];
+  return typeof value === 'string' ? value.trim() : '';
+}
+
+/** 파일 경로의 소문자 확장자 */
+function bridgeExtOf(filePath) {
+  const base = String(filePath || '').split('/').pop() || '';
+  const dot = base.lastIndexOf('.');
+  return dot >= 0 ? base.slice(dot + 1).toLowerCase() : '';
+}
+
+/** 트랙 미디어 MIME — 저장 경로 확장자 우선, 없으면 mediaType 폴백 */
+function bridgeMimeTypeForTrack(data) {
+  const mediaPath = bridgeStoragePathOf(data, 'media');
+  if (mediaPath) {
+    const mime = COUSIN_MEDIA_MIME_BY_EXT[bridgeExtOf(mediaPath)];
+    if (mime) return mime;
+  }
+  if (data && data.mediaType === 'video') return 'video/mp4';
+  if (data && data.mediaType === 'audio') return 'audio/mpeg';
+  return null;
+}
+
+/** 구절 표기 — 명시 필드(verseRef) 우선, 없으면 artist · title · memo 에서 패턴 추출 */
+function bridgeExtractVerseRef(data) {
+  const explicit = bridgeSafeString(data && data.verseRef, COUSIN_VERSE_REF_MAX);
+  if (explicit) return explicit;
+  const fields = [data && data.artist, data && data.title, data && data.memo];
+  for (const field of fields) {
+    if (typeof field !== 'string' || !field) continue;
+    const match = COUSIN_VERSE_REF_RE.exec(field);
+    if (match && match[1]) return bridgeSafeString(match[1], COUSIN_VERSE_REF_MAX);
+  }
+  return null;
+}
+
+/** 곡 팩 표기 — 명시 필드(pack · packId) 우선, 없으면 artist · memo · title 에서 tms 패턴 추출 */
+function bridgeExtractPack(data) {
+  const explicit = bridgeSafeString(
+    data && (data.pack || data.packId) ? data.pack || data.packId : '',
+    COUSIN_PACK_MAX,
+  );
+  if (explicit) return explicit;
+  const fields = [data && data.artist, data && data.memo, data && data.title];
+  for (const field of fields) {
+    if (typeof field !== 'string' || !field) continue;
+    const match = COUSIN_PACK_RE.exec(field);
+    if (match) return `tms${match[1]}-${match[2]}`;
+  }
+  return null;
+}
+
+/**
+ * 공개 트랙 문서 → 사촌 앱 공개 투영(엄격한 화이트리스트).
+ * 비공개(visibility !== 'public') 문서는 null.
+ * 소유자 내부 필드(authorUid · uid · email · storagePaths · audioUrl/jacketUrl/lrcUrl · lrc · memo 원문)는 절대 포함하지 않는다.
+ */
+function projectPublicTrack(docId, data) {
+  if (!data || typeof data !== 'object' || data.visibility !== 'public') return null;
+  const id = bridgeSafeString(docId, 80);
+  if (!id) return null;
+  const hasMedia =
+    !!bridgeStoragePathOf(data, 'media') ||
+    !!bridgeSafeString(data.audioUrl, 1) ||
+    !!bridgeSafeString(data.videoUrl, 1);
+  const hasJacket = !!bridgeStoragePathOf(data, 'jacket') || !!bridgeSafeString(data.jacketUrl, 1);
+  const hasLyrics =
+    !!bridgeStoragePathOf(data, 'lrc') ||
+    !!bridgeSafeString(data.lrc, 1) ||
+    !!bridgeSafeString(data.lrcUrl, 1);
+  const durationRaw = data.durationSec;
+  const durationSec =
+    typeof durationRaw === 'number' && Number.isFinite(durationRaw) && durationRaw >= 0 && durationRaw <= 86400
+      ? durationRaw
+      : null;
+  const createdAt = bridgeIsoTimestamp(data.createdAt);
+  const updatedAt = bridgeIsoTimestamp(data.updatedAt) || createdAt;
+  return {
+    id,
+    title: bridgeSafeString(data.title, COUSIN_TITLE_MAX),
+    artist: bridgeSafeString(data.artist, COUSIN_ARTIST_MAX),
+    verseRef: bridgeExtractVerseRef(data),
+    pack: bridgeExtractPack(data),
+    durationSec,
+    isDark: data.isDark === true,
+    mimeType: hasMedia ? bridgeMimeTypeForTrack(data) : null,
+    hasJacket,
+    hasLyrics,
+    createdAt,
+    updatedAt,
+  };
+}
+
+/** 런타임 시크릿 DMP_BRIDGE_KEY 값(미설정 · 배포 단계면 '') */
+function getBridgeSecretValue() {
+  try {
+    const value = DMP_BRIDGE_KEY.value();
+    return typeof value === 'string' ? value : '';
+  } catch (err) {
+    return '';
+  }
+}
+
+/** x-bridge-key 헤더 — Express 는 소문자로 정규화하지만 대소문자 변형도 방어적으로 찾는다(배열 · 비문자열은 빈 값). */
+function readBridgeKeyHeader(req) {
+  const headers = (req && req.headers) || {};
+  let raw = headers['x-bridge-key'];
+  if (raw === undefined) {
+    for (const key of Object.keys(headers)) {
+      if (key.toLowerCase() === 'x-bridge-key') {
+        raw = headers[key];
+        break;
+      }
+    }
+  }
+  return typeof raw === 'string' ? raw : '';
+}
+
+/**
+ * 브리지 키 비교 — 길이 사전 체크 + SHA-256 digest 에 대한 crypto.timingSafeEqual.
+ * 빈 값(헤더 누락 · 시크릿 미설정)은 false → 호출부에서 401.
+ */
+function isBridgeKeyValid(provided, expected) {
+  if (typeof provided !== 'string' || typeof expected !== 'string') return false;
+  if (!provided || !expected) return false;
+  const lengthsMatch = provided.length === expected.length;
+  const providedDigest = crypto.createHash('sha256').update(provided, 'utf8').digest();
+  const expectedDigest = crypto.createHash('sha256').update(expected, 'utf8').digest();
+  return crypto.timingSafeEqual(providedDigest, expectedDigest) && lengthsMatch;
+}
+
+/** 요청 인증 — x-bridge-key == DMP_BRIDGE_KEY (불일치 · 누락 · 시크릿 미설정 모두 false) */
+function isAuthorizedBridgeRequest(req) {
+  const expected = getBridgeSecretValue();
+  if (!expected) return false;
+  const provided = readBridgeKeyHeader(req);
+  if (!provided) return false;
+  return isBridgeKeyValid(provided, expected);
+}
+
+/** 브리지 JSON 응답 — Content-Type · Cache-Control(성공 private, max-age=300 · 오류 no-store) */
+function sendBridgeJson(res, statusCode, body, cacheControl) {
+  res.statusCode = statusCode;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', cacheControl || 'no-store');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.end(JSON.stringify(body));
+}
+
+/** 저장 경로 → Firebase Storage 토큰 없는 공개 다운로드 주소(DMP 클라이언트 firebaseStorageUrl 과 동일 형식) */
+function buildPublicStorageUrl(bucketName, objectPath) {
+  return (
+    'https://firebasestorage.googleapis.com/v0/b/' +
+    encodeURIComponent(bucketName) +
+    '/o/' +
+    encodeURIComponent(objectPath) +
+    '?alt=media'
+  );
+}
+
+/** FIREBASE_CONFIG 환경변수에서 버킷 이름 폴백 */
+function readStorageBucketFromEnv() {
+  try {
+    const config = JSON.parse(process.env.FIREBASE_CONFIG || '{}');
+    return typeof config.storageBucket === 'string' ? config.storageBucket : '';
+  } catch (err) {
+    return '';
+  }
+}
+
+/**
+ * 요청한 trackId 의 공개 Storage 객체 경로만 허용한다.
+ * tracks/{trackId}.storagePaths.{media|jacket|lrc} 가 music/{authorUid}/{trackId}/{fileName} 형식이고
+ * 경로의 trackId · authorUid 가 문서와 일치할 때만 그 경로를 돌려준다(아니면 '' → 404).
+ */
+function resolveCousinMediaObjectPath(trackId, kind, data) {
+  const key = COUSIN_MEDIA_KIND_TO_PATH_KEY[kind];
+  if (!key) return '';
+  const raw = bridgeStoragePathOf(data, key);
+  if (!raw || raw.length > 300 || raw.includes('..') || raw.includes('//')) return '';
+  const match = COUSIN_TRACK_MEDIA_PATH_RE.exec(raw);
+  if (!match) return '';
+  const pathAuthorUid = match[1];
+  const pathTrackId = match[2];
+  if (pathTrackId !== trackId) return '';
+  const docAuthorUid = data && typeof data.authorUid === 'string' ? data.authorUid.trim() : '';
+  if (docAuthorUid && pathAuthorUid !== docAuthorUid) return '';
+  return raw;
+}
+
+/**
+ * getCousinPublicTracks 핸들러 — GET(또는 POST).
+ * x-bridge-key 검증 → Firestore tracks 에서 visibility == 'public' 최신순 최대 50건 조회
+ * → 서버 2차 필터(data.visibility === 'public') → 공개 투영 { tracks: [...] } 반환.
+ */
+async function handleGetCousinPublicTracks(req, res) {
+  if (!isAuthorizedBridgeRequest(req)) {
+    sendBridgeJson(res, 401, { ok: false, error: 'unauthorized' });
+    return;
+  }
+  const method = String((req && req.method) || 'GET').toUpperCase();
+  if (method !== 'GET' && method !== 'POST') {
+    res.setHeader('Allow', 'GET, POST');
+    sendBridgeJson(res, 405, { ok: false, error: 'method_not_allowed' });
+    return;
+  }
+  try {
+    const snap = await getFirestore()
+      .collection('tracks')
+      .where('visibility', '==', 'public')
+      .orderBy('createdAt', 'desc')
+      .limit(COUSIN_PUBLIC_TRACKS_LIMIT)
+      .get();
+    const docs = snap && Array.isArray(snap.docs) ? snap.docs : [];
+    const tracks = [];
+    for (const doc of docs) {
+      const data = doc && typeof doc.data === 'function' ? doc.data() : null;
+      // 서버 2차 필터 — 쿼리 결과에 비공개 문서가 섞여도 절대 내보내지 않는다.
+      if (!data || data.visibility !== 'public') continue;
+      const projected = projectPublicTrack(doc.id, data);
+      if (projected) tracks.push(projected);
+    }
+    sendBridgeJson(res, 200, { tracks }, COUSIN_JSON_CACHE_CONTROL);
+  } catch (err) {
+    console.error('getCousinPublicTracks failed:', err && err.message ? err.message : err);
+    sendBridgeJson(res, 500, { ok: false, error: 'internal_error' });
+  }
+}
+
+/**
+ * getCousinTrackMedia 핸들러 — GET ?trackId=...&kind=audio|jacket|lyrics.
+ *  · trackId `^[A-Za-z0-9_-]{4,64}$` · kind 화이트리스트 검증(위반 400)
+ *  · 트랙 문서 없음 · visibility !== 'public' · 저장 경로 없음/위험 · 객체 없음 · 객체 metadata.visibility == 'private' → 모두 같은 404
+ *  · 런타임 SA 에 iam.serviceAccounts.signBlob 이 없어 v4 signed URL 을 만들 수 없다(createTrackUploadUrl 과 같은 제약).
+ *    공개 트랙 객체는 Storage 규칙상 토큰 없는 공개 URL 로 읽히므로(DMP 클라이언트 firebaseStorageUrl 과 동일 패턴)
+ *    공개 URL 을 돌려주고 expiresAt 은 null 로 둔다(URL 자체는 만료되지 않으며 응답 Cache-Control private, max-age=300).
+ */
+async function handleGetCousinTrackMedia(req, res) {
+  if (!isAuthorizedBridgeRequest(req)) {
+    sendBridgeJson(res, 401, { ok: false, error: 'unauthorized' });
+    return;
+  }
+  const method = String((req && req.method) || 'GET').toUpperCase();
+  if (method !== 'GET') {
+    res.setHeader('Allow', 'GET');
+    sendBridgeJson(res, 405, { ok: false, error: 'method_not_allowed' });
+    return;
+  }
+  const query = (req && req.query) || {};
+  const trackId = typeof query.trackId === 'string' ? query.trackId : '';
+  if (!COUSIN_TRACK_ID_RE.test(trackId)) {
+    sendBridgeJson(res, 400, { ok: false, error: 'invalid_track_id' });
+    return;
+  }
+  const kind = typeof query.kind === 'string' ? query.kind : '';
+  if (!COUSIN_MEDIA_KINDS.includes(kind)) {
+    sendBridgeJson(res, 400, { ok: false, error: 'invalid_kind' });
+    return;
+  }
+  try {
+    const track = await getTrackDocIfAny(trackId);
+    if (!track || track.visibility !== 'public') {
+      sendBridgeJson(res, 404, { ok: false, error: 'not_found' });
+      return;
+    }
+    const objectPath = resolveCousinMediaObjectPath(trackId, kind, track);
+    if (!objectPath) {
+      sendBridgeJson(res, 404, { ok: false, error: 'not_found' });
+      return;
+    }
+    const bucket = getStorage().bucket();
+    let metadata;
+    try {
+      [metadata] = await bucket.file(objectPath).getMetadata();
+    } catch (err) {
+      if (isStorageNotFoundError(err)) {
+        sendBridgeJson(res, 404, { ok: false, error: 'not_found' });
+        return;
+      }
+      throw err;
+    }
+    const custom = (metadata && metadata.metadata) || {};
+    if (custom.visibility === 'private') {
+      sendBridgeJson(res, 404, { ok: false, error: 'not_found' });
+      return;
+    }
+    const bucketName =
+      (bucket && typeof bucket.name === 'string' && bucket.name) || readStorageBucketFromEnv() || '';
+    if (!bucketName) {
+      throw new Error('storage bucket name unavailable');
+    }
+    const contentType =
+      (metadata && typeof metadata.contentType === 'string' && metadata.contentType.trim().toLowerCase()) ||
+      COUSIN_MEDIA_MIME_BY_EXT[bridgeExtOf(objectPath)] ||
+      'application/octet-stream';
+    const sizeRaw = Number(metadata && metadata.size);
+    const sizeBytes = Number.isFinite(sizeRaw) && sizeRaw >= 0 ? sizeRaw : null;
+    sendBridgeJson(
+      res,
+      200,
+      {
+        url: buildPublicStorageUrl(bucketName, objectPath),
+        expiresAt: null,
+        contentType,
+        sizeBytes,
+      },
+      COUSIN_JSON_CACHE_CONTROL,
+    );
+  } catch (err) {
+    console.error('getCousinTrackMedia failed:', err && err.message ? err.message : err);
+    sendBridgeJson(res, 500, { ok: false, error: 'internal_error' });
+  }
+}
+
+// 서버-대-서버 전용 — cors 옵션을 주지 않아(onRequest 기본값 false) CORS 헤더를 발행하지 않는다.
+const getCousinPublicTracks = onRequest(
+  { region: REGION, secrets: [DMP_BRIDGE_KEY], memory: '256MiB', timeoutSeconds: 30 },
+  handleGetCousinPublicTracks,
+);
+
+const getCousinTrackMedia = onRequest(
+  { region: REGION, secrets: [DMP_BRIDGE_KEY], memory: '256MiB', timeoutSeconds: 30 },
+  handleGetCousinTrackMedia,
+);
+
 exports.adminHealth = adminHealth;
 exports.syncAdminClaim = syncAdminClaim;
 exports.uploadEssayImage = uploadEssayImage;
@@ -833,6 +1243,8 @@ exports.createTrackUploadUrl = createTrackUploadUrl;
 exports.deleteTrackMedia = deleteTrackMedia;
 exports.updateTrackVisibility = updateTrackVisibility;
 exports.onTrackDeleted = onTrackDeleted;
+exports.getCousinPublicTracks = getCousinPublicTracks;
+exports.getCousinTrackMedia = getCousinTrackMedia;
 
 // 로컬 단위 테스트용(열거되지 않아 Firebase CLI 가 함수로 배포하지 않는다).
 Object.defineProperty(exports, '__test', {
@@ -879,6 +1291,34 @@ Object.defineProperty(exports, '__test', {
     deleteTrackMedia,
     updateTrackVisibility,
     onTrackDeleted,
+    // 사촌 앱 브리지
+    bridgeSafeString,
+    bridgeIsoTimestamp,
+    bridgeStoragePathOf,
+    bridgeExtOf,
+    bridgeMimeTypeForTrack,
+    bridgeExtractVerseRef,
+    bridgeExtractPack,
+    projectPublicTrack,
+    getBridgeSecretValue,
+    readBridgeKeyHeader,
+    isBridgeKeyValid,
+    isAuthorizedBridgeRequest,
+    sendBridgeJson,
+    buildPublicStorageUrl,
+    readStorageBucketFromEnv,
+    resolveCousinMediaObjectPath,
+    handleGetCousinPublicTracks,
+    handleGetCousinTrackMedia,
+    getCousinPublicTracks,
+    getCousinTrackMedia,
+    COUSIN_PUBLIC_TRACKS_LIMIT,
+    COUSIN_TRACK_ID_RE,
+    COUSIN_MEDIA_KINDS,
+    COUSIN_MEDIA_KIND_TO_PATH_KEY,
+    COUSIN_TRACK_MEDIA_PATH_RE,
+    COUSIN_MEDIA_MIME_BY_EXT,
+    COUSIN_JSON_CACHE_CONTROL,
     ADMIN_CLAIMS,
     REGION,
     CORS_ORIGINS,
