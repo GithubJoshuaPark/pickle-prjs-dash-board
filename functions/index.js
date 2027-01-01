@@ -29,6 +29,7 @@
  *   - onEssayDeleted    : essays/{essayId} 문서 삭제 시 Storage essays/{authorUid}/{essayId}/ 접두사 고아 사진 자동 정리
  *   - onTrackDeleted    : tracks/{trackId} 문서 삭제 시 Storage music/{authorUid}/{trackId}/ 접두사 고아 파일 + tracks/{trackId}/comments 서브컬렉션 자동 정리
  *   - onTrackWritten    : tracks/{trackId} 문서 생성·수정·삭제 시 meta/publicTracks.version 자동 증가 + count(공개 곡 수) 정확 동기화(브리지 공급원 버전)
+ *                         + 🌐 공개 곡 신규 등록 · 비공개→공개 전환 시에만 텔레그램 알림(갱신 성공 뒤 실행 · 실패는 warn 만 · throw 없음 · 2027-01-01)
  *
  * 배포(로컬 맥에서 Firebase CLI 로그인 후):
  *   firebase deploy --only functions --project joshua-24f46
@@ -99,6 +100,16 @@ const TRACK_EXT_BY_CONTENT_TYPE = Object.freeze({
 //  · 인증은 Secret Manager 시크릿 DMP_BRIDGE_KEY(x-bridge-key 헤더) 하나뿐이며 값은 소스에 두지 않는다.
 //  · 함수 옵션 secrets: [DMP_BRIDGE_KEY] 로 런타임 환경변수에 주입된다.
 const DMP_BRIDGE_KEY = defineSecret('DMP_BRIDGE_KEY');
+
+// 텔레그램 알림 — onTrackWritten 이 🌐 공개 곡(신규 등록 · 비공개→공개 전환)을 감지했을 때 관리자 채팅으로 발송한다(2027-01-01).
+//  · 시크릿 TELEGRAM_BOT_TOKEN · TELEGRAM_ADMIN_CHAT_ID 값은 Secret Manager 에만 두고 소스·문서·테스트·로그에 남기지 않는다.
+//  · 함수 옵션 secrets: [TELEGRAM_BOT_TOKEN, TELEGRAM_ADMIN_CHAT_ID] 로 런타임 환경변수에 주입된다.
+//  · 알림은 부가 기능이므로 어떤 실패도 throw 하지 않는다(retry: true 재시도 폭주 방지).
+const TELEGRAM_BOT_TOKEN = defineSecret('TELEGRAM_BOT_TOKEN');
+const TELEGRAM_ADMIN_CHAT_ID = defineSecret('TELEGRAM_ADMIN_CHAT_ID');
+const TELEGRAM_API_BASE = 'https://api.telegram.org';
+const TELEGRAM_NOTIFY_TIMEOUT_MS = 5000;
+const DAILY_MUSIC_PLAYER_URL = 'https://githubjoshuapark.github.io/DailyMusicPlayer/';
 // 371구절 기준 1년 365곡+ 에서도 예전 구절 곡이 밀려나지 않도록 50 → 500 (2026-12-29).
 const COUSIN_PUBLIC_TRACKS_LIMIT = 500;
 // 선택형 검색어 ?q=... · POST { q } — trim 후 최대 120자.
@@ -1188,6 +1199,160 @@ async function countPublicTracks(db) {
   }
 }
 
+/** Firestore 문서 스냅샷 → 데이터 객체(없음 · 삭제 · 조회 실패 시 null) */
+function readEventDocData(snapshot) {
+  if (!snapshot || typeof snapshot !== 'object') return null;
+  if (snapshot.exists === false) return null;
+  if (typeof snapshot.data !== 'function') return null;
+  try {
+    const data = snapshot.data();
+    return data && typeof data === 'object' ? data : null;
+  } catch (err) {
+    return null;
+  }
+}
+
+/**
+ * 공개 곡 발행 알림 종류 판정 — 순수 함수.
+ *  · 'created'   : 문서가 새로 생기면서 처음부터 visibility === 'public'
+ *  · 'published' : 기존 비공개 문서가 visibility === 'public' 으로 전환
+ *  · null        : 알림 대상 아님(이미 public 인 곡의 메타·제목·revision 수정 · public → private · 삭제 · private 신규)
+ */
+function resolveTrackPublishKind(beforeData, afterData) {
+  if (!afterData || typeof afterData !== 'object') return null;
+  if (afterData.visibility !== 'public') return null;
+  if (!beforeData || typeof beforeData !== 'object') return 'created';
+  if (beforeData.visibility !== 'public') return 'published';
+  return null;
+}
+
+/** 공개 곡 발행 알림 발송 대상 여부(위 종류 판정의 boolean 래퍼) */
+function shouldNotifyTrackPublished(beforeData, afterData) {
+  return resolveTrackPublishKind(beforeData, afterData) !== null;
+}
+
+/** 텔레그램 HTML parse_mode 용 이스케이프 — & 를 먼저 바꾼다 */
+function escapeTelegramHtml(value) {
+  const text = value === undefined || value === null ? '' : String(value);
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/** defineSecret 값 조회 — 배포 분석 단계 · 미설정이면 '' (값은 절대 로그에 남기지 않는다) */
+function readTrackNotifySecretValue(secret) {
+  try {
+    const value = secret && typeof secret.value === 'function' ? secret.value() : '';
+    return typeof value === 'string' ? value.trim() : '';
+  } catch (err) {
+    return '';
+  }
+}
+
+/**
+ * 공개 곡 발행 텔레그램 메시지(HTML) 조립 — 동적 문자열은 전부 escapeTelegramHtml 을 거친다.
+ *  · 제목: 신규 생성 '🎵 새 공개 곡 등록' · 비공개→공개 '🌐 공개 전환'
+ *  · 곡 제목 · 아티스트 · 성구(verseRef) · 팩(pack) · 공개 곡 수(count) · 브리지 버전(version, 있을 때만) · DailyMusicPlayer 링크
+ */
+function formatTrackPublishedMessage(input = {}) {
+  const kind = input.kind === 'published' ? 'published' : 'created';
+  const title = bridgeSafeString(input.title, TRACK_META_TITLE_MAX);
+  const artist = bridgeSafeString(input.artist, TRACK_META_ARTIST_MAX);
+  const verseRef = bridgeSafeString(input.verseRef, TRACK_META_VERSE_REF_MAX);
+  const pack = bridgeSafeString(input.pack, TRACK_META_PACK_MAX);
+  const trackId = bridgeSafeString(input.trackId, 80);
+  const count =
+    typeof input.count === 'number' && Number.isFinite(input.count) && input.count >= 0
+      ? Math.floor(input.count)
+      : null;
+  const version = bridgeNormalizeTracksVersion(input.version);
+
+  const heading = kind === 'published' ? '🌐 <b>공개 전환</b>' : '🎵 <b>새 공개 곡 등록</b>';
+  const lines = [
+    `${heading} — <b>DailyMusicPlayer</b>`,
+    '━━━━━━━━━━━━━━━━━━',
+    `• <b>제목</b>: ${title ? escapeTelegramHtml(title) : '(제목 없음)'}`,
+  ];
+  if (trackId) lines.push(`• <b>곡 ID</b>: <code>${escapeTelegramHtml(trackId)}</code>`);
+  if (artist) lines.push(`• <b>아티스트</b>: ${escapeTelegramHtml(artist)}`);
+  if (verseRef) lines.push(`• <b>성구</b>: ${escapeTelegramHtml(verseRef)}`);
+  if (pack) lines.push(`• <b>팩</b>: ${escapeTelegramHtml(pack)}`);
+  if (count !== null) lines.push(`• <b>공개 곡 수</b>: ${count}곡`);
+  if (version !== null) lines.push(`• <b>브리지 버전</b>: ${escapeTelegramHtml(version)}`);
+  lines.push('━━━━━━━━━━━━━━━━━━');
+  lines.push(`🎧 <a href="${DAILY_MUSIC_PLAYER_URL}">DailyMusicPlayer 열기</a>`);
+  return lines.join('\n');
+}
+
+/**
+ * 텔레그램 sendMessage 발송 — 절대 throw 하지 않는다(5초 AbortController 타임아웃).
+ * 반환: { sent: true } | { sent: false, reason: 'missing_config' | 'invalid_payload' | 'http_error' | 'timeout' | 'network_error' }
+ *  · 토큰 · chat_id · URL 은 로그에 남기지 않는다.
+ */
+async function sendTelegramMessage(params = {}) {
+  const token = typeof params.token === 'string' ? params.token.trim() : '';
+  const chatId = typeof params.chatId === 'string' ? params.chatId.trim() : '';
+  const text = typeof params.text === 'string' ? params.text : '';
+  const logger = params.logger || console;
+  const warn = logger && typeof logger.warn === 'function' ? logger.warn.bind(logger) : () => {};
+  if (!token || !chatId) {
+    warn('telegram notify skipped: TELEGRAM_BOT_TOKEN 또는 TELEGRAM_ADMIN_CHAT_ID 가 비어 있습니다.');
+    return { sent: false, reason: 'missing_config' };
+  }
+  const fetchImpl = typeof params.fetch === 'function' ? params.fetch : typeof fetch === 'function' ? fetch : null;
+  if (!text || !fetchImpl) {
+    warn('telegram notify skipped: 메시지 또는 fetch 가 없습니다.');
+    return { sent: false, reason: 'invalid_payload' };
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TELEGRAM_NOTIFY_TIMEOUT_MS);
+  try {
+    const response = await fetchImpl(`${TELEGRAM_API_BASE}/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text,
+        parse_mode: 'HTML',
+        disable_web_page_preview: true,
+      }),
+      signal: controller.signal,
+    });
+    const ok =
+      Boolean(response) &&
+      (response.ok === true || (typeof response.status === 'number' && response.status >= 200 && response.status < 300));
+    if (!ok) {
+      warn(`telegram notify failed: HTTP ${response && typeof response.status === 'number' ? response.status : 'unknown'}`);
+      return { sent: false, reason: 'http_error' };
+    }
+    return { sent: true };
+  } catch (err) {
+    const aborted = Boolean(err && (err.name === 'AbortError' || err.code === 'ABORT_ERR'));
+    const label = err && (err.name || err.code) ? `${err.name || ''}${err.code ? `/${err.code}` : ''}` : 'Error';
+    warn(`telegram notify failed: ${aborted ? 'timeout' : 'network_error'} (${label})`);
+    return { sent: false, reason: aborted ? 'timeout' : 'network_error' };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** meta/publicTracks 갱신 뒤 실제 version 읽기 — 실패하면 null(메시지에서 생략) */
+async function readPublicTracksVersionAfterWrite(db, logger) {
+  try {
+    const snap = await db.doc(COUSIN_PUBLIC_TRACKS_META_PATH).get();
+    const data = snap && snap.exists === true && typeof snap.data === 'function' ? snap.data() : null;
+    return bridgeNormalizeTracksVersion(data && data.version);
+  } catch (err) {
+    if (logger && typeof logger.warn === 'function') {
+      logger.warn('onTrackWritten version read failed:', err && err.message ? err.message : err);
+    }
+    return null;
+  }
+}
+
 /**
  * tracks/{trackId} 문서 생성·수정·삭제 트리거 — 사촌 앱 브리지 공급원 버전 증가 + 공개 곡 수 동기화(onTrackWritten, 2026-12-29).
  * 클라이언트의 쓰기 경로·권한과 무관하게 Admin SDK 로 meta/publicTracks.version 을 FieldValue.increment(1) 로 올리고
@@ -1195,29 +1360,86 @@ async function countPublicTracks(db) {
  * count 필드에 정확히 다시 써 넣는다(문서가 없으면 merge 생성 → version 1).
  * 공개↔비공개 전환·생성·수정·삭제 어느 쓰기든 version 이 오르므로(과다 증가는 무해 · 누락 0) 브리지 응답의 version 이 바뀐다.
  * getCousinPublicTracks 가 이 version 을 함께 내려 사촌 앱이 캐시(tracks_meta)를 무효화하는 판단에 쓴다.
+ * 2027-01-01: meta/publicTracks 갱신이 성공한 뒤에만, 🌐 공개 곡 신규 등록 · 비공개→공개 전환 시 텔레그램 알림을 보낸다.
+ *   알림은 try/catch 로 격리해 어떤 실패도 throw 하지 않는다(retry: true 재시도 폭주 방지 · 결과 { ok: true, notified: false }).
+ * @param {object} event onDocumentWritten 이벤트({ data: { before, after }, params: { trackId } })
+ * @param {object} deps  테스트 주입용 — db · fetch · telegramToken · telegramChatId · logger(모두 선택)
  */
-async function handleTrackWritten() {
+async function handleTrackWritten(event, deps = {}) {
+  const db = deps.db || getFirestore();
+  const logger = deps.logger || console;
+  const beforeData = readEventDocData(event && event.data ? event.data.before : null);
+  const afterData = readEventDocData(event && event.data ? event.data.after : null);
+  let count = null;
   try {
-    const db = getFirestore();
     // tracks 컬렉션 변경 시에만 도는 트리거이므로 집계 쿼리 1회로 공개 곡 수를 정확히 맞춘다.
-    const count = await countPublicTracks(db);
+    count = await countPublicTracks(db);
     await db
       .doc(COUSIN_PUBLIC_TRACKS_META_PATH)
       .set(
         { version: FieldValue.increment(1), updatedAt: FieldValue.serverTimestamp(), count },
         { merge: true },
       );
-    return { ok: true };
   } catch (err) {
     console.error('onTrackWritten failed:', err && err.message ? err.message : err);
     throw err;
   }
+
+  // ↓ 부가 알림 — meta/publicTracks 갱신 성공 뒤에만 실행하고, 어떤 실패도 throw 하지 않는다.
+  const kind = resolveTrackPublishKind(beforeData, afterData);
+  if (!kind) return { ok: true, notified: false, reason: 'not_published' };
+  try {
+    const version = await readPublicTracksVersionAfterWrite(db, logger);
+    const trackId =
+      event && event.params && typeof event.params.trackId === 'string'
+        ? event.params.trackId
+        : afterData && typeof afterData.trackId === 'string'
+          ? afterData.trackId
+          : '';
+    const text = formatTrackPublishedMessage({
+      kind,
+      trackId,
+      title: afterData.title,
+      artist: afterData.artist,
+      verseRef: afterData.verseRef,
+      pack: afterData.pack,
+      count,
+      version,
+    });
+    const telegramToken =
+      typeof deps.telegramToken === 'string' ? deps.telegramToken : readTrackNotifySecretValue(TELEGRAM_BOT_TOKEN);
+    const telegramChatId =
+      typeof deps.telegramChatId === 'string' ? deps.telegramChatId : readTrackNotifySecretValue(TELEGRAM_ADMIN_CHAT_ID);
+    const result = await sendTelegramMessage({
+      token: telegramToken,
+      chatId: telegramChatId,
+      text,
+      fetch: deps.fetch,
+      logger,
+    });
+    if (!result.sent) {
+      return { ok: true, notified: false, reason: result.reason || 'send_failed' };
+    }
+    return { ok: true, notified: true, kind, version, count };
+  } catch (err) {
+    if (logger && typeof logger.warn === 'function') {
+      logger.warn('onTrackWritten telegram notify failed:', err && err.message ? err.message : err);
+    }
+    return { ok: true, notified: false, reason: 'notify_error' };
+  }
 }
 
 // retry: true — 일시적 실패로 버전 증가가 누락되지 않도록 재시도한다(증가가 중복돼도 단조 증가일 뿐 무해).
+//  · 화살표 래퍼로 감싸 프레임워크가 두 번째 인자를 넘겨도 deps 로 오인하지 않게 한다.
+//  · 텔레그램 알림은 handleTrackWritten 안에서 try/catch 로 격리(실패해도 throw 없음).
 const onTrackWritten = onDocumentWritten(
-  { document: 'tracks/{trackId}', region: REGION, retry: true },
-  handleTrackWritten,
+  {
+    document: 'tracks/{trackId}',
+    region: REGION,
+    retry: true,
+    secrets: [TELEGRAM_BOT_TOKEN, TELEGRAM_ADMIN_CHAT_ID],
+  },
+  (event) => handleTrackWritten(event),
 );
 
 /* ------------------------------------------------------------------ *
@@ -2507,6 +2729,15 @@ Object.defineProperty(exports, '__test', {
     onTrackWritten,
     handleTrackWritten,
     countPublicTracks,
+    // 공개 곡 발행 텔레그램 알림 (2027-01-01)
+    resolveTrackPublishKind,
+    shouldNotifyTrackPublished,
+    escapeTelegramHtml,
+    formatTrackPublishedMessage,
+    sendTelegramMessage,
+    readPublicTracksVersionAfterWrite,
+    TELEGRAM_NOTIFY_TIMEOUT_MS,
+    DAILY_MUSIC_PLAYER_URL,
     // 사촌 앱 브리지
     bridgeSafeString,
     bridgeIsoTimestamp,
