@@ -47,7 +47,7 @@ const crypto = require('node:crypto');
 const { initializeApp } = require('firebase-admin/app');
 const { getAuth } = require('firebase-admin/auth');
 const { getStorage } = require('firebase-admin/storage');
-const { getFirestore, FieldValue } = require('firebase-admin/firestore');
+const { getFirestore, FieldValue, Timestamp } = require('firebase-admin/firestore');
 
 initializeApp();
 
@@ -76,12 +76,17 @@ const TRACK_MEDIA_MAX_BYTES = 5 * 1024 * 1024; // MP3/MP4 — 5MB
 const TRACK_IMAGE_MAX_BYTES = 2 * 1024 * 1024; // 자켓 — 2MB
 const TRACK_TEXT_MAX_BYTES = 64 * 1024; // .lrc 가사 — 64KB
 const TRACK_VISIBILITY_VALUES = Object.freeze(['public', 'private']);
-// 《DailyMusicPlayer》 곡 메타데이터 수정(updateTrackMeta) 화이트리스트 5필드 한도 — 2026-12-30
+// 《DailyMusicPlayer》 곡 메타데이터 수정(updateTrackMeta) 화이트리스트 6필드 한도 — 2026-12-30
 const TRACK_META_TITLE_MAX = 120;
 const TRACK_META_ARTIST_MAX = 80;
 const TRACK_META_VERSE_REF_MAX = 120;
 const TRACK_META_PACK_MAX = 60;
 const TRACK_META_MEMO_MAX = 2000;
+// updateTrackMeta 선택 필드 verseKey — 표준 키(1cor-2-12 · 1cor-2-12_13 · james-1-2_4) 형식만 허용한다(길이는 COUSIN_VERSE_KEY_MAX).
+const TRACK_META_VERSE_KEY_RE = /^[A-Za-z0-9]+(?:-[A-Za-z0-9_]+){1,3}$/;
+// 업로드 객체 Cache-Control — 바이트 불변(오디오·영상)은 1년 immutable, 내용 교체 가능(자켓·.lrc)은 no-cache 로 덮어쓰기 즉시 반영한다(2027-01-01 P0-②).
+const TRACK_IMMUTABLE_CACHE_CONTROL = 'public, max-age=31536000';
+const TRACK_REPLACEABLE_CACHE_CONTROL = 'public, no-cache';
 // contentType → 허용 확장자(소문자) — 오디오 · 비디오 · 자켓 이미지 · .lrc(text/plain)
 const TRACK_EXT_BY_CONTENT_TYPE = Object.freeze({
   'audio/mpeg': ['mp3'],
@@ -208,7 +213,7 @@ const COUSIN_BOOK_ALIASES = Object.freeze({
   titus: ['titus', 'tit', 'ti', '디도서', '딛'],
   phlm: ['philemon', 'phlm', 'phm', 'philem', '빌레몬서', '몬'],
   heb: ['hebrews', 'heb', 'he', '히브리서', '히'],
-  jas: ['james', 'jas', 'jam', 'jm', '야고보서', '약'],
+  james: ['james', 'jas', 'jam', 'jm', '야고보서', '약'],
   '1pet': ['1peter', '1pet', '1pe', '1pt', '베드로전서', '벧전'],
   '2pet': ['2peter', '2pet', '2pe', '2pt', '베드로후서', '벧후'],
   '1john': ['1john', '1jn', '1jhn', '요한일서', '요일', '요한1서', '1요한'],
@@ -226,7 +231,8 @@ const COUSIN_BOOK_ALIAS_TO_KEY = (() => {
   return map;
 })();
 // 긴 제목·아티스트 안에 섞인 구절 표기(예: '조용히 건네받은 것 (1Cor 2:12)')을 찾는 스캔 패턴.
-const COUSIN_VERSE_KEY_SCAN_RE = /(?:[1-3]?[A-Za-z]{2,14})-\d{1,3}-\d{1,3}|(?:[1-3]\s*)?[A-Za-z]{2,15}\.?\s*\d{1,3}\s*[:.\-]\s*\d{1,3}|[가-힣]{1,6}\s*\d{1,3}\s*[:.\-장]\s*\d{1,3}\s*절?/g;
+//  · 복수 절(범위 · 나열)을 단일 절로 붕괴시키지 않는다 — canonical 키의 `_` 와 일반 표기의 범위 구분자(- ~ – — ,)를 함께 읽는다.
+const COUSIN_VERSE_KEY_SCAN_RE = /(?:[1-3]?[A-Za-z]{2,14})-\d{1,3}-\d{1,3}(?:_\d{1,3})*|(?:[1-3]\s*)?[A-Za-z]{2,15}\.?\s*\d{1,3}\s*[:.\-]\s*\d{1,3}(?:[-~–—,]\d{1,3})*|[가-힣]{1,6}\s*\d{1,3}\s*[:.\-장]\s*\d{1,3}(?:[-~–—,]\d{1,3})*\s*절?/g;
 
 // GitHub Pages 라이브 + 로컬 개발 origin 만 허용한다.
 const CORS_ORIGINS = [
@@ -528,6 +534,18 @@ function trackMaxBytesForContentType(contentType) {
   return TRACK_MEDIA_MAX_BYTES;
 }
 
+/**
+ * contentType 별 업로드 객체 Cache-Control.
+ *  · 오디오·영상(audio/* · video/*)은 바이트 불변 → 'public, max-age=31536000' 유지.
+ *  · 자켓 이미지(image/*) · .lrc(text/plain)는 같은 객체를 덮어쓸 수 있으므로 'public, no-cache' — 영구 낡은 캐시를 막는다.
+ */
+function trackUploadCacheControl(contentType) {
+  if (contentType === 'text/plain' || contentType.startsWith('image/')) {
+    return TRACK_REPLACEABLE_CACHE_CONTROL;
+  }
+  return TRACK_IMMUTABLE_CACHE_CONTROL;
+}
+
 /** sizeBytes 검증 — 1 ~ maxBytes 정수 */
 function validateTrackSizeBytes(value, maxBytes) {
   if (typeof value !== 'number' || !Number.isInteger(value) || value < 1 || value > maxBytes) {
@@ -582,6 +600,27 @@ function normalizeTrackMetaOptionalText(value, fieldName, maxLength) {
   const trimmed = value.trim();
   if (trimmed.length > maxLength) {
     throw new HttpsError('invalid-argument', `${fieldName} 은(는) 최대 ${maxLength}자까지 입력할 수 있습니다.`);
+  }
+  return trimmed;
+}
+
+/**
+ * updateTrackMeta 선택 필드 verseKey 검증 — 미지정·빈 값은 '' (기존처럼 재파생/미설정),
+ * 값이 있으면 표준 키 패턴(1cor-2-12 · 1cor-2-12_13 · james-1-2_4)과 최대 길이를 검증한다.
+ * 위반 시 invalid-argument.
+ */
+function normalizeTrackMetaVerseKey(value) {
+  if (value === undefined || value === null) return '';
+  if (typeof value !== 'string') {
+    throw new HttpsError('invalid-argument', 'verseKey 은(는) 문자열이어야 합니다.');
+  }
+  const trimmed = value.trim();
+  if (!trimmed) return '';
+  if (trimmed.length > COUSIN_VERSE_KEY_MAX || !TRACK_META_VERSE_KEY_RE.test(trimmed)) {
+    throw new HttpsError(
+      'invalid-argument',
+      `verseKey 는 1cor-2-12 · 1cor-2-12_13 형식(최대 ${COUSIN_VERSE_KEY_MAX}자)이어야 합니다.`,
+    );
   }
   return trimmed;
 }
@@ -823,7 +862,7 @@ async function handleCreateTrackUploadUrl(request) {
     metadata: {
       contentType,
       contentLength: sizeBytes,
-      cacheControl: 'public, max-age=31536000',
+      cacheControl: trackUploadCacheControl(contentType),
       metadata: { visibility, uid: user.uid, trackId },
     },
   };
@@ -991,15 +1030,15 @@ const updateTrackVisibility = onCall({ region: REGION, cors: CORS_ORIGINS }, han
  *  · trackId 검증 → tracks/{trackId} 문서 조회(없으면 not-found).
  *  · 권한: 작성자(data.authorUid === callerUid) 또는 관리자(requireAdminWithProfile — Custom Claim admin === true ·
  *    email_verified === true · user_profile/{callerUid}.roles 에 'admin' 포함). 그 외 permission-denied.
- *  · 화이트리스트 5필드만 수신·검증·정규화 — title(필수 · trim 1~120) · artist(≤80) · verseRef(≤120) · pack(≤60) · memo(≤2000).
+ *  · 화이트리스트 6필드만 수신·검증·정규화 — title(필수 · trim 1~120) · artist(≤80) · verseRef(≤120) · verseKey(선택 · 표준 키 패턴 ≤40) · pack(≤60) · memo(≤2000).
  *    authorUid · visibility · storagePaths · createdAt 같은 내부 필드는 절대 수신·변경하지 않는다.
- *  · verseKey 재파생 — 공개 투영(getCousinPublicTracks)과 같은 파생 함수(bridgeExtractVerseKey)로 새 필드에서 다시 계산해 저장한다
- *    (verseRef → artist → title → memo 순 · 파생 불가면 null).
- *  · revision 원자 증가 — 트랜잭션에서 current(정수 ≥1 · 없거나 잘못된 값이면 1) + 1 → 최초 수정 시 2 저장.
- *  · updatedAt: FieldValue.serverTimestamp().
+ *  · verseKey — 명시 data.verseKey(패턴 통과 값)가 최우선이고, 없으면 공개 투영(getCousinPublicTracks)과 같은 파생 함수(bridgeExtractVerseKey)로
+ *    새 필드에서 다시 계산해 저장한다(verseRef → artist → title → memo 순 · 파생 불가면 null).
+ *  · revision 원자 증가 — 트랜잭션에서 current(정수 ≥1 · 없으면 1) + 1 → 최초 수정 시 2 저장.
+ *  · updatedAt — 트랜잭션에서 한 번 정한 서버 시각(ms)을 문서에는 Timestamp.fromMillis(nowMs) · 응답에는 같은 ms 숫자로 돌려준다(1ms까지 일치).
  *  · 관리자가 타인 곡을 수정하면 [ADMIN AUDIT] 로그를 남긴다.
  *  · onTrackWritten 트리거가 meta/publicTracks.version +1 · 공개 곡 수 재집계를 자동 수행한다.
- *  · 반환: { success: true, trackId, revision, verseRef, verseKey, pack, title, artist, memo }
+ *  · 반환: { success: true, trackId, revision, updatedAt(ms), verseRef, verseKey, pack, title, artist, memo }
  */
 async function handleUpdateTrackMeta(request, deps = {}) {
   const db = deps.db || getFirestore();
@@ -1044,18 +1083,21 @@ async function handleUpdateTrackMeta(request, deps = {}) {
       adminCaller = caller;
     }
 
-    // 화이트리스트 5필드만 수신·검증·정규화한다(그 외 요청 필드는 무시).
+    // 화이트리스트 6필드만 수신·검증·정규화한다(그 외 요청 필드는 무시).
     const title = validateTrackMetaTitle(data.title);
     const artist = normalizeTrackMetaOptionalText(data.artist, 'artist', TRACK_META_ARTIST_MAX);
     const verseRef = normalizeTrackMetaOptionalText(data.verseRef, 'verseRef', TRACK_META_VERSE_REF_MAX);
+    const explicitVerseKey = normalizeTrackMetaVerseKey(data.verseKey);
     const pack = normalizeTrackMetaOptionalText(data.pack, 'pack', TRACK_META_PACK_MAX);
     const memo = normalizeTrackMetaOptionalText(data.memo, 'memo', TRACK_META_MEMO_MAX);
 
-    // verseKey 재파생 — getCousinPublicTracks 공개 투영과 같은 파생 함수를 그대로 쓴다.
-    const verseKey = bridgeExtractVerseKey({ verseRef, artist, title, memo });
+    // verseKey — 명시 verseKey 가 최우선, 없으면 공개 투영과 같은 파생 함수로 새 필드에서 다시 계산한다.
+    const verseKey = bridgeExtractVerseKey({ verseKey: explicitVerseKey, verseRef, artist, title, memo });
     const currentRevision =
       Number.isInteger(track.revision) && track.revision >= 1 ? track.revision : 1;
     const nextRevision = currentRevision + 1;
+    // 문서 updatedAt 과 응답 updatedAt(ms)을 같은 값으로 고정해 클라이언트가 별도 시각을 만들지 않게 한다.
+    const updatedAtMs = Date.now();
 
     tx.update(trackRef, {
       title,
@@ -1065,13 +1107,14 @@ async function handleUpdateTrackMeta(request, deps = {}) {
       pack,
       memo,
       revision: nextRevision,
-      updatedAt: FieldValue.serverTimestamp(),
+      updatedAt: Timestamp.fromMillis(updatedAtMs),
     });
 
     return {
       adminCaller,
       authorUid,
       nextRevision,
+      updatedAtMs,
       title,
       artist,
       verseRef,
@@ -1091,6 +1134,7 @@ async function handleUpdateTrackMeta(request, deps = {}) {
     success: true,
     trackId,
     revision: outcome.nextRevision,
+    updatedAt: outcome.updatedAtMs,
     verseRef: outcome.verseRef,
     verseKey: outcome.verseKey || '',
     pack: outcome.pack,
@@ -1547,17 +1591,21 @@ function bridgeNormalizeSearchText(value) {
 
 /**
  * 구절 표기 → 표준 verseKey(영문 소문자 책 코드-장-절, 예: 1cor-2-12 · 1john-5-13 · john-1-12 · rev-3-20).
- * ① 이미 표준 키 형태(1cor-2-12)이거나 ② 일반 표기(1 Corinthians 2:12 · 1Cor2:12 · 1 Cor. 2:12 · 고전 2:12 · 고전 2장 12절)일 때
+ * ① 이미 표준 키 형태(1cor-2-12 · 복수 절 1cor-2-12_13)이거나 ② 일반 표기(1 Corinthians 2:12 · 1Cor2:12 · 1 Cor. 2:12 · 고전 2:12 · 고전 2장 12절 · 1 Corinthians 2:12-13)일 때
  * 아는 책 이름 별칭표(COUSIN_BOOK_ALIAS_TO_KEY)와 일치할 때만 키를 돌려준다(아니면 null).
+ * 복수 절은 DBT60 정본 후보 형식(`_` 로 이어 붙임 — 예: 1cor-2-12_13 · james-1-2_4)으로 돌려주어 단일 절로 붕괴하지 않는다.
  */
 function parseCousinVerseKey(input) {
   if (typeof input !== 'string') return null;
   const raw = input.normalize('NFC').trim();
   if (!raw) return null;
-  const canonical = /^([1-3]?[a-z]{2,14})-(\d{1,3})-(\d{1,3})$/.exec(raw.toLowerCase());
+  const canonical = /^([1-3]?[a-z]{2,14})-(\d{1,3})-(\d{1,3}(?:_\d{1,3})*)$/.exec(raw.toLowerCase());
   if (canonical) {
     const bookKey = COUSIN_BOOK_ALIAS_TO_KEY.get(canonical[1]);
-    if (bookKey) return `${bookKey}-${Number(canonical[2])}-${Number(canonical[3])}`;
+    if (bookKey) {
+      const verses = canonical[3].split('_').map((n) => Number(n)).join('_');
+      return `${bookKey}-${Number(canonical[2])}-${verses}`;
+    }
   }
   let text = raw.toLowerCase();
   text = text.replace(/^(first|1st)\s*\.?\s*/i, '1 ');
@@ -1565,11 +1613,12 @@ function parseCousinVerseKey(input) {
   text = text.replace(/^(third|3rd)\s*\.?\s*/i, '3 ');
   text = text.replace(/^(iii|ii|i)(?=[\s.])/i, (match) => String(match.length));
   text = text.replace(/[.．]/g, '').replace(/\s+/g, '');
-  const match = /^((?:[1-3])?[a-z가-힣]+?)(\d{1,3})(?:[:.·\-]|장)(\d{1,3})절?$/.exec(text);
+  const match = /^((?:[1-3])?[a-z가-힣]+?)(\d{1,3})(?:[:.·\-]|장)(\d{1,3}(?:[-~–—,_]\d{1,3})*)절?$/.exec(text);
   if (!match) return null;
   const bookKey = COUSIN_BOOK_ALIAS_TO_KEY.get(match[1]);
   if (!bookKey) return null;
-  return `${bookKey}-${Number(match[2])}-${Number(match[3])}`;
+  const verses = match[3].split(/[-~–—,_]/).map((n) => Number(n)).join('_');
+  return `${bookKey}-${Number(match[2])}-${verses}`;
 }
 
 /** 문자열 전체 또는 안에 섞인 구절 표기에서 첫 표준 verseKey 를 찾는다. */
@@ -1602,7 +1651,7 @@ function bridgeExtractVerseKey(data) {
     const normalized = extractCousinVerseKeyFromText(explicit);
     if (normalized) return normalized;
     const lower = explicit.toLowerCase();
-    if (/^[a-z0-9]+(?:-[a-z0-9]+){1,3}$/.test(lower)) return lower;
+    if (/^[a-z0-9]+(?:-[a-z0-9_]+){1,3}$/.test(lower)) return lower;
   }
   const fields = [data.verseRef, data.artist, data.title, data.memo];
   for (const field of fields) {
@@ -2708,6 +2757,7 @@ Object.defineProperty(exports, '__test', {
     handleUpdateTrackVisibility,
     validateTrackMetaTitle,
     normalizeTrackMetaOptionalText,
+    normalizeTrackMetaVerseKey,
     handleUpdateTrackMeta,
     updateTrackMeta,
     TRACK_META_TITLE_MAX,
@@ -2715,6 +2765,10 @@ Object.defineProperty(exports, '__test', {
     TRACK_META_VERSE_REF_MAX,
     TRACK_META_PACK_MAX,
     TRACK_META_MEMO_MAX,
+    TRACK_META_VERSE_KEY_RE,
+    TRACK_IMMUTABLE_CACHE_CONTROL,
+    TRACK_REPLACEABLE_CACHE_CONTROL,
+    trackUploadCacheControl,
     handleTrackDeleted,
     TRACK_MEDIA_ROOT,
     TRACK_MEDIA_MAX_BYTES,
