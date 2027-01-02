@@ -25,6 +25,12 @@
  *     ※ 시크릿 이름은 DMP_BRIDGE_KEY(값은 Secret Manager 에만 · 소스·문서·테스트에 남기지 않는다).
  *     ※ 두 함수 모두 브라우저용이 아니라 서버-대-서버 전용이므로 CORS 헤더를 발행하지 않는다.
  *
+ * 내보낸 onRequest 함수(《DailyMusicPlayer》 곡별 동적 OG 카드 — 2027-01-02):
+ *   - dmpShareOg                : ?track={trackId}&lang=ko|en|ja → 공개 곡(visibility === 'public')만 music.song OG 메타(제목·아티스트·구절·자켓)
+ *                                 + 사람 브라우저는 앱 해당 곡으로 즉시 이동(meta refresh · location.replace · <a> 폴백) · 비공개/미존재/오류는 앱 기본 OG 폴백(HTTP 200).
+ *                                 정식 URL: https://asia-northeast3-joshua-24f46.cloudfunctions.net/dmpShareOg?track={trackId}
+ *     ※ 동적 문자열은 전부 HTML 이스케이프 · 리다이렉트 URL 은 encodeURIComponent(trackId) 만 사용한다.
+ *
  * 내보낸 Firestore 트리거:
  *   - onEssayDeleted    : essays/{essayId} 문서 삭제 시 Storage essays/{authorUid}/{essayId}/ 접두사 고아 사진 자동 정리
  *   - onTrackDeleted    : tracks/{trackId} 문서 삭제 시 Storage music/{authorUid}/{trackId}/ 접두사 고아 파일 + tracks/{trackId}/comments 서브컬렉션 자동 정리
@@ -2092,6 +2098,244 @@ const getCousinTrackMedia = onRequest(
 );
 
 /* ------------------------------------------------------------------ *
+ * 《DailyMusicPlayer》 곡별 동적 OG 카드 — dmpShareOg (onRequest · 2027-01-02)
+ *  · 공유 링크 ?track={trackId}&lang=ko|en|ja → 크롤러(Kakao/Slack/iMessage/X/Discord/Telegram)에는 곡별 OG 메타(music.song),
+ *    사람 브라우저에는 <meta http-equiv="refresh"> + location.replace + 클릭 가능한 <a> 로 앱의 해당 곡으로 즉시 이동.
+ *  · visibility === 'public' 인 트랙만 곡 메타를 쓰고, 비공개 · 미존재 · 오류 · 잘못된 입력은 앱 기본 OG 로 폴백한다
+ *    (비공개 제목·가사·자켓 절대 노출 금지 · 항상 HTTP 200 — 404 는 크롤러가 OG 카드 자체를 버린다).
+ *  · 모든 동적 문자열은 HTML attribute/text 이스케이프(escapeOgHtml) · 리다이렉트 URL 은 encodeURIComponent(trackId) 로만 구성한다.
+ *  · 공개 곡 응답 Cache-Control public, max-age=300, s-maxage=600 · 폴백/오류는 public, max-age=60.
+ * ------------------------------------------------------------------ */
+
+// 이 공유 엔드포인트의 정식 URL(og:url 정본) — 요청 Host 헤더를 쓰지 않아 Host 주입을 차단한다.
+const DMP_SHARE_OG_ENDPOINT = `https://${REGION}-joshua-24f46.cloudfunctions.net/dmpShareOg`;
+const DMP_SHARE_OG_FALLBACK_IMAGE = 'https://githubjoshuapark.github.io/DailyMusicPlayer/og-image.png';
+const DMP_SHARE_OG_FALLBACK_IMAGE_WIDTH = 1200;
+const DMP_SHARE_OG_FALLBACK_IMAGE_HEIGHT = 630;
+const DMP_SHARE_OG_SITE_NAME = 'Daily Music Player';
+const DMP_SHARE_OG_TRACK_ID_RE = /^[A-Za-z0-9_-]{1,80}$/;
+const DMP_SHARE_OG_LANGS = Object.freeze(['ko', 'en', 'ja']);
+const DMP_SHARE_OG_DEFAULT_LANG = 'ko';
+const DMP_SHARE_OG_LOCALE_BY_LANG = Object.freeze({ ko: 'ko_KR', en: 'en_US', ja: 'ja_JP' });
+const DMP_SHARE_OG_JACKET_URL_MAX = 2048;
+const DMP_SHARE_OG_CACHE_PUBLIC = 'public, max-age=300, s-maxage=600';
+const DMP_SHARE_OG_CACHE_FALLBACK = 'public, max-age=60';
+const DMP_SHARE_OG_TEXT = Object.freeze({
+  ko: Object.freeze({
+    appTitle: 'Daily Music Player — 자켓 · 싱크 가사 뮤직 플레이어',
+    appDescription:
+      '자켓 이미지와 실시간 싱크 가사로 듣는 데일리 뮤직 플레이어. 오늘의 찬양 한 곡을 가사 따라 바로 재생해요.',
+    songDescription: '자켓 이미지와 실시간 싱크 가사로 듣는 오늘의 한 곡',
+    openApp: 'Daily Music Player 에서 듣기',
+  }),
+  en: Object.freeze({
+    appTitle: 'Daily Music Player — Cover art & synced-lyrics music player',
+    appDescription:
+      "A daily music player with cover art and real-time synced lyrics. Play today's song right along with the lyrics.",
+    songDescription: "Today's song with cover art and real-time synced lyrics",
+    openApp: 'Listen on Daily Music Player',
+  }),
+  ja: Object.freeze({
+    appTitle: 'Daily Music Player — ジャケットと同期歌詞のミュージックプレーヤー',
+    appDescription:
+      'ジャケット画像とリアルタイム同期歌詞で聴くデイリー・ミュージックプレーヤー。今日の一曲を歌詞に合わせてすぐ再生。',
+    songDescription: 'ジャケット画像とリアルタイム同期歌詞で聴く今日の一曲',
+    openApp: 'Daily Music Player で聴く',
+  }),
+});
+
+/** HTML attribute/text 이스케이프 — & < > " ' 를 전부 엔티티로 바꿔 XSS 를 차단한다. */
+function escapeOgHtml(value) {
+  if (value === null || value === undefined) return '';
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/** <script> 안의 JS 문자열 리터럴 — JSON.stringify 후 < > & U+2028/2029 를 이스케이프해 </script> 탈출을 막는다. */
+function escapeOgJsString(value) {
+  return JSON.stringify(String(value))
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
+
+/** lang 정규화 — ko | en | ja 만 허용, 그 밖(미지정 · 대문자 · 임의 문자열)은 ko. */
+function normalizeDmpShareOgLang(raw) {
+  if (typeof raw !== 'string') return DMP_SHARE_OG_DEFAULT_LANG;
+  const value = raw.trim().toLowerCase();
+  return DMP_SHARE_OG_LANGS.includes(value) ? value : DMP_SHARE_OG_DEFAULT_LANG;
+}
+
+/** 쿼리 track(우선) 또는 id(폴백) → 형식이 맞는 trackId 만 돌려준다(아니면 '' → 기본 OG 폴백). */
+function resolveDmpShareOgTrackId(query) {
+  if (!query || typeof query !== 'object') return '';
+  const raw = typeof query.track === 'string' ? query.track : typeof query.id === 'string' ? query.id : '';
+  const value = raw.trim();
+  return DMP_SHARE_OG_TRACK_ID_RE.test(value) ? value : '';
+}
+
+/** 자켓 URL — HTTPS(`https://`) 이고 공백·제어문자·따옴표가 없는 URL 만 허용(아니면 '' → 기본 og-image). */
+function sanitizeDmpShareOgJacketUrl(raw) {
+  if (typeof raw !== 'string') return '';
+  const value = raw.trim();
+  if (!value || value.length > DMP_SHARE_OG_JACKET_URL_MAX) return '';
+  if (!value.startsWith('https://')) return '';
+  if (/[\s\u0000-\u001f\u007f"'<>\\]/.test(value)) return '';
+  try {
+    const parsed = new URL(value);
+    if (parsed.protocol !== 'https:') return '';
+    return value;
+  } catch (err) {
+    return '';
+  }
+}
+
+/**
+ * 트랙 문서 → 공개 OG 표시 모델. visibility === 'public' + 비어 있지 않은 title 일 때만 객체를 돌려주고 아니면 null.
+ * 비공개 · 잘못된 문서에서는 제목 · 아티스트 · 구절 · 자켓 어느 것도 꺼내지 않는다.
+ */
+function resolveDmpShareOgTrack(data) {
+  if (!data || typeof data !== 'object' || data.visibility !== 'public') return null;
+  const title = bridgeSafeString(data.title, COUSIN_TITLE_MAX);
+  if (!title) return null;
+  const artist = bridgeSafeString(data.artist, COUSIN_ARTIST_MAX);
+  const verseRef = bridgeSafeString(bridgeExtractVerseRef(data), COUSIN_VERSE_REF_MAX);
+  const jacketUrl = sanitizeDmpShareOgJacketUrl(data.jacketUrl);
+  return { title, artist, verseRef, jacketUrl };
+}
+
+/**
+ * OG HTML 문서 생성 — track 이 null 이면 앱 기본 OG(og:type website · 폴백 이미지 1200×630 · 앱 홈으로 이동).
+ * track 이 있으면 music.song OG(제목 · 아티스트 · 구절 · 자켓) + `DailyMusicPlayer/?track={trackId}` 로 이동.
+ */
+function buildDmpShareOgHtml(options) {
+  const opts = options || {};
+  const lang = normalizeDmpShareOgLang(opts.lang);
+  const text = DMP_SHARE_OG_TEXT[lang];
+  const track = opts.track && typeof opts.track === 'object' && opts.track.title ? opts.track : null;
+  const rawTrackId = typeof opts.trackId === 'string' ? opts.trackId.trim() : '';
+  const trackId = DMP_SHARE_OG_TRACK_ID_RE.test(rawTrackId) ? rawTrackId : '';
+  const isSong = !!track;
+  const ogType = isSong ? 'music.song' : 'website';
+  const title = isSong ? `${track.title} — ${DMP_SHARE_OG_SITE_NAME}` : text.appTitle;
+  const descriptionParts = [];
+  if (isSong) {
+    if (track.artist) descriptionParts.push(track.artist);
+    if (track.verseRef) descriptionParts.push(track.verseRef);
+    descriptionParts.push(text.songDescription);
+  } else {
+    descriptionParts.push(text.appDescription);
+  }
+  const description = descriptionParts.join(' · ');
+  const usesJacket = isSong && !!track.jacketUrl;
+  const image = usesJacket ? track.jacketUrl : DMP_SHARE_OG_FALLBACK_IMAGE;
+  const ogUrl = isSong && trackId ? `${DMP_SHARE_OG_ENDPOINT}?track=${encodeURIComponent(trackId)}` : DMP_SHARE_OG_ENDPOINT;
+  const appTarget =
+    isSong && trackId ? `${DAILY_MUSIC_PLAYER_URL}?track=${encodeURIComponent(trackId)}` : DAILY_MUSIC_PLAYER_URL;
+  const e = escapeOgHtml;
+  const lines = [
+    '<!doctype html>',
+    `<html lang="${e(lang)}">`,
+    '<head>',
+    '<meta charset="utf-8" />',
+    '<meta name="viewport" content="width=device-width, initial-scale=1" />',
+    `<title>${e(title)}</title>`,
+    `<meta name="description" content="${e(description)}" />`,
+    `<meta property="og:type" content="${e(ogType)}" />`,
+    `<meta property="og:site_name" content="${e(DMP_SHARE_OG_SITE_NAME)}" />`,
+    `<meta property="og:locale" content="${e(DMP_SHARE_OG_LOCALE_BY_LANG[lang])}" />`,
+    `<meta property="og:title" content="${e(title)}" />`,
+    `<meta property="og:description" content="${e(description)}" />`,
+    `<meta property="og:image" content="${e(image)}" />`,
+  ];
+  if (!usesJacket) {
+    lines.push(`<meta property="og:image:width" content="${DMP_SHARE_OG_FALLBACK_IMAGE_WIDTH}" />`);
+    lines.push(`<meta property="og:image:height" content="${DMP_SHARE_OG_FALLBACK_IMAGE_HEIGHT}" />`);
+  }
+  lines.push(
+    `<meta property="og:image:alt" content="${e(isSong ? `${track.title} — ${DMP_SHARE_OG_SITE_NAME}` : DMP_SHARE_OG_SITE_NAME)}" />`,
+    `<meta property="og:url" content="${e(ogUrl)}" />`,
+    '<meta name="twitter:card" content="summary_large_image" />',
+    `<meta name="twitter:title" content="${e(title)}" />`,
+    `<meta name="twitter:description" content="${e(description)}" />`,
+    `<meta name="twitter:image" content="${e(image)}" />`,
+    `<meta http-equiv="refresh" content="0;url=${e(appTarget)}" />`,
+    '</head>',
+    '<body>',
+    `<p><a href="${e(appTarget)}">${e(text.openApp)}</a></p>`,
+    `<script>location.replace(${escapeOgJsString(appTarget)});</script>`,
+    '</body>',
+    '</html>',
+    '',
+  );
+  return lines.join('\n');
+}
+
+/** tracks/{trackId} 문서 읽기 — 없으면 null(호출부에서 기본 OG 폴백). */
+async function loadDmpShareOgTrack(trackId) {
+  const db = getFirestore();
+  const snap = await db.doc(`tracks/${trackId}`).get();
+  if (!snap || snap.exists !== true) return null;
+  return typeof snap.data === 'function' ? snap.data() : null;
+}
+
+/** OG HTML 응답 — 항상 HTTP 200 · text/html; charset=utf-8 · Cache-Control 명시. */
+function sendDmpShareOgHtml(res, html, cacheControl) {
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', cacheControl || DMP_SHARE_OG_CACHE_FALLBACK);
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.end(html);
+}
+
+/**
+ * dmpShareOg 핸들러 — GET/HEAD ?track=|id={trackId}&lang=ko|en|ja.
+ * 형식 검증 → 공개 곡이면 Firestore tracks/{trackId} 조회(visibility === 'public' 만 사용) → OG HTML 응답.
+ * 미지정 · 형식 불일치 · 미존재 · 비공개 · 조회 오류는 모두 같은 앱 기본 OG 폴백(비공개 정보 0건 노출 · HTTP 200).
+ * deps.loadTrack 은 로컬 단위 테스트용 선택 주입이며 프로덕션 호출(onRequest)에서는 쓰이지 않는다.
+ */
+async function handleDmpShareOg(req, res, deps) {
+  const method = String((req && req.method) || 'GET').toUpperCase();
+  if (method !== 'GET' && method !== 'HEAD') {
+    res.setHeader('Allow', 'GET, HEAD');
+    res.statusCode = 405;
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.end('Method Not Allowed');
+    return;
+  }
+  const query = (req && req.query) || {};
+  const lang = normalizeDmpShareOgLang(query.lang);
+  const trackId = resolveDmpShareOgTrackId(query);
+  let track = null;
+  if (trackId) {
+    const loadTrack = deps && typeof deps.loadTrack === 'function' ? deps.loadTrack : loadDmpShareOgTrack;
+    try {
+      const data = await loadTrack(trackId);
+      track = resolveDmpShareOgTrack(data);
+    } catch (err) {
+      console.error('dmpShareOg track lookup failed:', err && err.message ? err.message : err);
+      track = null;
+    }
+  }
+  const html = buildDmpShareOgHtml({ lang, trackId, track });
+  sendDmpShareOgHtml(res, html, track ? DMP_SHARE_OG_CACHE_PUBLIC : DMP_SHARE_OG_CACHE_FALLBACK);
+}
+
+// 공개 OG 카드 엔드포인트 — 누구나 여는 공유 페이지라 cors: true(자격 증명 없음 · 공개 곡 메타만).
+const dmpShareOg = onRequest(
+  { region: REGION, cors: true, memory: '256MiB', timeoutSeconds: 30 },
+  handleDmpShareOg,
+);
+
+/* ------------------------------------------------------------------ *
  * 관리자 전용 사용자 관리 — listUsersByAdmin · deleteUserAccountByAdmin (2026-12-29)
  *  · 권한 이중 검증(requireAdminWithProfile): requireAdmin(Custom Claim admin === true · email_verified)
  *    + Firestore user_profile/{callerUid}.roles 에 'admin' 포함.
@@ -2717,6 +2961,7 @@ exports.onTrackDeleted = onTrackDeleted;
 exports.onTrackWritten = onTrackWritten;
 exports.getCousinPublicTracks = getCousinPublicTracks;
 exports.getCousinTrackMedia = getCousinTrackMedia;
+exports.dmpShareOg = dmpShareOg;
 exports.listUsersByAdmin = listUsersByAdmin;
 exports.deleteUserAccountByAdmin = deleteUserAccountByAdmin;
 exports.deleteSongAndEtcByAdmin = deleteSongAndEtcByAdmin;
@@ -2824,6 +3069,26 @@ Object.defineProperty(exports, '__test', {
     handleGetCousinTrackMedia,
     getCousinPublicTracks,
     getCousinTrackMedia,
+    // 《DailyMusicPlayer》 곡별 동적 OG 카드 — dmpShareOg (2027-01-02)
+    escapeOgHtml,
+    escapeOgJsString,
+    normalizeDmpShareOgLang,
+    resolveDmpShareOgTrackId,
+    sanitizeDmpShareOgJacketUrl,
+    resolveDmpShareOgTrack,
+    buildDmpShareOgHtml,
+    loadDmpShareOgTrack,
+    sendDmpShareOgHtml,
+    handleDmpShareOg,
+    dmpShareOg,
+    DMP_SHARE_OG_ENDPOINT,
+    DMP_SHARE_OG_FALLBACK_IMAGE,
+    DMP_SHARE_OG_TRACK_ID_RE,
+    DMP_SHARE_OG_LANGS,
+    DMP_SHARE_OG_LOCALE_BY_LANG,
+    DMP_SHARE_OG_CACHE_PUBLIC,
+    DMP_SHARE_OG_CACHE_FALLBACK,
+    DMP_SHARE_OG_TEXT,
     // 관리자 전용 사용자 관리 (2026-12-29) — listUsersByAdmin · deleteUserAccountByAdmin
     requireAdminWithProfile,
     normalizeAdminEmail,
