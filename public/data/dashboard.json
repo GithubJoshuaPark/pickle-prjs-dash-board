@@ -19,8 +19,8 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-11",
-      "updatedAt": "2027-01-01",
-      "commitsCount": 436,
+      "updatedAt": "2027-01-02",
+      "commitsCount": 439,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -31,6 +31,7 @@
       },
       "highlights": {
         "ko": [
+          "🎵 dmpShareOg — DailyMusicPlayer 곡별 동적 OG 카드 HTTP Function(HQ PR #74 · #75 · +267/−1 · 2파일 · 01-02 13:34:27 · 13:36:10 KST 머지 · 7b8eee8 · 1ad0536 · feat ef23e5b) — functions/index.js 2nd Gen onRequest dmpShareOg(asia-northeast3 · cors true · 256MiB · 30s) · 공유 링크 https://asia-northeast3-joshua-24f46.cloudfunctions.net/dmpShareOg?track={trackId}&lang=ko|en|ja · 공개 곡만 music.song OG(제목·아티스트·구절·자켓) · 비공개·미존재·조회 오류·빈 trackId 는 앱 기본 OG 폴백(항상 HTTP 200 · 제목·가사·자켓 0건 노출) · 사람 브라우저는 meta refresh + location.replace 로 DailyMusicPlayer/?track={trackId} 이동 · 크롤러(Kakao/Slack/iMessage/X/Discord/Telegram)는 OG 메타 · escapeOgHtml·escapeOgJsString XSS 차단 · AGENTS.md 함수 표 갱신 · node --check PASS · 단위 25/25 PASS · Deploy Firebase Functions 53249035451 success(dmpShareOg Successful create operation · Functions 18종) · Deploy to GitHub Pages 53249035453 success · 실서버 공개 곡 tmydjnhni5a4r0p5x61 HTTP 200(og:title 흔들림 없는 약속) · main↔dev 0/0 · 열린 PR 0건 · main 커밋 439",
           "🛠️ HQ Functions #72 · #73 — DMP P1-③·④ + P0-② no-cache(+75/−21 · 1파일 · 01-01 23:52:29 · 23:54:18 KST 머지 · ac2604e · 886561e · feat 85f1af9) — updateTrackMeta 화이트리스트 6필드(verseKey 추가 · 표준 키 패턴 검증) · 야고보서 canonical jas→james(DBT60 66/66 일치 · jas 별칭 유지) · 복수 절 _ 보존(1cor-2-12_13 · james-1-2_4) · updatedAt(ms) 응답 1ms 일치 · trackUploadCacheControl audio·video max-age 유지 · image·text/plain public, no-cache · node --check PASS · 단위 16/16 PASS · Deploy Firebase Functions 53154816607 success — 17개 함수 전부 Successful update operation · Deploy to GitHub Pages 53154816608 success · main 커밋 434",
           "📨 onTrackWritten 공개 곡 발행 텔레그램 알림 추가(PR #70 · #71 · +237/−6 · 1파일 · 01-01 10:22:34 · 10:24:42 KST 머지 · e6dc3d3 · 217bb62 · feat cb6d27c) — functions/index.js defineSecret TELEGRAM_BOT_TOKEN · TELEGRAM_ADMIN_CHAT_ID + onTrackWritten secrets 옵션 · shouldNotifyTrackPublished(신규 공개 created · 비공개→공개 published만 · 이미 공개 수정·public→private·삭제·private 신규 제외) · meta/publicTracks 갱신 성공 뒤에만 발송 · escapeTelegramHtml HTML 메시지(제목·곡 ID·아티스트·성구·팩·count·version·링크) · 5초 AbortController 타임아웃 · 발송 실패 console.warn만(throw 0) · 단위 29/29 PASS · Deploy to GitHub Pages 53068852194 success · Telegram notification sent HTTP 200 · Deploy Firebase Functions 53068852148 failure — Secret Manager 시크릿 TELEGRAM_BOT_TOKEN · TELEGRAM_ADMIN_CHAT_ID 미등록으로 배포 대기(In non-interactive mode but have no value for the secret TELEGRAM_BOT_TOKEN) · main 커밋 430",
           "🔐 사촌 앱 브리지 getCousinPublicTracks 확장 + onTrackWritten(HQ PR #62 · +385/−18 · 3파일 · 12-29 15:43 KST 머지 · d7de487 · feat deabd5f) — 선택형 q(널 허용 · GET ?q= · POST {q} · 본문 8KB 상한 · trim 후 최대 120자 · 빈 값·미지정은 전체 공개 최신순) · limit 50 → 500(COUSIN_PUBLIC_TRACKS_LIMIT 500) · verseKey 포함 13필드 화이트리스트(명시 verseKey 우선 · verseRef→artist→title→memo에서 66권 영문·한국어 별칭표로 표준 키 파생 예 1cor-2-12 · 내부 필드 0건) · 정규화 like '%q%' 필터(verseKey 우선 일치 + 공백·구두점 제거 haystack includes · 1Cor2:12 ↔ 1 Corinthians 2:12 ↔ 고전 2:12 상호 매칭) · 응답 { version, tracks } 하위 호환 · Cache-Control private, no-cache · onTrackWritten onDocumentWritten('tracks/{trackId}', retry:true) → meta/publicTracks version increment(1) + serverTimestamp · meta 없으면 tracks-<sha16> 폴백 · 단위 30/30 PASS · DMP Functions 회귀 40/40 PASS · node --check PASS · PR CI 52464667180 · push CI 52464611520 · Deploy Functions 52466749349 · Deploy Pages 52466749246 success · main 커밋 411",
@@ -53,6 +54,7 @@
           "더보기 메뉴 공유 복사 & 말랑한 PWA 아이콘 4종"
         ],
         "en": [
+          "🎵 dmpShareOg — DailyMusicPlayer per-track dynamic OG card HTTP Function(HQ PR #74 · #75 · +267/−1 · 2 files · 01-02 13:34:27 · 13:36:10 KST merged · 7b8eee8 · 1ad0536 · feat ef23e5b) — functions/index.js 2nd Gen onRequest dmpShareOg(asia-northeast3 · cors true · 256MiB · 30s) · share link https://asia-northeast3-joshua-24f46.cloudfunctions.net/dmpShareOg?track={trackId}&lang=ko|en|ja · public tracks only get music.song OG(title·artist·verse·jacket) · private·missing·error·empty trackId → app default OG fallback(always HTTP 200 · 0 title·lyrics·jacket exposed) · browsers follow meta refresh + location.replace to DailyMusicPlayer/?track={trackId} · crawlers(Kakao/Slack/iMessage/X/Discord/Telegram) read OG meta · escapeOgHtml·escapeOgJsString XSS guard · AGENTS.md function table updated · node --check PASS · unit 25/25 PASS · Deploy Firebase Functions 53249035451 success(dmpShareOg Successful create operation · 18 functions) · Deploy to GitHub Pages 53249035453 success · live public track tmydjnhni5a4r0p5x61 HTTP 200(og:title 흔들림 없는 약속) · main↔dev 0/0 · open PRs 0 · main commit 439",
           "🛠️ HQ Functions #72 · #73 — DMP P1-③·④ + P0-② no-cache(+75/−21 · 1 file · 01-01 23:52:29 · 23:54:18 KST merged · ac2604e · 886561e · feat 85f1af9) — updateTrackMeta whitelist 6 fields(adds verseKey · standard key pattern check) · James canonical jas→james(DBT60 66/66 match · jas alias kept) · multi-verse _ preserved(1cor-2-12_13 · james-1-2_4) · updatedAt(ms) response 1ms match · trackUploadCacheControl keeps audio·video max-age · image·text/plain public, no-cache · node --check PASS · unit 16/16 PASS · Deploy Firebase Functions 53154816607 success — all 17 functions Successful update operation · Deploy to GitHub Pages 53154816608 success · main commit 434",
           "📨 onTrackWritten Telegram alert when a public track is published(PR #70 · #71 · +237/−6 · 1 file · 01-01 10:22:34 · 10:24:42 KST merged · e6dc3d3 · 217bb62 · feat cb6d27c) — functions/index.js defineSecret TELEGRAM_BOT_TOKEN · TELEGRAM_ADMIN_CHAT_ID + onTrackWritten secrets option · shouldNotifyTrackPublished(new public created · private→public published only · public→public edits · public→private · deletes · new private excluded) · sends only after meta/publicTracks update succeeds · escapeTelegramHtml HTML message(title · track ID · artist · verseRef · pack · count · version · link) · 5s AbortController timeout · send failure logs console.warn only(no throw) · unit 29/29 PASS · Deploy to GitHub Pages 53068852194 success · Telegram notification sent HTTP 200 · Deploy Firebase Functions 53068852148 failure — awaiting Secret Manager secrets TELEGRAM_BOT_TOKEN · TELEGRAM_ADMIN_CHAT_ID(In non-interactive mode but have no value for the secret TELEGRAM_BOT_TOKEN) · main commit 430",
           "🔐 Cousin bridge getCousinPublicTracks expanded + onTrackWritten (HQ PR #62 · +385/−18 · 3 files · 15:43 KST 12-29 merge · d7de487 · feat deabd5f) — optional nullable q (GET ?q= · POST {q} · 8KB body cap · trimmed to 120 chars · empty or absent returns all public tracks newest first) · limit 50 → 500 (COUSIN_PUBLIC_TRACKS_LIMIT 500) · 13-field whitelist including verseKey (explicit verseKey first · derived from verseRef, artist, title, memo via 66-book English/Korean alias table e.g. 1cor-2-12 · 0 internal fields) · normalised like '%q%' filter (verseKey exact match first + punctuation-free haystack includes · 1Cor2:12 ↔ 1 Corinthians 2:12 ↔ 고전 2:12 cross-match) · { version, tracks } response kept backward compatible · Cache-Control private, no-cache · onTrackWritten onDocumentWritten('tracks/{trackId}', retry:true) bumps meta/publicTracks version increment(1) + serverTimestamp · tracks-<sha16> fallback without meta · unit 30/30 PASS · DMP Functions regression 40/40 PASS · node --check PASS · PR CI 52464667180 · push CI 52464611520 · Deploy Functions 52466749349 · Deploy Pages 52466749246 success · main commit 411",
@@ -173,7 +175,7 @@
         },
         {
           "date": "01-02",
-          "count": 2
+          "count": 5
         }
       ],
       "goalProgress": {
@@ -197,7 +199,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2027-01-02",
-      "commitsCount": 354,
+      "commitsCount": 366,
       "title": {
         "ko": "Daily Express",
         "en": "Daily Express"
@@ -208,6 +210,10 @@
       },
       "highlights": {
         "ko": [
+          "🛠️ DEE P1 잔여 7건 묶음(P1-5~11) — W/R/P P0 1·P1 12 전 항목 완주!(PR #76 · #77 · +830/−141 · 14파일 · 01-02 17:04:22 · 17:06:38 KST 머지 · 9c7ca65 · 8dee906 · feat 0e89380) — P1-5 generate_audio 발화 지문 sha256(텍스트+voice+rate)[:16] audio_manifest.json 자동 재합성 · P1-6 IDB 오디오 키 v<AUDIO_URL_VERSION>:<path> + 구버전 고아 정리 · P1-7 고아 점검 scripts/audit_orphans.py(읽기 전용 dry-run) · P1-8 Review 단일 스토어(반응형 props · localStorage 직접 읽기 0) · P1-9 IDB flush 직렬화 serializeIdbOp · P1-10 sync_rtdb_i18n deploy_guard 버전 단조 가드 · P1-11 AGENTS.md 실측 603항목(189·338·76)·MP3 1,206 갱신 · data/expressions.json 603·audioVersion 2·package.json·sw 무변경 · Python 25/25 · Node 19/19 PASS · P1-A 회귀 32/32 PASS · typecheck 0 · build PASS · Deploy to GitHub Pages 53270068159 success · SW daily-express-sw-20270102-080721-8dee906 · main↔dev 0/0 · 열린 PR 0건 · main 커밋 366",
+          "📏 PWA(홈 화면 앱) 카드 세로 +52px — 하단 safe-area 중복 여백 회수(PR #74 · #75 · +14/−0 · 1파일 · 01-02 15:33:42 · 15:55:56 KST 머지 · 16edb68 · b7aa872 · feat 10d0067) — @media (display-mode: standalone) 에서만 .wrap·.similar-panel 에 중복 예약된 safe-area-inset-bottom 34px 회수(86px 빈 띠 → flex:1 카드가 +52px 성장) · 안전영역 34px 유지 · Safari 일반 브라우저 영향 0 · src/styles/daily-express.css 14줄 · i18n·package.json·FlashCard·data·sw 무변경 · Deploy to GitHub Pages 53263010385 success · SW daily-express-sw-20270102-065624-b7aa872 · main↔dev 0/0 · main 커밋 366",
+          "🛠️ DEE P1 묶음 A 5건 — i18n 버전 단조 가드 · Firestore count 대조 · unseen 순서 deps · 좋아요 단일 헬퍼 · 퀴즈 실제 문항 수(PR #72 · #73 · +196/−63 · 8파일 · 01-02 11:38:56 · 11:41:03 KST 머지 · 3e7502b · 0dca51c · feat 4f21cad) — P1-1 useRtdbI18n 정적 폴백 버전 단조 가드 · P1-2 useDeckData 트랙별 tracks[].count·meta.itemCount 대조 불일치 throw → 정적 폴백 · P1-3 unseen baseOrder deps + pos 재계산 · P1-4 좋아요 라벨·필터 단일 헬퍼(createLikesLookup·countLikedInScope) · P1-12 recordQuiz total 실제 출제 수 · src 8파일만·data/expressions.json·i18n JSON·scripts·package.json·sw 무변경 · 단위 32/32 PASS(base 9/27) · typecheck 0 · build PASS · Deploy to GitHub Pages 53237218904 success · SW daily-express-sw-20270102-024138-0dca51c · main↔dev 0/0 · main 커밋 366",
+          "🔧 cosSimilarity audioVersion 보존 + sync_after_add --credentials 폴백(PR #70 · #71 · +146/−10 · 2파일 · 01-02 10:39:01 · 10:43:05 KST 머지 · e37b1ff · 9512c52 · feat 48c7edc) — scripts/cosSimilarityCalcAndApply.py load_source_meta·build_output_payload 로 최상위 메타(키 순서·audioVersion 2) 보존 · sync_after_add.py --credentials 인자 + 명시→환경변수→홈 관례→ROOT.parent→ADC 폴백 · data/expressions.json·src·i18n·package.json·sw 무변경 · 검증 27/27 PASS · build.py OK(603항목 · audioVersion 2) · Deploy to GitHub Pages 53231134497 success · SW daily-express-sw-20270102-014323-9512c52 · main↔dev 0/0 · W/R/P P0-1 해소",
           "🔄 하단 독·비슷한 표현 순서 교체 — 카드 → 독 → 비슷한 표현(PR #68 · #69 · +10/−8 · 2파일 · 01-02 00:20:57 · 01:35:05 KST 머지 · 7bbc7d2 · c4948f9 · feat 3c115ab) — FlashCard.tsx footer.bottom-dock 을 {belowCard}(SimilarExpressions) 위로 이동 · DOM main#cardScene → footer.bottom-dock → section#similarExpressions.similar-panel · .bottom-dock padding-bottom 4px · .similar-panel margin-bottom max(2px, env(safe-area-inset-bottom, 0px)) · i18n v21 257키·package.json·App.tsx·data·sw 무변경 · Playwright 390×844 62/62 PASS(라이트/다크 · 3D 플립 · 재생 · 배속 · 넘침 0) · typecheck 0 · build PASS · PR CI 53158026845 · Deploy to GitHub Pages 53166836868 success · SW daily-express-sw-20270101-220943-931788a · main↔dev 0/0(354)",
           "민 23:19 말씀 표현 6개 확장 — change one's mind · keep one's promise(EN 188~189) · 後悔する · やり遂げる(JA 337~338) · 说谎 · 后悔(ZH 75~76) · 총 603표현(EN 189·JA 338·ZH 76) · 신경망 MP3 1,206개 · Firestore·Storage 동기화 · 자동 스탬프 SW",
           "👋 상황별 인사 10선 3트랙 추가 — EN 172~181 · JA 321~330 · ZH 59~68(12-29 08:39 KST main 직접 커밋 2a7565f · data/expressions.json +9227/−6305) — source Daily Express · Greetings · 총 579표현(EN 181 · JA 330 · ZH 68) · 신경망 MP3 +60개(문장·예문 각 1) → 1,158개 · audioVersion 2 · Firestore expressions/meta · track_en · track_ja · track_zh 동기화(itemCount 579 · 181/330/68 · contentHash 711debef) · Storage 신규 MP3 60개 HTTP 200 · 공개 expressions.json HTTP 200 · sha256 d453d055 · push CI 52410894517 · Deploy 52410111830 success · SW daily-express-sw-20261228-233939-2a7565f · main 커밋 344",
@@ -281,6 +287,10 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "🛠️ DEE P1 remaining 7 items bundle(P1-5~11) — W/R/P P0 1·P1 12 all items complete!(PR #76 · #77 · +830/−141 · 14 files · 01-02 17:04:22 · 17:06:38 KST merged · 9c7ca65 · 8dee906 · feat 0e89380) — P1-5 generate_audio utterance fingerprint sha256(text+voice+rate)[:16] in audio_manifest.json auto resynthesis · P1-6 IDB audio key v<AUDIO_URL_VERSION>:<path> + old-version orphan cleanup · P1-7 orphan audit scripts/audit_orphans.py(read-only dry-run) · P1-8 Review single store(reactive props · 0 direct localStorage reads) · P1-9 IDB flush serialisation serializeIdbOp · P1-10 sync_rtdb_i18n deploy_guard monotonic version guard · P1-11 AGENTS.md measured 603 items(189·338·76)·1,206 MP3s updated · data/expressions.json 603·audioVersion 2·package.json·sw unchanged · Python 25/25 · Node 19/19 PASS · P1-A regression 32/32 PASS · typecheck 0 · build PASS · Deploy to GitHub Pages 53270068159 success · SW daily-express-sw-20270102-080721-8dee906 · main↔dev 0/0 · open PRs 0 · main commit 366",
+          "📏 PWA(home screen app) card height +52px — reclaim duplicate bottom safe-area margin(PR #74 · #75 · +14/−0 · 1 file · 01-02 15:33:42 · 15:55:56 KST merged · 16edb68 · b7aa872 · feat 10d0067) — only under @media (display-mode: standalone), reclaim the doubly-reserved safe-area-inset-bottom 34px on .wrap·.similar-panel(86px empty band → flex:1 card grows +52px) · safe area 34px kept · Safari regular browser unaffected · src/styles/daily-express.css 14 lines · i18n·package.json·FlashCard·data·sw unchanged · Deploy to GitHub Pages 53263010385 success · SW daily-express-sw-20270102-065624-b7aa872 · main↔dev 0/0 · main commit 366",
+          "🛠️ DEE P1 bundle A 5 items — i18n version monotonic guard · Firestore count cross-check · unseen order deps · single likes helper · actual quiz question count(PR #72 · #73 · +196/−63 · 8 files · 01-02 11:38:56 · 11:41:03 KST merged · 3e7502b · 0dca51c · feat 4f21cad) — P1-1 useRtdbI18n static fallback version monotonic guard · P1-2 useDeckData per-track tracks[].count·meta.itemCount cross-check, mismatch throws → static fallback · P1-3 unseen baseOrder deps + pos recompute · P1-4 single likes label/filter helper(createLikesLookup·countLikedInScope) · P1-12 recordQuiz total = actual questions served · only 8 src files·data/expressions.json·i18n JSON·scripts·package.json·sw unchanged · unit 32/32 PASS(base 9/27) · typecheck 0 · build PASS · Deploy to GitHub Pages 53237218904 success · SW daily-express-sw-20270102-024138-0dca51c · main↔dev 0/0 · main commit 366",
+          "🔧 cosSimilarity keeps audioVersion + sync_after_add --credentials fallback(PR #70 · #71 · +146/−10 · 2 files · 01-02 10:39:01 · 10:43:05 KST merged · e37b1ff · 9512c52 · feat 48c7edc) — scripts/cosSimilarityCalcAndApply.py load_source_meta·build_output_payload keeps top-level meta(key order·audioVersion 2) · sync_after_add.py --credentials arg + explicit→env→home convention→ROOT.parent→ADC fallback · data/expressions.json·src·i18n·package.json·sw unchanged · verify 27/27 PASS · build.py OK(603 items · audioVersion 2) · Deploy to GitHub Pages 53231134497 success · SW daily-express-sw-20270102-014323-9512c52 · main↔dev 0/0 · W/R/P P0-1 resolved",
           "🔄 Bottom dock ↔ similar expressions reordered — card → dock → similar(PR #68 · #69 · +10/−8 · 2 files · 01-02 00:20:57 · 01:35:05 KST merged · 7bbc7d2 · c4948f9 · feat 3c115ab) — FlashCard.tsx moves footer.bottom-dock above {belowCard}(SimilarExpressions) · DOM main#cardScene → footer.bottom-dock → section#similarExpressions.similar-panel · .bottom-dock padding-bottom 4px · .similar-panel margin-bottom max(2px, env(safe-area-inset-bottom, 0px)) · i18n v21 257 keys·package.json·App.tsx·data·sw unchanged · Playwright 390×844 62/62 PASS(light/dark · 3D flip · playback · speed · overflow 0) · typecheck 0 · build PASS · PR CI 53158026845 · Deploy to GitHub Pages 53166836868 success · SW daily-express-sw-20270101-220943-931788a · main↔dev 0/0(354)",
           "Numbers 23:19 expressions +6 — change one's mind · keep one's promise (EN 188–189) · 後悔する · やり遂げる (JA 337–338) · 说谎 · 后悔 (ZH 75–76) · 603 total (EN 189·JA 338·ZH 76) · 1,206 neural MP3s · Firestore & Storage sync · auto-stamped SW",
           "👋 10 situational greetings in 3 tracks — EN 172–181 · JA 321–330 · ZH 59–68 (direct main commit 2a7565f · 08:39 KST 12-29 · data/expressions.json +9227/−6305) — source Daily Express · Greetings · 579 total (EN 181 · JA 330 · ZH 68) · +60 neural MP3s (sentence and example each) → 1,158 · audioVersion 2 · Firestore expressions/meta, track_en, track_ja & track_zh synced (itemCount 579 · 181/330/68 · contentHash 711debef) · 60 new Storage MP3s HTTP 200 · public expressions.json HTTP 200 · sha256 d453d055 · push CI 52410894517 · Deploy 52410111830 success · SW daily-express-sw-20261228-233939-2a7565f · main commit 344",
@@ -452,7 +462,7 @@
         },
         {
           "date": "01-02",
-          "count": 4
+          "count": 16
         }
       ],
       "goalProgress": {
@@ -475,8 +485,8 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-10",
-      "updatedAt": "2026-12-29",
-      "commitsCount": 37,
+      "updatedAt": "2027-01-02",
+      "commitsCount": 40,
       "title": {
         "ko": "Joshua Run",
         "en": "Joshua Run"
@@ -487,6 +497,7 @@
       },
       "highlights": {
         "ko": [
+          "🛡️ W/R/P 전수 조사 P0-1·P1-1·P1-2 수정 + 방어·문서 정리(P2-1~P2-5)(PR #7 · #8 · +61/−45 · 6파일 · 01-02 18:01:19 · 18:02:30 KST 머지 · ce8c480 · 883dbe3 · feat bcdb439) — P0-1 btn-reset-face 가 러너 이름까지 삭제 → 얼굴만 초기화(jr_runner_name_v1 유지) · P1-1 side3d→z3d 전환 시 풀 102개 scale 1·rotation 0 + 좀비 4마리 초기화 · P1-2 이어하기가 jr_target_v1 덮어쓰기·?view=z3d 프리뷰 endless 누수 차단 · P2-1 리셋 버튼 표시 조건 얼굴 기준 단일화 · P2-2 safe storage 헬퍼 · P2-3·5 AGENTS.md 실측 현행화 · P2-4 중복 줄 제거 · Playwright before/after 런타임 실측 PASS · 2D 폴백·클래식 6파일 모듈화 유지 · pages build and deployment 53275749954 success · 라이브 js 5종 MD5 5/5 일치 · main↔dev 0/0 · 열린 PR 0건 · main 커밋 40",
           "🎨 Phase 5 side3d-1.0 — 좌>>우 횡스크롤 풀 3D · 투명 배경(PR #6 · +1127/−16 · 6파일 · 12-29 06:59 KST 머지 · 57cfbac · feat 0d51855) — JR_SIDE_VERSION side3d-1.0 · WebGLRenderer({alpha:true}) clearAlpha 0 · 배경 사진 #wp-layer-a/b 보존(배경 RGB 차 최대 2) · 같은 캔버스·같은 렌더러·재부모화로 풀 102 + AO 원반 · 러너 리그 · 좀비 4 재사용(sceneChildren 251↔41) · 환경 4종 지면 PBR + 점선 러닝 패스 + 커브 레일 · SIDE_PX 0.02 · FOV 40° · PITCH 14° 1:1 매핑 · 러너 rotation.y 0.72 · PCFSoftShadowMap 1024² radius 4 + 접지 AO · 보케 ≤150 · 빛줄기 3 · WebGL 불가·contextlost·forceSideFallback 시 flat DOM 2D 자동 폴백 · z3d Phase 1~4 12/12 회귀 0 · 플레이 중 createElement 0 · 로컬 Playwright 92/92 PASS · 머지 후 라이브 16/16 PASS(side3d 8 + z3d snow 8 · 에러 0) · pages build 52394499589 success · main 커밋 37",
           "🏆 Phase 4 12/12 피날레 — 속도 연동 모션 블러 · 시네마틱 컬러 그레이드(PR #5 · +394/−23 · 3파일 · 12-29 00:56 KST 머지 · 7dd93c1 · feat a60e679) — JR_GL_VERSION phase4-1.0 · 오프스크린 WebGLRenderTarget(HalfFloat HDR · 최장변 ≤2560 · dpr 캡 2) + 풀스크린 쿼드 통합 후처리 · ⑪ 방사형 모션 블러 7-tap(중앙 안전 반경 0.185 얼굴 보호 · speed 240→470 px/s · boostTimer·터보·점프 연동 [0.002,0.028] · 부스트 스피드라인 림 비녜트) · ⑫ ACES Filmic + S-커브 + 채도 + 환경별 틴트(winter/desert/night/day 비녜트 0.20/0.24/0.30/0.16) · 실패 시 직접 렌더 폴백 · Phase 1~3·2D 폴백 100% 보존 · Playwright 94/94 PASS · pages build 52331114949 success · main 커밋 35",
           "✨ Phase 3 — 도로 평면 반사 · 환경별 3D 파티클 · 볼류메트릭 라이트(PR #4 · +769/−16 · 3파일 · 12-28 23:54 KST 머지 · 2acafc9 · feat 8cdc3f9) — phase3-1.0 · ⑦ 도로 평면 반사(mirrorCamera + WebGLRenderTarget 256² · 2프레임마다 · Fresnel + roughness 얼음 마스크 · 환경별 0.48/0.36/0.12/0.055) · ⑨ 환경별 3D 파티클(THREE.Points 풀 320 · snow 300 · desert 280 · night 240 · day 220) + 발밑 스플래시 48풀(달리기 3 · 착지 12 버스트) · ⑩ 볼류메트릭 빛줄기 6 + 가로등 후광 콘 3 · Playwright 72/72 PASS · pages build 52319968171 success · main 커밋 35",
@@ -519,6 +530,7 @@
           "오른손 엄지 점프 버튼 & iOS Safari 모션·오디오 잠금 우회"
         ],
         "en": [
+          "🛡️ W/R/P audit P0-1·P1-1·P1-2 fixes + defense & docs cleanup(P2-1~P2-5)(PR #7 · #8 · +61/−45 · 6 files · 01-02 18:01:19 · 18:02:30 KST merged · ce8c480 · 883dbe3 · feat bcdb439) — P0-1 btn-reset-face also wiped the runner name → resets the face only(jr_runner_name_v1 kept) · P1-1 reset 102 pool objects scale 1·rotation 0 + 4 zombies on side3d→z3d switch · P1-2 resume overwrote jr_target_v1·?view=z3d preview endless leak blocked · P2-1 reset button visibility unified on face only · P2-2 safe storage helpers · P2-3·5 AGENTS.md measured refresh · P2-4 duplicate line removed · Playwright before/after runtime PASS · 2D fallback·classic 6-module split kept · pages build and deployment 53275749954 success · live js 5 MD5 5/5 match · main↔dev 0/0 · open PRs 0 · main commit 40",
           "🎨 Phase 5 side3d-1.0 — left>>right side-scroll full 3D · transparent background (PR #6 · +1127/−16 · 6 files · 06:59 KST 12-29 merge · 57cfbac · feat 0d51855) — JR_SIDE_VERSION side3d-1.0 · WebGLRenderer({alpha:true}) clearAlpha 0 · wallpaper #wp-layer-a/b kept (background RGB diff max 2) · same canvas, same renderer, re-parenting reuses the 102-mesh pool + AO discs, runner rig and 4 zombies (sceneChildren 251↔41) · 4-env ground PBR + dashed running path + curve rails · SIDE_PX 0.02 · FOV 40° · PITCH 14° 1:1 mapping · runner rotation.y 0.72 · PCFSoftShadowMap 1024² radius 4 + contact AO · bokeh ≤150 · 3 light shafts · auto flat-DOM 2D fallback on no WebGL, contextlost or forceSideFallback · z3d Phase 1~4 12/12 regression 0 · 0 createElement during play · local Playwright 92/92 PASS · post-merge live 16/16 PASS (side3d 8 + z3d snow 8 · 0 errors) · pages build 52394499589 success · main commit 37",
           "🏆 Phase 4 12/12 finale — speed-linked motion blur · cinematic color grade (PR #5 · +394/−23 · 3 files · 00:56 KST 12-29 merge · 7dd93c1 · feat a60e679) — JR_GL_VERSION phase4-1.0 · offscreen WebGLRenderTarget (HalfFloat HDR · longest side ≤2560 · dpr cap 2) + fullscreen quad post-process · ⑪ 7-tap radial motion blur (safe radius 0.185 protects the face · speed 240→470 px/s · boostTimer, turbo and jump linked [0.002,0.028] · boost speedline rim vignette) · ⑫ ACES Filmic + S-curve + saturation + per-environment tint (winter/desert/night/day vignette 0.20/0.24/0.30/0.16) · direct render fallback on failure · Phase 1~3 and 2D fallback 100% kept · Playwright 94/94 PASS · pages build 52331114949 success · main commit 35",
           "✨ Phase 3 — planar road reflection · per-environment 3D particles · volumetric light (PR #4 · +769/−16 · 3 files · 23:54 KST 12-28 merge · 2acafc9 · feat 8cdc3f9) — phase3-1.0 · ⑦ planar road reflection (mirrorCamera + WebGLRenderTarget 256² · every 2 frames · Fresnel + roughness ice mask · per-env 0.48/0.36/0.12/0.055) · ⑨ per-env 3D particles (THREE.Points pool 320 · snow 300 · desert 280 · night 240 · day 220) + foot splash pool 48 (3 while running · 12 on landing) · ⑩ 6 volumetric light shafts + 3 lamp halo cones · Playwright 72/72 PASS · pages build 52319968171 success · main commit 35",
@@ -630,6 +642,10 @@
         {
           "date": "12-29",
           "count": 4
+        },
+        {
+          "date": "01-02",
+          "count": 3
         }
       ],
       "goalProgress": {
@@ -644,7 +660,7 @@
           "en": "items"
         }
       },
-      "lastUpdated": "2026-12-29"
+      "lastUpdated": "2027-01-02"
     },
     {
       "id": "daily-bible-touch-60",
@@ -653,8 +669,8 @@
       "status": "active",
       "visibility": "private",
       "createdAt": "2025-11-01",
-      "updatedAt": "2026-12-30",
-      "commitsCount": 1015,
+      "updatedAt": "2027-01-02",
+      "commitsCount": 1041,
       "title": {
         "ko": "Daily Bible Touch 60",
         "en": "Daily Bible Touch 60"
@@ -665,6 +681,11 @@
       },
       "highlights": {
         "ko": [
+          "🛡️ DBT60 P1 묶음 D(P1-7~12) 잔여 정합성 — P0 3·P1 11 완주(P1-8 보류) · Functions 45개+SSR 배포(PR #70 · #71 · +1617/−78 · 17파일 · 01-02 18:07:25 · 18:08:22 KST 머지 · cf4ad9e · 2b11d45 · feat 54511df) — P1-7 파생 audioUrls·reflectionMeta 쓰기의 scripturesUpdatedAt 오염 제거(metadata/audioUpdatedAt · reflectionUpdatedAt 분리) · P1-9 묵상 메모 LWW dailyNoteMerge.ts + dailyNoteMeta epoch ms + 삭제 tombstone · P1-10 chaptersUpdatedAt + bibleChapterService 단조 버전 SWR · P1-11 구절 삭제 ReferenceAudit scripts/audit-verse-references.mjs(읽기 전용 dry-run) · P1-12 versionCompare.ts 공용 단조 비교 6파일 적용 · P1-8 진도 동기화 정책 보류(오프라인 회귀·별도 설계) · before 3/34 → after 34/34 PASS · 회귀 P0-1 26/26 · P1-1·2 27/27 · P1-4·5·6 37/37 · P1-3 32/32 PASS · tsc 0 · next build 26/26 PASS · Deploy DailyBibleTouch60 53276369506 success(Cloud Functions 45개 + Hosting SSR ssrdailybibletouch60 1개 Successful update operation · 실패 0) · APP_VERSION 270102181205 · SW dbt60-cache-270102181205 · main↔dev 0/0 · 열린 PR 0건 · main 커밋 1041",
+          "🛡️ DBT60 P1 묶음 B·C — 회독 초기화 · 팩 격리 · 5탭 SPA 상태 전파(PR #66~#69 · 01-02 17:05:03~17:41:42 KST 머지 · e2e5fef · 8e4239a · b0d9fd4 · 28182e9) — P1-4 resetTrackForNextRound SSOT + 팩별 roundStartedAt 경계(canonicalKey·이전 회차 id 부활 차단 · completedDates·streakCount·completedRounds 보존 · #66/#67 · +647/−186 · 8파일) · P1-5 Dual-Key 팩 충돌 · P1-6 isVerseCompleted 팩 스코프 · P1-3 5탭 하이브리드 SPA 숨김 탭 상태 전파(신규 storageSync.ts·useTabActivationRefresh.ts · 같은 문서 storage 방송 · 단일 매처 · 탭 활성 재수화 · #68/#69 · +519/−103 · 16파일) · 회귀 37/37 · 32/32 PASS · tsc 0 · next build PASS · Deploy DailyBibleTouch60 53270041636 · 53273664028 success · APP_VERSION 270102170724 → 270102174248 · SW dbt60-cache-270102174248 · main↔dev 0/0 · main 커밋 1041",
+          "🛡️ DBT60 P1-1·2 DMP 캐시 안전장치 · 미디어 키 revision(PR #64 · #65 · +420/−46 · 8파일 · 01-02 14:26:09 · 14:27:23 KST 머지 · 8219b5c · d127d4a · feat 87119d1) — P1-1 getDmpTracksProxy 응답 count 추가 · 빈/부분(count 불일치·complete false) 목록이면 오프라인 미디어 캐시 prune·저장 보류 · P1-2 IDB·세션 메모리 미디어 키 ${trackId}|r{revision}|${kind} + 구버전 고아 키 정리 pruneStaleDmpMediaVersions · 단위/회귀 27/27 PASS · tsc 0 · next build PASS · Deploy DailyBibleTouch60 53254151315 success(hosting+functions · getDmpTracksProxy Successful update operation) · APP_VERSION 270102143155 · SW dbt60-cache-270102143155 · 실서버 getDmpTracksProxy count 실측 · main↔dev 0/0 · main 커밋 1041",
+          "🎨 DmpPlayerFull 유리 투명도 + 반복 문구 전체 1회(PR #62 · #63 · +96/−10 · 4파일 · 01-02 12:54:16 · 13:34:04 KST 머지 · 9eb649d · b424a08 · feat 66f1a1c) — DmpFullTheme.panelBg 신설(LIGHT rgba(255,250,244,0.14) · DARK rgba(28,32,54,0.12)) · 트랙 카드 backdrop-blur-2xl 제거 → inline blur(6px) saturate(125%) + WebkitBackdropFilter · controlBg 0.24/0.22(대비 라이트 12.54:1 · 다크 13.53:1) · i18n 5개국어 반복 라벨 전체 1회/Once/1回/播放1次/Sekali · RTDB /i18n 동기화 확인(kor/dmpPlayer/repeatOff 전체 1회) · Deploy DailyBibleTouch60 53248820868 success(Hosting+SSR) · APP_VERSION 270102133501 · SW dbt60-cache-270102133501 · main↔dev 0/0 · main 커밋 1041",
+          "🛡️ DBT60 W/R/P P0 3건 완주(PR #56~#61 · 01-02 10:49:59~11:41:40 KST 머지 · 0b68136 · bfc1edb · 5d4899f · 056dfa3 · bacfd49 · e55bec5) — P0-2 DMP 이 말씀 필터 접두사 오매칭 수정(팩 정확 비교 parseDmpPack · 토큰 경계 hasBoundedToken · tms60-2⊂tms60-20 · John 3:1⊂John 3:16 차단 · #56/#57 · +207/−13) · P0-1 오프라인/원격 조회 실패 시 로컬 진도·암송 성적표 0 소거 방지(dashboardRemoteGuard reachable · getUserTrainingSnapshotFromFirestoreStrict · 로컬 100% 보존 · #58/#59 · +475/−65) · P0-3 RTDB /scriptures 이중 기록자 가드 + 3자 불변식 점검 scripts/check-scriptures-invariant.mjs(읽기 전용 · 실서버 audioUrls 371건·koreanText 2건 불일치 감지 · #60/#61 · +1446/−7) · Deploy DailyBibleTouch60 53232111137 · 53232419452 · 53237281277 success · APP_VERSION 270102114253 · SW dbt60-cache-270102114253 · main↔dev 0/0 · main 커밋 1041",
           "✨ Compact 초미니 플로팅 유리 필 캡슐 · 자유 드래그 · 위치 기억(PR #31 · +677/−477 · 8파일 · 12-29 18:41 KST 머지 · d0b1678 · feat 33a7a3e) — Compact 초미니 플로팅 유리 필 캡슐(124×66px · ↗ Full 48×48 · ▶/■ Play·Stop 52×52 두 버튼만 · 모달·딤드·헤더·목록·카드·진행바 제거 · 캡슐 밖 투명 pointer-events none) · Pointer Events 자유 드래그(6px 미만 탭 · 6px 이상 드래그 · safe-area 클램프 · localStorage dbt60_dmp_capsule_pos 위치 기억 · 드래그 중 scale 1.04) · 모핑 분리(위치 래퍼 ↔ 안쪽 모핑) · compact 첫 문맥 곡 자동 선택 · body 스크롤 잠금 해제 · tsc 0 · build PASS(27/27) · Playwright 56/56 PASS · Deploy 52493432221 success · main 커밋 965",
           "✨ Compact ↔ Full 0.45s 슬로우 모핑 전환 · 재생 끊김 0 · reduced-motion 1ms(PR #30 · +432/−25 · 6파일 · 12-29 16:54 KST 머지 · bd8104a · feat 8ac0ba7) — Compact ↔ Full 0.45s 슬로우 모핑 전환(0.45s cubic-bezier(0.22,1,0.36,1) · scale·opacity·blur 교차 · dmp-morph-full-out/in · dmp-morph-compact-in/out · 딤드 디졸브) · 전환 중 두 레이아웃 동시 마운트 교차(종료 레이아웃만 언마운트 · 열기 애니메이션 재생 0) · isTransitioning 450ms 연타 방어 · 같은 <audio> sameNode=true · pause/emptied/loadstart 0건 · prefers-reduced-motion 1ms · tsc 0 · build PASS · Playwright 65/65 PASS(최종 61/61) · Deploy 52476783004 success · main 커밋 965",
           "🚀 DailyBibleTouch60 릴리즈 — verse-index 정본 · Compact ↔ Full 토글(PR #29 · dev→main · +1325/−68 · 14파일 · 12-29 16:31 KST 머지 · 8b3cda9 · feat e0d10c4) — PR #27(580fcdf · public/data/verse-index.json 정본 371구절 · prebuild · CORS *) + PR #28(e0d10c4 · Compact ↔ Full 토글 버튼) main 릴리즈 · https://dailybibletouch60.web.app/data/verse-index.json HTTP/2 200 · CORS * 확인 · Deploy 52473471515 success · main 커밋 965",
@@ -689,6 +710,11 @@
           "GitHub Actions CI/CD · 텔레그램 배포 알림 연동"
         ],
         "en": [
+          "🛡️ DBT60 P1 bundle D(P1-7~12) remaining consistency — P0 3·P1 11 complete(P1-8 held) · 45 Functions + SSR deployed(PR #70 · #71 · +1617/−78 · 17 files · 01-02 18:07:25 · 18:08:22 KST merged · cf4ad9e · 2b11d45 · feat 54511df) — P1-7 stop derived audioUrls·reflectionMeta writes dirtying scripturesUpdatedAt(metadata/audioUpdatedAt · reflectionUpdatedAt split) · P1-9 note LWW dailyNoteMerge.ts + dailyNoteMeta epoch ms + delete tombstone · P1-10 chaptersUpdatedAt + bibleChapterService monotonic SWR · P1-11 verse delete ReferenceAudit scripts/audit-verse-references.mjs(read-only dry-run) · P1-12 versionCompare.ts shared monotonic compare in 6 files · P1-8 progress sync policy held(offline regression · separate design) · before 3/34 → after 34/34 PASS · regression P0-1 26/26 · P1-1·2 27/27 · P1-4·5·6 37/37 · P1-3 32/32 PASS · tsc 0 · next build 26/26 PASS · Deploy DailyBibleTouch60 53276369506 success(45 Cloud Functions + 1 Hosting SSR ssrdailybibletouch60 Successful update operation · 0 failures) · APP_VERSION 270102181205 · SW dbt60-cache-270102181205 · main↔dev 0/0 · open PRs 0 · main commit 1041",
+          "🛡️ DBT60 P1 bundles B·C — round reset · pack isolation · 5-tab SPA state sync(PR #66~#69 · 01-02 17:05:03~17:41:42 KST merged · e2e5fef · 8e4239a · b0d9fd4 · 28182e9) — P1-4 resetTrackForNextRound SSOT + per-pack roundStartedAt boundary(blocks canonicalKey·previous-round id resurrection · keeps completedDates·streakCount·completedRounds · #66/#67 · +647/−186 · 8 files) · P1-5 Dual-Key pack collision · P1-6 isVerseCompleted pack scope · P1-3 5-tab hybrid SPA hidden tab state sync(new storageSync.ts·useTabActivationRefresh.ts · same-document storage broadcast · single matcher · tab-activation rehydrate · #68/#69 · +519/−103 · 16 files) · regression 37/37 · 32/32 PASS · tsc 0 · next build PASS · Deploy DailyBibleTouch60 53270041636 · 53273664028 success · APP_VERSION 270102170724 → 270102174248 · SW dbt60-cache-270102174248 · main↔dev 0/0 · main commit 1041",
+          "🛡️ DBT60 P1-1·2 DMP cache guard · media key revision(PR #64 · #65 · +420/−46 · 8 files · 01-02 14:26:09 · 14:27:23 KST merged · 8219b5c · d127d4a · feat 87119d1) — P1-1 getDmpTracksProxy response adds count · empty/partial(count mismatch·complete false) list skips offline media cache prune & store · P1-2 IDB·session memory media key ${trackId}|r{revision}|${kind} + old-version orphan cleanup pruneStaleDmpMediaVersions · unit/regression 27/27 PASS · tsc 0 · next build PASS · Deploy DailyBibleTouch60 53254151315 success(hosting+functions · getDmpTracksProxy Successful update operation) · APP_VERSION 270102143155 · SW dbt60-cache-270102143155 · live getDmpTracksProxy count measured · main↔dev 0/0 · main commit 1041",
+          "🎨 DmpPlayerFull glass transparency + repeat label 'Once'(PR #62 · #63 · +96/−10 · 4 files · 01-02 12:54:16 · 13:34:04 KST merged · 9eb649d · b424a08 · feat 66f1a1c) — DmpFullTheme.panelBg added(LIGHT rgba(255,250,244,0.14) · DARK rgba(28,32,54,0.12)) · track card backdrop-blur-2xl removed → inline blur(6px) saturate(125%) + WebkitBackdropFilter · controlBg 0.24/0.22(contrast light 12.54:1 · dark 13.53:1) · i18n 5-language repeat label 전체 1회/Once/1回/播放1次/Sekali · RTDB /i18n sync verified(kor/dmpPlayer/repeatOff 전체 1회) · Deploy DailyBibleTouch60 53248820868 success(Hosting+SSR) · APP_VERSION 270102133501 · SW dbt60-cache-270102133501 · main↔dev 0/0 · main commit 1041",
+          "🛡️ DBT60 W/R/P P0 3 items complete(PR #56~#61 · 01-02 10:49:59~11:41:40 KST merged · 0b68136 · bfc1edb · 5d4899f · 056dfa3 · bacfd49 · e55bec5) — P0-2 DMP 'this verse' filter prefix mismatch fix(exact pack compare parseDmpPack · token boundary hasBoundedToken · blocks tms60-2⊂tms60-20 · John 3:1⊂John 3:16 · #56/#57 · +207/−13) · P0-1 keep local progress & memorize stats on offline/remote failure(dashboardRemoteGuard reachable · getUserTrainingSnapshotFromFirestoreStrict · local 100% preserved · #58/#59 · +475/−65) · P0-3 RTDB /scriptures double-writer guard + 3-way invariant checker scripts/check-scriptures-invariant.mjs(read-only · detected live audioUrls 371·koreanText 2 mismatches · #60/#61 · +1446/−7) · Deploy DailyBibleTouch60 53232111137 · 53232419452 · 53237281277 success · APP_VERSION 270102114253 · SW dbt60-cache-270102114253 · main↔dev 0/0 · main commit 1041",
           "✨ Compact mini floating glass pill capsule · free drag · position memory (PR #31 · +677/−477 · 8 files · 18:41 KST 12-29 merge · d0b1678 · feat 33a7a3e) — Compact mini floating glass pill capsule (124×66px · only two buttons ↗ Full 48×48 and ▶/■ Play·Stop 52×52 · modal, dim, header, list, card and progress bar removed · outside the capsule transparent pointer-events none) · Pointer Events free drag (tap below 6px · drag at 6px or more · safe-area clamp · localStorage dbt60_dmp_capsule_pos position memory · scale 1.04 while dragging) · morph separated (position wrapper ↔ inner morph) · compact auto-selects first context track · body scroll lock released · tsc 0 · build PASS (27/27) · Playwright 56/56 PASS · Deploy 52493432221 success · main commit 965",
           "✨ Compact ↔ Full 0.45s slow morph transition · 0 playback gap · reduced-motion 1ms (PR #30 · +432/−25 · 6 files · 16:54 KST 12-29 merge · bd8104a · feat 8ac0ba7) — Compact ↔ Full 0.45s slow morph transition (0.45s cubic-bezier(0.22,1,0.36,1) · scale, opacity, blur crossover · dmp-morph-full-out/in · dmp-morph-compact-in/out · dim dissolve) · both layouts mounted only during transition (only the exiting one unmounts · 0 open animation replay) · isTransitioning 450ms guard against double taps · same <audio> sameNode=true · 0 pause/emptied/loadstart events · prefers-reduced-motion 1ms · tsc 0 · build PASS · Playwright 65/65 PASS (final 61/61) · Deploy 52476783004 success · main commit 965",
           "🚀 DailyBibleTouch60 release — verse-index canon · Compact ↔ Full toggle (PR #29 · dev→main · +1325/−68 · 14 files · 16:31 KST 12-29 merge · 8b3cda9 · feat e0d10c4) — PR #27 (580fcdf · public/data/verse-index.json canon 371 verses · prebuild · CORS *) + PR #28 (e0d10c4 · Compact ↔ Full toggle) released to main · https://dailybibletouch60.web.app/data/verse-index.json HTTP/2 200 · CORS * confirmed · Deploy 52473471515 success · main commit 965",
@@ -721,7 +747,7 @@
           "Verse song player real-device iOS Safari check · multilingual audio polish"
         ]
       },
-      "lastUpdated": "2026-12-30",
+      "lastUpdated": "2027-01-02",
       "tags": [
         "Next.js 15",
         "Firebase",
@@ -790,6 +816,10 @@
         {
           "date": "12-30",
           "count": 38
+        },
+        {
+          "date": "01-02",
+          "count": 26
         }
       ],
       "goalProgress": {
@@ -797,7 +827,7 @@
           "ko": "dev 브랜치 고도화",
           "en": "dev Branch Polish"
         },
-        "current": 1015,
+        "current": 1041,
         "target": 900,
         "unit": {
           "ko": "커밋",
@@ -813,7 +843,7 @@
       "visibility": "public",
       "createdAt": "2026-12-18",
       "updatedAt": "2027-01-02",
-      "commitsCount": 496,
+      "commitsCount": 500,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
@@ -824,6 +854,7 @@
       },
       "highlights": {
         "ko": [
+          "📊 월간 · 연간 회고 독립 페이지(?view=annual · /annual.html)(PR #174 · #175 · +741/−526 · 13파일 · 01-02 10:38:38 · 10:43:22 KST 머지 · 759026c · ae19145 · feat 2e496f3 · 7ba145d) — AnnualReviewSheet 모달 시트 제거 → React.lazy 독립 페이지 AnnualReviewView + 전용 src/styles/annual.css([data-view=annual] 스코프) · IMG_8360 CSS 누수 복구(diary.css :is([data-view=diary],[data-view=past]) 스코프가 data-view=more 안에서 풀려 연도 버튼·비교 4지표·12개월 막대 깨짐) · public/annual.html · routing·App·MorePageView·BottomTabBar 연결 · MonthlyReviewSheet 공용 .mr-* 유지 · i18n v68 906키·package.json·reviewStats·reviewCard 무변경 · typecheck 0 · build PASS(AnnualReviewView 별도 청크 9.20 kB) · validate_i18n PASS · Playwright 390×844 92/92 PASS(라이트/다크 · ko/en/ja · 콘솔 에러 0 · 가로 넘침 0) · Deploy to GitHub Pages 53231162193 success · SW tld-20270102-014404-ae19145 · RTDB i18n v68 · main↔dev 0/0 · main 커밋 500",
           "✨ 하단 5탭 터치 효과음·리액션 — 탭 전용 짧은 톡음 · 민트 리플/아이콘 팝(PR #172 · #173 · +215/−24 · 3파일 · 01-02 09:19:24 · 09:20:36 KST 머지 · d7f6429 · 3479036 · feat aa832c1) — typingPulse.ts playTabTapSound() 680→440Hz triangle ~70ms(5ms attack · 피크 0.10 · 40ms 쿨다운 · 공용 audioGate AudioContext 재사용) · BottomTabBar.tsx typingFxEnabled 구독 · 탭 클릭마다 리플 .btb-ripple · 아이콘 팝 .btb-ico.is-fx-pop 340ms · tld_typing_fx_v1==='0' 이면 무음·리액션 0 · prefers-reduced-motion 리플 생략 · i18n v68 906키·package.json 무변경 · 단위 14/14 PASS · Playwright 390×844 168/168 PASS · typecheck 0 · build PASS · PR CI 53222096910 · Deploy to GitHub Pages 53222136096 success · SW tld-20270102-002107-3479036 · main↔dev 0/0(496)",
           "⬆️ 긴 글(WriteView) 이모지 창 Bottom Sheet(PR #170 · #171 · +4/−0 · 1파일 · 01-02 01:51:47 · 01:53:47 KST 머지 · b40bf7f · 3e2fa40 · feat f6c8bd7) — WriteView.tsx 레거시 EmojiPalette · LexicalForThreeLines 호출부 2곳에 variant='sheet' / emojiVariant='sheet' 만 연결(컴포넌트·CSS·i18n·package.json 무변경) · .emoji-sheet-backdrop fixed · role=dialog aria-modal · Playwright 122/122 PASS · typecheck 0 · build PASS · Deploy to GitHub Pages 53169074119 success",
           "🏷️ 타임시트 스티커 일/주 소프트 태그 + ⬆️ 타임시트 이모지 창 Bottom Sheet(PR #166~#169 · +112/−13 · +95/−7 · 01-01 23:16:31~23:22:34 KST 머지 · 6b6740a · edd8b6f · dd938f0 · d45f570 · feat 45ce976 · efe07cb) — 스티커 칩 좌측 하단 day 민트 '일' · week 인디고 '주' 초소형 pill(data-cap-window · none 은 DOM 없음) · EmojiPalette variant='sheet' · 딤 백드롭·그랩 핸들·하단 고정 · 기존 popover 기본값 유지 · i18n v68 906키(ko/en/ja) · typecheck 0 · build PASS",
@@ -919,6 +950,7 @@
           "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle"
         ],
         "en": [
+          "📊 Monthly · Annual review standalone page(?view=annual · /annual.html)(PR #174 · #175 · +741/−526 · 13 files · 01-02 10:38:38 · 10:43:22 KST merged · 759026c · ae19145 · feat 2e496f3 · 7ba145d) — drops AnnualReviewSheet modal → React.lazy standalone AnnualReviewView + dedicated src/styles/annual.css([data-view=annual] scope) · fixes IMG_8360 CSS leak(diary.css :is([data-view=diary],[data-view=past]) scope unbound inside data-view=more broke year buttons·4 compare metrics·12-month bars) · public/annual.html · routing·App·MorePageView·BottomTabBar wired · MonthlyReviewSheet shared .mr-* kept · i18n v68 906 keys·package.json·reviewStats·reviewCard unchanged · typecheck 0 · build PASS(AnnualReviewView separate chunk 9.20 kB) · validate_i18n PASS · Playwright 390×844 92/92 PASS(light/dark · ko/en/ja · console errors 0 · horizontal overflow 0) · Deploy to GitHub Pages 53231162193 success · SW tld-20270102-014404-ae19145 · RTDB i18n v68 · main↔dev 0/0 · main commit 500",
           "✨ Bottom 5-tab touch sound & reaction — short tap tone · mint ripple/icon pop(PR #172 · #173 · +215/−24 · 3 files · 01-02 09:19:24 · 09:20:36 KST merged · d7f6429 · 3479036 · feat aa832c1) — typingPulse.ts playTabTapSound() 680→440Hz triangle ~70ms(5ms attack · peak 0.10 · 40ms cooldown · shared audioGate AudioContext) · BottomTabBar.tsx subscribes typingFxEnabled · per-tap ripple .btb-ripple · icon pop .btb-ico.is-fx-pop 340ms · silent when tld_typing_fx_v1==='0' · prefers-reduced-motion skips ripple · i18n v68 906 keys · package.json unchanged · unit 14/14 PASS · Playwright 390×844 168/168 PASS · typecheck 0 · build PASS · PR CI 53222096910 · Deploy to GitHub Pages 53222136096 success · SW tld-20270102-002107-3479036 · main↔dev 0/0(496)",
           "⬆️ Long-form (WriteView) emoji palette Bottom Sheet(PR #170 · #171 · +4/−0 · 1 file · 01-02 01:51:47 · 01:53:47 KST merged · b40bf7f · 3e2fa40 · feat f6c8bd7) — WriteView.tsx wires variant='sheet' / emojiVariant='sheet' at the 2 call sites only(component·CSS·i18n·package.json unchanged) · .emoji-sheet-backdrop fixed · role=dialog aria-modal · Playwright 122/122 PASS · typecheck 0 · build PASS · Deploy to GitHub Pages 53169074119 success",
           "🏷️ Timesheet sticker day/week soft tag + ⬆️ timesheet emoji palette Bottom Sheet(PR #166~#169 · +112/−13 · +95/−7 · 01-01 23:16:31~23:22:34 KST merged · 6b6740a · edd8b6f · dd938f0 · d45f570 · feat 45ce976 · efe07cb) — tiny pill at chip bottom-left day mint '일' · week indigo '주'(data-cap-window · none renders nothing) · EmojiPalette variant='sheet' · dim backdrop·grabber·bottom-anchored · popover default kept · i18n v68 906 keys(ko/en/ja) · typecheck 0 · build PASS",
@@ -1120,7 +1152,7 @@
         },
         {
           "date": "01-02",
-          "count": 6
+          "count": 10
         }
       ]
     },
@@ -1132,7 +1164,7 @@
       "visibility": "public",
       "createdAt": "2026-12-27",
       "updatedAt": "2027-01-02",
-      "commitsCount": 76,
+      "commitsCount": 85,
       "title": {
         "ko": "Daily Music Player",
         "en": "Daily Music Player"
@@ -1143,6 +1175,8 @@
       },
       "highlights": {
         "ko": [
+          "🔗 공유하기 · OG 배너 · 딥링크 + i18n v16(PR #46 · #47 · +441/−20 · 10파일 · 01-02 13:34:52 · 13:36:36 KST 머지 · 6125ce8 · f16e2c6 · feat 597521e) — 1200×630 public/og-image.png(177,425 B) · index.html OG/Twitter 메타 강화 · MoreSheet 공유 버튼 · src/lib/shareTrack.ts HQ dmpShareOg 공유 URL(?track={docId}&lang=ko|en|ja) · ?track= 딥링크 docId·id·fs-{docId} 자동 선택 · i18n v16 ko/en/ja · scripts/test_shareTrack.mjs 신규 · 단위 test:share 55/55 PASS · test:verse 33/33 유지 · Playwright 390×844 48/48 PASS(라이트/다크/딥링크/오프라인 폴백) · typecheck 0 · build PASS · Deploy to GitHub Pages 53249077996 success · SW dmp-20270102-043713-f16e2c6 · 라이브 og-image.png HTTP 200(1200×630) · main↔dev 0/0 · 열린 PR 0건 · main 커밋 85",
+          "✨ 모서리·잔여 배경 띠 정리 + 반복 버튼 전체 1회 문구(PR #42~#45 · 01-02 11:39:18~12:01:05 KST 머지 · bec71df · 1d3a72b · 5ad8710 · 693b6da) — #42/#43(+8/−8 · 1파일) 반복 버튼 끔 → 전체 1회(i18n v15 ko/en/ja · repeatShortOff 없음→전체 1회 · Off→Once · なし→1回 · RTDB /i18n/daily-music-player v15 동기화) · #44/#45(+22/−4 · 1파일) dmp.css .player.has-jacket-bg padding 0 풀블리드 밀착 · 유리판 border-radius 0 0 26px 26px · clip-path inset(0 round 26px) + isolation + translateZ(0) 모서리 틈 0px · .player-bg-img inset -1px · 기본 .player 폴백·PR #32 투명도 유지 · typecheck 0 · build PASS · Deploy to GitHub Pages 53237253438 · 53239251576 success · SW dmp-20270102-030141-693b6da · main↔dev 0/0 · main 커밋 85",
           "🌐 《흔들림 없는 약속》 공개 — 민 23:19 · 공개 트랙 10곡(meta/publicTracks v38 · count 10) — 아티스트 몽글 · Numbers 23:19 · tms60-30 · 150.3초 · 따뜻한 필름 사진 자켓 · verseKey num-23-19 · pack tms60-30 · 트랙 tmydjnhni5a4r0p5x61 · 01-02 07:07:59 KST 등록(dbt60-2027-01-02-tms60-30-num-23-19.mp3) · 앞서 《새벽의 약속》(lam-3-22_23 · 01-01 21:46 KST) 합류 뒤 9→10곡",
           "🛡️ DMP P0·P1 묶음 올 클리어(PR #34~#41 · 01-01 22:17~23:54 KST 머지) — P0-① 업로드 중간 실패 고아 정리 cleanupPartialUpload(자켓·가사·setDoc 3경로 · #34/#35 · c3e1062) · P0-②+P1-⑥ revision 캐시 키·&v= 버전 쿼리·로컬캐시 초기화 IndexedDB 포함(#36/#37 · 7424c7c) · P1-⑤⑧⑨ 스냅샷 스키마 v 가드·메모 오프라인 정합·evictTrackMedia·verseIndex 감소 가드(#38/#39 · a052992) · P1-③ 편집 명시 verseKey 전달·복수 절 DBT60 정본 규약(#40/#41 · dc19429) — i18n v14 299키·package.json·HQ Functions 무변경 · 단위 17/17 · 44/44 · 46/46 PASS · typecheck 0 · build PASS · Deploy to GitHub Pages 53154859495 success · SW dmp-20270101-145510-6488ed8 · main↔dev 0/0(76)",
           "🌐 2027 새해 창작곡 《금빛 줄》 v2 공개 — 공개 트랙 9곡(meta/publicTracks v34 · count 9) — 시적 압축 버전(v2) · 아티스트 Joshua & 몽글 · 149.9초 · 수채화 자켓(768×1024 WebP 100,258B) · 가사 323자 lyrics.lrc · 트랙 tmycgrsim2r5x1m5s2m · 01-01 12:59:34 KST 등록(new-year-2027-jump-rope-song-v2.mp3) · 같은 날 아침 《아침마다 새 빛》(tmyc44a16501x380g6y) 포함 8→9곡 · 미디어 HTTP 200(audio 3,605,504B · jacket · lrc MD5 일치) · meta v33→v34",
@@ -1171,6 +1205,8 @@
           "🛡️ HQ PR #52 — DailyMusicPlayer Firebase 규칙·인덱스·Storage·Functions 4종(+424/−19 · 7파일 · 12-27 16:30 KST 머지 · 5eac0c6 · feat 9b28ff5) — firestore.rules tracks/{trackId}(읽기 visibility != 'private' 또는 작성자 · 쓰기 authorUid 본인 · isValidTrack title 1~120자·visibility·mediaType) + tracks/{trackId}/comments/{commentId}(공개 트랙만 · 정확히 5필드 · 수정 본인 · 삭제 댓글 작성자 또는 원곡 작성자) · firestore.indexes.json tracks 복합 인덱스 2종 READY(visibility ASC·createdAt DESC · authorUid ASC·createdAt DESC) · storage.rules music/{uid}/{trackId}/{fileName} 읽기 규칙(클라이언트 write 금지 유지) · functions/index.js 2세대 asia-northeast3 4종: createTrackUploadUrl(GCS resumable 업로드 세션 URI · contentType↔확장자 · 20MB/2MB/64KB 상한 · 경로 서버 강제) · deleteTrackMedia · updateTrackVisibility · onTrackDeleted · scripts/firebase_storage_cors.py CORS에 PUT 추가 · Deploy Firestore Rules 52075403780 · Storage Rules 52075403770 · Functions 52075403769 · Pages 52075403819 success · CI 52075514679"
         ],
         "en": [
+          "🔗 Share · OG banner · deep link + i18n v16(PR #46 · #47 · +441/−20 · 10 files · 01-02 13:34:52 · 13:36:36 KST merged · 6125ce8 · f16e2c6 · feat 597521e) — 1200×630 public/og-image.png(177,425 B) · index.html OG/Twitter meta enhanced · MoreSheet share button · src/lib/shareTrack.ts HQ dmpShareOg share URL(?track={docId}&lang=ko|en|ja) · ?track= deep link auto-selects docId·id·fs-{docId} · i18n v16 ko/en/ja · new scripts/test_shareTrack.mjs · unit test:share 55/55 PASS · test:verse 33/33 kept · Playwright 390×844 48/48 PASS(light/dark/deep link/offline fallback) · typecheck 0 · build PASS · Deploy to GitHub Pages 53249077996 success · SW dmp-20270102-043713-f16e2c6 · live og-image.png HTTP 200(1200×630) · main↔dev 0/0 · open PRs 0 · main commit 85",
+          "✨ Edge & residual background band cleanup + repeat button 'Once' label(PR #42~#45 · 01-02 11:39:18~12:01:05 KST merged · bec71df · 1d3a72b · 5ad8710 · 693b6da) — #42/#43(+8/−8 · 1 file) repeat button Off → '전체 1회'(i18n v15 ko/en/ja · repeatShortOff Off→Once · なし→1回 · RTDB /i18n/daily-music-player v15 synced) · #44/#45(+22/−4 · 1 file) dmp.css .player.has-jacket-bg padding 0 full-bleed · glass panel border-radius 0 0 26px 26px · clip-path inset(0 round 26px) + isolation + translateZ(0) corner gap 0px · .player-bg-img inset -1px · default .player fallback·PR #32 transparency kept · typecheck 0 · build PASS · Deploy to GitHub Pages 53237253438 · 53239251576 success · SW dmp-20270102-030141-693b6da · main↔dev 0/0 · main commit 85",
           "🌐 “흔들림 없는 약속” (Unshaken Promise) public — Numbers 23:19 · 10 public tracks(meta/publicTracks v38 · count 10) — artist 몽글 · Numbers 23:19 · tms60-30 · 150.3s · warm film photo jacket · verseKey num-23-19 · pack tms60-30 · track tmydjnhni5a4r0p5x61 · registered 01-02 07:07:59 KST(dbt60-2027-01-02-tms60-30-num-23-19.mp3) · after “새벽의 약속”(lam-3-22_23 · 01-01 21:46 KST) joined → 9→10 tracks",
           "🛡️ DMP P0 & P1 bundle all clear(PR #34~#41 · 01-01 22:17~23:54 KST merged) — P0-① orphan cleanup on partial upload failure, cleanupPartialUpload(jacket·lyrics·setDoc 3 paths · #34/#35 · c3e1062) · P0-②+P1-⑥ revision cache key·&v= version query·clear local cache incl. IndexedDB(#36/#37 · 7424c7c) · P1-⑤⑧⑨ snapshot schema v guard·memo offline consistency·evictTrackMedia·verseIndex shrink guard(#38/#39 · a052992) · P1-③ edit passes explicit verseKey·multi-verse DBT60 canonical rule(#40/#41 · dc19429) — i18n v14 299 keys·package.json·HQ Functions unchanged · unit 17/17 · 44/44 · 46/46 PASS · typecheck 0 · build PASS · Deploy to GitHub Pages 53154859495 success · SW dmp-20270101-145510-6488ed8 · main↔dev 0/0(76)",
           "🌐 2027 New Year song “금빛 줄” v2 public — 9 public tracks(meta/publicTracks v34 · count 9) — poetic condensed version(v2) · artist Joshua & 몽글 · 149.9s · watercolor jacket(768×1024 WebP 100,258B) · 323-char lyrics.lrc · track tmycgrsim2r5x1m5s2m · registered 01-01 12:59:34 KST(new-year-2027-jump-rope-song-v2.mp3) · joins morning song “아침마다 새 빛”(tmyc44a16501x380g6y) → 8→9 tracks · media HTTP 200(audio 3,605,504B · jacket · lrc MD5 match) · meta v33→v34",
@@ -1249,7 +1285,7 @@
         },
         {
           "date": "01-02",
-          "count": 0
+          "count": 9
         }
       ]
     }
@@ -1819,6 +1855,216 @@
     }
   ],
   "timeline": [
+    {
+      "id": "tl-0102-dbt60-pr70-71-p1-d-consistency-deploy",
+      "date": "2027-01-02",
+      "category": "project",
+      "projectId": "daily-bible-touch-60",
+      "title": {
+        "ko": "DBT60 PR #70/#71 — P1 11건 완주 · Functions 45개+SSR 배포",
+        "en": "DBT60 PR #70/#71 — P1 11 Done · 45 Functions + SSR Deploy"
+      },
+      "detail": {
+        "ko": "DailyBibleTouch60 PR #70(+1617/−78 · 17파일 · 01-02 18:07:25 KST 머지 · cf4ad9e · feat 54511df) → PR #71 main 릴리즈(18:08:22 KST · 2b11d45) — P1-7 파생 audioUrls·reflectionMeta 쓰기의 scripturesUpdatedAt 오염 제거(metadata/audioUpdatedAt · reflectionUpdatedAt 분리) · P1-9 묵상 메모 LWW dailyNoteMerge.ts + dailyNoteMeta epoch ms + 삭제 tombstone · P1-10 chaptersUpdatedAt + bibleChapterService 단조 버전 SWR · P1-11 구절 삭제 ReferenceAudit 읽기 전용 dry-run scripts/audit-verse-references.mjs · P1-12 versionCompare.ts 공용 단조 비교 6파일 적용 · P1-8 진도 동기화 정책 보류 · W/R/P P0 3건·P1 11건 완주 · before 3/34 → after 34/34 PASS · 회귀 P0-1 26/26 · P1-1·2 27/27 · P1-4·5·6 37/37 · P1-3 32/32 PASS · tsc 0 · next build 26/26 PASS · Deploy DailyBibleTouch60 53276369506 success(Cloud Functions 45개 + Hosting SSR ssrdailybibletouch60 1개 Successful update operation · 실패 0) · APP_VERSION 270102181205 · SW dbt60-cache-270102181205 · main↔dev 0/0 · 열린 PR 0건 · main 커밋 1041",
+        "en": "DailyBibleTouch60 PR #70(+1617/−78 · 17 files · 01-02 18:07:25 KST merged · cf4ad9e · feat 54511df) → PR #71 main release(18:08:22 KST · 2b11d45) — P1-7 stop derived audioUrls·reflectionMeta writes dirtying scripturesUpdatedAt(metadata/audioUpdatedAt · reflectionUpdatedAt split) · P1-9 note LWW dailyNoteMerge.ts + dailyNoteMeta epoch ms + delete tombstone · P1-10 chaptersUpdatedAt + bibleChapterService monotonic SWR · P1-11 verse delete ReferenceAudit read-only dry-run scripts/audit-verse-references.mjs · P1-12 versionCompare.ts shared monotonic compare in 6 files · P1-8 progress sync policy held · W/R/P P0 3·P1 11 complete · before 3/34 → after 34/34 PASS · regression P0-1 26/26 · P1-1·2 27/27 · P1-4·5·6 37/37 · P1-3 32/32 PASS · tsc 0 · next build 26/26 PASS · Deploy DailyBibleTouch60 53276369506 success(45 Cloud Functions + 1 Hosting SSR ssrdailybibletouch60 Successful update operation · 0 failures) · APP_VERSION 270102181205 · SW dbt60-cache-270102181205 · main↔dev 0/0 · open PRs 0 · main commit 1041"
+      },
+      "url": "https://dailybibletouch60.web.app/"
+    },
+    {
+      "id": "tl-0102-jr-pr7-8-wrp-p0-p1-guards",
+      "date": "2027-01-02",
+      "category": "project",
+      "projectId": "joshua-run",
+      "title": {
+        "ko": "Joshua Run PR #7/#8 — W/R/P P0-1·P1-1·P1-2 + 방어 정리",
+        "en": "Joshua Run PR #7/#8 — W/R/P P0·P1 Fixes + Defense Cleanup"
+      },
+      "detail": {
+        "ko": "JoshuaRun PR #7(+61/−45 · 6파일 · 01-02 18:01:19 KST 머지 · ce8c480 · feat bcdb439) → PR #8 main 릴리즈(18:02:30 KST · 883dbe3) — P0-1 얼굴 초기화 버튼이 러너 이름까지 삭제 → 얼굴만 초기화(jr_runner_name_v1 유지) · P1-1 side3d→z3d 전환 시 풀 102개 scale 1·rotation 0 + 좀비 4마리 초기화 · P1-2 이어하기가 jr_target_v1 덮어쓰기·?view=z3d 프리뷰 endless 누수 차단 · P2-1 리셋 버튼 표시 조건 얼굴 기준 단일화 · P2-2 safe storage 헬퍼 · P2-3·5 AGENTS.md 실측 현행화 · P2-4 중복 줄 제거 · Playwright before/after 런타임 실측 PASS · 2D 폴백·클래식 6파일 모듈화 유지 · pages build and deployment 53275749954 success · 라이브 js 5종 MD5 5/5 일치 · main↔dev 0/0 · 열린 PR 0건 · main 커밋 40",
+        "en": "JoshuaRun PR #7(+61/−45 · 6 files · 01-02 18:01:19 KST merged · ce8c480 · feat bcdb439) → PR #8 main release(18:02:30 KST · 883dbe3) — P0-1 face reset button also wiped runner name → face only(jr_runner_name_v1 kept) · P1-1 reset 102 pool objects scale 1·rotation 0 + 4 zombies on side3d→z3d switch · P1-2 resume overwrote jr_target_v1·?view=z3d preview endless leak blocked · P2-1 reset button visibility unified on face only · P2-2 safe storage helpers · P2-3·5 AGENTS.md measured refresh · P2-4 duplicate line removed · Playwright before/after runtime PASS · 2D fallback·classic 6-module split kept · pages build and deployment 53275749954 success · live js 5 MD5 5/5 match · main↔dev 0/0 · open PRs 0 · main commit 40"
+      },
+      "url": "https://githubjoshuapark.github.io/JoshuaRun/"
+    },
+    {
+      "id": "tl-0102-dbt60-pr68-69-p1-3-5tab-state-sync",
+      "date": "2027-01-02",
+      "category": "project",
+      "projectId": "daily-bible-touch-60",
+      "title": {
+        "ko": "DBT60 PR #68/#69 — P1-3 5탭 SPA 숨김 탭 상태 전파",
+        "en": "DBT60 PR #68/#69 — P1-3 5-Tab SPA Hidden Tab State Sync"
+      },
+      "detail": {
+        "ko": "DailyBibleTouch60 PR #68(+519/−103 · 16파일 · 01-02 17:40:48 KST 머지 · b0d9fd4 · feat 3a3fee8) → PR #69 main 릴리즈(17:41:42 KST · 28182e9) — 5탭 하이브리드 SPA(AppTabShell) 숨김 탭 상태 전파 · 신규 storageSync.ts(같은 문서 storage 방송)·useTabActivationRefresh.ts(탭 활성 재수화) + 수정 13 · localStorage.setItem 만 하던 저장이 같은 문서 숨김 탭에 전파되지 않던 문제 · 레거시 plain Event storage 수신 누락 수정 · 회귀 32/32 PASS · tsc 0 · next build PASS · Deploy DailyBibleTouch60 53273664028 success(Hosting + SSR) · APP_VERSION 270102174248 · SW dbt60-cache-270102174248 · main↔dev 0/0 · main 커밋 1041",
+        "en": "DailyBibleTouch60 PR #68(+519/−103 · 16 files · 01-02 17:40:48 KST merged · b0d9fd4 · feat 3a3fee8) → PR #69 main release(17:41:42 KST · 28182e9) — propagates state to hidden tabs in the 5-tab hybrid SPA(AppTabShell) · new storageSync.ts(same-document storage broadcast)·useTabActivationRefresh.ts(tab-activation rehydrate) + 13 modified · fixes localStorage.setItem only writes not reaching hidden tabs in the same document · legacy plain Event storage receive gap fixed · regression 32/32 PASS · tsc 0 · next build PASS · Deploy DailyBibleTouch60 53273664028 success(Hosting + SSR) · APP_VERSION 270102174248 · SW dbt60-cache-270102174248 · main↔dev 0/0 · main commit 1041"
+      },
+      "url": "https://dailybibletouch60.web.app/"
+    },
+    {
+      "id": "tl-0102-dee-pr76-77-p1-complete",
+      "date": "2027-01-02",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "DEE PR #76/#77 — W/R/P P1 12건 전 항목 완주",
+        "en": "DEE PR #76/#77 — W/R/P P1 12 Items All Complete"
+      },
+      "detail": {
+        "ko": "DailyEnglishExpress PR #76(+830/−141 · 14파일 · 01-02 17:04:22 KST 머지 · 9c7ca65 · feat 0e89380) → PR #77 main 릴리즈(17:06:38 KST · 8dee906) — P1 잔여 7건(P1-5~11) · P1-5 generate_audio 발화 지문 sha256(텍스트+voice+rate)[:16] audio_manifest.json 자동 재합성 · P1-6 IDB 오디오 키 v<AUDIO_URL_VERSION>:<path> + 구버전 고아 정리 · P1-7 고아 점검 scripts/audit_orphans.py 읽기 전용 dry-run · P1-8 Review 단일 스토어(반응형 props) · P1-9 IDB flush 직렬화 serializeIdbOp · P1-10 sync_rtdb_i18n deploy_guard 버전 단조 가드 · P1-11 AGENTS.md 실측 603항목·MP3 1,206 갱신 · data/expressions.json 603·audioVersion 2·package.json·sw 무변경 · Python 25/25 · Node 19/19 PASS · P1-A 회귀 32/32 PASS · typecheck 0 · build PASS · Deploy to GitHub Pages 53270068159 success · SW daily-express-sw-20270102-080721-8dee906 · main↔dev 0/0 · main 커밋 366 — P0 1건(PR #70)·P1 12건 전 항목 완주",
+        "en": "DailyEnglishExpress PR #76(+830/−141 · 14 files · 01-02 17:04:22 KST merged · 9c7ca65 · feat 0e89380) → PR #77 main release(17:06:38 KST · 8dee906) — P1 remaining 7 items(P1-5~11) · P1-5 generate_audio utterance fingerprint sha256(text+voice+rate)[:16] auto resynthesis via audio_manifest.json · P1-6 IDB audio key v<AUDIO_URL_VERSION>:<path> + old-version orphan cleanup · P1-7 orphan audit scripts/audit_orphans.py read-only dry-run · P1-8 Review single store(reactive props) · P1-9 IDB flush serialisation serializeIdbOp · P1-10 sync_rtdb_i18n deploy_guard monotonic version guard · P1-11 AGENTS.md measured 603 items·1,206 MP3s updated · data/expressions.json 603·audioVersion 2·package.json·sw unchanged · Python 25/25 · Node 19/19 PASS · P1-A regression 32/32 PASS · typecheck 0 · build PASS · Deploy to GitHub Pages 53270068159 success · SW daily-express-sw-20270102-080721-8dee906 · main↔dev 0/0 · main commit 366 — P0 1 item(PR #70)·P1 12 items all complete"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-0102-dbt60-pr66-67-p1-b-cycle-pack-isolation",
+      "date": "2027-01-02",
+      "category": "project",
+      "projectId": "daily-bible-touch-60",
+      "title": {
+        "ko": "DBT60 PR #66/#67 — 회독 초기화 · Dual-Key·완료판정 팩 격리",
+        "en": "DBT60 PR #66/#67 — Round Reset · Pack Isolation"
+      },
+      "detail": {
+        "ko": "DailyBibleTouch60 PR #66(+647/−186 · 8파일 · 01-02 17:05:03 KST 머지 · e2e5fef · feat 42e6c52) → PR #67 main 릴리즈(17:06:20 KST · 8e4239a) — P1-4 회독 초기화 resetTrackForNextRound SSOT(구절 id·canonicalKey·팩 스코프 레거시 id 제거) + 팩별 roundStartedAt 경계(이전 회차 id 부활 차단 · completedDates·streakCount·completedRounds 보존) · P1-5 Dual-Key 팩 충돌 · P1-6 isVerseCompleted 팩 스코프 · 소스 7파일 + 회신 문서 1 · i18n·package.json·functions·dmpBridge 무변경 · 회귀 37/37 PASS · tsc 0 · next build PASS · Deploy DailyBibleTouch60 53270041636 success(Hosting + SSR) · APP_VERSION 270102170724 · SW dbt60-cache-270102170724 · main↔dev 0/0 · main 커밋 1041",
+        "en": "DailyBibleTouch60 PR #66(+647/−186 · 8 files · 01-02 17:05:03 KST merged · e2e5fef · feat 42e6c52) → PR #67 main release(17:06:20 KST · 8e4239a) — P1-4 round reset resetTrackForNextRound SSOT(removes verse id·canonicalKey·pack-scoped legacy id) + per-pack roundStartedAt boundary(blocks previous-round id resurrection · keeps completedDates·streakCount·completedRounds) · P1-5 Dual-Key pack collision · P1-6 isVerseCompleted pack scope · 7 source files + 1 reply doc · i18n·package.json·functions·dmpBridge unchanged · regression 37/37 PASS · tsc 0 · next build PASS · Deploy DailyBibleTouch60 53270041636 success(Hosting + SSR) · APP_VERSION 270102170724 · SW dbt60-cache-270102170724 · main↔dev 0/0 · main commit 1041"
+      },
+      "url": "https://dailybibletouch60.web.app/"
+    },
+    {
+      "id": "tl-0102-dee-pr74-75-pwa-card-height",
+      "date": "2027-01-02",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "DEE PR #74/#75 — PWA 카드 세로 +52px (safe-area 회수)",
+        "en": "DEE PR #74/#75 — PWA Card Height +52px (safe-area Reclaim)"
+      },
+      "detail": {
+        "ko": "DailyEnglishExpress PR #74(+14/−0 · 1파일 · 01-02 15:33:42 KST 머지 · 16edb68 · feat 10d0067) → PR #75 main 릴리즈(15:55:56 KST · b7aa872) — @media (display-mode: standalone) 에서만 .wrap·.similar-panel 에 중복 예약된 safe-area-inset-bottom 34px 회수(86px 빈 띠 → flex:1 카드가 +52px 성장) · 안전영역 34px 유지 · Safari 일반 브라우저 영향 0 · src/styles/daily-express.css 14줄 · i18n·package.json·FlashCard·data·sw 무변경 · Playwright 390×844 실측 · Deploy to GitHub Pages 53263010385 success · SW daily-express-sw-20270102-065624-b7aa872 · main↔dev 0/0 · main 커밋 366",
+        "en": "DailyEnglishExpress PR #74(+14/−0 · 1 file · 01-02 15:33:42 KST merged · 16edb68 · feat 10d0067) → PR #75 main release(15:55:56 KST · b7aa872) — only under @media (display-mode: standalone), reclaim the doubly-reserved safe-area-inset-bottom 34px on .wrap·.similar-panel(86px empty band → flex:1 card grows +52px) · safe area 34px kept · Safari regular browser unaffected · src/styles/daily-express.css 14 lines · i18n·package.json·FlashCard·data·sw unchanged · Playwright 390×844 measured · Deploy to GitHub Pages 53263010385 success · SW daily-express-sw-20270102-065624-b7aa872 · main↔dev 0/0 · main commit 366"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-0102-dbt60-pr64-65-p1-1-2-dmp-cache-revision",
+      "date": "2027-01-02",
+      "category": "project",
+      "projectId": "daily-bible-touch-60",
+      "title": {
+        "ko": "DBT60 PR #64/#65 — DMP 캐시 count 가드 · revision 키",
+        "en": "DBT60 PR #64/#65 — DMP Cache count Guard · revision Key"
+      },
+      "detail": {
+        "ko": "DailyBibleTouch60 PR #64(+420/−46 · 8파일 · 01-02 14:26:09 KST 머지 · 8219b5c · feat 87119d1) → PR #65 main 릴리즈(14:27:23 KST · d127d4a) — P1-1 getDmpTracksProxy 응답 count 추가 · 빈/부분(count 불일치·complete false) 목록이면 오프라인 미디어 캐시 prune·저장 보류 · P1-2 IDB·세션 메모리 미디어 키 ${trackId}|r{revision}|${kind} + 구버전 고아 키 정리 pruneStaleDmpMediaVersions · 단위/회귀 27/27 PASS · tsc 0 · next build PASS · Deploy DailyBibleTouch60 53254151315 success(hosting+functions · getDmpTracksProxy Successful update operation) · APP_VERSION 270102143155 · SW dbt60-cache-270102143155 · 실서버 getDmpTracksProxy count 실측 · main↔dev 0/0 · main 커밋 1041",
+        "en": "DailyBibleTouch60 PR #64(+420/−46 · 8 files · 01-02 14:26:09 KST merged · 8219b5c · feat 87119d1) → PR #65 main release(14:27:23 KST · d127d4a) — P1-1 getDmpTracksProxy response adds count · empty/partial(count mismatch·complete false) list skips offline media cache prune & store · P1-2 IDB·session memory media key ${trackId}|r{revision}|${kind} + old-version orphan cleanup pruneStaleDmpMediaVersions · unit/regression 27/27 PASS · tsc 0 · next build PASS · Deploy DailyBibleTouch60 53254151315 success(hosting+functions · getDmpTracksProxy Successful update operation) · APP_VERSION 270102143155 · SW dbt60-cache-270102143155 · live getDmpTracksProxy count measured · main↔dev 0/0 · main commit 1041"
+      },
+      "url": "https://dailybibletouch60.web.app/"
+    },
+    {
+      "id": "tl-0102-dmp-pr42-47-repeat-bleed-share-og",
+      "date": "2027-01-02",
+      "category": "project",
+      "projectId": "daily-music-player",
+      "title": {
+        "ko": "DMP PR #42~#47 — 전체 1회 문구 · 모서리 정리 · 공유 OG·딥링크",
+        "en": "DMP PR #42~#47 — Once · Edge Cleanup · Share OG & Deep Link"
+      },
+      "detail": {
+        "ko": "DailyMusicPlayer PR #42~#47(01-02 11:39:18~13:36:36 KST 머지 · bec71df · 1d3a72b · 5ad8710 · 693b6da · 6125ce8 · f16e2c6) — #42/#43(+8/−8 · 1파일) 반복 버튼 끔 → 전체 1회 문구(i18n v15 ko/en/ja · RTDB v15) · #44/#45(+22/−4 · 1파일) 모서리·잔여 배경 띠 정리(.player.has-jacket-bg padding 0 풀블리드 · 유리판 0 0 26px 26px · clip-path inset(0 round 26px) 모서리 틈 0px · .player-bg-img inset -1px) · #46/#47(+441/−20 · 10파일) 공유하기·OG 배너·딥링크(i18n v16 · 1200×630 public/og-image.png 177,425 B · MoreSheet 공유 버튼 · HQ dmpShareOg 공유 URL · ?track= 딥링크 docId·id·fs-{docId} 자동 선택) · 단위 test:share 55/55·test:verse 33/33 PASS · Playwright 390×844 48/48 PASS · typecheck 0 · build PASS · Deploy to GitHub Pages 53237253438 · 53239251576 · 53249077996 success · SW dmp-20270102-043713-f16e2c6 · 라이브 og-image.png HTTP 200 · main↔dev 0/0 · main 커밋 85",
+        "en": "DailyMusicPlayer PR #42~#47(01-02 11:39:18~13:36:36 KST merged · bec71df · 1d3a72b · 5ad8710 · 693b6da · 6125ce8 · f16e2c6) — #42/#43(+8/−8 · 1 file) repeat button Off → '전체 1회' label(i18n v15 ko/en/ja · RTDB v15) · #44/#45(+22/−4 · 1 file) edge & residual background band cleanup(.player.has-jacket-bg padding 0 full-bleed · glass panel 0 0 26px 26px · clip-path inset(0 round 26px) corner gap 0px · .player-bg-img inset -1px) · #46/#47(+441/−20 · 10 files) share·OG banner·deep link(i18n v16 · 1200×630 public/og-image.png 177,425 B · MoreSheet share button · HQ dmpShareOg share URL · ?track= deep link auto-selects docId·id·fs-{docId}) · unit test:share 55/55·test:verse 33/33 PASS · Playwright 390×844 48/48 PASS · typecheck 0 · build PASS · Deploy to GitHub Pages 53237253438 · 53239251576 · 53249077996 success · SW dmp-20270102-043713-f16e2c6 · live og-image.png HTTP 200 · main↔dev 0/0 · main commit 85"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyMusicPlayer/"
+    },
+    {
+      "id": "tl-0102-hq-pr74-75-dmpshareog-og-card",
+      "date": "2027-01-02",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "HQ PR #74/#75 — dmpShareOg 곡별 동적 OG 카드 함수",
+        "en": "HQ PR #74/#75 — dmpShareOg Per-Track Dynamic OG Function"
+      },
+      "detail": {
+        "ko": "pickle-prjs-dash-board PR #74(+267/−1 · 2파일 · 01-02 13:34:27 KST 머지 · 7b8eee8 · feat ef23e5b) → PR #75 main 릴리즈(13:36:10 KST · 1ad0536) — functions/index.js 2nd Gen onRequest dmpShareOg(asia-northeast3 · cors true · 256MiB · 30s) · 공유 링크 https://asia-northeast3-joshua-24f46.cloudfunctions.net/dmpShareOg?track={trackId}&lang=ko|en|ja · 공개 곡만 music.song OG(제목·아티스트·구절·자켓) · 비공개·미존재·조회 오류·빈 trackId 는 기본 OG 폴백(항상 HTTP 200) · 사람 브라우저는 meta refresh + location.replace 로 DailyMusicPlayer/?track={trackId} 이동 · escapeOgHtml·escapeOgJsString XSS 차단 · AGENTS.md 함수 표 갱신 · node --check PASS · 단위 25/25 PASS · Deploy Firebase Functions 53249035451 success(dmpShareOg Successful create operation · Functions 18종) · Deploy to GitHub Pages 53249035453 success · 실서버 트랙 tmydjnhni5a4r0p5x61 HTTP 200(og:title 흔들림 없는 약속) · main↔dev 0/0 · 열린 PR 0건 · main 커밋 439",
+        "en": "pickle-prjs-dash-board PR #74(+267/−1 · 2 files · 01-02 13:34:27 KST merged · 7b8eee8 · feat ef23e5b) → PR #75 main release(13:36:10 KST · 1ad0536) — functions/index.js 2nd Gen onRequest dmpShareOg(asia-northeast3 · cors true · 256MiB · 30s) · share link https://asia-northeast3-joshua-24f46.cloudfunctions.net/dmpShareOg?track={trackId}&lang=ko|en|ja · public tracks only get music.song OG(title·artist·verse·jacket) · private·missing·error·empty trackId → default OG fallback(always HTTP 200) · browsers follow meta refresh + location.replace to DailyMusicPlayer/?track={trackId} · escapeOgHtml·escapeOgJsString XSS guard · AGENTS.md function table updated · node --check PASS · unit 25/25 PASS · Deploy Firebase Functions 53249035451 success(dmpShareOg Successful create operation · 18 functions) · Deploy to GitHub Pages 53249035453 success · live track tmydjnhni5a4r0p5x61 HTTP 200(og:title 흔들림 없는 약속) · main↔dev 0/0 · open PRs 0 · main commit 439"
+      },
+      "url": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/"
+    },
+    {
+      "id": "tl-0102-dbt60-pr62-63-dmpplayerfull-glass-repeat",
+      "date": "2027-01-02",
+      "category": "project",
+      "projectId": "daily-bible-touch-60",
+      "title": {
+        "ko": "DBT60 PR #62/#63 — DmpPlayerFull 유리 투명도 · 전체 1회",
+        "en": "DBT60 PR #62/#63 — DmpPlayerFull Glass Transparency · Once"
+      },
+      "detail": {
+        "ko": "DailyBibleTouch60 PR #62(+96/−10 · 4파일 · 01-02 12:54:16 KST 머지 · 9eb649d · feat 66f1a1c) → PR #63 main 릴리즈(13:34:04 KST · b424a08) — DmpFullTheme.panelBg 신설(LIGHT rgba(255,250,244,0.14) · DARK rgba(28,32,54,0.12)) · 트랙 카드 backdrop-blur-2xl 제거 → inline blur(6px) saturate(125%) + WebkitBackdropFilter · controlBg 0.24/0.22(대비 라이트 12.54:1 · 다크 13.53:1) · i18n 5개국어 반복 라벨 전체 1회/Once/1回/播放1次/Sekali · DBT60 RTDB /i18n 동기화 확인 · Deploy DailyBibleTouch60 53248820868 success(Hosting+SSR) · APP_VERSION 270102133501 · SW dbt60-cache-270102133501 · main↔dev 0/0 · main 커밋 1041",
+        "en": "DailyBibleTouch60 PR #62(+96/−10 · 4 files · 01-02 12:54:16 KST merged · 9eb649d · feat 66f1a1c) → PR #63 main release(13:34:04 KST · b424a08) — DmpFullTheme.panelBg added(LIGHT rgba(255,250,244,0.14) · DARK rgba(28,32,54,0.12)) · track card backdrop-blur-2xl removed → inline blur(6px) saturate(125%) + WebkitBackdropFilter · controlBg 0.24/0.22(contrast light 12.54:1 · dark 13.53:1) · i18n 5-language repeat label 전체 1회/Once/1回/播放1次/Sekali · DBT60 RTDB /i18n sync verified · Deploy DailyBibleTouch60 53248820868 success(Hosting+SSR) · APP_VERSION 270102133501 · SW dbt60-cache-270102133501 · main↔dev 0/0 · main commit 1041"
+      },
+      "url": "https://dailybibletouch60.web.app/"
+    },
+    {
+      "id": "tl-0102-dbt60-p0-3-complete",
+      "date": "2027-01-02",
+      "category": "project",
+      "projectId": "daily-bible-touch-60",
+      "title": {
+        "ko": "DBT60 PR #57~#61 — W/R/P P0 3건 전 항목 완주",
+        "en": "DBT60 PR #57~#61 — W/R/P P0 3 Items All Complete"
+      },
+      "detail": {
+        "ko": "DailyBibleTouch60 PR #56~#61(01-02 10:49:59~11:41:40 KST 머지 · 0b68136 · bfc1edb · 5d4899f · 056dfa3 · bacfd49 · e55bec5) — P0-2 DMP 이 말씀 필터 접두사 오매칭 수정(팩 정확 비교 parseDmpPack · 토큰 경계 hasBoundedToken · tms60-2⊂tms60-20 · John 3:1⊂John 3:16 차단 · #56/#57 · +207/−13) · P0-1 오프라인/원격 조회 실패 시 로컬 진도·암송 성적표 0 소거 방지(dashboardRemoteGuard reachable · getUserTrainingSnapshotFromFirestoreStrict · 로컬 100% 보존 · #58/#59 · +475/−65) · P0-3 RTDB /scriptures 이중 기록자 가드 + 3자 불변식 점검 scripts/check-scriptures-invariant.mjs(읽기 전용 · 실서버 audioUrls 371건·koreanText 2건 불일치 감지 · #60/#61 · +1446/−7) · Deploy DailyBibleTouch60 53232111137 · 53232419452 · 53237281277 success · APP_VERSION 270102114253 · SW dbt60-cache-270102114253 · main↔dev 0/0 · main 커밋 1041",
+        "en": "DailyBibleTouch60 PR #56~#61(01-02 10:49:59~11:41:40 KST merged · 0b68136 · bfc1edb · 5d4899f · 056dfa3 · bacfd49 · e55bec5) — P0-2 DMP 'this verse' filter prefix mismatch fix(exact pack compare parseDmpPack · token boundary hasBoundedToken · blocks tms60-2⊂tms60-20 · John 3:1⊂John 3:16 · #56/#57 · +207/−13) · P0-1 keep local progress & memorize stats on offline/remote failure(dashboardRemoteGuard reachable · getUserTrainingSnapshotFromFirestoreStrict · local 100% preserved · #58/#59 · +475/−65) · P0-3 RTDB /scriptures double-writer guard + 3-way invariant checker scripts/check-scriptures-invariant.mjs(read-only · detected live audioUrls 371·koreanText 2 mismatches · #60/#61 · +1446/−7) · Deploy DailyBibleTouch60 53232111137 · 53232419452 · 53237281277 success · APP_VERSION 270102114253 · SW dbt60-cache-270102114253 · main↔dev 0/0 · main commit 1041"
+      },
+      "url": "https://dailybibletouch60.web.app/"
+    },
+    {
+      "id": "tl-0102-dee-pr72-73-p1-a-guard-quiz",
+      "date": "2027-01-02",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "DEE PR #72/#73 — P1 묶음 A 5건 (i18n·카탈로그·좋아요·퀴즈)",
+        "en": "DEE PR #72/#73 — P1 Bundle A 5 Items (i18n·Catalog·Quiz)"
+      },
+      "detail": {
+        "ko": "DailyEnglishExpress PR #72(+196/−63 · 8파일 · 01-02 11:38:56 KST 머지 · 3e7502b · feat 4f21cad) → PR #73 main 릴리즈(11:41:03 KST · 0dca51c) — P1-1 useRtdbI18n 정적 폴백 버전 단조 가드 · P1-2 useDeckData 트랙별 tracks[].count·meta.itemCount 대조 불일치 throw → 정적 폴백 · P1-3 unseen baseOrder deps + pos 재계산 · P1-4 좋아요 라벨·필터 단일 헬퍼(createLikesLookup·countLikedInScope) · P1-12 recordQuiz total 실제 출제 수 · src 8파일만·data/expressions.json·i18n JSON·scripts·package.json·sw 무변경 · 단위 32/32 PASS(base 9/27) · typecheck 0 · build PASS · Deploy to GitHub Pages 53237218904 success · SW daily-express-sw-20270102-024138-0dca51c · main↔dev 0/0 · main 커밋 366",
+        "en": "DailyEnglishExpress PR #72(+196/−63 · 8 files · 01-02 11:38:56 KST merged · 3e7502b · feat 4f21cad) → PR #73 main release(11:41:03 KST · 0dca51c) — P1-1 useRtdbI18n static fallback version monotonic guard · P1-2 useDeckData per-track tracks[].count·meta.itemCount cross-check, mismatch throws → static fallback · P1-3 unseen baseOrder deps + pos recompute · P1-4 single likes label/filter helper(createLikesLookup·countLikedInScope) · P1-12 recordQuiz total = actual questions served · only 8 src files·data/expressions.json·i18n JSON·scripts·package.json·sw unchanged · unit 32/32 PASS(base 9/27) · typecheck 0 · build PASS · Deploy to GitHub Pages 53237218904 success · SW daily-express-sw-20270102-024138-0dca51c · main↔dev 0/0 · main commit 366"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-0102-tld-pr174-175-annual-review-page",
+      "date": "2027-01-02",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "TLD PR #174/#175 — 월간·연간 회고 독립 페이지 (?view=annual)",
+        "en": "TLD PR #174/#175 — Annual Review Page (?view=annual)"
+      },
+      "detail": {
+        "ko": "ThreeLinesDiary PR #174(+741/−526 · 13파일 · 01-02 10:38:38 KST 머지 · 759026c · feat 2e496f3 · 7ba145d) → PR #175 main 릴리즈(10:43:22 KST · ae19145) — AnnualReviewSheet 모달 시트 제거 → React.lazy 독립 페이지 AnnualReviewView + 전용 src/styles/annual.css([data-view=annual] 스코프) · IMG_8360 CSS 누수 복구(diary.css :is([data-view=diary],[data-view=past]) 스코프가 data-view=more 안에서 풀리던 문제) · public/annual.html · routing·App·MorePageView·BottomTabBar 연결 · MonthlyReviewSheet 공용 .mr-* 유지 · i18n v68 906키·package.json 무변경 · typecheck 0 · build PASS · validate_i18n PASS · Playwright 390×844 92/92 PASS · Deploy to GitHub Pages 53231162193 success · SW tld-20270102-014404-ae19145 · RTDB i18n v68 · main↔dev 0/0 · main 커밋 500",
+        "en": "ThreeLinesDiary PR #174(+741/−526 · 13 files · 01-02 10:38:38 KST merged · 759026c · feat 2e496f3 · 7ba145d) → PR #175 main release(10:43:22 KST · ae19145) — drops AnnualReviewSheet modal → React.lazy standalone page AnnualReviewView + dedicated src/styles/annual.css([data-view=annual] scope) · fixes IMG_8360 CSS leak(diary.css :is([data-view=diary],[data-view=past]) scope was unbound inside data-view=more) · public/annual.html · routing·App·MorePageView·BottomTabBar wired · MonthlyReviewSheet shared .mr-* kept · i18n v68 906 keys·package.json unchanged · typecheck 0 · build PASS · validate_i18n PASS · Playwright 390×844 92/92 PASS · Deploy to GitHub Pages 53231162193 success · SW tld-20270102-014404-ae19145 · RTDB i18n v68 · main↔dev 0/0 · main commit 500"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-0102-dee-pr70-71-audioversion-credentials",
+      "date": "2027-01-02",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "DEE PR #70/#71 — audioVersion 보존 · --credentials 폴백",
+        "en": "DEE PR #70/#71 — audioVersion Kept · --credentials Fallback"
+      },
+      "detail": {
+        "ko": "DailyEnglishExpress PR #70(+146/−10 · 2파일 · 01-02 10:39:01 KST 머지 · e37b1ff · feat 48c7edc) → PR #71 main 릴리즈(10:43:05 KST · 9512c52) — scripts/cosSimilarityCalcAndApply.py load_source_meta·build_output_payload 로 최상위 메타(키 순서·audioVersion 2) 보존 · sync_after_add.py --credentials 인자 + 명시→환경변수→홈 관례→ROOT.parent→ADC 폴백 · data/expressions.json·src·i18n·package.json·sw 무변경 · 검증 27/27 PASS · build.py OK(603항목 · audioVersion 2) · Deploy to GitHub Pages 53231134497 success · SW daily-express-sw-20270102-014323-9512c52 · main↔dev 0/0 · main 커밋 366",
+        "en": "DailyEnglishExpress PR #70(+146/−10 · 2 files · 01-02 10:39:01 KST merged · e37b1ff · feat 48c7edc) → PR #71 main release(10:43:05 KST · 9512c52) — scripts/cosSimilarityCalcAndApply.py load_source_meta·build_output_payload keeps top-level meta(key order·audioVersion 2) · sync_after_add.py --credentials arg + explicit→env→home convention→ROOT.parent→ADC fallback · data/expressions.json·src·i18n·package.json·sw unchanged · verify 27/27 PASS · build.py OK(603 items · audioVersion 2) · Deploy to GitHub Pages 53231134497 success · SW daily-express-sw-20270102-014323-9512c52 · main↔dev 0/0 · main commit 366"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
     {
       "id": "tl-0102-tld-pr172-173-bottom-tab-touch-fx",
       "date": "2027-01-02",
