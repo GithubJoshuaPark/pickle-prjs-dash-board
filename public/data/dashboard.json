@@ -20,7 +20,7 @@
       "visibility": "public",
       "createdAt": "2026-12-11",
       "updatedAt": "2027-01-01",
-      "commitsCount": 435,
+      "commitsCount": 436,
       "title": {
         "ko": "Pickle Projects Dashboard",
         "en": "Pickle Projects Dashboard"
@@ -31,6 +31,7 @@
       },
       "highlights": {
         "ko": [
+          "🛠️ HQ Functions #72 · #73 — DMP P1-③·④ + P0-② no-cache(+75/−21 · 1파일 · 01-01 23:52:29 · 23:54:18 KST 머지 · ac2604e · 886561e · feat 85f1af9) — updateTrackMeta 화이트리스트 6필드(verseKey 추가 · 표준 키 패턴 검증) · 야고보서 canonical jas→james(DBT60 66/66 일치 · jas 별칭 유지) · 복수 절 _ 보존(1cor-2-12_13 · james-1-2_4) · updatedAt(ms) 응답 1ms 일치 · trackUploadCacheControl audio·video max-age 유지 · image·text/plain public, no-cache · node --check PASS · 단위 16/16 PASS · Deploy Firebase Functions 53154816607 success — 17개 함수 전부 Successful update operation · Deploy to GitHub Pages 53154816608 success · main 커밋 434",
           "📨 onTrackWritten 공개 곡 발행 텔레그램 알림 추가(PR #70 · #71 · +237/−6 · 1파일 · 01-01 10:22:34 · 10:24:42 KST 머지 · e6dc3d3 · 217bb62 · feat cb6d27c) — functions/index.js defineSecret TELEGRAM_BOT_TOKEN · TELEGRAM_ADMIN_CHAT_ID + onTrackWritten secrets 옵션 · shouldNotifyTrackPublished(신규 공개 created · 비공개→공개 published만 · 이미 공개 수정·public→private·삭제·private 신규 제외) · meta/publicTracks 갱신 성공 뒤에만 발송 · escapeTelegramHtml HTML 메시지(제목·곡 ID·아티스트·성구·팩·count·version·링크) · 5초 AbortController 타임아웃 · 발송 실패 console.warn만(throw 0) · 단위 29/29 PASS · Deploy to GitHub Pages 53068852194 success · Telegram notification sent HTTP 200 · Deploy Firebase Functions 53068852148 failure — Secret Manager 시크릿 TELEGRAM_BOT_TOKEN · TELEGRAM_ADMIN_CHAT_ID 미등록으로 배포 대기(In non-interactive mode but have no value for the secret TELEGRAM_BOT_TOKEN) · main 커밋 430",
           "🔐 사촌 앱 브리지 getCousinPublicTracks 확장 + onTrackWritten(HQ PR #62 · +385/−18 · 3파일 · 12-29 15:43 KST 머지 · d7de487 · feat deabd5f) — 선택형 q(널 허용 · GET ?q= · POST {q} · 본문 8KB 상한 · trim 후 최대 120자 · 빈 값·미지정은 전체 공개 최신순) · limit 50 → 500(COUSIN_PUBLIC_TRACKS_LIMIT 500) · verseKey 포함 13필드 화이트리스트(명시 verseKey 우선 · verseRef→artist→title→memo에서 66권 영문·한국어 별칭표로 표준 키 파생 예 1cor-2-12 · 내부 필드 0건) · 정규화 like '%q%' 필터(verseKey 우선 일치 + 공백·구두점 제거 haystack includes · 1Cor2:12 ↔ 1 Corinthians 2:12 ↔ 고전 2:12 상호 매칭) · 응답 { version, tracks } 하위 호환 · Cache-Control private, no-cache · onTrackWritten onDocumentWritten('tracks/{trackId}', retry:true) → meta/publicTracks version increment(1) + serverTimestamp · meta 없으면 tracks-<sha16> 폴백 · 단위 30/30 PASS · DMP Functions 회귀 40/40 PASS · node --check PASS · PR CI 52464667180 · push CI 52464611520 · Deploy Functions 52466749349 · Deploy Pages 52466749246 success · main 커밋 411",
           "🔐 사촌 앱(DailyBibleTouch60) 연동 DMP 공개 트랙 브리지 함수 2종(HQ PR #61 · +450/−2 · 3파일 · 12-29 11:57 KST 머지 · f9b182e · feat ea17fd7) — functions/index.js에 defineSecret('DMP_BRIDGE_KEY') + onRequest 2종(getCousinPublicTracks · getCousinTrackMedia · asia-northeast3 · 256MiB · timeout 30s · CORS 옵션 없음) · x-bridge-key 헤더를 길이 사전 체크 + SHA-256 timingSafeEqual 검증(불일치·누락·미설정 모두 401 unauthorized · Cache-Control no-store) · GET/POST(그 외 405 + Allow) · 공개 tracks visibility==public 최신순 limit 50 + 2차 필터 · 응답 12필드 화이트리스트(id·title·artist·verseRef·pack·durationSec·isDark·mimeType·hasJacket·hasLyrics·createdAt·updatedAt · 내부 필드 0건) · getCousinTrackMedia ?trackId=^[A-Za-z0-9_-]{4,64}$&kind=audio|jacket|lyrics → 400/404 동일 응답 · 실제 저장 경로 music/{authorUid}/{trackId}/{fileName} 검증 · 공개 Storage URL 반환(expiresAt null · signBlob 없음) · 브리지 단위 25/25 PASS · DMP Functions 회귀 40/40 PASS · node --check PASS · PR CI 52426721938 · Deploy Functions 52437110596 · Deploy Pages 52437110608 success · main 커밋 411",
@@ -52,6 +53,7 @@
           "더보기 메뉴 공유 복사 & 말랑한 PWA 아이콘 4종"
         ],
         "en": [
+          "🛠️ HQ Functions #72 · #73 — DMP P1-③·④ + P0-② no-cache(+75/−21 · 1 file · 01-01 23:52:29 · 23:54:18 KST merged · ac2604e · 886561e · feat 85f1af9) — updateTrackMeta whitelist 6 fields(adds verseKey · standard key pattern check) · James canonical jas→james(DBT60 66/66 match · jas alias kept) · multi-verse _ preserved(1cor-2-12_13 · james-1-2_4) · updatedAt(ms) response 1ms match · trackUploadCacheControl keeps audio·video max-age · image·text/plain public, no-cache · node --check PASS · unit 16/16 PASS · Deploy Firebase Functions 53154816607 success — all 17 functions Successful update operation · Deploy to GitHub Pages 53154816608 success · main commit 434",
           "📨 onTrackWritten Telegram alert when a public track is published(PR #70 · #71 · +237/−6 · 1 file · 01-01 10:22:34 · 10:24:42 KST merged · e6dc3d3 · 217bb62 · feat cb6d27c) — functions/index.js defineSecret TELEGRAM_BOT_TOKEN · TELEGRAM_ADMIN_CHAT_ID + onTrackWritten secrets option · shouldNotifyTrackPublished(new public created · private→public published only · public→public edits · public→private · deletes · new private excluded) · sends only after meta/publicTracks update succeeds · escapeTelegramHtml HTML message(title · track ID · artist · verseRef · pack · count · version · link) · 5s AbortController timeout · send failure logs console.warn only(no throw) · unit 29/29 PASS · Deploy to GitHub Pages 53068852194 success · Telegram notification sent HTTP 200 · Deploy Firebase Functions 53068852148 failure — awaiting Secret Manager secrets TELEGRAM_BOT_TOKEN · TELEGRAM_ADMIN_CHAT_ID(In non-interactive mode but have no value for the secret TELEGRAM_BOT_TOKEN) · main commit 430",
           "🔐 Cousin bridge getCousinPublicTracks expanded + onTrackWritten (HQ PR #62 · +385/−18 · 3 files · 15:43 KST 12-29 merge · d7de487 · feat deabd5f) — optional nullable q (GET ?q= · POST {q} · 8KB body cap · trimmed to 120 chars · empty or absent returns all public tracks newest first) · limit 50 → 500 (COUSIN_PUBLIC_TRACKS_LIMIT 500) · 13-field whitelist including verseKey (explicit verseKey first · derived from verseRef, artist, title, memo via 66-book English/Korean alias table e.g. 1cor-2-12 · 0 internal fields) · normalised like '%q%' filter (verseKey exact match first + punctuation-free haystack includes · 1Cor2:12 ↔ 1 Corinthians 2:12 ↔ 고전 2:12 cross-match) · { version, tracks } response kept backward compatible · Cache-Control private, no-cache · onTrackWritten onDocumentWritten('tracks/{trackId}', retry:true) bumps meta/publicTracks version increment(1) + serverTimestamp · tracks-<sha16> fallback without meta · unit 30/30 PASS · DMP Functions regression 40/40 PASS · node --check PASS · PR CI 52464667180 · push CI 52464611520 · Deploy Functions 52466749349 · Deploy Pages 52466749246 success · main commit 411",
           "🔐 Cousin-app (DailyBibleTouch60) bridge functions ×2 for DMP public tracks (HQ PR #61 · +450/−2 · 3 files · 11:57 KST 12-29 merge · f9b182e · feat ea17fd7) — functions/index.js adds defineSecret('DMP_BRIDGE_KEY') and 2 onRequest functions (getCousinPublicTracks · getCousinTrackMedia · asia-northeast3 · 256MiB · 30s timeout · no CORS option) · x-bridge-key header verified with length pre-check + SHA-256 timingSafeEqual (mismatch, missing or unset secret all 401 unauthorized · Cache-Control no-store) · GET/POST (else 405 + Allow) · public tracks visibility==public newest first limit 50 + server-side second filter · 12-field whitelist (id, title, artist, verseRef, pack, durationSec, isDark, mimeType, hasJacket, hasLyrics, createdAt, updatedAt · 0 internal fields) · verseRef/pack fallback from artist, title, memo · getCousinTrackMedia ?trackId=^[A-Za-z0-9_-]{4,64}$&kind=audio|jacket|lyrics → same 400/404 response · real storage path music/{authorUid}/{trackId}/{fileName} checked · public Storage URL returned (expiresAt null · no signBlob) · bridge unit 25/25 PASS · DMP Functions regression 40/40 PASS · node --check PASS · PR CI 52426721938 · Deploy Functions 52437110596 · Deploy Pages 52437110608 success · main commit 411",
@@ -167,11 +169,11 @@
         },
         {
           "date": "01-01",
-          "count": 5
+          "count": 8
         },
         {
           "date": "01-02",
-          "count": 1
+          "count": 2
         }
       ],
       "goalProgress": {
@@ -206,6 +208,7 @@
       },
       "highlights": {
         "ko": [
+          "🔄 하단 독·비슷한 표현 순서 교체 — 카드 → 독 → 비슷한 표현(PR #68 · #69 · +10/−8 · 2파일 · 01-02 00:20:57 · 01:35:05 KST 머지 · 7bbc7d2 · c4948f9 · feat 3c115ab) — FlashCard.tsx footer.bottom-dock 을 {belowCard}(SimilarExpressions) 위로 이동 · DOM main#cardScene → footer.bottom-dock → section#similarExpressions.similar-panel · .bottom-dock padding-bottom 4px · .similar-panel margin-bottom max(2px, env(safe-area-inset-bottom, 0px)) · i18n v21 257키·package.json·App.tsx·data·sw 무변경 · Playwright 390×844 62/62 PASS(라이트/다크 · 3D 플립 · 재생 · 배속 · 넘침 0) · typecheck 0 · build PASS · PR CI 53158026845 · Deploy to GitHub Pages 53166836868 success · SW daily-express-sw-20270101-220943-931788a · main↔dev 0/0(354)",
           "민 23:19 말씀 표현 6개 확장 — change one's mind · keep one's promise(EN 188~189) · 後悔する · やり遂げる(JA 337~338) · 说谎 · 后悔(ZH 75~76) · 총 603표현(EN 189·JA 338·ZH 76) · 신경망 MP3 1,206개 · Firestore·Storage 동기화 · 자동 스탬프 SW",
           "👋 상황별 인사 10선 3트랙 추가 — EN 172~181 · JA 321~330 · ZH 59~68(12-29 08:39 KST main 직접 커밋 2a7565f · data/expressions.json +9227/−6305) — source Daily Express · Greetings · 총 579표현(EN 181 · JA 330 · ZH 68) · 신경망 MP3 +60개(문장·예문 각 1) → 1,158개 · audioVersion 2 · Firestore expressions/meta · track_en · track_ja · track_zh 동기화(itemCount 579 · 181/330/68 · contentHash 711debef) · Storage 신규 MP3 60개 HTTP 200 · 공개 expressions.json HTTP 200 · sha256 d453d055 · push CI 52410894517 · Deploy 52410111830 success · SW daily-express-sw-20261228-233939-2a7565f · main 커밋 344",
           "🔊 iOS 오디오 재생 수정 · 공유 Audio 즉시 언락 · 원본 HTTPS 폴백 · TTS 복구(PR #65 · +316/−66 · 2파일 · 12-29 08:37 KST 머지 · eb19dc1 · feat 0c6bf7e) — useAudioPlayer.ts 모듈 공유 HTMLAudioElement(getSharedAudio)를 play() 동기 구간(첫 await 전)에서 잡아 user-gesture 안에서 즉시 언락 · 온라인은 storageUrlFor 원본 HTTPS(?alt=media&v=2) 즉시 src 할당·play() · IndexedDB·메모리 캐시 저장은 resolveAudio 백그라운드 디커플링 · 오프라인(navigator.onLine === false) 한정 blob 캐시 1순위 · blob 실패 시 원본 HTTPS 1회 자동 폴백 · TTS setTimeout(20) 제거 → 동기 speechSynthesis.speak · 먹통 방지 안전 타임아웃(loading 10s · TTS 15~90s · 완료 워치독 +8s/30s → recoverToIdle) · i18n 무변경 v21 257키 · 로컬 390×844 Playwright 66/66 PASS · 머지 후 라이브 390×844 49/49 PASS(스토리지 52-e/52-ex.mp3 206 · speaking 고착 0 · SW daily-express-sw-20261228-233939-2a7565f) · typecheck 0 · build PASS · PR CI 52409518984 · push CI 52409450587 · merge CI 52409973617 · Deploy 52409824063 success",
@@ -278,6 +281,7 @@
           "카드 뒷면 예문 원클릭 복사(📋) — 클립보드 복사 후 ✓ 피드백·토스트, 카드 뒤집힘 없음(한/일 공통)"
         ],
         "en": [
+          "🔄 Bottom dock ↔ similar expressions reordered — card → dock → similar(PR #68 · #69 · +10/−8 · 2 files · 01-02 00:20:57 · 01:35:05 KST merged · 7bbc7d2 · c4948f9 · feat 3c115ab) — FlashCard.tsx moves footer.bottom-dock above {belowCard}(SimilarExpressions) · DOM main#cardScene → footer.bottom-dock → section#similarExpressions.similar-panel · .bottom-dock padding-bottom 4px · .similar-panel margin-bottom max(2px, env(safe-area-inset-bottom, 0px)) · i18n v21 257 keys·package.json·App.tsx·data·sw unchanged · Playwright 390×844 62/62 PASS(light/dark · 3D flip · playback · speed · overflow 0) · typecheck 0 · build PASS · PR CI 53158026845 · Deploy to GitHub Pages 53166836868 success · SW daily-express-sw-20270101-220943-931788a · main↔dev 0/0(354)",
           "Numbers 23:19 expressions +6 — change one's mind · keep one's promise (EN 188–189) · 後悔する · やり遂げる (JA 337–338) · 说谎 · 后悔 (ZH 75–76) · 603 total (EN 189·JA 338·ZH 76) · 1,206 neural MP3s · Firestore & Storage sync · auto-stamped SW",
           "👋 10 situational greetings in 3 tracks — EN 172–181 · JA 321–330 · ZH 59–68 (direct main commit 2a7565f · 08:39 KST 12-29 · data/expressions.json +9227/−6305) — source Daily Express · Greetings · 579 total (EN 181 · JA 330 · ZH 68) · +60 neural MP3s (sentence and example each) → 1,158 · audioVersion 2 · Firestore expressions/meta, track_en, track_ja & track_zh synced (itemCount 579 · 181/330/68 · contentHash 711debef) · 60 new Storage MP3s HTTP 200 · public expressions.json HTTP 200 · sha256 d453d055 · push CI 52410894517 · Deploy 52410111830 success · SW daily-express-sw-20261228-233939-2a7565f · main commit 344",
           "🔊 iOS audio playback fix · shared Audio unlock · original HTTPS fallback · TTS recovery (PR #65 · +316/−66 · 2 files · 08:37 KST 12-29 merge · eb19dc1 · feat 0c6bf7e) — useAudioPlayer.ts grabs the module-shared HTMLAudioElement (getSharedAudio) in the synchronous play() section (before the first await) to unlock within the user gesture · online assigns the storageUrlFor original HTTPS (?alt=media&v=2) src and calls play() instantly · IndexedDB and memory cache writes decoupled in background resolveAudio · offline (navigator.onLine === false) only blob cache first · auto fallback from a failed blob to the original HTTPS once · TTS setTimeout(20) removed → synchronous speechSynthesis.speak · hang-prevention safety timeouts (loading 10s · TTS 15~90s · completion watchdog +8s/30s → recoverToIdle) · i18n unchanged v21 257 keys · local 390×844 Playwright 66/66 PASS · post-merge live 390×844 49/49 PASS (storage 52-e/52-ex.mp3 206 · speaking stuck 0 · SW daily-express-sw-20261228-233939-2a7565f) · typecheck 0 · build PASS · PR CI 52409518984 · push CI 52409450587 · merge CI 52409973617 · Deploy 52409824063 success",
@@ -448,7 +452,7 @@
         },
         {
           "date": "01-02",
-          "count": 1
+          "count": 4
         }
       ],
       "goalProgress": {
@@ -808,8 +812,8 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-18",
-      "updatedAt": "2027-01-01",
-      "commitsCount": 438,
+      "updatedAt": "2027-01-02",
+      "commitsCount": 496,
       "title": {
         "ko": "세 줄 일기",
         "en": "Three Lines Diary"
@@ -820,6 +824,11 @@
       },
       "highlights": {
         "ko": [
+          "✨ 하단 5탭 터치 효과음·리액션 — 탭 전용 짧은 톡음 · 민트 리플/아이콘 팝(PR #172 · #173 · +215/−24 · 3파일 · 01-02 09:19:24 · 09:20:36 KST 머지 · d7f6429 · 3479036 · feat aa832c1) — typingPulse.ts playTabTapSound() 680→440Hz triangle ~70ms(5ms attack · 피크 0.10 · 40ms 쿨다운 · 공용 audioGate AudioContext 재사용) · BottomTabBar.tsx typingFxEnabled 구독 · 탭 클릭마다 리플 .btb-ripple · 아이콘 팝 .btb-ico.is-fx-pop 340ms · tld_typing_fx_v1==='0' 이면 무음·리액션 0 · prefers-reduced-motion 리플 생략 · i18n v68 906키·package.json 무변경 · 단위 14/14 PASS · Playwright 390×844 168/168 PASS · typecheck 0 · build PASS · PR CI 53222096910 · Deploy to GitHub Pages 53222136096 success · SW tld-20270102-002107-3479036 · main↔dev 0/0(496)",
+          "⬆️ 긴 글(WriteView) 이모지 창 Bottom Sheet(PR #170 · #171 · +4/−0 · 1파일 · 01-02 01:51:47 · 01:53:47 KST 머지 · b40bf7f · 3e2fa40 · feat f6c8bd7) — WriteView.tsx 레거시 EmojiPalette · LexicalForThreeLines 호출부 2곳에 variant='sheet' / emojiVariant='sheet' 만 연결(컴포넌트·CSS·i18n·package.json 무변경) · .emoji-sheet-backdrop fixed · role=dialog aria-modal · Playwright 122/122 PASS · typecheck 0 · build PASS · Deploy to GitHub Pages 53169074119 success",
+          "🏷️ 타임시트 스티커 일/주 소프트 태그 + ⬆️ 타임시트 이모지 창 Bottom Sheet(PR #166~#169 · +112/−13 · +95/−7 · 01-01 23:16:31~23:22:34 KST 머지 · 6b6740a · edd8b6f · dd938f0 · d45f570 · feat 45ce976 · efe07cb) — 스티커 칩 좌측 하단 day 민트 '일' · week 인디고 '주' 초소형 pill(data-cap-window · none 은 DOM 없음) · EmojiPalette variant='sheet' · 딤 백드롭·그랩 핸들·하단 고정 · 기존 popover 기본값 유지 · i18n v68 906키(ko/en/ja) · typecheck 0 · build PASS",
+          "🛡️ PBSC 감사 P0 4건 완주 + P1 A/B/C + 📥 JSON 백업 복원 UI(PR #150~#165 · 01-01 18:04~21:59 KST 머지) — P0-1 스티커 글리프 교차 오염 차단(f08b38b) · P0-2 파생 currentValue 쓰기 분리 · 정본 updatedAt 불가침(e6b9b8f) · P0-3 목표 삭제 시 고아 스티커 참조 정리 ReferenceAudit(c22777f · i18n v66) · P0-4 배너 goalOverrideStatus 통계 반영 resolveEffectiveGoalStatus SSOT(adc3762) · P1-A 백업 누락·버킷 연결 고아·스티커 비활성(1387afd) · P1-B i18n 다운그레이드 방지·perspectiveKey 가드(cb24bb2) · P1-C ruleVersion 파생값 재색인·수치 목표 단일 해석(69ec6b6) · JSON 백업 복원 UI 선검증 확인창·에러 토스트·즉시 리로드(627b0bb · i18n v67 904키)",
+          "🔧 타임시트 빈 슬롯 차단·날짜 가드 · PBSC 이모지 팔레트 120개 · 기준년도 필터 · 풀블리드 리본 · stepValue SSOT(PR #138~#149 · 01-01 15:44~17:46 KST 머지) — #138/#139 빈 슬롯 상태 차단 + ✕ 삭제 확인창(i18n v64 · af881eb) · #140/#141 날짜 하한/상한 가드(85a2cc2) · #142/#143 공용 EmojiCategoryPicker 120개 + 검색(i18n v65 · 1271ae7) · #144/#145 PBSC 기준년도(기간) 필터 + 스티커 이모지 정본 key 동기화(8cc5ca2) · #146/#147 세 줄 카드 풀블리드 슬림 리본 28px(740c643) · #148/#149 스티커 stepValue 정본 SSOT 우선(c314529)",
           "🏷️ 상단 우선순위 배너 doing 라벨 오늘의 우선순위 (진행 중)(PR #136 · #137 · +16/−5 · 4파일 · 01-01 14:04:58 · 14:09:33 KST 머지 · 1aabe46 · 11320c4 · feat c60ea53) — DiaryView.tsx yStatus==='doing'만 t('yesterdayPriorityDoing') · en Today's priority (In progress) · ja 今日の優先順位（進行中） · 그 외 상태 yesterdayPriority 유지 · 신규 키 yesterdayPriorityDoing +1 · i18n v63 879키(ko/en/ja) · RTDB v63 PUT 200(106,585B) · Playwright 127/127 PASS · 최신 HEAD 11320c4 · 열린 PR 0건 · main ↔ dev 0/0(438)",
           "🏷️ 타임시트 스티커 6개 · … 오버플로 칩 · +N 뱃지 · stickerEngine 정본 집계(PR #133 · #134 · #135 · +116/−24 · +165/−28 · 5파일 · 01-01 13:25:55 · 13:34:38 · 13:45:52 KST 머지 · bce1ea4 · dec819c · 1b56ea2 · feat 2097d30 · bd8e2a4) — STICKER_STRIP_MAX 5→6 · 7개 이상 시 … 오버플로 칩(탭 시 PBSC) · 각 칩 dateKey 사용 횟수 +N 뱃지(라이트 5.48:1 · 다크 12.28:1) · stickerEngine computeStickerRollups ✓ 완료 슬롯만 인정 · capWindow day|week|none 상한 반영 · data-cap-state none|under|full|over|pending · i18n v61 875키 · v62 878키 · Playwright 118/118 · 174/174 PASS",
           "✏️ 오늘의 우선순위 배너 상태 메뉴 × 취소 → × 수정(PR #131 · #132 · +19/−18 · 4파일 · 01-01 12:53:37 · 12:56:39 KST 머지 · dad4e82 · 17f88fb · feat 98c0614) — priorityStatusCancel ko × 수정 · en × Revised · ja × 修正 · priorityToastCancel 3언어 문구 갱신 · DiaryView.tsx 하드코딩 폴백 2곳 일치 · 다른 취소 키 불변 · i18n v59→v60 874키(값 변경 2키×3언어) · RTDB v60 · Playwright 65/65 PASS",
@@ -910,6 +919,11 @@
           "PWA 2단 스플래시 · 4계층 유리 공유 카드 · FontSelect·PrjBtnStyle"
         ],
         "en": [
+          "✨ Bottom 5-tab touch sound & reaction — short tap tone · mint ripple/icon pop(PR #172 · #173 · +215/−24 · 3 files · 01-02 09:19:24 · 09:20:36 KST merged · d7f6429 · 3479036 · feat aa832c1) — typingPulse.ts playTabTapSound() 680→440Hz triangle ~70ms(5ms attack · peak 0.10 · 40ms cooldown · shared audioGate AudioContext) · BottomTabBar.tsx subscribes typingFxEnabled · per-tap ripple .btb-ripple · icon pop .btb-ico.is-fx-pop 340ms · silent when tld_typing_fx_v1==='0' · prefers-reduced-motion skips ripple · i18n v68 906 keys · package.json unchanged · unit 14/14 PASS · Playwright 390×844 168/168 PASS · typecheck 0 · build PASS · PR CI 53222096910 · Deploy to GitHub Pages 53222136096 success · SW tld-20270102-002107-3479036 · main↔dev 0/0(496)",
+          "⬆️ Long-form (WriteView) emoji palette Bottom Sheet(PR #170 · #171 · +4/−0 · 1 file · 01-02 01:51:47 · 01:53:47 KST merged · b40bf7f · 3e2fa40 · feat f6c8bd7) — WriteView.tsx wires variant='sheet' / emojiVariant='sheet' at the 2 call sites only(component·CSS·i18n·package.json unchanged) · .emoji-sheet-backdrop fixed · role=dialog aria-modal · Playwright 122/122 PASS · typecheck 0 · build PASS · Deploy to GitHub Pages 53169074119 success",
+          "🏷️ Timesheet sticker day/week soft tag + ⬆️ timesheet emoji palette Bottom Sheet(PR #166~#169 · +112/−13 · +95/−7 · 01-01 23:16:31~23:22:34 KST merged · 6b6740a · edd8b6f · dd938f0 · d45f570 · feat 45ce976 · efe07cb) — tiny pill at chip bottom-left day mint '일' · week indigo '주'(data-cap-window · none renders nothing) · EmojiPalette variant='sheet' · dim backdrop·grabber·bottom-anchored · popover default kept · i18n v68 906 keys(ko/en/ja) · typecheck 0 · build PASS",
+          "🛡️ PBSC audit P0 4 items complete + P1 A/B/C + 📥 JSON backup restore UI(PR #150~#165 · 01-01 18:04~21:59 KST merged) — P0-1 sticker glyph cross-contamination fix(f08b38b) · P0-2 derived currentValue write split, canonical updatedAt untouched(e6b9b8f) · P0-3 orphan sticker refs cleaned on objective delete, ReferenceAudit(c22777f · i18n v66) · P0-4 banner goalOverrideStatus in stats, resolveEffectiveGoalStatus SSOT(adc3762) · P1-A backup gaps·bucket orphan links·sticker disabled policy(1387afd) · P1-B i18n downgrade guard·perspectiveKey guard(cb24bb2) · P1-C ruleVersion reindex·single numeric goal interpretation(69ec6b6) · JSON backup restore UI pre-validate confirm·error toast·instant reload(627b0bb · i18n v67 904 keys)",
+          "🔧 Empty timesheet slot guard·date bounds · PBSC emoji palette 120 · period-year filter · full-bleed ribbon · stepValue SSOT(PR #138~#149 · 01-01 15:44~17:46 KST merged) — #138/#139 empty slot status block + ✕ delete confirm(i18n v64 · af881eb) · #140/#141 date min/max guard(85a2cc2) · #142/#143 shared EmojiCategoryPicker 120 + search(i18n v65 · 1271ae7) · #144/#145 PBSC period-year filter + canonical sticker emoji key sync(8cc5ca2) · #146/#147 three-line card full-bleed slim ribbon 28px(740c643) · #148/#149 sticker stepValue canonical SSOT first(c314529)",
           "🏷️ Priority banner doing label “Today's priority (In progress)”(PR #136 · #137 · +16/−5 · 4 files · 01-01 14:04:58 · 14:09:33 KST merged · 1aabe46 · 11320c4 · feat c60ea53) — DiaryView.tsx shows t('yesterdayPriorityDoing') only when yStatus==='doing' · ko 오늘의 우선순위 (진행 중) · ja 今日の優先順位（進行中） · other states keep yesterdayPriority · new key yesterdayPriorityDoing +1 · i18n v63 879 keys(ko/en/ja) · RTDB v63 PUT 200(106,585B) · Playwright 127/127 PASS · latest HEAD 11320c4 · open PRs 0 · main ↔ dev 0/0(438)",
           "🏷️ Timesheet 6 stickers · … overflow chip · +N count badge · stickerEngine canonical rollup(PR #133 · #134 · #135 · +116/−24 · +165/−28 · 5 files · 01-01 13:25:55 · 13:34:38 · 13:45:52 KST merged · bce1ea4 · dec819c · 1b56ea2 · feat 2097d30 · bd8e2a4) — STICKER_STRIP_MAX 5→6 · … overflow chip when 7+(tap → PBSC) · per-chip dateKey use count +N badge(light 5.48:1 · dark 12.28:1) · stickerEngine computeStickerRollups counts ✓ done slots only · capWindow day|week|none caps · data-cap-state none|under|full|over|pending · i18n v61 875 keys · v62 878 keys · Playwright 118/118 · 174/174 PASS",
           "✏️ Priority banner status menu × Cancel → × Revised(PR #131 · #132 · +19/−18 · 4 files · 01-01 12:53:37 · 12:56:39 KST merged · dad4e82 · 17f88fb · feat 98c0614) — priorityStatusCancel ko × 수정 · en × Revised · ja × 修正 · priorityToastCancel messages in 3 languages · DiaryView.tsx fallback strings updated in 2 places · other cancel keys untouched · i18n v59→v60 874 keys(value change only, 2 keys × 3 langs) · RTDB v60 · Playwright 65/65 PASS",
@@ -1010,7 +1024,7 @@
           "pbsc offline conflict merge · template sharing"
         ]
       },
-      "lastUpdated": "2027-01-01",
+      "lastUpdated": "2027-01-02",
       "tags": [
         "HTML5",
         "Glassmorphism",
@@ -1098,11 +1112,15 @@
         },
         {
           "date": "12-31",
-          "count": 51
+          "count": 52
         },
         {
           "date": "01-01",
-          "count": 25
+          "count": 77
+        },
+        {
+          "date": "01-02",
+          "count": 6
         }
       ]
     },
@@ -1113,18 +1131,20 @@
       "status": "active",
       "visibility": "public",
       "createdAt": "2026-12-27",
-      "updatedAt": "2027-01-01",
-      "commitsCount": 64,
+      "updatedAt": "2027-01-02",
+      "commitsCount": 76,
       "title": {
         "ko": "Daily Music Player",
         "en": "Daily Music Player"
       },
       "summary": {
-        "ko": "React 19 + Vite 6 · 스와이프 · verseKey · 공개 트랙 9곡",
-        "en": "React 19 + Vite 6 · swipe · verseKey · 9 public tracks"
+        "ko": "React 19 + Vite 6 · 스와이프 · verseKey · 공개 트랙 10곡",
+        "en": "React 19 + Vite 6 · swipe · verseKey · 10 public tracks"
       },
       "highlights": {
         "ko": [
+          "🌐 《흔들림 없는 약속》 공개 — 민 23:19 · 공개 트랙 10곡(meta/publicTracks v38 · count 10) — 아티스트 몽글 · Numbers 23:19 · tms60-30 · 150.3초 · 따뜻한 필름 사진 자켓 · verseKey num-23-19 · pack tms60-30 · 트랙 tmydjnhni5a4r0p5x61 · 01-02 07:07:59 KST 등록(dbt60-2027-01-02-tms60-30-num-23-19.mp3) · 앞서 《새벽의 약속》(lam-3-22_23 · 01-01 21:46 KST) 합류 뒤 9→10곡",
+          "🛡️ DMP P0·P1 묶음 올 클리어(PR #34~#41 · 01-01 22:17~23:54 KST 머지) — P0-① 업로드 중간 실패 고아 정리 cleanupPartialUpload(자켓·가사·setDoc 3경로 · #34/#35 · c3e1062) · P0-②+P1-⑥ revision 캐시 키·&v= 버전 쿼리·로컬캐시 초기화 IndexedDB 포함(#36/#37 · 7424c7c) · P1-⑤⑧⑨ 스냅샷 스키마 v 가드·메모 오프라인 정합·evictTrackMedia·verseIndex 감소 가드(#38/#39 · a052992) · P1-③ 편집 명시 verseKey 전달·복수 절 DBT60 정본 규약(#40/#41 · dc19429) — i18n v14 299키·package.json·HQ Functions 무변경 · 단위 17/17 · 44/44 · 46/46 PASS · typecheck 0 · build PASS · Deploy to GitHub Pages 53154859495 success · SW dmp-20270101-145510-6488ed8 · main↔dev 0/0(76)",
           "🌐 2027 새해 창작곡 《금빛 줄》 v2 공개 — 공개 트랙 9곡(meta/publicTracks v34 · count 9) — 시적 압축 버전(v2) · 아티스트 Joshua & 몽글 · 149.9초 · 수채화 자켓(768×1024 WebP 100,258B) · 가사 323자 lyrics.lrc · 트랙 tmycgrsim2r5x1m5s2m · 01-01 12:59:34 KST 등록(new-year-2027-jump-rope-song-v2.mp3) · 같은 날 아침 《아침마다 새 빛》(tmyc44a16501x380g6y) 포함 8→9곡 · 미디어 HTTP 200(audio 3,605,504B · jacket · lrc MD5 일치) · meta v33→v34",
           "✨ 상단 완전 맑게 · 하단 버튼 유리 유지 — 상하 분리 투명도(PR #32 · #33 · +46/−9 · 2파일 · 01-01 14:04:34 · 14:09:53 KST 머지 · ca8363c · 3af9a1f · feat 4a13650) — .player-glass-panel 상하 분리(::before 색조 그라데이션 + ::after mask-image 30%→60% 블러 페이드 · DOM 변경 0) · 상단 지금 재생 중~진행바 α 0.04 · blur 0px · 하단 컨트롤 부근(아래 약 40%) 유리판 α 0.14/0.12 · blur(6px) saturate(125%) · 1px 테두리 유지 · 개별 버튼 유리·골드 재생 버튼 유지 · typecheck 0 · build PASS · 최신 HEAD 3af9a1f · 열린 PR 0건 · main ↔ dev 0/0(64)",
           "🪟 자켓 위 유리판 더 투명하게(PR #30 · #31 · +6/−6 · 2파일 · 01-01 13:51:07 · 13:54:23 KST 머지 · ecfbc2d · 86441ad · feat f743395) — src/styles/dmp.css .player-glass-panel 라이트 --jb-panel-bg rgba(255,250,244,0.28)→rgba(255,250,244,0.14) · 다크 rgba(28,32,54,0.24)→rgba(28,32,54,0.12) · blur(12px) saturate(135%)→blur(6px) saturate(125%) · 컨트롤 버튼·video-chip·text-shadow 가독성 장치 유지 · typecheck 0 · build PASS",
@@ -1151,6 +1171,8 @@
           "🛡️ HQ PR #52 — DailyMusicPlayer Firebase 규칙·인덱스·Storage·Functions 4종(+424/−19 · 7파일 · 12-27 16:30 KST 머지 · 5eac0c6 · feat 9b28ff5) — firestore.rules tracks/{trackId}(읽기 visibility != 'private' 또는 작성자 · 쓰기 authorUid 본인 · isValidTrack title 1~120자·visibility·mediaType) + tracks/{trackId}/comments/{commentId}(공개 트랙만 · 정확히 5필드 · 수정 본인 · 삭제 댓글 작성자 또는 원곡 작성자) · firestore.indexes.json tracks 복합 인덱스 2종 READY(visibility ASC·createdAt DESC · authorUid ASC·createdAt DESC) · storage.rules music/{uid}/{trackId}/{fileName} 읽기 규칙(클라이언트 write 금지 유지) · functions/index.js 2세대 asia-northeast3 4종: createTrackUploadUrl(GCS resumable 업로드 세션 URI · contentType↔확장자 · 20MB/2MB/64KB 상한 · 경로 서버 강제) · deleteTrackMedia · updateTrackVisibility · onTrackDeleted · scripts/firebase_storage_cors.py CORS에 PUT 추가 · Deploy Firestore Rules 52075403780 · Storage Rules 52075403770 · Functions 52075403769 · Pages 52075403819 success · CI 52075514679"
         ],
         "en": [
+          "🌐 “흔들림 없는 약속” (Unshaken Promise) public — Numbers 23:19 · 10 public tracks(meta/publicTracks v38 · count 10) — artist 몽글 · Numbers 23:19 · tms60-30 · 150.3s · warm film photo jacket · verseKey num-23-19 · pack tms60-30 · track tmydjnhni5a4r0p5x61 · registered 01-02 07:07:59 KST(dbt60-2027-01-02-tms60-30-num-23-19.mp3) · after “새벽의 약속”(lam-3-22_23 · 01-01 21:46 KST) joined → 9→10 tracks",
+          "🛡️ DMP P0 & P1 bundle all clear(PR #34~#41 · 01-01 22:17~23:54 KST merged) — P0-① orphan cleanup on partial upload failure, cleanupPartialUpload(jacket·lyrics·setDoc 3 paths · #34/#35 · c3e1062) · P0-②+P1-⑥ revision cache key·&v= version query·clear local cache incl. IndexedDB(#36/#37 · 7424c7c) · P1-⑤⑧⑨ snapshot schema v guard·memo offline consistency·evictTrackMedia·verseIndex shrink guard(#38/#39 · a052992) · P1-③ edit passes explicit verseKey·multi-verse DBT60 canonical rule(#40/#41 · dc19429) — i18n v14 299 keys·package.json·HQ Functions unchanged · unit 17/17 · 44/44 · 46/46 PASS · typecheck 0 · build PASS · Deploy to GitHub Pages 53154859495 success · SW dmp-20270101-145510-6488ed8 · main↔dev 0/0(76)",
           "🌐 2027 New Year song “금빛 줄” v2 public — 9 public tracks(meta/publicTracks v34 · count 9) — poetic condensed version(v2) · artist Joshua & 몽글 · 149.9s · watercolor jacket(768×1024 WebP 100,258B) · 323-char lyrics.lrc · track tmycgrsim2r5x1m5s2m · registered 01-01 12:59:34 KST(new-year-2027-jump-rope-song-v2.mp3) · joins morning song “아침마다 새 빛”(tmyc44a16501x380g6y) → 8→9 tracks · media HTTP 200(audio 3,605,504B · jacket · lrc MD5 match) · meta v33→v34",
           "✨ Clear top · glass kept at bottom controls — split transparency(PR #32 · #33 · +46/−9 · 2 files · 01-01 14:04:34 · 14:09:53 KST merged · ca8363c · 3af9a1f · feat 4a13650) — .player-glass-panel split(::before tint gradient + ::after mask-image 30%→60% blur fade · no DOM change) · top(now playing–progress bar) α 0.04 · blur 0px · bottom controls area(lower ~40%) keeps glass α 0.14/0.12 · blur(6px) saturate(125%) · 1px border · per-button glass & gold play button kept · typecheck 0 · build PASS · latest HEAD 3af9a1f · open PRs 0 · main ↔ dev 0/0(64)",
           "🪟 Glass panel over jacket more transparent(PR #30 · #31 · +6/−6 · 2 files · 01-01 13:51:07 · 13:54:23 KST merged · ecfbc2d · 86441ad · feat f743395) — src/styles/dmp.css .player-glass-panel light --jb-panel-bg rgba(255,250,244,0.28)→rgba(255,250,244,0.14) · dark rgba(28,32,54,0.24)→rgba(28,32,54,0.12) · blur(12px) saturate(135%)→blur(6px) saturate(125%) · control buttons · video-chip · text-shadow readability kept · typecheck 0 · build PASS",
@@ -1189,7 +1211,7 @@
           "Chunked resumable upload over 5MB · iOS device playback/upload regression check"
         ]
       },
-      "lastUpdated": "2027-01-01",
+      "lastUpdated": "2027-01-02",
       "tags": [
         "daily-music-player",
         "DailyMusicPlayer",
@@ -1223,7 +1245,11 @@
         },
         {
           "date": "01-01",
-          "count": 6
+          "count": 18
+        },
+        {
+          "date": "01-02",
+          "count": 0
         }
       ]
     }
@@ -1794,6 +1820,21 @@
   ],
   "timeline": [
     {
+      "id": "tl-0102-tld-pr172-173-bottom-tab-touch-fx",
+      "date": "2027-01-02",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "TLD PR #172/#173 — 하단 5탭 터치 효과음·리액션 (i18n v68)",
+        "en": "TLD PR #172/#173 — Bottom 5-Tab Touch Sound & Reaction"
+      },
+      "detail": {
+        "ko": "ThreeLinesDiary PR #172(+215/−24 · 3파일 · 01-02 09:19:24 KST 머지 · d7f6429 · feat aa832c1) → PR #173 main 릴리즈(09:20:36 KST · 3479036) — 하단 5탭 바(BottomTabBar) 터치에도 '효과음 · 리액션(tld_typing_fx_v1)' 설정을 따르는 짧은 톡음 + 민트 리플 + 아이콘 팝 · typingPulse.ts playTabTapSound() 680→440Hz triangle ~70ms(피크 0.10 · 40ms 쿨다운 · 공용 audioGate AudioContext 1개 재사용) · BottomTabBar.tsx typingFxEnabled 구독 · 클릭마다 .btb-ripple · .btb-ico.is-fx-pop 340ms · 꺼짐이면 무음·리액션 0 · prefers-reduced-motion 리플 생략 · i18n v68 906키(ko/en/ja) · package.json 무변경 · 단위 14/14 PASS · Playwright 390×844 168/168 PASS(라이트/다크/꺼짐/RM/데스크톱 · 콘솔 에러 0 · 가로 넘침 0px) · typecheck 0 · build PASS · PR CI 53222096910 · Deploy to GitHub Pages 53222136096 success · 라이브 SW tld-20270102-002107-3479036 · main↔dev identical 0/0 · 열린 PR 0건 · main 커밋 496",
+        "en": "ThreeLinesDiary PR #172(+215/−24 · 3 files · 01-02 09:19:24 KST merged · d7f6429 · feat aa832c1) → PR #173 main release(09:20:36 KST · 3479036) — bottom 5-tab bar(BottomTabBar) taps also honour the 'sound & reaction(tld_typing_fx_v1)' setting: short tap tone + mint ripple + icon pop · typingPulse.ts playTabTapSound() 680→440Hz triangle ~70ms(peak 0.10 · 40ms cooldown · one shared audioGate AudioContext) · BottomTabBar.tsx subscribes typingFxEnabled · per-tap .btb-ripple · .btb-ico.is-fx-pop 340ms · silent & no reaction when off · prefers-reduced-motion skips ripple · i18n v68 906 keys(ko/en/ja) · package.json unchanged · unit 14/14 PASS · Playwright 390×844 168/168 PASS(light/dark/off/RM/desktop · console errors 0 · horizontal overflow 0px) · typecheck 0 · build PASS · PR CI 53222096910 · Deploy to GitHub Pages 53222136096 success · live SW tld-20270102-002107-3479036 · main↔dev identical 0/0 · open PRs 0 · main commit 496"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
       "id": "tl-0102-bible-num-23-19",
       "date": "2027-01-02",
       "category": "learning",
@@ -1807,6 +1848,81 @@
         "en": "Daily Express — His Faithfulness (Numbers 23:19) · song “흔들림 없는 약속” (warm film photo jacket · 150.3s · DailyMusicPlayer public track tmydjnhni5a4r0p5x61) · +2 EN (change one's mind · keep one's promise), +2 JA (後悔する · やり遂げる) & +2 ZH (说谎 · 后悔) · 603 total (EN 189·JA 338·ZH 76) · +12 neural MP3s → 1,206 (EN 378·JA 676·ZH 152) · Firestore expressions/meta, track_en, track_ja & track_zh synced (603·189·338·76) + Storage (12 new HTTP 200 · 1,207 remote objects) · direct main commit 931788a (Deploy run 53207141994 success) · main commit 354"
       },
       "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-0102-tld-pr170-171-writeview-emoji-bottom-sheet",
+      "date": "2027-01-02",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "TLD PR #170/#171 — 긴 글(WriteView) 이모지 창 Bottom Sheet",
+        "en": "TLD PR #170/#171 — WriteView Emoji Palette Bottom Sheet"
+      },
+      "detail": {
+        "ko": "ThreeLinesDiary PR #170(+4/−0 · 1파일 · 01-02 01:51:47 KST 머지 · b40bf7f · feat f6c8bd7) → PR #171 main 릴리즈(01:53:47 KST · 3e2fa40) — 긴 글 쓰기/고치기(?view=write)의 레거시 EmojiPalette · LexicalForThreeLines 호출부 2곳에 variant='sheet' / emojiVariant='sheet' 만 연결(컴포넌트·CSS·i18n·package.json 무변경) · .emoji-sheet-backdrop fixed · role=dialog aria-modal · Playwright 122/122 PASS · typecheck 0 · build PASS · Deploy to GitHub Pages 53169074119 success · main 커밋 496",
+        "en": "ThreeLinesDiary PR #170(+4/−0 · 1 file · 01-02 01:51:47 KST merged · b40bf7f · feat f6c8bd7) → PR #171 main release(01:53:47 KST · 3e2fa40) — long-form editor(?view=write) wires variant='sheet' / emojiVariant='sheet' at its 2 emoji palette call sites only(component·CSS·i18n·package.json unchanged) · .emoji-sheet-backdrop fixed · role=dialog aria-modal · Playwright 122/122 PASS · typecheck 0 · build PASS · Deploy to GitHub Pages 53169074119 success · main commit 496"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
+    },
+    {
+      "id": "tl-0102-dee-pr68-69-dock-similar-order-swap",
+      "date": "2027-01-02",
+      "category": "project",
+      "projectId": "daily-english-express",
+      "title": {
+        "ko": "Daily Express PR #68/#69 — 하단 독·비슷한 표현 순서 교체",
+        "en": "Daily Express PR #68/#69 — Dock · Similar Order Swap"
+      },
+      "detail": {
+        "ko": "DailyEnglishExpress PR #68(+10/−8 · 2파일 · 01-02 00:20:57 KST 머지 · 7bbc7d2 · feat 3c115ab) → PR #69 main 릴리즈(01:35:05 KST · c4948f9) — 3D 플립 카드 아래 순서를 카드 → 하단 독(← · 문장 · 예문 · ×0.7/×1/×1.2 · →) → 비슷한 표현으로 교체 · FlashCard.tsx footer.bottom-dock 을 {belowCard}(SimilarExpressions) 위로 이동 · DOM main#cardScene → footer.bottom-dock → section#similarExpressions.similar-panel · .bottom-dock padding-bottom 4px · .similar-panel margin-bottom max(2px, env(safe-area-inset-bottom, 0px)) · i18n v21 257키·package.json·App.tsx·data·public/sw.js 무변경 · Playwright 390×844 62/62 PASS(라이트/다크 · 3D 플립 · 재생 · 배속 · 휠·점프 · 360·390·1280px 넘침 0) · typecheck 0 · build PASS · PR CI 53158026845 · Deploy to GitHub Pages 53166836868 success · 라이브 SW daily-express-sw-20270101-220943-931788a · main↔dev 0/0 · main 커밋 354",
+        "en": "DailyEnglishExpress PR #68(+10/−8 · 2 files · 01-02 00:20:57 KST merged · 7bbc7d2 · feat 3c115ab) → PR #69 main release(01:35:05 KST · c4948f9) — order below the 3D flip card becomes card → bottom dock(← · sentence · example · ×0.7/×1/×1.2 · →) → similar expressions · FlashCard.tsx moves footer.bottom-dock above {belowCard}(SimilarExpressions) · DOM main#cardScene → footer.bottom-dock → section#similarExpressions.similar-panel · .bottom-dock padding-bottom 4px · .similar-panel margin-bottom max(2px, env(safe-area-inset-bottom, 0px)) · i18n v21 257 keys·package.json·App.tsx·data·public/sw.js unchanged · Playwright 390×844 62/62 PASS(light/dark · 3D flip · playback · speed · wheel/jump · 360·390·1280px overflow 0) · typecheck 0 · build PASS · PR CI 53158026845 · Deploy to GitHub Pages 53166836868 success · live SW daily-express-sw-20270101-220943-931788a · main↔dev 0/0 · main commit 354"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyEnglishExpress/"
+    },
+    {
+      "id": "tl-0101-hq-pr72-73-functions-17-redeploy",
+      "date": "2027-01-01",
+      "category": "project",
+      "projectId": "pickle-prjs-dash-board",
+      "title": {
+        "ko": "HQ PR #72/#73 — Functions 17종 재배포 · DMP P1-③·④ no-cache",
+        "en": "HQ PR #72/#73 — 17 Functions · DMP P1-③·④ no-cache"
+      },
+      "detail": {
+        "ko": "pickle-prjs-dash-board PR #72(+75/−21 · 1파일 · 01-01 23:52:29 KST 머지 · ac2604e · feat 85f1af9) → PR #73 main 릴리즈(23:54:18 KST · 886561e) — functions/index.js updateTrackMeta 화이트리스트 6필드(verseKey 추가 · 표준 키 패턴 TRACK_META_VERSE_KEY_RE 검증) · 야고보서 canonical jas→james(DBT60 66/66 일치 · jas 별칭 유지) · 복수 절 _ 보존(1cor-2-12_13 · james-1-2_4) · updatedAt(ms) 응답 1ms 일치 · trackUploadCacheControl audio·video max-age 31536000 유지 · image·text/plain public, no-cache · firestore.rules·UI·package.json 무변경 · node --check PASS · 단위 16/16 PASS · PR CI 53154735063 · Deploy Firebase Functions 53154816607 success(Functions 17종 ACTIVE 전부 Successful update operation · Deploy complete!) · Deploy to GitHub Pages 53154816608 success(텔레그램 HTTP 200) · dev CI 53155015719 · main↔dev 0/0 · main 커밋 434",
+        "en": "pickle-prjs-dash-board PR #72(+75/−21 · 1 file · 01-01 23:52:29 KST merged · ac2604e · feat 85f1af9) → PR #73 main release(23:54:18 KST · 886561e) — functions/index.js updateTrackMeta whitelist 6 fields(verseKey added · TRACK_META_VERSE_KEY_RE pattern check) · James canonical jas→james(DBT60 66/66 match · jas alias kept) · multi-verse _ preserved(1cor-2-12_13 · james-1-2_4) · updatedAt(ms) response 1ms match · trackUploadCacheControl keeps audio·video max-age 31536000 · image·text/plain public, no-cache · firestore.rules·UI·package.json unchanged · node --check PASS · unit 16/16 PASS · PR CI 53154735063 · Deploy Firebase Functions 53154816607 success(all 17 ACTIVE functions Successful update operation · Deploy complete!) · Deploy to GitHub Pages 53154816608 success(Telegram HTTP 200) · dev CI 53155015719 · main↔dev 0/0 · main commit 434"
+      },
+      "url": "https://githubjoshuapark.github.io/pickle-prjs-dash-board/"
+    },
+    {
+      "id": "tl-0101-dmp-pr34-41-p0-p1-upload-cache-versekey",
+      "date": "2027-01-01",
+      "category": "project",
+      "projectId": "daily-music-player",
+      "title": {
+        "ko": "DMP PR #34~#41 — 업로드 고아 정리 · revision 캐시 · 편집 verseKey",
+        "en": "DMP PR #34~#41 — Upload Orphan · Revision Cache · verseKey"
+      },
+      "detail": {
+        "ko": "DailyMusicPlayer PR #34~#41(01-01 22:17~23:54 KST 머지 · c3e1062 · 7424c7c · a052992 · dc19429 → main 248a3f4 · 48f1246 · eb0bada · 6488ed8) — P0-① 업로드 중간 실패 고아 파일 정리 cleanupPartialUpload(자켓·가사·setDoc 3경로 · 자켓 PUT 실패·가사 PUT 실패·setDoc 실패 모두 deleteTrackMedia 정리 · 원래 TrackError 보존 · 단위 17/17 PASS) · P0-②+P1-⑥ mediaCacheKey 에 r{revision} 포함 + 미디어 URL &v=r{n} 버전 쿼리 + clearMediaCache()(dmp_media_cache_v1 IndexedDB 삭제 · 로컬캐시 초기화에 dmp_tracks_meta_v1·dmp_verse_index_v1 정리 · 단위 44/44 PASS) · P1-⑤⑧⑨ loadTracksMetaSnapshot 스키마 v 정확 일치 가드 · 메모 오프라인 스냅샷 동시 반영 · evictTrackMedia · verseIndexClient totalVerses 0 보호(단위 44/44 PASS) · P1-③ 편집 시트 selectedVerseKey 를 verseKey 로 전달 · 3절 이상 구간 DBT60 정본 verse-index.json 371/371 일치(단위 46/46 PASS · test:verse 33/33) · i18n v14 299키·package.json·HQ Functions 무변경 · typecheck 0 · build PASS · Deploy to GitHub Pages 53154859495 success · 라이브 SW dmp-20270101-145510-6488ed8 · main↔dev 0/0 · main 커밋 76",
+        "en": "DailyMusicPlayer PR #34~#41(01-01 22:17~23:54 KST merged · c3e1062 · 7424c7c · a052992 · dc19429 → main 248a3f4 · 48f1246 · eb0bada · 6488ed8) — P0-① orphan cleanup on partial upload failure, cleanupPartialUpload(fixes jacket PUT·lyrics PUT·setDoc 3 paths via deleteTrackMedia · original TrackError kept · unit 17/17 PASS) · P0-②+P1-⑥ mediaCacheKey includes r{revision} + media URLs get &v=r{n} + clearMediaCache()(deletes dmp_media_cache_v1 IndexedDB · cache clear also drops dmp_tracks_meta_v1·dmp_verse_index_v1 · unit 44/44 PASS) · P1-⑤⑧⑨ loadTracksMetaSnapshot exact schema v guard · memo offline snapshot sync · evictTrackMedia · verseIndexClient totalVerses 0 guard(unit 44/44 PASS) · P1-③ edit sheet passes selectedVerseKey as verseKey · multi-verse range matches DBT60 canonical verse-index.json 371/371(unit 46/46 PASS · test:verse 33/33) · i18n v14 299 keys·package.json·HQ Functions unchanged · typecheck 0 · build PASS · Deploy to GitHub Pages 53154859495 success · live SW dmp-20270101-145510-6488ed8 · main↔dev 0/0 · main commit 76"
+      },
+      "url": "https://githubjoshuapark.github.io/DailyMusicPlayer/"
+    },
+    {
+      "id": "tl-0101-tld-pr138-169-evening-audit-bottomsheet",
+      "date": "2027-01-01",
+      "category": "project",
+      "projectId": "three-lines-diary",
+      "title": {
+        "ko": "TLD PR #138~#169 — P0 4건·P1 A/B/C · 백업 복원 · 이모지 Bottom Sheet",
+        "en": "TLD PR #138~#169 — P0×4 · P1 A/B/C · Emoji Bottom Sheet"
+      },
+      "detail": {
+        "ko": "ThreeLinesDiary PR #138~#169(01-01 15:44~23:22 KST 머지 · i18n v64→v68 906키) — #138/#139 타임시트 빈 슬롯 상태 차단 + ✕ 삭제 확인창(v64 · af881eb) · #140/#141 타임시트 날짜 하한/상한 가드(85a2cc2) · #142/#143 공용 EmojiCategoryPicker 120개 + 검색(v65 · 1271ae7) · #144/#145 PBSC 기준년도(기간) 필터 + 스티커 이모지 정본 key 동기화(8cc5ca2) · #146/#147 세 줄 카드 풀블리드 슬림 리본 28px(740c643) · #148/#149 스티커 1회 인정 값 stepValue 정본 SSOT 우선(c314529) · #150/#151 P0-1 스티커 글리프 교차 오염 차단(f08b38b) · #152/#153 P0-2 파생 currentValue 쓰기 분리(e6b9b8f) · #154/#155 P0-3 목표 삭제 시 고아 스티커 참조 정리 ReferenceAudit(v66 · c22777f) · #156/#157 P0-4 배너 goalOverrideStatus 통계 반영 resolveEffectiveGoalStatus SSOT(adc3762) · #158/#159 P1-A 백업 누락·버킷 연결 고아·스티커 비활성(1387afd) · #160/#161 P1-B i18n 다운그레이드 방지·perspectiveKey 가드(cb24bb2) · #162/#163 P1-C ruleVersion 기반 파생값 재색인·수치 목표 단일 해석(69ec6b6) · #164/#165 JSON 백업 복원 UI(v67 904키 · 627b0bb) · #166/#167 타임시트 스티커 일/주 소프트 태그(v68 · 45ce976) · #168/#169 타임시트 이모지 창 Bottom Sheet(efe07cb) — typecheck 0 · build PASS",
+        "en": "ThreeLinesDiary PR #138~#169(01-01 15:44~23:22 KST merged · i18n v64→v68 906 keys) — #138/#139 empty timesheet slot status block + ✕ delete confirm(v64 · af881eb) · #140/#141 timesheet date min/max guard(85a2cc2) · #142/#143 shared EmojiCategoryPicker 120 + search(v65 · 1271ae7) · #144/#145 PBSC period-year filter + canonical sticker emoji key sync(8cc5ca2) · #146/#147 three-line card full-bleed slim ribbon 28px(740c643) · #148/#149 sticker stepValue canonical SSOT first(c314529) · #150/#151 P0-1 sticker glyph cross-contamination fix(f08b38b) · #152/#153 P0-2 derived currentValue write split(e6b9b8f) · #154/#155 P0-3 orphan sticker refs cleaned on objective delete, ReferenceAudit(v66 · c22777f) · #156/#157 P0-4 banner goalOverrideStatus in stats, resolveEffectiveGoalStatus SSOT(adc3762) · #158/#159 P1-A backup gaps·bucket orphan links·sticker disabled policy(1387afd) · #160/#161 P1-B i18n downgrade guard·perspectiveKey guard(cb24bb2) · #162/#163 P1-C ruleVersion reindex·single numeric goal interpretation(69ec6b6) · #164/#165 JSON backup restore UI(v67 904 keys · 627b0bb) · #166/#167 timesheet sticker day/week soft tag(v68 · 45ce976) · #168/#169 timesheet emoji palette Bottom Sheet(efe07cb) — typecheck 0 · build PASS"
+      },
+      "url": "https://githubjoshuapark.github.io/ThreeLinesDiary/"
     },
     {
       "id": "tl-0101-dmp-pr32-33-panel-split-transparency",
